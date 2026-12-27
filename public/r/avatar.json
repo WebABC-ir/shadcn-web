@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/avatar.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/avatar\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/avatar` Light DOM parts.\n */\nexport const avatarClasses = {\n  root: \"relative inline-flex size-10 shrink-0 overflow-hidden rounded-full border border-border bg-muted text-foreground\",\n  image: \"aspect-square size-full object-cover\",\n  fallback:\n    \"flex size-full items-center justify-center rounded-full bg-muted text-xs font-medium text-muted-foreground\",\n} as const;\n"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meter",
+  "type": "registry:ui",
+  "title": "Meter",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/meter.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/meter\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/meter` Light DOM parts.\n */\nexport const meterClasses = {\n  root: \"flex w-full flex-col gap-1.5 text-start\",\n  header: \"flex items-center justify-between gap-2 text-xs\",\n  label: \"font-medium text-foreground\",\n  value: \"font-mono tabular-nums text-muted-foreground\",\n  track: \"relative h-2 w-full overflow-hidden rounded-full bg-secondary\",\n  indicator:\n    \"h-full rounded-full bg-primary transition-[width] duration-200 ease-out\",\n} as const;\n"
+    }
+  ]
+}

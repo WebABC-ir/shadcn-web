@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "title": "Scroll Area",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/scroll-area.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/scroll-area\";\n\nexport { createScrollAreaController } from \"@ui-sdk/web/scroll-area\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/scroll-area` Light DOM parts.\n */\nexport const scrollAreaClasses = {\n  root: \"relative overflow-hidden rounded-lg border border-border bg-background text-start\",\n  viewport:\n    \"size-full rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n  content: \"min-w-full p-3\",\n  scrollbar:\n    \"flex touch-none select-none p-0.5 opacity-0 transition-opacity duration-150 data-[visible]:opacity-100 data-[orientation=vertical]:w-2.5 data-[orientation=horizontal]:h-2.5 data-[orientation=horizontal]:flex-col\",\n  thumb: \"relative flex-1 rounded-full bg-border hover:bg-muted-foreground/60\",\n  corner: \"bg-transparent\",\n} as const;\n"
+    }
+  ]
+}

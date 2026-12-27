@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "type": "registry:ui",
+  "title": "Pagination",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/pagination.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/pagination\";\n\nexport { createPaginationController } from \"@ui-sdk/web/pagination\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/pagination` Light DOM parts.\n */\nexport const paginationClasses = {\n  root: \"mx-auto flex w-full justify-center\",\n  list: \"flex flex-row items-center gap-1 list-none m-0 p-0\",\n  item: \"inline-flex\",\n  link: \"inline-flex h-9 min-w-9 items-center justify-center rounded-md border border-transparent px-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[current]:border-border data-[current]:bg-background data-[current]:shadow-xs data-[disabled]:pointer-events-none data-[disabled]:opacity-50\",\n  ellipsis:\n    \"inline-flex size-9 items-center justify-center text-sm text-muted-foreground\",\n} as const;\n"
+    }
+  ]
+}

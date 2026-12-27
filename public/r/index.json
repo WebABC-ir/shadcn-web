@@ -190,6 +190,42 @@
       "type": "registry:ui",
       "title": "Separator",
       "files": ["registry/ui/separator.ts"]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "files": ["registry/ui/avatar.ts"]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "files": ["registry/ui/hover-card.ts"]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "files": ["registry/ui/pagination.ts"]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "files": ["registry/ui/meter.ts"]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "files": ["registry/ui/scroll-area.ts"]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "files": ["registry/ui/toolbar.ts"]
     }
   ]
 }

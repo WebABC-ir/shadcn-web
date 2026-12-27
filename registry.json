@@ -233,6 +233,48 @@
       "title": "Separator",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
       "files": [{ "path": "registry/ui/separator.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/avatar.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/hover-card.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/pagination.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/meter.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/scroll-area.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/toolbar.ts", "type": "registry:ui" }]
     }
   ]
 }

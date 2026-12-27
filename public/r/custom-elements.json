@@ -1091,6 +1091,117 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/avatar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiAvatarElement",
+          "tagName": "ui-avatar",
+          "customElement": true,
+          "description": "Show an image with a fallback while it loads or if it fails.\n\nUse the following composition to build a `ui-avatar`:\n\n```text\nui-avatar\n├── img\n└── ui-avatar-fallback\n```\n\n- `ui-avatar` shares the image's loading state with its parts.\n- A direct-child `img` supplies the image. There is no image custom element.\n- `ui-avatar-fallback` shows when no image is loaded.\n\nThe image is a real `img`, including in server markup. The browser can start fetching it before the elements upgrade. The fallback stays visible until the image loads; if loading fails, the fallback remains.\n\nParts: `<ui-avatar-fallback>`.\n\nDefined by `import \"@ui-sdk/web/avatar\"`.\n\nStyling hooks: `data-loading-status` (Where the image is: no image yet, loading, loaded, or failed).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            }
+          ],
+          "events": [
+            {
+              "name": "loadingstatuschange",
+              "type": {
+                "text": "UiChangeEvent< AvatarLoadingStatus, AvatarLoadingStatusChangeReason >"
+              },
+              "description": "Runs when the image's loading status changes: `\"loading\"` when it gets a source, `\"loaded\"`, `\"error\"`, and `\"idle\"` when it leaves the page. `event.detail.reason` says why, and `event.detail.event` is the image's `load` or `error` event, or undefined when the status was known at once, like for a cached image."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiAvatarFallbackElement",
+          "tagName": "ui-avatar-fallback",
+          "customElement": true,
+          "description": "Part of `<ui-avatar>`.\n\nDefined by `import \"@ui-sdk/web/avatar\"`.\n\nStyling hooks: `data-loading-status` (Where the image is: no image yet, loading, loaded, or failed).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "How long to wait, in milliseconds, before showing the fallback, so a fast image appears without the fallback flashing first. Without one, the fallback shows at once, server markup included.",
+              "default": "0",
+              "fieldName": "delay"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-avatar> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "How long to wait, in milliseconds, before showing the fallback, so a fast image appears without the fallback flashing first. Without one, the fallback shows at once, server markup included.",
+              "default": "0"
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-avatar",
+          "declaration": {
+            "name": "UiAvatarElement",
+            "module": "dist/entries/avatar.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-avatar-fallback",
+          "declaration": {
+            "name": "UiAvatarFallbackElement",
+            "module": "dist/entries/avatar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/button.js",
       "declarations": [
         {
@@ -9675,6 +9786,491 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/hover-card.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiHoverCardElement",
+          "tagName": "ui-hover-card",
+          "customElement": true,
+          "description": "Preview a link on hover or keyboard focus while keeping its normal navigation.\n\nUse the following composition to build a `ui-hover-card`:\n\n```text\nui-hover-card\n├── ui-hover-card-trigger\n│   └── a\n└── ui-hover-card-content\n    └── ui-hover-card-arrow\n```\n\nThe trigger wraps your own link (an `<a>`, so give it an `href`), and pressing it follows the link. The content is the preview, and the arrow is optional.\n\nThe card only adds a preview for people who pause on the link: everything in it should be reachable from the page the link goes to, since touch and screen reader users may never open it. For a tip on a button, use a Tooltip. For content that opens with a press, use a Popover.\n\nParts: `<ui-hover-card-trigger>`, `<ui-hover-card-content>`, `<ui-hover-card-arrow>`.\n\nDefined by `import \"@ui-sdk/web/hover-card\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "container",
+              "type": {
+                "text": "string"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "fieldName": "container"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the card is open. Pass it to control the card.",
+              "fieldName": "open"
+            },
+            {
+              "name": "default-open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the card starts open, when uncontrolled.",
+              "default": "false",
+              "fieldName": "defaultOpen"
+            },
+            {
+              "name": "delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds the pointer rests on the trigger, or keyboard focus stays on it, before the card opens.",
+              "default": "600",
+              "fieldName": "delay"
+            },
+            {
+              "name": "close-delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds before the card closes once the pointer leaves the trigger and the card.",
+              "default": "300",
+              "fieldName": "closeDelay"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the card from opening. The trigger keeps working as a link.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the card is open. Pass it to control the card."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "HoverCardController<any>"
+              },
+              "description": "Opens, closes and inspects the card from anywhere, and connects triggers outside it. Create one with `createHoverCardController()`."
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "type": {
+                "text": "Element | DocumentFragment | null"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+            },
+            {
+              "kind": "field",
+              "name": "defaultOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the card starts open, when uncontrolled.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds the pointer rests on the trigger, or keyboard focus stays on it, before the card opens.",
+              "default": "600"
+            },
+            {
+              "kind": "field",
+              "name": "closeDelay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds before the card closes once the pointer leaves the trigger and the card.",
+              "default": "300"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the card from opening. The trigger keeps working as a link.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ isOpen: () => boolean; setOpen: (open: boolean, options?: PopupChangeOptions<HoverCardOpenChangeReason> | undefined) => boolean; open: (options?: (PopupChangeOptions<HoverCardPayloadChangeReason> & { payload?: Payload | undefined; anchor?: Anchor | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<PopupResult<HoverCardOpenChangeReason, string>>; close: (options?: (PopupChangeOptions<HoverCardOpenChangeReason> & { returnValue?: string | undefined; }) | undefined) => boolean; toggle: (options?: PopupChangeOptions<HoverCardOpenChangeReason> | undefined) => boolean; getPayload: () => Payload | undefined; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `isOpen()`: Whether it's open. False as soon as it starts closing, while it still animates out. `setOpen()`: Opens or closes it. Returns false when the change was canceled or it was already open or closed. `open()`: Opens it, and resolves once it closes, with why, how and any return value. Resolves exactly once and never rejects: on the next close from any source, when `signal` aborts, or with reason `\"unmount\"` when the component leaves the page. `close()`: Closes it. `returnValue` is passed to the promise `open()` returned. Returns false when the close was canceled or it was already closed. `toggle()`: Opens it when it's closed, and closes it when it's open. Returns false when the change was canceled. `getPayload()`: The payload of the last open, from a controller or the trigger that opened it. `focus()`: Moves focus to the trigger that opened it last, or the first trigger."
+            }
+          ],
+          "events": [
+            {
+              "name": "openchange",
+              "type": {
+                "text": "UiChangeEvent<boolean, Reason>"
+              },
+              "description": "Runs when the card wants to open or close. `event.detail.reason` says why, and `event.preventDefault()` stops it."
+            },
+            {
+              "name": "openchangecomplete",
+              "type": {
+                "text": "UiOpenChangeCompleteEvent"
+              },
+              "description": "Runs once the card has finished opening or closing, after any animation."
+            },
+            {
+              "name": "payloadchange",
+              "type": {
+                "text": "UiChangeEvent< Payload | undefined, HoverCardPayloadChangeReason >"
+              },
+              "description": "Runs when the payload the content shows changes: a trigger with another payload opens the card, or takes the open card over, which fires no `openchange`, and so does a controller's `open({ payload })` on the open card. `event.preventDefault()` keeps the previous payload."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiHoverCardTriggerElement",
+          "tagName": "ui-hover-card-trigger",
+          "customElement": true,
+          "description": "The trigger wraps the user's own link, so it stays one. With `for=\"card-id\"`, it opens that card from anywhere on the page.\n\nPart of `<ui-hover-card>`.\n\nDefined by `import \"@ui-sdk/web/hover-card\"`.\n\nStyling hooks: `data-closed` (Present while the card is closed, including while it animates out), `data-open` (Present while the card is open. On a trigger, while it's open from that trigger).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-hover-card> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "payload",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Data for the content to render when this trigger opens the card, like the profile it links to."
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiHoverCardContentElement",
+          "tagName": "ui-hover-card-content",
+          "customElement": true,
+          "description": "Part of `<ui-hover-card>`.\n\nDefined by `import \"@ui-sdk/web/hover-card\"`.\n\nStyling hooks: `data-closed` (Present while the card is closed, including while it animates out), `data-open` (Present while the card is open. On a trigger, while it's open from that trigger), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the card animates out. Style the state you animate to), `data-side` (Where the card ended up, after flipping away from edges. Set on the arrow too), `data-align` (How the card lines up with its trigger).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "side",
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+              },
+              "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the card opens on.",
+              "default": "\"bottom\"",
+              "fieldName": "side"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "\"center\" | \"start\" | \"end\""
+              },
+              "description": "How the popup lines up with the anchor along that side. `start` and `end` follow the reading direction. How the card lines up with the trigger along that side.",
+              "default": "\"center\"",
+              "fieldName": "align"
+            },
+            {
+              "name": "side-offset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Gap between the anchor and the popup, in pixels. Gap between the trigger and the card, in pixels.",
+              "default": "4",
+              "fieldName": "sideOffset"
+            },
+            {
+              "name": "align-offset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shift along the anchor, in pixels. Shift along the trigger, in pixels.",
+              "default": "0",
+              "fieldName": "alignOffset"
+            },
+            {
+              "name": "collision-padding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep from the viewport edges, in pixels.",
+              "default": "8",
+              "fieldName": "collisionPadding"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "string"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "fieldName": "container"
+            },
+            {
+              "name": "arrow-padding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep between the arrow and the popup's corners, in pixels.",
+              "default": "6",
+              "fieldName": "arrowPadding"
+            },
+            {
+              "name": "anchor",
+              "type": {
+                "text": "string"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.",
+              "fieldName": "anchor"
+            },
+            {
+              "name": "keep-mounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the card stays in the page, hidden, while closed. Its content keeps its state between opens.",
+              "default": "false",
+              "fieldName": "keepMounted"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-hover-card> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "side",
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+              },
+              "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the card opens on.",
+              "default": "\"bottom\""
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "type": {
+                "text": "\"center\" | \"start\" | \"end\""
+              },
+              "description": "How the popup lines up with the anchor along that side. `start` and `end` follow the reading direction. How the card lines up with the trigger along that side.",
+              "default": "\"center\""
+            },
+            {
+              "kind": "field",
+              "name": "sideOffset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Gap between the anchor and the popup, in pixels. Gap between the trigger and the card, in pixels.",
+              "default": "4"
+            },
+            {
+              "kind": "field",
+              "name": "alignOffset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shift along the anchor, in pixels. Shift along the trigger, in pixels.",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "collisionPadding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep from the viewport edges, in pixels.",
+              "default": "8"
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "type": {
+                "text": "Element | DocumentFragment | null"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+            },
+            {
+              "kind": "field",
+              "name": "arrowPadding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep between the arrow and the popup's corners, in pixels.",
+              "default": "6"
+            },
+            {
+              "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            },
+            {
+              "kind": "field",
+              "name": "keepMounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the card stays in the page, hidden, while closed. Its content keeps its state between opens.",
+              "default": "false"
+            }
+          ],
+          "events": [],
+          "cssProperties": [
+            {
+              "name": "--anchor-width",
+              "description": "Width of the anchor, usually the trigger. Use it to match widths."
+            },
+            {
+              "name": "--anchor-height",
+              "description": "Height of the anchor."
+            },
+            {
+              "name": "--available-width",
+              "description": "Space beside the popup, up to the viewport edge. Not inherited either."
+            },
+            {
+              "name": "--available-height",
+              "description": "Space between the anchor and the viewport edge. Use it for max-height. Not inherited, so a child that needs it copies it on the popup, like `[--list-height:var(--available-height)]`, and reads `max-h-(--list-height)`. The first popup registers both names for the whole page with `CSS.registerProperty`, so they don't inherit anywhere. A page that needs them to inherit calls it first, with `inherits: true`. An `@property` rule can't, since a registration in script wins."
+            },
+            {
+              "name": "--transform-origin",
+              "description": "The point on the anchor the popup opens from. Use it to scale from the right place."
+            },
+            {
+              "name": "--arrow-offset",
+              "description": "Where the anchor's center falls along the popup's edge, kept `arrowPadding` from the corners. Position a ::before arrow with it."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiHoverCardArrowElement",
+          "tagName": "ui-hover-card-arrow",
+          "customElement": true,
+          "description": "Part of `<ui-hover-card>`.\n\nDefined by `import \"@ui-sdk/web/hover-card\"`.\n\nStyling hooks: `data-closed` (Present while the card is closed, including while it animates out), `data-open` (Present while the card is open. On a trigger, while it's open from that trigger), `data-side` (Where the card ended up, after flipping away from edges. Set on the arrow too), `data-align` (How the card lines up with its trigger), `data-arrow-clamped` (Present on the arrow when it stops short of the middle of the trigger, held back by `arrowPadding`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-hover-card> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-hover-card",
+          "declaration": {
+            "name": "UiHoverCardElement",
+            "module": "dist/entries/hover-card.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-hover-card-trigger",
+          "declaration": {
+            "name": "UiHoverCardTriggerElement",
+            "module": "dist/entries/hover-card.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-hover-card-content",
+          "declaration": {
+            "name": "UiHoverCardContentElement",
+            "module": "dist/entries/hover-card.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-hover-card-arrow",
+          "declaration": {
+            "name": "UiHoverCardArrowElement",
+            "module": "dist/entries/hover-card.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/input.js",
       "declarations": [
         {
@@ -11773,6 +12369,289 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/meter.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiMeterElement",
+          "tagName": "ui-meter",
+          "customElement": true,
+          "description": "Show a measurement within a known range, such as storage used or an account quota.\n\nUse the following composition to build a `ui-meter`:\n\n```text\nui-meter\n├── ui-meter-label\n├── ui-meter-value\n└── ui-meter-track\n    └── ui-meter-indicator\n```\n\n- `ui-meter` holds the value and range.\n- `ui-meter-label` gives it a visible name. You can use `aria-label` on the root instead.\n- `ui-meter-value` displays the formatted value.\n- `ui-meter-track` gives the bar its size, and `ui-meter-indicator` fills it.\n\nThe value is already part of the root's accessible description. The visible value is hidden from screen readers to avoid reading it twice.\n\nParts: `<ui-meter-track>`, `<ui-meter-indicator>`, `<ui-meter-label>`, `<ui-meter-value>`.\n\nDefined by `import \"@ui-sdk/web/meter\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "description": "The lowest value.",
+              "default": "0",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "The highest value.",
+              "default": "100",
+              "fieldName": "max"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "The locale the value is formatted in. Defaults to the page's `lang`, or the browser's language without one, once the page is interactive. Server markup uses English until then, so it never disagrees with the client.",
+              "fieldName": "locale"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "The reading, between `min` and `max`. Outside them, the fill, the percentage and `aria-valuenow` are clamped, while the state keeps the value as given. A meter always has a value, since there's no busy state.",
+              "fieldName": "value"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "format",
+              "type": {
+                "text": "NumberFormatOptions | (value: number) => string"
+              },
+              "description": "How the value reads, for screen readers and the Value part: `Intl.NumberFormat` options, or a function of the value. A percent style shows where the value sits between `min` and `max`; any other style shows the value itself, like `{ style: \"unit\", unit: \"gigabyte\" }`.",
+              "default": "{ style: \"percent\" }"
+            },
+            {
+              "kind": "field",
+              "name": "getValueLabel",
+              "type": {
+                "text": "(value: number, details: GaugeLabelDetails<number>) => string"
+              },
+              "description": "The text screen readers announce for the value, when the formatted value says too little, like \"3 of 12 files\". It receives the value, null while a progress bar is indeterminate, and details: the `formatted` value, its `percent`, `min` and `max`."
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "description": "The lowest value.",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "The highest value.",
+              "default": "100"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "The locale the value is formatted in. Defaults to the page's `lang`, or the browser's language without one, once the page is interactive. Server markup uses English until then, so it never disagrees with the client."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "The reading, between `min` and `max`. Outside them, the fill, the percentage and `aria-valuenow` are clamped, while the state keeps the value as given. A meter always has a value, since there's no busy state."
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            }
+          ],
+          "events": [],
+          "cssProperties": [
+            {
+              "name": "--meter-value",
+              "description": "Where the value sits between `min` and `max`, as a percentage, like 40%."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiMeterTrackElement",
+          "tagName": "ui-meter-track",
+          "customElement": true,
+          "description": "Part of `<ui-meter>`.\n\nDefined by `import \"@ui-sdk/web/meter\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-meter> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiMeterIndicatorElement",
+          "tagName": "ui-meter-indicator",
+          "customElement": true,
+          "description": "Part of `<ui-meter>`.\n\nDefined by `import \"@ui-sdk/web/meter\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-meter> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiMeterLabelElement",
+          "tagName": "ui-meter-label",
+          "customElement": true,
+          "description": "Part of `<ui-meter>`.\n\nDefined by `import \"@ui-sdk/web/meter\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-meter> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiMeterValueElement",
+          "tagName": "ui-meter-value",
+          "customElement": true,
+          "description": "Part of `<ui-meter>`.\n\nDefined by `import \"@ui-sdk/web/meter\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-meter> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-meter",
+          "declaration": {
+            "name": "UiMeterElement",
+            "module": "dist/entries/meter.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-meter-track",
+          "declaration": {
+            "name": "UiMeterTrackElement",
+            "module": "dist/entries/meter.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-meter-indicator",
+          "declaration": {
+            "name": "UiMeterIndicatorElement",
+            "module": "dist/entries/meter.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-meter-label",
+          "declaration": {
+            "name": "UiMeterLabelElement",
+            "module": "dist/entries/meter.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-meter-value",
+          "declaration": {
+            "name": "UiMeterValueElement",
+            "module": "dist/entries/meter.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/navigation-menu.js",
       "declarations": [
         {
@@ -12881,6 +13760,494 @@
           "declaration": {
             "name": "UiOverlayHostElement",
             "module": "dist/entries/overlays.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/entries/pagination.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiPaginationElement",
+          "tagName": "ui-pagination",
+          "customElement": true,
+          "description": "Navigate pages with buttons, links, or your router.\n\nUse the following composition to build a `ui-pagination`:\n\n```text\nui-pagination\n└── ui-pagination-list\n    ├── ui-pagination-item\n    │   └── ui-pagination-previous\n    │       └── button\n    ├── template\n    │   └── ui-pagination-item\n    │       └── ui-pagination-link\n    │           └── button\n    ├── template\n    │   └── ui-pagination-item\n    │       └── ui-pagination-ellipsis\n    └── ui-pagination-item\n        └── ui-pagination-next\n            └── button\n```\n\nName the navigation with `aria-label`, then put the page links and steps in a list.\n\nA list with a `<template>` renders the range from it: one copy for each page, with the page number in an empty button, and the `<template data-ellipsis>` for each gap. Without the ellipsis template, gaps get a plain `<ui-pagination-ellipsis>`. Links and steps wrap your own `<button>`, or an `<a>` with [`getHref`](#links), so style those. Links you write yourself, like a server's, take a `page` attribute.\n\nThe template keeps page entries keyed as the range moves. The current page's wrapped button gets `aria-current=\"page\"` and `data-current`; an ellipsis shows “…” and is hidden from screen readers.\n\nGive each step text or an `aria-label` on its wrapped button. At an end, the button gets `aria-disabled=\"true\"` and `data-disabled` and stops changing the page. As a button, it stays in the tab order. Add `disabled` to `<ui-pagination>` to do the same for every page and step, like while results load. A controller still changes the page.\n\nParts: `<ui-pagination-list>`, `<ui-pagination-item>`, `<ui-pagination-link>`, `<ui-pagination-previous>`, `<ui-pagination-next>`, `<ui-pagination-first>`, `<ui-pagination-last>`, `<ui-pagination-ellipsis>`.\n\nDefined by `import \"@ui-sdk/web/pagination\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "description": "The current page, from 1. Pass it to control the pagination.",
+              "fieldName": "page"
+            },
+            {
+              "name": "default-page",
+              "type": {
+                "text": "number"
+              },
+              "description": "The page it starts on, when uncontrolled.",
+              "default": "1",
+              "fieldName": "defaultPage"
+            },
+            {
+              "name": "page-count",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many pages there are. Or pass `total` and `pageSize`.",
+              "fieldName": "pageCount"
+            },
+            {
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many items there are, for `pageCount` from `pageSize`.",
+              "fieldName": "total"
+            },
+            {
+              "name": "page-size",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many items fit on a page, with `total`.",
+              "default": "10",
+              "fieldName": "pageSize"
+            },
+            {
+              "name": "siblings",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many pages show on each side of the current one.",
+              "default": "1",
+              "fieldName": "siblings"
+            },
+            {
+              "name": "boundaries",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many pages always show at each end.",
+              "default": "1",
+              "fieldName": "boundaries"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether every page and step does nothing, like a step at its end. A controller still pages it.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "description": "The current page, from 1. Pass it to control the pagination."
+            },
+            {
+              "kind": "field",
+              "name": "getHref",
+              "type": {
+                "text": "(page: number) => string"
+              },
+              "description": "The URL of a page. With it, wrap links instead of buttons."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ getPage: () => number; getPageCount: () => number; setPage: (page: number, options?: PaginationChangeOptions | undefined) => boolean; next: (options?: PaginationChangeOptions | undefined) => boolean; previous: (options?: PaginationChangeOptions | undefined) => boolean; first: (options?: PaginationChangeOptions | undefined) => boolean; last: (options?: PaginationChangeOptions | undefined) => boolean; }"
+              },
+              "description": "Pages it from anywhere. Create one with `createPaginationController()`."
+            },
+            {
+              "kind": "field",
+              "name": "defaultPage",
+              "type": {
+                "text": "number"
+              },
+              "description": "The page it starts on, when uncontrolled.",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "pageCount",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many pages there are. Or pass `total` and `pageSize`."
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many items there are, for `pageCount` from `pageSize`."
+            },
+            {
+              "kind": "field",
+              "name": "pageSize",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many items fit on a page, with `total`.",
+              "default": "10"
+            },
+            {
+              "kind": "field",
+              "name": "siblings",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many pages show on each side of the current one.",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "boundaries",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many pages always show at each end.",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether every page and step does nothing, like a step at its end. A controller still pages it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getPage: () => number; getPageCount: () => number; setPage: (page: number, options?: PaginationChangeOptions | undefined) => boolean; next: (options?: PaginationChangeOptions | undefined) => boolean; previous: (options?: PaginationChangeOptions | undefined) => boolean; first: (options?: PaginationChangeOptions | undefined) => boolean; last: (options?: PaginationChangeOptions | undefined) => boolean }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getPage()`: The current page, from 1. `getPageCount()`: How many pages there are. `setPage()`: Goes to a page, clamped to the range. Returns false when canceled or already there. `next()`: Goes to the next page. Returns false on the last page. `previous()`: Goes to the previous page. Returns false on the first page. `first()`: Goes to the first page. `last()`: Goes to the last page."
+            }
+          ],
+          "events": [
+            {
+              "name": "pagechange",
+              "type": {
+                "text": "UiChangeEvent<number, PaginationPageChangeReason>"
+              },
+              "description": "Runs when the page wants to change: a page link (`\"item-press\"`), the Previous, Next, First or Last part, or a controller (`\"imperative\"`). `event.preventDefault()` keeps the page, and stops a link from navigating."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiPaginationListElement",
+          "tagName": "ui-pagination-list",
+          "customElement": true,
+          "description": "Part of `<ui-pagination>`.\n\nDefined by `import \"@ui-sdk/web/pagination\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-pagination> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiPaginationItemElement",
+          "tagName": "ui-pagination-item",
+          "customElement": true,
+          "description": "Part of `<ui-pagination>`.\n\nDefined by `import \"@ui-sdk/web/pagination\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-pagination> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiPaginationLinkElement",
+          "tagName": "ui-pagination-link",
+          "customElement": true,
+          "description": "Part of `<ui-pagination>`.\n\nDefined by `import \"@ui-sdk/web/pagination\"`.\n\nStyling hooks: `data-current` (Present on the current page's link, beside `aria-current=\"page\"`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "description": "The page the link goes to, from 1.",
+              "fieldName": "page"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-pagination> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "description": "The page the link goes to, from 1."
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiPaginationPreviousElement",
+          "tagName": "ui-pagination-previous",
+          "customElement": true,
+          "description": "Part of `<ui-pagination>`.\n\nDefined by `import \"@ui-sdk/web/pagination\"`.\n\nStyling hooks: `data-disabled` (Present on a step at the end it goes to, beside `aria-disabled`. It stays focusable and does nothing).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-pagination> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiPaginationNextElement",
+          "tagName": "ui-pagination-next",
+          "customElement": true,
+          "description": "Part of `<ui-pagination>`.\n\nDefined by `import \"@ui-sdk/web/pagination\"`.\n\nStyling hooks: `data-disabled` (Present on a step at the end it goes to, beside `aria-disabled`. It stays focusable and does nothing).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-pagination> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiPaginationFirstElement",
+          "tagName": "ui-pagination-first",
+          "customElement": true,
+          "description": "Part of `<ui-pagination>`.\n\nDefined by `import \"@ui-sdk/web/pagination\"`.\n\nStyling hooks: `data-disabled` (Present on a step at the end it goes to, beside `aria-disabled`. It stays focusable and does nothing).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-pagination> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiPaginationLastElement",
+          "tagName": "ui-pagination-last",
+          "customElement": true,
+          "description": "Part of `<ui-pagination>`.\n\nDefined by `import \"@ui-sdk/web/pagination\"`.\n\nStyling hooks: `data-disabled` (Present on a step at the end it goes to, beside `aria-disabled`. It stays focusable and does nothing).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-pagination> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiPaginationEllipsisElement",
+          "tagName": "ui-pagination-ellipsis",
+          "customElement": true,
+          "description": "Part of `<ui-pagination>`.\n\nDefined by `import \"@ui-sdk/web/pagination\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-pagination> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-pagination",
+          "declaration": {
+            "name": "UiPaginationElement",
+            "module": "dist/entries/pagination.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-pagination-list",
+          "declaration": {
+            "name": "UiPaginationListElement",
+            "module": "dist/entries/pagination.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-pagination-item",
+          "declaration": {
+            "name": "UiPaginationItemElement",
+            "module": "dist/entries/pagination.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-pagination-link",
+          "declaration": {
+            "name": "UiPaginationLinkElement",
+            "module": "dist/entries/pagination.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-pagination-previous",
+          "declaration": {
+            "name": "UiPaginationPreviousElement",
+            "module": "dist/entries/pagination.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-pagination-next",
+          "declaration": {
+            "name": "UiPaginationNextElement",
+            "module": "dist/entries/pagination.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-pagination-first",
+          "declaration": {
+            "name": "UiPaginationFirstElement",
+            "module": "dist/entries/pagination.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-pagination-last",
+          "declaration": {
+            "name": "UiPaginationLastElement",
+            "module": "dist/entries/pagination.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-pagination-ellipsis",
+          "declaration": {
+            "name": "UiPaginationEllipsisElement",
+            "module": "dist/entries/pagination.js"
           }
         }
       ]
@@ -14501,6 +15868,400 @@
           "declaration": {
             "name": "UiRadioIndicatorElement",
             "module": "dist/entries/radio.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/entries/scroll-area.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiScrollAreaElement",
+          "tagName": "ui-scroll-area",
+          "customElement": true,
+          "description": "Add styled scrollbars, edge indicators, and follow-to-end behavior to native scrolling.\n\nUse the following composition to build a `ui-scroll-area`:\n\n```text\nui-scroll-area\n├── ui-scroll-area-viewport\n│   └── ui-scroll-area-content\n└── ui-scroll-area-scrollbar\n    └── ui-scroll-area-thumb\n```\n\nPut the content inside a viewport, then add a scrollbar for each axis you want to style.\n\nThe viewport is the real scroller. Give the root a size, and the viewport the root's full width and height. Scrollbars sit over the viewport's edges. A thumb appears when its axis overflows; [`type`](#when-scrollbars-show) controls when the scrollbar is visible. Render only the scrollbars you want: with none, the browser's own scrollbars stay.\n\nThe scroll-to-end part wraps your own `<button>`, so it keeps everything a native button does. The other parts are the elements themselves, and display as blocks.\n\nParts: `<ui-scroll-area-viewport>`, `<ui-scroll-area-content>`, `<ui-scroll-area-scrollbar>`, `<ui-scroll-area-thumb>`, `<ui-scroll-area-corner>`, `<ui-scroll-area-scroll-to-end>`.\n\nDefined by `import \"@ui-sdk/web/scroll-area\"`.\n\nStyling hooks: `data-overflow-x` (Present while the content is wider than the viewport), `data-overflow-y` (Present while the content is taller than the viewport), `data-at-start` (Present while the view is at the start: the top, or the inline start when only the horizontal axis overflows. Also when nothing overflows), `data-at-end` (Present while the view is at the end: the bottom, or the inline end when only the horizontal axis overflows), `data-at-x-start` (Present while the view is at the inline start, within a pixel), `data-at-x-end` (Present while the view is at the inline end, within a pixel), `data-at-y-start` (Present while the view is at the top, within a pixel), `data-at-y-end` (Present while the view is at the bottom, within a pixel), `data-scrolling` (Present while the user scrolls, and for a moment after. Keeping the end in view doesn't count), `data-hovering` (Present while a mouse or pen is over the scroll area), `data-sticking` (Present while the view follows the end as content grows, with `stickToEnd`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "\"scroll\" | \"always\" | \"auto\" | \"hover\""
+              },
+              "description": "When the scrollbars show: \"auto\" whenever the content overflows, \"always\" even when it doesn't, \"scroll\" while scrolling, and \"hover\" while scrolling or while the pointer is over the scroll area. Each scrollbar has `data-visible` while it should show; style that.",
+              "default": "\"hover\"",
+              "fieldName": "type"
+            },
+            {
+              "name": "scroll-hide-delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "How long scrollbars stay after they stop being needed, in ms, with \"scroll\" and \"hover\".",
+              "default": "600",
+              "fieldName": "scrollHideDelay"
+            },
+            {
+              "name": "stick-to-end",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the end in view while the content grows, like a chat or streamed output: it starts at the bottom and stays there. Scrolling toward the top lets go, and scrolling back to the bottom sticks again.",
+              "default": "false",
+              "fieldName": "stickToEnd"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ scrollToEnd: (options?: ScrollAreaScrollOptions | undefined) => void; scrollToStart: (options?: ScrollAreaScrollOptions | undefined) => void; isAtEnd: () => boolean; isAtStart: () => boolean; isSticking: () => boolean; }"
+              },
+              "description": "Drives it from anywhere. Create one with `createScrollAreaController()`."
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "\"scroll\" | \"always\" | \"auto\" | \"hover\""
+              },
+              "description": "When the scrollbars show: \"auto\" whenever the content overflows, \"always\" even when it doesn't, \"scroll\" while scrolling, and \"hover\" while scrolling or while the pointer is over the scroll area. Each scrollbar has `data-visible` while it should show; style that.",
+              "default": "\"hover\""
+            },
+            {
+              "kind": "field",
+              "name": "scrollHideDelay",
+              "type": {
+                "text": "number"
+              },
+              "description": "How long scrollbars stay after they stop being needed, in ms, with \"scroll\" and \"hover\".",
+              "default": "600"
+            },
+            {
+              "kind": "field",
+              "name": "stickToEnd",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the end in view while the content grows, like a chat or streamed output: it starts at the bottom and stays there. Scrolling toward the top lets go, and scrolling back to the bottom sticks again.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ scrollToEnd: (options?: ScrollAreaScrollOptions | undefined) => void; scrollToStart: (options?: ScrollAreaScrollOptions | undefined) => void; isAtEnd: () => boolean; isAtStart: () => boolean; isSticking: () => boolean }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `scrollToEnd()`: Scrolls to the end: the bottom, or the inline end when only the horizontal axis overflows. With `stickToEnd`, it sticks to the end again. `scrollToStart()`: Scrolls to the start: the top, or the inline start when only the horizontal axis overflows. `isAtEnd()`: Whether the view is at the end now, even in a scroll event, before the attributes catch up. `isAtStart()`: Whether the view is at the start now, even in a scroll event, before the attributes catch up. `isSticking()`: Whether the view follows the end as the content grows, with `stickToEnd`."
+            }
+          ],
+          "events": [],
+          "cssProperties": [
+            {
+              "name": "--scroll-area-overflow-y-start",
+              "description": "How far the content reaches above the view, in pixels. Grow a top fade or shadow with it. Not inherited, like the other overflow and progress variables, so scrolling never restyles the content. A child of the root that reads it takes it with `--scroll-area-overflow-y-start: inherit`."
+            },
+            {
+              "name": "--scroll-area-overflow-y-end",
+              "description": "How far the content reaches below the view, in pixels."
+            },
+            {
+              "name": "--scroll-area-overflow-x-start",
+              "description": "How far the content reaches past the inline start, in pixels, left in LTR and right in RTL."
+            },
+            {
+              "name": "--scroll-area-overflow-x-end",
+              "description": "How far the content reaches past the inline end, in pixels."
+            },
+            {
+              "name": "--scroll-area-progress-y",
+              "description": "How far down the view is, from 0 at the top to 1 at the bottom. A reading progress bar can scale with it."
+            },
+            {
+              "name": "--scroll-area-progress-x",
+              "description": "How far along the inline axis the view is, from 0 to 1."
+            },
+            {
+              "name": "--scroll-area-corner-width",
+              "description": "The vertical scrollbar's width while both scrollbars show, so the horizontal one stops short of it. 0px otherwise."
+            },
+            {
+              "name": "--scroll-area-corner-height",
+              "description": "The horizontal scrollbar's height while both show, so the vertical one stops short of it. 0px otherwise."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiScrollAreaViewportElement",
+          "tagName": "ui-scroll-area-viewport",
+          "customElement": true,
+          "description": "Part of `<ui-scroll-area>`.\n\nDefined by `import \"@ui-sdk/web/scroll-area\"`.\n\nStyling hooks: `data-overflow-y` (Present while the content is taller than the viewport), `data-at-start` (Present while the view is at the start: the top, or the inline start when only the horizontal axis overflows. Also when nothing overflows), `data-at-end` (Present while the view is at the end: the bottom, or the inline end when only the horizontal axis overflows), `data-scrolling` (Present while the user scrolls, and for a moment after. Keeping the end in view doesn't count), `data-sticking` (Present while the view follows the end as content grows, with `stickToEnd`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-scroll-area> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiScrollAreaContentElement",
+          "tagName": "ui-scroll-area-content",
+          "customElement": true,
+          "description": "Part of `<ui-scroll-area>`.\n\nDefined by `import \"@ui-sdk/web/scroll-area\"`.\n\nStyling hooks: `data-overflow-y` (Present while the content is taller than the viewport), `data-at-start` (Present while the view is at the start: the top, or the inline start when only the horizontal axis overflows. Also when nothing overflows), `data-at-end` (Present while the view is at the end: the bottom, or the inline end when only the horizontal axis overflows).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-scroll-area> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiScrollAreaScrollbarElement",
+          "tagName": "ui-scroll-area-scrollbar",
+          "customElement": true,
+          "description": "Part of `<ui-scroll-area>`.\n\nDefined by `import \"@ui-sdk/web/scroll-area\"`.\n\nStyling hooks: `data-orientation` (The axis the scrollbar scrolls), `data-visible` (Present while the scrollbar should show, by `type`. Hidden scrollbars let presses through), `data-scrolling` (Present while its own axis scrolls), `data-hovering` (Present while a mouse or pen is over the scroll area), `data-dragging` (Present while the thumb is dragged), `data-overflow-y` (Present while the content is taller than the viewport).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "The axis the scrollbar scrolls.",
+              "default": "\"vertical\"",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-scroll-area> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "The axis the scrollbar scrolls.",
+              "default": "\"vertical\""
+            }
+          ],
+          "events": [],
+          "cssProperties": [
+            {
+              "name": "--scroll-area-thumb-height",
+              "description": "On a vertical scrollbar: its thumb's length in pixels. The thumb's inline height reads it."
+            },
+            {
+              "name": "--scroll-area-thumb-width",
+              "description": "On a horizontal scrollbar: its thumb's length in pixels. The thumb's inline width reads it."
+            },
+            {
+              "name": "--scroll-area-thumb-offset",
+              "description": "How far its thumb sits from the track's start, in pixels, negative right to left. The thumb's inline transform reads it."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiScrollAreaThumbElement",
+          "tagName": "ui-scroll-area-thumb",
+          "customElement": true,
+          "description": "Part of `<ui-scroll-area>`.\n\nDefined by `import \"@ui-sdk/web/scroll-area\"`.\n\nStyling hooks: `data-orientation` (The axis the scrollbar scrolls), `data-dragging` (Present while the thumb is dragged).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-scroll-area> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiScrollAreaCornerElement",
+          "tagName": "ui-scroll-area-corner",
+          "customElement": true,
+          "description": "Part of `<ui-scroll-area>`.\n\nDefined by `import \"@ui-sdk/web/scroll-area\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-scroll-area> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiScrollAreaScrollToEndElement",
+          "tagName": "ui-scroll-area-scroll-to-end",
+          "customElement": true,
+          "description": "A wrapper, so the button stays a real button with its built-in behavior.\n\nPart of `<ui-scroll-area>`.\n\nDefined by `import \"@ui-sdk/web/scroll-area\"`.\n\nStyling hooks: `data-visible` (Present while the view is away from the end and not heading there. Otherwise the button is inert).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-scroll-area> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-scroll-area",
+          "declaration": {
+            "name": "UiScrollAreaElement",
+            "module": "dist/entries/scroll-area.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-scroll-area-viewport",
+          "declaration": {
+            "name": "UiScrollAreaViewportElement",
+            "module": "dist/entries/scroll-area.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-scroll-area-content",
+          "declaration": {
+            "name": "UiScrollAreaContentElement",
+            "module": "dist/entries/scroll-area.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-scroll-area-scrollbar",
+          "declaration": {
+            "name": "UiScrollAreaScrollbarElement",
+            "module": "dist/entries/scroll-area.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-scroll-area-thumb",
+          "declaration": {
+            "name": "UiScrollAreaThumbElement",
+            "module": "dist/entries/scroll-area.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-scroll-area-corner",
+          "declaration": {
+            "name": "UiScrollAreaCornerElement",
+            "module": "dist/entries/scroll-area.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-scroll-area-scroll-to-end",
+          "declaration": {
+            "name": "UiScrollAreaScrollToEndElement",
+            "module": "dist/entries/scroll-area.js"
           }
         }
       ]
@@ -18712,6 +20473,376 @@
           "declaration": {
             "name": "UiToggleGroupElement",
             "module": "dist/entries/toggle.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/entries/toolbar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiToolbarElement",
+          "tagName": "ui-toolbar",
+          "customElement": true,
+          "description": "Give buttons, toggles, menus and fields one tab stop with arrow-key navigation.\n\nUse the following composition to build a `ui-toolbar`:\n\n```text\nui-toolbar\n├── ui-toolbar-button\n│   └── button\n├── ui-toolbar-separator\n├── ui-toolbar-group\n│   ├── ui-toolbar-button\n│   │   └── button\n│   └── ui-toolbar-button\n│       └── button\n├── ui-toolbar-link\n│   └── a\n└── ui-toolbar-input\n    └── input\n```\n\nPut buttons, links and fields straight inside the toolbar, each in its part: a native `button` in `ui-toolbar-button`, a link in `ui-toolbar-link` and an `input` in `ui-toolbar-input`. `ui-toolbar-group` names a set of related items, and `ui-toolbar-separator` draws a line between sets. Toggles and toggle groups join the toolbar on their own, and menu and select triggers join through `ui-toolbar-button`.\n\nParts: `<ui-toolbar-button>`, `<ui-toolbar-input>`, `<ui-toolbar-link>`, `<ui-toolbar-group>`, `<ui-toolbar-separator>`.\n\nDefined by `import \"@ui-sdk/web/toolbar\"`.\n\nStyling hooks: `data-orientation` (The toolbar's orientation. On a separator, which way the line runs: across the toolbar), `data-disabled` (Present when disabled, by the item itself, its group or the toolbar).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "Which arrow keys move between items: left and right, or up and down.",
+              "default": "\"horizontal\"",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last item to the first.",
+              "default": "true",
+              "fieldName": "loop"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops every item from being used. Items stay focusable with `aria-disabled`, so the toolbar keeps its tab stop and stays discoverable.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ focus: () => void; }"
+              },
+              "description": "Focuses the toolbar from anywhere. Create one with `createToolbarController()`."
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "Which arrow keys move between items: left and right, or up and down.",
+              "default": "\"horizontal\""
+            },
+            {
+              "kind": "field",
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last item to the first.",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops every item from being used. Items stay focusable with `aria-disabled`, so the toolbar keeps its tab stop and stays discoverable.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `focus()`: Moves focus to the item that holds the toolbar's tab stop: the one focused last, or the first."
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiToolbarButtonElement",
+          "tagName": "ui-toolbar-button",
+          "customElement": true,
+          "description": "Part of `<ui-toolbar>`.\n\nDefined by `import \"@ui-sdk/web/toolbar\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by the item itself, its group or the toolbar), `data-orientation` (The toolbar's orientation. On a separator, which way the line runs: across the toolbar).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the item from being used. It stays focusable with `aria-disabled`, so arrow keys still reach it and a tooltip can say why.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "focusable-when-disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a disabled item stays reachable with arrow keys. Turn it off to skip it, natively disabled.",
+              "default": "true",
+              "fieldName": "focusableWhenDisabled"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-toolbar> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the item from being used. It stays focusable with `aria-disabled`, so arrow keys still reach it and a tooltip can say why.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "focusableWhenDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a disabled item stays reachable with arrow keys. Turn it off to skip it, natively disabled.",
+              "default": "true"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiToolbarInputElement",
+          "tagName": "ui-toolbar-input",
+          "customElement": true,
+          "description": "Part of `<ui-toolbar>`.\n\nDefined by `import \"@ui-sdk/web/toolbar\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by the item itself, its group or the toolbar), `data-orientation` (The toolbar's orientation. On a separator, which way the line runs: across the toolbar).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the item from being used. It stays focusable with `aria-disabled`, so arrow keys still reach it and a tooltip can say why.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "focusable-when-disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a disabled item stays reachable with arrow keys. Turn it off to skip it, natively disabled.",
+              "default": "true",
+              "fieldName": "focusableWhenDisabled"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-toolbar> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the item from being used. It stays focusable with `aria-disabled`, so arrow keys still reach it and a tooltip can say why.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "focusableWhenDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a disabled item stays reachable with arrow keys. Turn it off to skip it, natively disabled.",
+              "default": "true"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiToolbarLinkElement",
+          "tagName": "ui-toolbar-link",
+          "customElement": true,
+          "description": "Part of `<ui-toolbar>`.\n\nDefined by `import \"@ui-sdk/web/toolbar\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by the item itself, its group or the toolbar), `data-orientation` (The toolbar's orientation. On a separator, which way the line runs: across the toolbar).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-toolbar> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiToolbarGroupElement",
+          "tagName": "ui-toolbar-group",
+          "customElement": true,
+          "description": "Part of `<ui-toolbar>`.\n\nDefined by `import \"@ui-sdk/web/toolbar\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by the item itself, its group or the toolbar), `data-orientation` (The toolbar's orientation. On a separator, which way the line runs: across the toolbar).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every item in the group. They stay focusable with `aria-disabled`.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-toolbar> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every item in the group. They stay focusable with `aria-disabled`.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiToolbarSeparatorElement",
+          "tagName": "ui-toolbar-separator",
+          "customElement": true,
+          "description": "Part of `<ui-toolbar>`.\n\nDefined by `import \"@ui-sdk/web/toolbar\"`.\n\nStyling hooks: `data-orientation` (The toolbar's orientation. On a separator, which way the line runs: across the toolbar).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-toolbar> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-toolbar",
+          "declaration": {
+            "name": "UiToolbarElement",
+            "module": "dist/entries/toolbar.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-toolbar-button",
+          "declaration": {
+            "name": "UiToolbarButtonElement",
+            "module": "dist/entries/toolbar.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-toolbar-input",
+          "declaration": {
+            "name": "UiToolbarInputElement",
+            "module": "dist/entries/toolbar.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-toolbar-link",
+          "declaration": {
+            "name": "UiToolbarLinkElement",
+            "module": "dist/entries/toolbar.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-toolbar-group",
+          "declaration": {
+            "name": "UiToolbarGroupElement",
+            "module": "dist/entries/toolbar.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-toolbar-separator",
+          "declaration": {
+            "name": "UiToolbarSeparatorElement",
+            "module": "dist/entries/toolbar.js"
           }
         }
       ]
