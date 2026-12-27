@@ -73,9 +73,9 @@ bun run dev            # Interactive Vite 8 playground (111 components, 8 styles
 </details>
 
 <details>
-<summary><strong>12 Zero-JS CSS/HTML Foundations</strong></summary>
+<summary><strong>12 Zero-JS CSS/HTML Foundations</strong> (+ zero-JS <code>nativeAccordionClasses</code>)</summary>
 
-`alert`, `badge`, `blockquote`, `breadcrumbs`, `button-group`, `card`, `code-block`, `empty-state`, `kbd`, `skeleton`, `spinner`, `steps`
+`alert`, `badge`, `blockquote`, `breadcrumbs`, `button-group`, `card`, `code-block`, `empty-state`, `kbd`, `skeleton`, `spinner`, `steps` — plus `nativeAccordionClasses` in `registry/ui/accordion.ts` for **0 KB JS** `<details name="...">` / `<summary>` multi-open and exclusive accordions.
 
 </details>
 

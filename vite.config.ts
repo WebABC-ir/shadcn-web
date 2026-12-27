@@ -5,6 +5,7 @@ export default defineConfig({
   base: process.env.PAGES_BASE ?? "/",
   plugins: [tailwindcss()],
   build: {
+    chunkSizeWarningLimit: 900,
     rolldownOptions: {
       output: {
         codeSplitting: {
