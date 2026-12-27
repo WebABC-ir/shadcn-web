@@ -145,16 +145,16 @@
       <section class="demo-card">
         <h2>2. Tabs</h2>
         <ui-tabs default-value="overview">
-          <ui-tabs-list class="sc-tabs-list">
-            <ui-tabs-trigger value="overview" class="sc-tabs-trigger"
-              >Overview</ui-tabs-trigger
-            >
-            <ui-tabs-trigger value="rtl" class="sc-tabs-trigger"
-              >RTL Support</ui-tabs-trigger
-            >
-            <ui-tabs-trigger value="webmcp" class="sc-tabs-trigger"
-              >WebMCP</ui-tabs-trigger
-            >
+          <ui-tabs-list class="sc-tabs-list" aria-label="Demo sections">
+            <ui-tabs-tab value="overview">
+              <button type="button" class="sc-tabs-trigger">Overview</button>
+            </ui-tabs-tab>
+            <ui-tabs-tab value="rtl">
+              <button type="button" class="sc-tabs-trigger">RTL Support</button>
+            </ui-tabs-tab>
+            <ui-tabs-tab value="webmcp">
+              <button type="button" class="sc-tabs-trigger">WebMCP</button>
+            </ui-tabs-tab>
           </ui-tabs-list>
           <ui-tabs-panel value="overview" class="sc-tabs-panel">
             Static HTML upgrades progressively with keyboard navigation and

@@ -1,6 +1,6 @@
 {
   "name": "shadcn-web",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Zero-account, MIT open-source shadcn-compatible Web Components registry built on @ui-sdk/web, Tailwind CSS v4, and the 8 official shadcn structural styles (zero React, zero Lit).",
   "license": "MIT",
   "type": "module",
@@ -16,7 +16,9 @@
     "lint": "bun lint --no-script",
     "fmt": "bun fmt --no-script",
     "fmt:check": "bun fmt --no-script --check",
-    "test": "bun test"
+    "test": "bun test tests",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.17",
@@ -24,6 +26,8 @@
     "cn": "^0.5.2"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/bun": "1.5.0",
     "tailwindcss": "^4.3.5",

@@ -190,16 +190,16 @@
                     dismissed by clicking the backdrop.
                   </ui-alert-dialog-description>
                   <div class="sc-dialog-footer">
-                    <ui-alert-dialog-cancel>
+                    <ui-alert-dialog-close>
                       <button type="button" class="sc-btn sc-btn--outline">
                         Keep Token
                       </button>
-                    </ui-alert-dialog-cancel>
-                    <ui-alert-dialog-action>
+                    </ui-alert-dialog-close>
+                    <ui-alert-dialog-close value="confirm">
                       <button type="button" class="sc-btn sc-btn--destructive">
                         Revoke
                       </button>
-                    </ui-alert-dialog-action>
+                    </ui-alert-dialog-close>
                   </div>
                 </ui-alert-dialog-content>
               </ui-alert-dialog>
@@ -379,8 +379,13 @@
           <article class="pg-card flex flex-col gap-3">
             <h3 class="m-0 text-sm font-semibold">Select (Grouped)</h3>
             <ui-select default-value="bun">
+              <ui-select-label class="sr-only">Choose runtime</ui-select-label>
               <ui-select-trigger>
-                <button type="button" class="sc-select-trigger">
+                <button
+                  type="button"
+                  class="sc-select-trigger"
+                  aria-label="Choose runtime"
+                >
                   <ui-select-value
                     placeholder="Choose runtime..."
                   ></ui-select-value>
@@ -584,16 +589,21 @@
           <article class="pg-card flex flex-col gap-3">
             <h3 class="m-0 text-sm font-semibold">Tabs</h3>
             <ui-tabs default-value="overview">
-              <ui-tabs-list class="sc-tabs-list">
-                <ui-tabs-trigger value="overview" class="sc-tabs-trigger"
-                  >Overview</ui-tabs-trigger
-                >
-                <ui-tabs-trigger value="rtl" class="sc-tabs-trigger"
-                  >RTL</ui-tabs-trigger
-                >
-                <ui-tabs-trigger value="webmcp" class="sc-tabs-trigger"
-                  >WebMCP</ui-tabs-trigger
-                >
+              <ui-tabs-list
+                class="sc-tabs-list"
+                aria-label="Playground features"
+              >
+                <ui-tabs-tab value="overview">
+                  <button type="button" class="sc-tabs-trigger">
+                    Overview
+                  </button>
+                </ui-tabs-tab>
+                <ui-tabs-tab value="rtl">
+                  <button type="button" class="sc-tabs-trigger">RTL</button>
+                </ui-tabs-tab>
+                <ui-tabs-tab value="webmcp">
+                  <button type="button" class="sc-tabs-trigger">WebMCP</button>
+                </ui-tabs-tab>
               </ui-tabs-list>
               <ui-tabs-panel value="overview" class="sc-tabs-panel">
                 Server-rendered HTML upgrades progressively with keyboard roving
@@ -876,6 +886,8 @@
         </ui-toast>
       </template>
     </ui-toast-region>
+
+    <ui-overlay-host></ui-overlay-host>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

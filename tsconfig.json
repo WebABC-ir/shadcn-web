@@ -11,6 +11,8 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"]
   },
   "include": [
+    "e2e/**/*.ts",
+    "playwright.config.ts",
     "registry/**/*.ts",
     "scripts/**/*.mjs",
     "src/**/*.ts",
