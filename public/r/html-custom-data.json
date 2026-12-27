@@ -981,6 +981,491 @@
       ]
     },
     {
+      "name": "ui-carousel",
+      "description": {
+        "kind": "markdown",
+        "value": "Page through slides with native scrolling, keyboard controls, and optional rotation.\n\nUse the following composition to build a `ui-carousel`:\n\n```text\nui-carousel\n├── ui-carousel-viewport\n│   └── ui-carousel-content\n│       ├── ui-carousel-item\n│       └── ui-carousel-item\n├── ui-carousel-previous\n│   └── button\n└── ui-carousel-next\n    └── button\n```\n\nPut the slides inside a viewport, then add the controls you need.\n\nThe viewport is the scrolling window, and the content is the row of slides inside it, a flex row (a column when vertical). Name the carousel with `aria-label`, like \"Featured products\". Previous, Next, the indicators and the play toggle wrap your own `<button>`: give it text, or an `aria-label` when it holds an icon.\n\nParts: `<ui-carousel-viewport>`, `<ui-carousel-content>`, `<ui-carousel-item>`, `<ui-carousel-previous>`, `<ui-carousel-next>`, `<ui-carousel-play-toggle>`, `<ui-carousel-indicator-group>`, `<ui-carousel-indicator>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-orientation` (Which way the slides scroll, and which arrow keys page), `data-playing` (Present while it rotates on its own), `data-paused` (Present while rotation is paused for now: hovered, the tab hidden, scrolled out of view or held. Pause a progress animation with it)."
+      },
+      "attributes": [
+        {
+          "name": "page",
+          "description": {
+            "kind": "markdown",
+            "value": "The current page, from 1. Pass it to control the carousel.\n\n`number`"
+          }
+        },
+        {
+          "name": "default-page",
+          "description": {
+            "kind": "markdown",
+            "value": "The page it starts on, from 1, when uncontrolled.\n\n`number`"
+          }
+        },
+        {
+          "name": "playing",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether it rotates through the pages on its own. Pass it to control rotation.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "default-playing",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether it starts rotating, when uncontrolled. It doesn't when the user prefers reduced motion; the play toggle still starts it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "interval",
+          "description": {
+            "kind": "markdown",
+            "value": "How long each page shows while rotating, in ms. Hovering, a hidden tab and scrolling the carousel out of view pause it.\n\n`number`"
+          }
+        },
+        {
+          "name": "orientation",
+          "description": {
+            "kind": "markdown",
+            "value": "Which way the slides scroll, and which arrow keys page.\n\n`\"horizontal\" | \"vertical\"`"
+          },
+          "values": [
+            {
+              "name": "horizontal"
+            },
+            {
+              "name": "vertical"
+            }
+          ]
+        },
+        {
+          "name": "align",
+          "description": {
+            "kind": "markdown",
+            "value": "Where a page lines up in the viewport.\n\n`\"center\" | \"start\" | \"end\"`"
+          },
+          "values": [
+            {
+              "name": "center"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
+        },
+        {
+          "name": "slides-per-page",
+          "description": {
+            "kind": "markdown",
+            "value": "How many slides one page holds: Next moves this many, and each indicator stands for this many. `\"auto\"` fits as many as the viewport shows.\n\n`number | \"auto\"`"
+          }
+        },
+        {
+          "name": "loop",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the slides go round: Next on the last page goes to the first, which comes in after the last, and a swipe back from the first page reaches the last. With fewer than a page of slides to either side, Next on the last page scrolls back to the first instead.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "skip-snaps",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether a fast swipe can pass over pages. Without it, one swipe moves one page.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "drag-free",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether swipes and drags coast to wherever they stop instead of a page. The nearest page becomes the current one.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "drag",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether swiping, dragging and scrolling move the slides. Without it, only the parts, keys and controllers do.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-carousel-viewport",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-carousel>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-orientation` (Which way the slides scroll, and which arrow keys page), `data-dragging` (Present while a mouse or pen drags the slides)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-carousel> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-carousel-content",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-carousel>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-orientation` (Which way the slides scroll, and which arrow keys page)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-carousel> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-carousel-item",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-carousel>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-orientation` (Which way the slides scroll, and which arrow keys page), `data-active` (Present on the slides of the current page), `data-in-view` (Present on slides at least half in view. Slides without it are inert and hidden from screen readers)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-carousel> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-carousel-previous",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-carousel>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-disabled` (Present on Previous or Next when there's no page that way, beside `aria-disabled`. It stays focusable and does nothing)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-carousel> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-carousel-next",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-carousel>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-carousel> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-carousel-play-toggle",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-carousel>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-playing` (Present while it rotates on its own), `data-paused` (Present while rotation is paused for now: hovered, the tab hidden, scrolled out of view or held. Pause a progress animation with it)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-carousel> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-carousel-indicator-group",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-carousel>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-carousel> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-carousel-indicator",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-carousel>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-selected` (Present on the current page's indicator, beside `aria-selected`)."
+      },
+      "attributes": [
+        {
+          "name": "page",
+          "description": {
+            "kind": "markdown",
+            "value": "The page it shows and selects, from 1. Inferred from the indicators' order when left out.\n\n`number`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-carousel> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-checkbox",
+      "description": {
+        "kind": "markdown",
+        "value": "Choose one or more options, individually or as a group.\n\nUse the following composition to build a `ui-checkbox`:\n\n```text\nui-checkbox\n└── ui-checkbox-indicator\n```\n\nWrap the checkbox and its text in a label. The indicator shows while the checkbox is checked or mixed.\n\nParts: `<ui-checkbox-indicator>`.\n\nDefined by `import \"@ui-sdk/web/checkbox\"`.\n\nStyling hooks: `data-checked` (Present while checked), `data-disabled` (Present when disabled, by its own prop, a group or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-unchecked` (Present while unchecked), `data-indeterminate` (Present while indeterminate)."
+      },
+      "attributes": [
+        {
+          "name": "checked",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether it's checked. Pass it to control the checkbox.\n\n`boolean | \"indeterminate\"`"
+          }
+        },
+        {
+          "name": "default-checked",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether it's checked at first, when uncontrolled. A form reset returns to it.\n\n`boolean | \"indeterminate\"`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Disables it like a native control: it can't be focused or changed, and isn't submitted.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "read-only",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps it focusable and submitted, but stops changes.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "required",
+          "description": {
+            "kind": "markdown",
+            "value": "Blocks form submission until it's checked, with the browser's own message.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "name",
+          "description": {
+            "kind": "markdown",
+            "value": "The name it submits under. Without one, it submits nothing.\n\n`string`"
+          }
+        },
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "What it submits while checked.\n\n`string`"
+          }
+        },
+        {
+          "name": "form",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of a form to belong to, when it isn't inside that form.\n\n`string`"
+          }
+        },
+        {
+          "name": "parent",
+          "description": {
+            "kind": "markdown",
+            "value": "Makes it the parent of its group: it checks or unchecks every checkbox in the group, and shows checked, unchecked or indeterminate from them.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-checkbox-indicator",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-checkbox>`.\n\nDefined by `import \"@ui-sdk/web/checkbox\"`.\n\nStyling hooks: `data-checked` (Present while checked), `data-disabled` (Present when disabled, by its own prop, a group or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-unchecked` (Present while unchecked), `data-indeterminate` (Present while indeterminate), `data-starting-style` (Present for the indicator's first frame. Style the state you animate from), `data-ending-style` (Present while the indicator animates out. Style the state you animate to)."
+      },
+      "attributes": [
+        {
+          "name": "keep-mounted",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the indicator stays in the page while unchecked, so it can be styled or animated in both states.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-checkbox> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-checkbox-group",
+      "description": {
+        "kind": "markdown",
+        "value": "<ui-checkbox-group> takes part in forms like native checkboxes that share a name: it submits every checked value under its `name`.\n\nDefined by `import \"@ui-sdk/web/checkbox\"`.\n\nStyling hooks: `data-disabled` (Present when the group is disabled, by its own prop or a `<fieldset>`), `data-required` (Present when at least one checkbox must be checked)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The checked checkboxes' values. Pass it to control the group. In the attribute, separate values with commas.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-value",
+          "description": {
+            "kind": "markdown",
+            "value": "The values checked at first, when uncontrolled. A form reset returns to them. In the attribute, separate values with commas.\n\n`string`"
+          }
+        },
+        {
+          "name": "all-values",
+          "description": {
+            "kind": "markdown",
+            "value": "Every value a parent checkbox checks. Without it, the parent checks the checkboxes in the group. Pass it to render the parent right on the server. In the attribute, separate values with commas.\n\n`string`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Disables every checkbox in the group, and leaves them out of the form.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "read-only",
+          "description": {
+            "kind": "markdown",
+            "value": "Makes every checkbox in the group read-only: focusable and submitted, but presses don't change it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "required",
+          "description": {
+            "kind": "markdown",
+            "value": "Blocks form submission until at least one checkbox is checked, with the browser's own message.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "name",
+          "description": {
+            "kind": "markdown",
+            "value": "The name every checkbox in the group submits under.\n\n`string`"
+          }
+        },
+        {
+          "name": "form",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of a form to belong to, when the group isn't inside that form.\n\n`string`"
+          }
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
       "name": "ui-combobox",
       "description": {
         "kind": "markdown",
@@ -3666,6 +4151,918 @@
       ]
     },
     {
+      "name": "ui-menu",
+      "description": {
+        "kind": "markdown",
+        "value": "Choose actions and settings from a button or a context menu.\n\nUse the following composition to build a `ui-menu`:\n\n```text\nui-menu\n├── ui-menu-trigger\n│   └── button\n└── ui-menu-content\n    ├── ui-menu-item\n    └── ui-menu-item\n```\n\nGive items a `value` and handle the menu’s `action` event to run the selected command. A Group and GroupLabel can organize related actions; a Separator divides them without becoming a focus stop.\n\nPass a promise to `event.detail.waitUntil()` in the menu’s `action` listener or an item’s `select` listener to keep the item pending. It gets `data-pending`, `aria-busy` and `aria-disabled`, the menu stays open, and choosing it again does nothing until the promise settles. The menu closes once it resolves. A rejection keeps it open and puts the reason in the item’s `error` state until the next try. After a second, screen readers hear the `pending-announcement` attribute, “Loading” by default.\n\nParts: `<ui-menu-trigger>`, `<ui-menu-context-trigger>`, `<ui-menu-content>`, `<ui-menu-sub-content>`, `<ui-menu-sub-trigger>`, `<ui-menu-item>`, `<ui-menu-checkbox-item>`, `<ui-menu-radio-group>`, `<ui-menu-radio-item>`, `<ui-menu-item-indicator>`, `<ui-menu-group>`, `<ui-menu-group-label>`, `<ui-menu-separator>`, `<ui-menu-shortcut>`, `<ui-menu-item-icon>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`."
+      },
+      "attributes": [
+        {
+          "name": "container",
+          "description": {
+            "kind": "markdown",
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+          }
+        },
+        {
+          "name": "open",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the menu is open. Pass it to control the menu.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "default-open",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the menu starts open, when uncontrolled.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "pending-announcement",
+          "description": {
+            "kind": "markdown",
+            "value": "What screen readers hear once an item has been pending for a second, so a slow action doesn't pass in silence. Set it in the page's language. An empty string says nothing.\n\n`string`"
+          }
+        },
+        {
+          "name": "item-shortcuts",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether a data menu runs its items' shortcuts while closed.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "loop",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether arrow keys wrap from the last item to the first.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "delay",
+          "description": {
+            "kind": "markdown",
+            "value": "Milliseconds the pointer rests on a submenu trigger before its submenu opens.\n\n`number`"
+          }
+        },
+        {
+          "name": "presentation",
+          "description": {
+            "kind": "markdown",
+            "value": "How the menu presents. `\"sheet\"` slides it up from the bottom of the screen, where it can be swiped away and submenus open in its place, and `\"auto\"` does that on small touch screens. Decided each time it opens; the server renders `\"popover\"` for `\"auto\"`. A context menu and a menu in a menubar are always popovers.\n\n`\"popover\" | \"sheet\" | \"auto\"`"
+          },
+          "values": [
+            {
+              "name": "popover"
+            },
+            {
+              "name": "sheet"
+            },
+            {
+              "name": "auto"
+            }
+          ]
+        },
+        {
+          "name": "modal",
+          "description": {
+            "kind": "markdown",
+            "value": "`\"pointer\"`: an outside press only closes the menu. `true`: also locks scroll, traps focus and makes the rest of the page inert. `false`: outside presses reach what they hit.\n\n`boolean | \"pointer\"`"
+          }
+        },
+        {
+          "name": "dismissible",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether Escape, an outside press, focus or the window leaving, Android's back gesture and a sheet's swipe can close it. Triggers, Close parts and the controller always can. Pass `false` while it holds unsaved work, and ask in `dismissattempt`.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-menu-sub",
+      "description": {
+        "kind": "markdown",
+        "value": "A submenu inside the menu: its <ui-menu-sub-trigger> is an item that opens its <ui-menu-sub-content> beside it.\n\nParts: `<ui-menu-trigger>`, `<ui-menu-context-trigger>`, `<ui-menu-content>`, `<ui-menu-sub-content>`, `<ui-menu-sub-trigger>`, `<ui-menu-item>`, `<ui-menu-checkbox-item>`, `<ui-menu-radio-group>`, `<ui-menu-radio-item>`, `<ui-menu-item-indicator>`, `<ui-menu-group>`, `<ui-menu-group-label>`, `<ui-menu-separator>`, `<ui-menu-shortcut>`, `<ui-menu-item-icon>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`."
+      },
+      "attributes": [
+        {
+          "name": "open",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the menu is open. Pass it to control the menu.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "default-open",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the menu starts open, when uncontrolled.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "pending-announcement",
+          "description": {
+            "kind": "markdown",
+            "value": "What screen readers hear once an item has been pending for a second, so a slow action doesn't pass in silence. Set it in the page's language. An empty string says nothing.\n\n`string`"
+          }
+        },
+        {
+          "name": "loop",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether arrow keys wrap from the last item to the first.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "delay",
+          "description": {
+            "kind": "markdown",
+            "value": "Milliseconds the pointer rests on a submenu trigger before its submenu opens.\n\n`number`"
+          }
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-menu-trigger",
+      "description": {
+        "kind": "markdown",
+        "value": "A wrapper, so the trigger stays a real button with its built-in behavior. With `for=\"menu-id\"`, it opens that menu from anywhere on the page.\n\nPart of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-closed` (Present on a trigger while the menu isn't open from it), `data-open` (Present on the trigger that opened the menu, while it's open)."
+      },
+      "attributes": [
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Stops the trigger from opening the menu. A native button can't be focused or pressed, unless `focusableWhenDisabled` is set.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "focusable-when-disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps a disabled trigger in the tab order with `aria-disabled` instead of the native attribute, so it can host a tooltip that says why. Presses still do nothing.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "shortcut",
+          "description": {
+            "kind": "markdown",
+            "value": "A keyboard shortcut that opens the menu from anywhere, like `\"mod+j\"`. `mod` is Command on Apple platforms and Control elsewhere. Sets `aria-keyshortcuts`.\n\n`string`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-menu-context-trigger",
+      "description": {
+        "kind": "markdown",
+        "value": "An area that opens the menu at the pointer on a right-click or a long press, and on Shift+F10.\n\nPart of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-closed` (Present on an area while the menu isn't open from it), `data-disabled` (Present when the area is disabled), `data-open` (Present on the area that opened the menu, while it's open)."
+      },
+      "attributes": [
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Stops a right-click, a long press or Shift+F10 from opening the menu here. The browser's own menu shows instead.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-menu-content",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-closed` (Present while the menu is closed, including while it animates out), `data-presentation` (How the menu presents this time it's open. Submenus present like their root), `data-nested` (Present on submenus), `data-open` (Present while the menu is open. A submenu trigger has it while its submenu is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the menu animates out. Style the state you animate to), `data-side` (Where the menu ended up, after flipping away from edges), `data-align` (How the menu lines up with its trigger), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up)."
+      },
+      "attributes": [
+        {
+          "name": "side",
+          "description": {
+            "kind": "markdown",
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the menu opens on. Submenus open to the side, mirrored in right-to-left layouts.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+          },
+          "values": [
+            {
+              "name": "top"
+            },
+            {
+              "name": "bottom"
+            },
+            {
+              "name": "left"
+            },
+            {
+              "name": "right"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
+        },
+        {
+          "name": "align",
+          "description": {
+            "kind": "markdown",
+            "value": "How the popup lines up with the anchor along that side. `start` and `end` follow the reading direction. How the menu lines up with the trigger along that side.\n\n`\"center\" | \"start\" | \"end\"`"
+          },
+          "values": [
+            {
+              "name": "center"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
+        },
+        {
+          "name": "side-offset",
+          "description": {
+            "kind": "markdown",
+            "value": "Gap between the anchor and the popup, in pixels. Gap between the trigger and the menu, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "align-offset",
+          "description": {
+            "kind": "markdown",
+            "value": "Shift along the anchor, in pixels. Shift along the trigger, in pixels. Submenus default to lining up their first item with the trigger.\n\n`number`"
+          }
+        },
+        {
+          "name": "collision-padding",
+          "description": {
+            "kind": "markdown",
+            "value": "Space to keep from the viewport edges, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "arrow-padding",
+          "description": {
+            "kind": "markdown",
+            "value": "Space to keep between the arrow and the popup's corners, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "container",
+          "description": {
+            "kind": "markdown",
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+          }
+        },
+        {
+          "name": "anchor",
+          "description": {
+            "kind": "markdown",
+            "value": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.\n\n`string`"
+          }
+        },
+        {
+          "name": "final-focus",
+          "description": {
+            "kind": "markdown",
+            "value": "Where focus goes when the menu closes while focus is inside it. `\"trigger\"` returns it to the trigger and `\"none\"` leaves it. A CSS selector, an element or a function picks a specific element.\n\n`\"none\" | string | \"trigger\"`"
+          }
+        },
+        {
+          "name": "keep-mounted",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the menu stays in the page, hidden, while closed. Its content keeps its state between opens.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-menu-sub-content",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`."
+      },
+      "attributes": [
+        {
+          "name": "side",
+          "description": {
+            "kind": "markdown",
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the menu opens on. Submenus open to the side, mirrored in right-to-left layouts.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+          },
+          "values": [
+            {
+              "name": "top"
+            },
+            {
+              "name": "bottom"
+            },
+            {
+              "name": "left"
+            },
+            {
+              "name": "right"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
+        },
+        {
+          "name": "align",
+          "description": {
+            "kind": "markdown",
+            "value": "How the popup lines up with the anchor along that side. `start` and `end` follow the reading direction. How the menu lines up with the trigger along that side.\n\n`\"center\" | \"start\" | \"end\"`"
+          },
+          "values": [
+            {
+              "name": "center"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
+        },
+        {
+          "name": "side-offset",
+          "description": {
+            "kind": "markdown",
+            "value": "Gap between the anchor and the popup, in pixels. Gap between the trigger and the menu, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "align-offset",
+          "description": {
+            "kind": "markdown",
+            "value": "Shift along the anchor, in pixels. Shift along the trigger, in pixels. Submenus default to lining up their first item with the trigger.\n\n`number`"
+          }
+        },
+        {
+          "name": "collision-padding",
+          "description": {
+            "kind": "markdown",
+            "value": "Space to keep from the viewport edges, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "arrow-padding",
+          "description": {
+            "kind": "markdown",
+            "value": "Space to keep between the arrow and the popup's corners, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "anchor",
+          "description": {
+            "kind": "markdown",
+            "value": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.\n\n`string`"
+          }
+        },
+        {
+          "name": "final-focus",
+          "description": {
+            "kind": "markdown",
+            "value": "Where focus goes when the menu closes while focus is inside it. `\"trigger\"` returns it to the trigger and `\"none\"` leaves it. A CSS selector, an element or a function picks a specific element.\n\n`\"none\" | string | \"trigger\"`"
+          }
+        },
+        {
+          "name": "keep-mounted",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the menu stays in the page, hidden, while closed. Its content keeps its state between opens.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-menu-sub-trigger",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`."
+      },
+      "attributes": [
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Stops the trigger from opening the menu. A native button can't be focused or pressed, unless `focusableWhenDisabled` is set.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "focusable-when-disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps a disabled trigger in the tab order with `aria-disabled` instead of the native attribute, so it can host a tooltip that says why. Presses still do nothing.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "shortcut",
+          "description": {
+            "kind": "markdown",
+            "value": "A keyboard shortcut that opens the menu from anywhere, like `\"mod+j\"`. `mod` is Command on Apple platforms and Control elsewhere. Sets `aria-keyshortcuts`.\n\n`string`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-menu-item",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-disabled` (Present when the item can't be chosen), `data-highlighted` (Present on the item with keyboard focus or under the pointer), `data-has-icon` (Present on an item while it holds an icon part)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "Passed to `action` when the item runs.\n\n`string`"
+          }
+        },
+        {
+          "name": "label",
+          "description": {
+            "kind": "markdown",
+            "value": "The text typeahead matches, when the content isn't plain text. It isn't the accessible name: use `aria-label` for that.\n\n`string`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps the item focusable but stops it from running, as the menu pattern asks. Sets `data-disabled` and `aria-disabled`.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "destructive",
+          "description": {
+            "kind": "markdown",
+            "value": "Styles the item as dangerous, like Delete. Sets `data-destructive`.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "shortcut",
+          "description": {
+            "kind": "markdown",
+            "value": "A keyboard shortcut like `\"mod+n\"`. Shows `⌘N` on Apple platforms and `Ctrl+N` elsewhere, and sets `aria-keyshortcuts`.\n\n`string`"
+          }
+        },
+        {
+          "name": "close-on-select",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether running the item closes the menu.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-menu-checkbox-item",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-checked` (Present on checked checkbox items, and on the radio item that's its group's value), `data-unchecked` (Present on items that aren't checked), `data-highlighted` (Present on the item with keyboard focus or under the pointer)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "Identifies the item, in the menu's `checkedchange`.\n\n`string`"
+          }
+        },
+        {
+          "name": "label",
+          "description": {
+            "kind": "markdown",
+            "value": "The text typeahead matches, when the content isn't plain text. It isn't the accessible name: use `aria-label` for that.\n\n`string`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps the item focusable but stops it from toggling, as the menu pattern asks.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "checked",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the item is checked. Pass it to control the item.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "default-checked",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the item starts checked, when uncontrolled.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "close-on-select",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether toggling closes the menu.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-menu-radio-group",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The selected value. Pass it to control the group. `null` selects nothing.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-value",
+          "description": {
+            "kind": "markdown",
+            "value": "The value selected at first, when uncontrolled.\n\n`string`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-menu-radio-item",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-checked` (Present on checked checkbox items, and on the radio item that's its group's value), `data-unchecked` (Present on items that aren't checked), `data-highlighted` (Present on the item with keyboard focus or under the pointer)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "Selected in the group when the item is chosen.\n\n`string`"
+          }
+        },
+        {
+          "name": "label",
+          "description": {
+            "kind": "markdown",
+            "value": "The text typeahead matches, when the content isn't plain text. It isn't the accessible name: use `aria-label` for that.\n\n`string`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps the item focusable but stops it from being chosen, as the menu pattern asks.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "close-on-select",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether choosing the item closes the menu.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-menu-item-indicator",
+      "description": {
+        "kind": "markdown",
+        "value": "The check or dot inside a checkbox or radio item.\n\nPart of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-checked` (Present while its item is checked), `data-unchecked` (Present while its item isn't checked, with `keepMounted`)."
+      },
+      "attributes": [
+        {
+          "name": "keep-mounted",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the indicator stays in the page while its item is unchecked, so it can be styled or animated in both states.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-menu-group",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-menu-group-label",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-menu-separator",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-menu-shortcut",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-menu-item-icon",
+      "description": {
+        "kind": "markdown",
+        "value": "An icon inside an item. Screen readers and typeahead skip it.\n\nPart of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-mirror` (Present on an icon that flips in right-to-left text, with `mirror`)."
+      },
+      "attributes": [
+        {
+          "name": "mirror",
+          "description": {
+            "kind": "markdown",
+            "value": "Flips the icon horizontally in right-to-left text, for icons that point a way, like arrows and chevrons. Icons that picture a thing, like a clock or a check, stay as they are.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
       "name": "ui-navigation-menu",
       "description": {
         "kind": "markdown",
@@ -4720,6 +6117,154 @@
           "description": {
             "kind": "markdown",
             "value": "The id of the <ui-popover> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-radio-group",
+      "description": {
+        "kind": "markdown",
+        "value": "<ui-radio-group> takes part in forms like native radios that share a name, with no hidden inputs. Each item is a radio, and labels work like they do for native ones.\n\nParts: `<ui-radio>`, `<ui-radio-indicator>`.\n\nDefined by `import \"@ui-sdk/web/radio\"`.\n\nStyling hooks: `data-readonly` (Present when the group is read-only), `data-required` (Present when the group is required), `data-disabled` (Present when disabled, by its own prop, the group or a `<fieldset>`)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The checked radio's value. Pass it to control the group. `null` checks nothing.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-value",
+          "description": {
+            "kind": "markdown",
+            "value": "The radio checked at first, when uncontrolled. A form reset returns to it.\n\n`string`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Disables every radio like native ones: they can't be focused or changed, and the value isn't submitted.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "read-only",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps the items focusable and the value submitted, but stops changes.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "required",
+          "description": {
+            "kind": "markdown",
+            "value": "Blocks form submission until an item is checked, with the browser's own message.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "name",
+          "description": {
+            "kind": "markdown",
+            "value": "The name the value submits under. Without one, the group submits nothing.\n\n`string`"
+          }
+        },
+        {
+          "name": "form",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of a form to belong to, when the group isn't inside that form.\n\n`string`"
+          }
+        },
+        {
+          "name": "loop",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether arrow keys wrap from the last item to the first.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-radio",
+      "description": {
+        "kind": "markdown",
+        "value": "Choose one option, move the selection with arrow keys, and submit it with a form.\n\nUse the following composition to build a `ui-radio-group`:\n\n```text\nui-radio-group\n├── ui-radio\n│   └── ui-radio-indicator\n└── ui-radio\n    └── ui-radio-indicator\n```\n\nGive each radio a `value` and wrap it with its text in a label. The group's value is the checked radio's value, and the indicator shows while its radio is checked.\n\nPart of `<ui-radio-group>`.\n\nDefined by `import \"@ui-sdk/web/radio\"`.\n\nStyling hooks: `data-checked` (Present on the checked radio), `data-readonly` (Present when the group is read-only), `data-required` (Present when the group is required), `data-unchecked` (Present on radios that aren't checked), `data-disabled` (Present when disabled, by its own prop, the group or a `<fieldset>`)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "What the group's value becomes when this item is checked.\n\n`string`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Skips the item, like a disabled native radio: arrow keys pass it and it can't be focused or checked.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-radio-group> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-radio-indicator",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-radio-group>`.\n\nDefined by `import \"@ui-sdk/web/radio\"`.\n\nStyling hooks: `data-checked` (Present on the checked radio), `data-readonly` (Present when the group is read-only), `data-required` (Present when the group is required), `data-unchecked` (Present on radios that aren't checked), `data-disabled` (Present when disabled, by its own prop, the group or a `<fieldset>`), `data-starting-style` (Present for the indicator's first frame. Style the state you animate from), `data-ending-style` (Present while the indicator animates out. Style the state you animate to)."
+      },
+      "attributes": [
+        {
+          "name": "keep-mounted",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the indicator stays in the page while its item is unchecked.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-radio-group> it belongs to, when it isn't inside it.\n\n`string`"
           }
         },
         {
@@ -5814,6 +7359,108 @@
       ]
     },
     {
+      "name": "ui-switch",
+      "description": {
+        "kind": "markdown",
+        "value": "Turn a setting on or off.\n\nUse the following composition to build a `ui-switch`:\n\n```text\nui-switch\n└── ui-switch-thumb\n```\n\nWrap the switch and its text in a label. The thumb stays mounted and gets the switch's state, so CSS can slide it from one end to the other.\n\nParts: `<ui-switch-thumb>`.\n\nDefined by `import \"@ui-sdk/web/switch\"`.\n\nStyling hooks: `data-checked` (Present while on), `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-unchecked` (Present while off), `data-invalid` (Present while a `Field` around it shows as invalid. The thumb doesn't get it)."
+      },
+      "attributes": [
+        {
+          "name": "checked",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether it's checked. Pass it to control the checkbox.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "default-checked",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether it's checked at first, when uncontrolled. A form reset returns to it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Disables it like a native control: it can't be focused or changed, and isn't submitted.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "read-only",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps it focusable and submitted, but stops changes.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "required",
+          "description": {
+            "kind": "markdown",
+            "value": "Blocks form submission until it's checked, with the browser's own message.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "name",
+          "description": {
+            "kind": "markdown",
+            "value": "The name it submits under. Without one, it submits nothing.\n\n`string`"
+          }
+        },
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "What it submits while checked.\n\n`string`"
+          }
+        },
+        {
+          "name": "form",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of a form to belong to, when it isn't inside that form.\n\n`string`"
+          }
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-switch-thumb",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-switch>`.\n\nDefined by `import \"@ui-sdk/web/switch\"`.\n\nStyling hooks: `data-checked` (Present while on), `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-unchecked` (Present while off)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-switch> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
       "name": "ui-tabs",
       "description": {
         "kind": "markdown",
@@ -6209,6 +7856,288 @@
           "description": {
             "kind": "markdown",
             "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-tooltip",
+      "description": {
+        "kind": "markdown",
+        "value": "Name a control or add a short hint on hover and keyboard focus.\n\nUse the following composition to build a `ui-tooltip`:\n\n```text\nui-tooltip\n├── ui-tooltip-trigger\n│   └── button\n└── ui-tooltip-content\n    ├── ui-tooltip-arrow\n    └── ui-tooltip-shortcut\n```\n\nWrap the trigger and its hint in a tooltip. The trigger wraps your own `<button>` or link, so it keeps everything a native button does. The arrow and the shortcut are optional.\n\nThe content has the `tooltip` role, and it's in the page from the start, hidden, so it names or describes its trigger before focus reaches it. It names a trigger without a name of its own, like a button with only an icon, and describes any other: one with text, an `aria-label` or a `title`. `type=\"label\"` or `type=\"description\"` overrides the guess. Keep it to plain text: a tooltip can't be focused, so links or buttons inside it can't be reached. For anything interactive, use a Popover or a Hover Card.\n\nParts: `<ui-tooltip-trigger>`, `<ui-tooltip-content>`, `<ui-tooltip-arrow>`, `<ui-tooltip-shortcut>`.\n\nDefined by `import \"@ui-sdk/web/tooltip\"`."
+      },
+      "attributes": [
+        {
+          "name": "container",
+          "description": {
+            "kind": "markdown",
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+          }
+        },
+        {
+          "name": "open",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the tooltip is open. Pass it to control the tooltip.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "default-open",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the tooltip starts open, when uncontrolled.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "delay",
+          "description": {
+            "kind": "markdown",
+            "value": "Milliseconds the pointer rests on the trigger before the tooltip opens. While another tooltip is open, or was a moment ago, the next one opens at once, without a provider.\n\n`number`"
+          }
+        },
+        {
+          "name": "close-delay",
+          "description": {
+            "kind": "markdown",
+            "value": "Milliseconds before the tooltip closes once the pointer leaves the trigger and the tooltip.\n\n`number`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Stops the tooltip from opening. The trigger keeps working.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "toggleable",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether pressing the trigger opens and closes the tooltip, so touch screens can show it too. For info buttons whose only job is the tip. The text is announced when a press opens it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "close-on-press",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether pressing the trigger closes the tooltip. Set it to `false` to keep it open, like for a copy button whose tooltip turns into \"Copied\".\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "type",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the tooltip names its trigger (`\"label\"`) or adds a description to it (`\"description\"`). By default it names a trigger that has no name of its own, like an icon button, and describes any other.\n\n`\"label\" | \"description\"`"
+          },
+          "values": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "description"
+            }
+          ]
+        },
+        {
+          "name": "shortcut",
+          "description": {
+            "kind": "markdown",
+            "value": "The keyboard shortcut of what the trigger does, like `\"mod+s\"`, as a hint. A `TooltipShortcut` shows it, and the trigger gets `aria-keyshortcuts`. It doesn't bind the keys: the trigger's own `shortcut`, or `registerShortcut`, does.\n\n`string`"
+          }
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-tooltip-trigger",
+      "description": {
+        "kind": "markdown",
+        "value": "The trigger wraps the user's own button or link, so it stays one. Inside another component's trigger, like <ui-menu-trigger>, it's the button deepest in. With `for=\"tooltip-id\"`, it shows that tooltip from anywhere on the page.\n\nPart of `<ui-tooltip>`.\n\nDefined by `import \"@ui-sdk/web/tooltip\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-tooltip> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-tooltip-content",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-tooltip>`.\n\nDefined by `import \"@ui-sdk/web/tooltip\"`.\n\nStyling hooks: `data-closed` (Present while the tooltip is closed, including while it animates out), `data-open` (Present while the tooltip is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the tooltip animates out. Style the state you animate to), `data-side` (Where the tooltip ended up, after flipping away from edges. Set on the arrow too), `data-align` (How the tooltip lines up with its trigger)."
+      },
+      "attributes": [
+        {
+          "name": "side",
+          "description": {
+            "kind": "markdown",
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the tooltip opens on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+          },
+          "values": [
+            {
+              "name": "top"
+            },
+            {
+              "name": "bottom"
+            },
+            {
+              "name": "left"
+            },
+            {
+              "name": "right"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
+        },
+        {
+          "name": "align",
+          "description": {
+            "kind": "markdown",
+            "value": "How the popup lines up with the anchor along that side. `start` and `end` follow the reading direction. How the tooltip lines up with the trigger along that side.\n\n`\"center\" | \"start\" | \"end\"`"
+          },
+          "values": [
+            {
+              "name": "center"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
+        },
+        {
+          "name": "side-offset",
+          "description": {
+            "kind": "markdown",
+            "value": "Gap between the anchor and the popup, in pixels. Gap between the trigger and the tooltip, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "align-offset",
+          "description": {
+            "kind": "markdown",
+            "value": "Shift along the anchor, in pixels. Shift along the trigger, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "collision-padding",
+          "description": {
+            "kind": "markdown",
+            "value": "Space to keep from the viewport edges, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "container",
+          "description": {
+            "kind": "markdown",
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+          }
+        },
+        {
+          "name": "arrow-padding",
+          "description": {
+            "kind": "markdown",
+            "value": "Space to keep between the arrow and the popup's corners, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "anchor",
+          "description": {
+            "kind": "markdown",
+            "value": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.\n\n`string`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-tooltip> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-tooltip-arrow",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-tooltip>`.\n\nDefined by `import \"@ui-sdk/web/tooltip\"`.\n\nStyling hooks: `data-closed` (Present while the tooltip is closed, including while it animates out), `data-open` (Present while the tooltip is open), `data-side` (Where the tooltip ended up, after flipping away from edges. Set on the arrow too), `data-align` (How the tooltip lines up with its trigger), `data-arrow-clamped` (Present on the arrow when it stops short of the middle of the trigger, held back by `arrowPadding`)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-tooltip> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-tooltip-shortcut",
+      "description": {
+        "kind": "markdown",
+        "value": "Shows the tooltip's shortcut, or its own `shortcut`, when it has no text of its own.\n\nPart of `<ui-tooltip>`.\n\nDefined by `import \"@ui-sdk/web/tooltip\"`."
+      },
+      "attributes": [
+        {
+          "name": "shortcut",
+          "description": {
+            "kind": "markdown",
+            "value": "The keys to show, like `\"mod+s\"`. By default, the shortcut of its trigger or component.\n\n`string`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-tooltip> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
           },
           "valueSet": "v"
         }

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/switch.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/switch\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/switch` Light DOM parts.\n */\nexport const switchClasses = {\n  root: \"peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent bg-input shadow-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[checked]:bg-primary data-[disabled]:pointer-events-none data-[disabled]:opacity-50\",\n  thumb:\n    \"pointer-events-none block size-4 rounded-full bg-background shadow-sm transition-transform data-[checked]:translate-x-4 rtl:data-[checked]:-translate-x-4\",\n} as const;\n"
+    }
+  ]
+}

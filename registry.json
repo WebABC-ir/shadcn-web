@@ -149,6 +149,48 @@
       "title": "Command",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
       "files": [{ "path": "registry/ui/command.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/tooltip.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/checkbox.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/switch.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/radio.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Dropdown & Context Menu",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/menu.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/carousel.ts", "type": "registry:ui" }]
     }
   ]
 }

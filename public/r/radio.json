@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio",
+  "type": "registry:ui",
+  "title": "Radio Group",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/radio.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/radio\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/radio` Light DOM parts.\n */\nexport const radioClasses = {\n  group:\n    \"flex flex-col gap-2.5 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:items-center data-[orientation=horizontal]:gap-4\",\n  root: \"inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-primary bg-background text-primary shadow-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[disabled]:pointer-events-none data-[disabled]:opacity-50\",\n  indicator: \"size-2 rounded-full bg-primary\",\n} as const;\n"
+    }
+  ]
+}

@@ -2088,6 +2088,1220 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/carousel.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiCarouselElement",
+          "tagName": "ui-carousel",
+          "customElement": true,
+          "description": "Page through slides with native scrolling, keyboard controls, and optional rotation.\n\nUse the following composition to build a `ui-carousel`:\n\n```text\nui-carousel\n├── ui-carousel-viewport\n│   └── ui-carousel-content\n│       ├── ui-carousel-item\n│       └── ui-carousel-item\n├── ui-carousel-previous\n│   └── button\n└── ui-carousel-next\n    └── button\n```\n\nPut the slides inside a viewport, then add the controls you need.\n\nThe viewport is the scrolling window, and the content is the row of slides inside it, a flex row (a column when vertical). Name the carousel with `aria-label`, like \"Featured products\". Previous, Next, the indicators and the play toggle wrap your own `<button>`: give it text, or an `aria-label` when it holds an icon.\n\nParts: `<ui-carousel-viewport>`, `<ui-carousel-content>`, `<ui-carousel-item>`, `<ui-carousel-previous>`, `<ui-carousel-next>`, `<ui-carousel-play-toggle>`, `<ui-carousel-indicator-group>`, `<ui-carousel-indicator>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-orientation` (Which way the slides scroll, and which arrow keys page), `data-playing` (Present while it rotates on its own), `data-paused` (Present while rotation is paused for now: hovered, the tab hidden, scrolled out of view or held. Pause a progress animation with it).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "description": "The current page, from 1. Pass it to control the carousel.",
+              "fieldName": "page"
+            },
+            {
+              "name": "default-page",
+              "type": {
+                "text": "number"
+              },
+              "description": "The page it starts on, from 1, when uncontrolled.",
+              "default": "1",
+              "fieldName": "defaultPage"
+            },
+            {
+              "name": "playing",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it rotates through the pages on its own. Pass it to control rotation.",
+              "fieldName": "playing"
+            },
+            {
+              "name": "default-playing",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it starts rotating, when uncontrolled. It doesn't when the user prefers reduced motion; the play toggle still starts it.",
+              "default": "false",
+              "fieldName": "defaultPlaying"
+            },
+            {
+              "name": "interval",
+              "type": {
+                "text": "number"
+              },
+              "description": "How long each page shows while rotating, in ms. Hovering, a hidden tab and scrolling the carousel out of view pause it.",
+              "default": "5000",
+              "fieldName": "interval"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "Which way the slides scroll, and which arrow keys page.",
+              "default": "\"horizontal\"",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "\"center\" | \"start\" | \"end\""
+              },
+              "description": "Where a page lines up in the viewport.",
+              "default": "\"start\"",
+              "fieldName": "align"
+            },
+            {
+              "name": "slides-per-page",
+              "type": {
+                "text": "number | \"auto\""
+              },
+              "description": "How many slides one page holds: Next moves this many, and each indicator stands for this many. `\"auto\"` fits as many as the viewport shows.",
+              "default": "1",
+              "fieldName": "slidesPerPage"
+            },
+            {
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the slides go round: Next on the last page goes to the first, which comes in after the last, and a swipe back from the first page reaches the last. With fewer than a page of slides to either side, Next on the last page scrolls back to the first instead.",
+              "default": "false",
+              "fieldName": "loop"
+            },
+            {
+              "name": "skip-snaps",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a fast swipe can pass over pages. Without it, one swipe moves one page.",
+              "default": "false",
+              "fieldName": "skipSnaps"
+            },
+            {
+              "name": "drag-free",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether swipes and drags coast to wherever they stop instead of a page. The nearest page becomes the current one.",
+              "default": "false",
+              "fieldName": "dragFree"
+            },
+            {
+              "name": "drag",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether swiping, dragging and scrolling move the slides. Without it, only the parts, keys and controllers do.",
+              "default": "true",
+              "fieldName": "drag"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "description": "The current page, from 1. Pass it to control the carousel."
+            },
+            {
+              "kind": "field",
+              "name": "playing",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it rotates through the pages on its own. Pass it to control rotation."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ getPage: () => number; getPageCount: () => number | null; setPage: (page: number, options?: CarouselPageOptions | undefined) => boolean; next: (options?: CarouselPageOptions | undefined) => boolean; previous: (options?: CarouselPageOptions | undefined) => boolean; canNext: () => boolean; canPrevious: () => boolean; getProgress: () => number; isPlaying: () => boolean; setPlaying: (playing: boolean, options?: CarouselPlayingOptions | undefined) => boolean; play: (options?: CarouselPlayingOptions | undefined) => boolean; pause: (options?: CarouselPlayingOptions | undefined) => boolean; }"
+              },
+              "description": "Pages the carousel from anywhere. Create one with `createCarouselController()`."
+            },
+            {
+              "kind": "field",
+              "name": "defaultPage",
+              "type": {
+                "text": "number"
+              },
+              "description": "The page it starts on, from 1, when uncontrolled.",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "defaultPlaying",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it starts rotating, when uncontrolled. It doesn't when the user prefers reduced motion; the play toggle still starts it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "interval",
+              "type": {
+                "text": "number"
+              },
+              "description": "How long each page shows while rotating, in ms. Hovering, a hidden tab and scrolling the carousel out of view pause it.",
+              "default": "5000"
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "Which way the slides scroll, and which arrow keys page.",
+              "default": "\"horizontal\""
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "type": {
+                "text": "\"center\" | \"start\" | \"end\""
+              },
+              "description": "Where a page lines up in the viewport.",
+              "default": "\"start\""
+            },
+            {
+              "kind": "field",
+              "name": "slidesPerPage",
+              "type": {
+                "text": "number | \"auto\""
+              },
+              "description": "How many slides one page holds: Next moves this many, and each indicator stands for this many. `\"auto\"` fits as many as the viewport shows.",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the slides go round: Next on the last page goes to the first, which comes in after the last, and a swipe back from the first page reaches the last. With fewer than a page of slides to either side, Next on the last page scrolls back to the first instead.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "skipSnaps",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a fast swipe can pass over pages. Without it, one swipe moves one page.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "dragFree",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether swipes and drags coast to wherever they stop instead of a page. The nearest page becomes the current one.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "drag",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether swiping, dragging and scrolling move the slides. Without it, only the parts, keys and controllers do.",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getPage: () => number; getPageCount: () => number | null; setPage: (page: number, options?: CarouselPageOptions | undefined) => boolean; next: (options?: CarouselPageOptions | undefined) => boolean; previous: (options?: CarouselPageOptions | undefined) => boolean; canNext: () => boolean; canPrevious: () => boolean; getProgress: () => number; isPlaying: () => boolean; setPlaying: (playing: boolean, options?: CarouselPlayingOptions | undefined) => boolean; play: (options?: CarouselPlayingOptions | undefined) => boolean; pause: (options?: CarouselPlayingOptions | undefined) => boolean }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getPage()`: The current page, from 1. `getPageCount()`: How many pages there are, or null before the carousel has measured its slides. `setPage()`: Goes to a page, from 1, clamped to the pages there are. Returns false when canceled or already there. `next()`: Goes to the next page, or the first one after the last with `loop`. Returns false at the end. `previous()`: Goes to the previous page, or the last one before the first with `loop`. Returns false at the start. `canNext()`: Whether there's a next page, always with `loop`. `canPrevious()`: Whether there's a previous page, always with `loop`. `getProgress()`: How far the slides have scrolled, from 0 at the first page to 1 at the last, or round the loop. Also `--carousel-progress` on the root. `isPlaying()`: Whether it rotates on its own. `setPlaying()`: Starts or stops rotation. Returns false when canceled or unchanged. `play()`: Starts rotation. `pause()`: Stops rotation."
+            }
+          ],
+          "events": [
+            {
+              "name": "pagechange",
+              "type": {
+                "text": "UiChangeEvent<number, CarouselPageChangeReason>"
+              },
+              "description": "Runs when the page wants to change. `event.detail.reason` says why, and `event.preventDefault()` stays on the page."
+            },
+            {
+              "name": "pagechangecomplete",
+              "type": {
+                "text": "CustomEvent<{ value: number }>"
+              },
+              "description": "Runs once the slides come to rest on a page, after a spring, a drag or a scroll, with that page. Start work there that would stutter the motion."
+            },
+            {
+              "name": "playingchange",
+              "type": {
+                "text": "UiChangeEvent<boolean, CarouselPlayingChangeReason>"
+              },
+              "description": "Runs when rotation wants to start or stop. Keyboard focus moving in and the user paging stop it, as the carousel pattern asks."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--carousel-interval",
+              "description": "How long each page shows while rotating, like `500ms`. Time a progress bar's animation with it."
+            },
+            {
+              "name": "--carousel-progress",
+              "description": "How far the slides have scrolled, from 0 at the first page to 1 at the last, or round the loop. It follows every frame of a scroll or spring."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiCarouselViewportElement",
+          "tagName": "ui-carousel-viewport",
+          "customElement": true,
+          "description": "Part of `<ui-carousel>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-orientation` (Which way the slides scroll, and which arrow keys page), `data-dragging` (Present while a mouse or pen drags the slides).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-carousel> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiCarouselContentElement",
+          "tagName": "ui-carousel-content",
+          "customElement": true,
+          "description": "Part of `<ui-carousel>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-orientation` (Which way the slides scroll, and which arrow keys page).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-carousel> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiCarouselItemElement",
+          "tagName": "ui-carousel-item",
+          "customElement": true,
+          "description": "Part of `<ui-carousel>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-orientation` (Which way the slides scroll, and which arrow keys page), `data-active` (Present on the slides of the current page), `data-in-view` (Present on slides at least half in view. Slides without it are inert and hidden from screen readers).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-carousel> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiCarouselPreviousElement",
+          "tagName": "ui-carousel-previous",
+          "customElement": true,
+          "description": "Part of `<ui-carousel>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-disabled` (Present on Previous or Next when there's no page that way, beside `aria-disabled`. It stays focusable and does nothing).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-carousel> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiCarouselNextElement",
+          "tagName": "ui-carousel-next",
+          "customElement": true,
+          "description": "Part of `<ui-carousel>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-carousel> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiCarouselPlayToggleElement",
+          "tagName": "ui-carousel-play-toggle",
+          "customElement": true,
+          "description": "Part of `<ui-carousel>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-playing` (Present while it rotates on its own), `data-paused` (Present while rotation is paused for now: hovered, the tab hidden, scrolled out of view or held. Pause a progress animation with it).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-carousel> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiCarouselIndicatorGroupElement",
+          "tagName": "ui-carousel-indicator-group",
+          "customElement": true,
+          "description": "Part of `<ui-carousel>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-carousel> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiCarouselIndicatorElement",
+          "tagName": "ui-carousel-indicator",
+          "customElement": true,
+          "description": "Part of `<ui-carousel>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-selected` (Present on the current page's indicator, beside `aria-selected`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "description": "The page it shows and selects, from 1. Inferred from the indicators' order when left out.",
+              "fieldName": "page"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-carousel> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "description": "The page it shows and selects, from 1. Inferred from the indicators' order when left out."
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-carousel",
+          "declaration": {
+            "name": "UiCarouselElement",
+            "module": "dist/entries/carousel.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-carousel-viewport",
+          "declaration": {
+            "name": "UiCarouselViewportElement",
+            "module": "dist/entries/carousel.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-carousel-content",
+          "declaration": {
+            "name": "UiCarouselContentElement",
+            "module": "dist/entries/carousel.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-carousel-item",
+          "declaration": {
+            "name": "UiCarouselItemElement",
+            "module": "dist/entries/carousel.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-carousel-previous",
+          "declaration": {
+            "name": "UiCarouselPreviousElement",
+            "module": "dist/entries/carousel.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-carousel-next",
+          "declaration": {
+            "name": "UiCarouselNextElement",
+            "module": "dist/entries/carousel.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-carousel-play-toggle",
+          "declaration": {
+            "name": "UiCarouselPlayToggleElement",
+            "module": "dist/entries/carousel.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-carousel-indicator-group",
+          "declaration": {
+            "name": "UiCarouselIndicatorGroupElement",
+            "module": "dist/entries/carousel.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-carousel-indicator",
+          "declaration": {
+            "name": "UiCarouselIndicatorElement",
+            "module": "dist/entries/carousel.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/entries/checkbox.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiCheckboxElement",
+          "tagName": "ui-checkbox",
+          "customElement": true,
+          "description": "Choose one or more options, individually or as a group.\n\nUse the following composition to build a `ui-checkbox`:\n\n```text\nui-checkbox\n└── ui-checkbox-indicator\n```\n\nWrap the checkbox and its text in a label. The indicator shows while the checkbox is checked or mixed.\n\nParts: `<ui-checkbox-indicator>`.\n\nDefined by `import \"@ui-sdk/web/checkbox\"`.\n\nStyling hooks: `data-checked` (Present while checked), `data-disabled` (Present when disabled, by its own prop, a group or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-unchecked` (Present while unchecked), `data-indeterminate` (Present while indeterminate).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean | \"indeterminate\""
+              },
+              "description": "Whether it's checked. Pass it to control the checkbox.",
+              "fieldName": "checked"
+            },
+            {
+              "name": "default-checked",
+              "type": {
+                "text": "boolean | \"indeterminate\""
+              },
+              "description": "Whether it's checked at first, when uncontrolled. A form reset returns to it.",
+              "default": "false",
+              "fieldName": "defaultChecked"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables it like a native control: it can't be focused or changed, and isn't submitted.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "read-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps it focusable and submitted, but stops changes.",
+              "fieldName": "readOnly"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission until it's checked, with the browser's own message.",
+              "fieldName": "required"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name it submits under. Without one, it submits nothing.",
+              "fieldName": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "What it submits while checked.",
+              "default": "\"on\"",
+              "fieldName": "value"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of a form to belong to, when it isn't inside that form."
+            },
+            {
+              "name": "parent",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes it the parent of its group: it checks or unchecks every checkbox in the group, and shows checked, unchecked or indeterminate from them.",
+              "default": "false",
+              "fieldName": "parent"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "checked",
+              "type": {
+                "text": "boolean | \"indeterminate\""
+              },
+              "description": "Whether it's checked. Pass it to control the checkbox."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ toggle: (details?: CheckboxChangeOptions | undefined) => boolean; getChecked: () => CheckedState; setChecked: (checked: CheckedState, details?: CheckboxChangeOptions | undefined) => boolean; focus: () => void; }"
+              },
+              "description": "Toggles it from anywhere. Create one with `createCheckboxController()`."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form it belongs to, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "description": "The labels that name it, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name it submits under. Without one, it submits nothing."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "Whether its value is valid, and why not, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message the browser shows while its value isn't valid, else an empty string.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether its value is checked when its form submits: false while it's disabled or read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultChecked",
+              "type": {
+                "text": "boolean | \"indeterminate\""
+              },
+              "description": "Whether it's checked at first, when uncontrolled. A form reset returns to it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables it like a native control: it can't be focused or changed, and isn't submitted.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps it focusable and submitted, but stops changes.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission until it's checked, with the browser's own message.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "What it submits while checked.",
+              "default": "\"on\""
+            },
+            {
+              "kind": "field",
+              "name": "parent",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes it the parent of its group: it checks or unchecks every checkbox in the group, and shows checked, unchecked or indeterminate from them.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getChecked: () => CheckedState; setChecked: (checked: CheckedState, details?: CheckboxChangeOptions | undefined) => boolean; toggle: (details?: CheckboxChangeOptions | undefined) => boolean; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getChecked()`: Whether it's checked: `true`, `false` or `\"indeterminate\"`. `setChecked()`: Sets whether it's checked, as a user would. `toggle()`: Checks it, or unchecks it. An indeterminate checkbox becomes checked. `focus()`: Moves focus to it."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it and shows the browser's message.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Makes its value invalid with this message, or valid again with an empty string.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "checkedchange",
+              "type": {
+                "text": "UiChangeEvent< boolean | \"indeterminate\", CheckboxCheckedChangeReason >"
+              },
+              "description": "Runs when a user or a form reset wants to change it. `event.detail.reason` says why, and `event.preventDefault()` stops it."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiCheckboxIndicatorElement",
+          "tagName": "ui-checkbox-indicator",
+          "customElement": true,
+          "description": "Part of `<ui-checkbox>`.\n\nDefined by `import \"@ui-sdk/web/checkbox\"`.\n\nStyling hooks: `data-checked` (Present while checked), `data-disabled` (Present when disabled, by its own prop, a group or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-unchecked` (Present while unchecked), `data-indeterminate` (Present while indeterminate), `data-starting-style` (Present for the indicator's first frame. Style the state you animate from), `data-ending-style` (Present while the indicator animates out. Style the state you animate to).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "keep-mounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the indicator stays in the page while unchecked, so it can be styled or animated in both states.",
+              "default": "false",
+              "fieldName": "keepMounted"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-checkbox> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "keepMounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the indicator stays in the page while unchecked, so it can be styled or animated in both states.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiCheckboxGroupElement",
+          "tagName": "ui-checkbox-group",
+          "customElement": true,
+          "description": "<ui-checkbox-group> takes part in forms like native checkboxes that share a name: it submits every checked value under its `name`.\n\nDefined by `import \"@ui-sdk/web/checkbox\"`.\n\nStyling hooks: `data-disabled` (Present when the group is disabled, by its own prop or a `<fieldset>`), `data-required` (Present when at least one checkbox must be checked).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The checked checkboxes' values. Pass it to control the group. In the attribute, separate values with commas.",
+              "fieldName": "value"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The values checked at first, when uncontrolled. A form reset returns to them. In the attribute, separate values with commas.",
+              "default": "[]",
+              "fieldName": "defaultValue"
+            },
+            {
+              "name": "all-values",
+              "type": {
+                "text": "string"
+              },
+              "description": "Every value a parent checkbox checks. Without it, the parent checks the checkboxes in the group. Pass it to render the parent right on the server. In the attribute, separate values with commas.",
+              "fieldName": "allValues"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every checkbox in the group, and leaves them out of the form.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "read-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes every checkbox in the group read-only: focusable and submitted, but presses don't change it.",
+              "fieldName": "readOnly"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission until at least one checkbox is checked, with the browser's own message.",
+              "fieldName": "required"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name every checkbox in the group submits under.",
+              "fieldName": "name"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of a form to belong to, when the group isn't inside that form."
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "The checked checkboxes' values. Pass it to control the group."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ getValue: () => string[]; setValue: (value: string[], details?: CheckboxGroupChangeOptions | undefined) => boolean; focus: () => void; }"
+              },
+              "description": "Checks values from anywhere. Create one with `createCheckboxGroupController()`."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form it belongs to, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "description": "The labels that name it, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name every checkbox in the group submits under."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "Whether its value is valid, and why not, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message the browser shows while its value isn't valid, else an empty string.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether its value is checked when its form submits: false while it's disabled or read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "The values checked at first, when uncontrolled. A form reset returns to them.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "allValues",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Every value a parent checkbox checks. Without it, the parent checks the checkboxes in the group. Pass it to render the parent right on the server."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every checkbox in the group, and leaves them out of the form.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes every checkbox in the group read-only: focusable and submitted, but presses don't change it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission until at least one checkbox is checked, with the browser's own message.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getValue: () => string[]; setValue: (value: string[], details?: CheckboxGroupChangeOptions | undefined) => boolean; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getValue()`: The checked values. `setValue()`: Sets the checked values, as a user would. A disabled group ignores it. `focus()`: Moves focus to the first enabled checkbox."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it and shows the browser's message.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Makes its value invalid with this message, or valid again with an empty string.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "valuechange",
+              "type": {
+                "text": "UiChangeEvent<string[], CheckboxGroupValueChangeReason>"
+              },
+              "description": "Runs when a user or a form reset wants to change the value. `event.detail.reason` says why, and `event.preventDefault()` stops it."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-checkbox",
+          "declaration": {
+            "name": "UiCheckboxElement",
+            "module": "dist/entries/checkbox.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-checkbox-indicator",
+          "declaration": {
+            "name": "UiCheckboxIndicatorElement",
+            "module": "dist/entries/checkbox.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-checkbox-group",
+          "declaration": {
+            "name": "UiCheckboxGroupElement",
+            "module": "dist/entries/checkbox.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/combobox.js",
       "declarations": [
         {
@@ -7863,6 +9077,1923 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/menu.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiMenuElement",
+          "tagName": "ui-menu",
+          "customElement": true,
+          "description": "Choose actions and settings from a button or a context menu.\n\nUse the following composition to build a `ui-menu`:\n\n```text\nui-menu\n├── ui-menu-trigger\n│   └── button\n└── ui-menu-content\n    ├── ui-menu-item\n    └── ui-menu-item\n```\n\nGive items a `value` and handle the menu’s `action` event to run the selected command. A Group and GroupLabel can organize related actions; a Separator divides them without becoming a focus stop.\n\nPass a promise to `event.detail.waitUntil()` in the menu’s `action` listener or an item’s `select` listener to keep the item pending. It gets `data-pending`, `aria-busy` and `aria-disabled`, the menu stays open, and choosing it again does nothing until the promise settles. The menu closes once it resolves. A rejection keeps it open and puts the reason in the item’s `error` state until the next try. After a second, screen readers hear the `pending-announcement` attribute, “Loading” by default.\n\nParts: `<ui-menu-trigger>`, `<ui-menu-context-trigger>`, `<ui-menu-content>`, `<ui-menu-sub-content>`, `<ui-menu-sub-trigger>`, `<ui-menu-item>`, `<ui-menu-checkbox-item>`, `<ui-menu-radio-group>`, `<ui-menu-radio-item>`, `<ui-menu-item-indicator>`, `<ui-menu-group>`, `<ui-menu-group-label>`, `<ui-menu-separator>`, `<ui-menu-shortcut>`, `<ui-menu-item-icon>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "container",
+              "type": {
+                "text": "string"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "fieldName": "container"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the menu is open. Pass it to control the menu.",
+              "fieldName": "open"
+            },
+            {
+              "name": "default-open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the menu starts open, when uncontrolled.",
+              "default": "false",
+              "fieldName": "defaultOpen"
+            },
+            {
+              "name": "pending-announcement",
+              "type": {
+                "text": "string"
+              },
+              "description": "What screen readers hear once an item has been pending for a second, so a slow action doesn't pass in silence. Set it in the page's language. An empty string says nothing.",
+              "default": "\"Loading\"",
+              "fieldName": "pendingAnnouncement"
+            },
+            {
+              "name": "item-shortcuts",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a data menu runs its items' shortcuts while closed.",
+              "default": "true",
+              "fieldName": "itemShortcuts"
+            },
+            {
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last item to the first.",
+              "default": "true",
+              "fieldName": "loop"
+            },
+            {
+              "name": "delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds the pointer rests on a submenu trigger before its submenu opens.",
+              "default": "100",
+              "fieldName": "delay"
+            },
+            {
+              "name": "presentation",
+              "type": {
+                "text": "\"popover\" | \"sheet\" | \"auto\""
+              },
+              "description": "How the menu presents. `\"sheet\"` slides it up from the bottom of the screen, where it can be swiped away and submenus open in its place, and `\"auto\"` does that on small touch screens. Decided each time it opens; the server renders `\"popover\"` for `\"auto\"`. A context menu and a menu in a menubar are always popovers.",
+              "default": "\"popover\"",
+              "fieldName": "presentation"
+            },
+            {
+              "name": "modal",
+              "type": {
+                "text": "boolean | \"pointer\""
+              },
+              "description": "`\"pointer\"`: an outside press only closes the menu. `true`: also locks scroll, traps focus and makes the rest of the page inert. `false`: outside presses reach what they hit.",
+              "default": "\"pointer\", or true while it presents as a sheet",
+              "fieldName": "modal"
+            },
+            {
+              "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether Escape, an outside press, focus or the window leaving, Android's back gesture and a sheet's swipe can close it. Triggers, Close parts and the controller always can. Pass `false` while it holds unsaved work, and ask in `dismissattempt`.",
+              "default": "true",
+              "fieldName": "dismissible"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the menu is open. Pass it to control the menu."
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "MenuData"
+              },
+              "description": "The menu as data. Renders the content for you."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "MenuController<any>"
+              },
+              "description": "Opens, closes and inspects the menu from anywhere, and connects triggers outside it. Create one with `createMenuController()`."
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "type": {
+                "text": "Element | DocumentFragment | null"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+            },
+            {
+              "kind": "field",
+              "name": "defaultOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the menu starts open, when uncontrolled.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "pendingAnnouncement",
+              "type": {
+                "text": "string"
+              },
+              "description": "What screen readers hear once an item has been pending for a second, so a slow action doesn't pass in silence. Set it in the page's language. An empty string says nothing.",
+              "default": "\"Loading\""
+            },
+            {
+              "kind": "field",
+              "name": "itemShortcuts",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a data menu runs its items' shortcuts while closed.",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last item to the first.",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds the pointer rests on a submenu trigger before its submenu opens.",
+              "default": "100"
+            },
+            {
+              "kind": "field",
+              "name": "presentation",
+              "type": {
+                "text": "\"popover\" | \"sheet\" | \"auto\""
+              },
+              "description": "How the menu presents. `\"sheet\"` slides it up from the bottom of the screen, where it can be swiped away and submenus open in its place, and `\"auto\"` does that on small touch screens. Decided each time it opens; the server renders `\"popover\"` for `\"auto\"`. A context menu and a menu in a menubar are always popovers.",
+              "default": "\"popover\""
+            },
+            {
+              "kind": "field",
+              "name": "modal",
+              "type": {
+                "text": "boolean | \"pointer\""
+              },
+              "description": "`\"pointer\"`: an outside press only closes the menu. `true`: also locks scroll, traps focus and makes the rest of the page inert. `false`: outside presses reach what they hit.",
+              "default": "\"pointer\", or true while it presents as a sheet"
+            },
+            {
+              "kind": "field",
+              "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether Escape, an outside press, focus or the window leaving, Android's back gesture and a sheet's swipe can close it. Triggers, Close parts and the controller always can. Pass `false` while it holds unsaved work, and ask in `dismissattempt`.",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ isOpen: () => boolean; setOpen: (open: boolean, options?: PopupChangeOptions<MenuOpenChangeReason> | undefined) => boolean; open: (options?: (PopupChangeOptions<MenuPayloadChangeReason> & { payload?: Payload | undefined; anchor?: Anchor | undefined; signal?: AbortSignal | undefined; } & MenuOpenOptions) | undefined) => Promise<PopupResult<MenuOpenChangeReason, string>>; close: (options?: (PopupChangeOptions<MenuOpenChangeReason> & { returnValue?: string | undefined; }) | undefined) => boolean; toggle: (options?: PopupChangeOptions<MenuOpenChangeReason> | undefined) => boolean; getPayload: () => Payload | undefined; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `isOpen()`: Whether it's open. False as soon as it starts closing, while it still animates out. `setOpen()`: Opens or closes it. Returns false when the change was canceled or it was already open or closed. `open()`: Opens it, and resolves once it closes, with why, how and any return value. Resolves exactly once and never rejects: on the next close from any source, when `signal` aborts, or with reason `\"unmount\"` when the component leaves the page. `close()`: Closes it. `returnValue` is passed to the promise `open()` returned. Returns false when the close was canceled or it was already closed. `toggle()`: Opens it when it's closed, and closes it when it's open. Returns false when the change was canceled. `getPayload()`: The payload of the last open, from a controller or the trigger that opened it. `focus()`: Moves focus to the trigger that opened it last, or the first trigger."
+            }
+          ],
+          "events": [
+            {
+              "name": "openchange",
+              "type": {
+                "text": "UiChangeEvent<boolean, Reason>"
+              },
+              "description": "Runs when the menu wants to open or close. `event.detail.reason` says why, and `event.preventDefault()` stops it."
+            },
+            {
+              "name": "openchangecomplete",
+              "type": {
+                "text": "UiOpenChangeCompleteEvent"
+              },
+              "description": "Runs once the menu has finished opening or closing, after any animation."
+            },
+            {
+              "name": "payloadchange",
+              "type": {
+                "text": "UiChangeEvent<Payload | undefined, MenuPayloadChangeReason>"
+              },
+              "description": "Runs when the payload the content shows changes: a trigger or context area with another payload opens the menu, or takes the open menu over, which fires no `openchange`, and so does a controller's `open({ payload })` on the open menu. `event.preventDefault()` keeps the previous payload."
+            },
+            {
+              "name": "action",
+              "type": {
+                "text": "CustomEvent<{ value: string event?: Event waitUntil: (promise: Promise<unknown>) => void }>"
+              },
+              "description": "Runs for every plain item, including items in submenus, with the item's value. Return a Promise to mark the item pending until it settles: it gets `data-pending`, `aria-busy` and `aria-disabled`, the menu stays open, and choosing it again waits. It closes once the Promise resolves, and a rejection keeps it open with the reason in the item's `error` state until the next try."
+            },
+            {
+              "name": "dismissattempt",
+              "type": {
+                "text": "UiDismissAttemptEvent<MenuDismissReason>"
+              },
+              "description": "Runs when `dismissible` refused a dismissal made on purpose: Escape, an outside press, back or a swipe. Focus or the window leaving is refused without it. Ask \"Discard changes?\" here."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--keyboard-inset",
+              "description": "While it presents as a sheet: how many pixels of the page the on-screen keyboard covers, 0 without one."
+            },
+            {
+              "name": "--visual-viewport-width",
+              "description": "While it presents as a sheet: the width of the part of the page you can see."
+            },
+            {
+              "name": "--visual-viewport-height",
+              "description": "While it presents as a sheet: the height of the part of the page you can see, above the keyboard."
+            },
+            {
+              "name": "--visual-viewport-top",
+              "description": "While it presents as a sheet: how far the part of the page you can see is scrolled from the top of the layout, as when the keyboard pushes it up."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuSubElement",
+          "tagName": "ui-menu-sub",
+          "customElement": true,
+          "description": "A submenu inside the menu: its <ui-menu-sub-trigger> is an item that opens its <ui-menu-sub-content> beside it.\n\nParts: `<ui-menu-trigger>`, `<ui-menu-context-trigger>`, `<ui-menu-content>`, `<ui-menu-sub-content>`, `<ui-menu-sub-trigger>`, `<ui-menu-item>`, `<ui-menu-checkbox-item>`, `<ui-menu-radio-group>`, `<ui-menu-radio-item>`, `<ui-menu-item-indicator>`, `<ui-menu-group>`, `<ui-menu-group-label>`, `<ui-menu-separator>`, `<ui-menu-shortcut>`, `<ui-menu-item-icon>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the menu is open. Pass it to control the menu.",
+              "fieldName": "open"
+            },
+            {
+              "name": "default-open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the menu starts open, when uncontrolled.",
+              "default": "false",
+              "fieldName": "defaultOpen"
+            },
+            {
+              "name": "pending-announcement",
+              "type": {
+                "text": "string"
+              },
+              "description": "What screen readers hear once an item has been pending for a second, so a slow action doesn't pass in silence. Set it in the page's language. An empty string says nothing.",
+              "default": "\"Loading\"",
+              "fieldName": "pendingAnnouncement"
+            },
+            {
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last item to the first.",
+              "default": "true",
+              "fieldName": "loop"
+            },
+            {
+              "name": "delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds the pointer rests on a submenu trigger before its submenu opens.",
+              "default": "100",
+              "fieldName": "delay"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the menu is open. Pass it to control the menu."
+            },
+            {
+              "kind": "field",
+              "name": "defaultOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the menu starts open, when uncontrolled.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "pendingAnnouncement",
+              "type": {
+                "text": "string"
+              },
+              "description": "What screen readers hear once an item has been pending for a second, so a slow action doesn't pass in silence. Set it in the page's language. An empty string says nothing.",
+              "default": "\"Loading\""
+            },
+            {
+              "kind": "field",
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last item to the first.",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds the pointer rests on a submenu trigger before its submenu opens.",
+              "default": "100"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ isOpen: () => boolean; setOpen: (open: boolean, options?: PopupChangeOptions<MenuOpenChangeReason> | undefined) => boolean; open: (options?: (PopupChangeOptions<MenuPayloadChangeReason> & { payload?: unknown; anchor?: Anchor | undefined; signal?: AbortSignal | undefined; } & MenuOpenOptions) | undefined) => Promise<PopupResult<MenuOpenChangeReason, string>>; close: (options?: (PopupChangeOptions<MenuOpenChangeReason> & { returnValue?: string | undefined; }) | undefined) => boolean; toggle: (options?: PopupChangeOptions<MenuOpenChangeReason> | undefined) => boolean; getPayload: () => unknown; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `isOpen()`: Whether it's open. False as soon as it starts closing, while it still animates out. `setOpen()`: Opens or closes it. Returns false when the change was canceled or it was already open or closed. `open()`: Opens it, and resolves once it closes, with why, how and any return value. Resolves exactly once and never rejects: on the next close from any source, when `signal` aborts, or with reason `\"unmount\"` when the component leaves the page. `close()`: Closes it. `returnValue` is passed to the promise `open()` returned. Returns false when the close was canceled or it was already closed. `toggle()`: Opens it when it's closed, and closes it when it's open. Returns false when the change was canceled. `getPayload()`: The payload of the last open, from a controller or the trigger that opened it. `focus()`: Moves focus to the trigger that opened it last, or the first trigger."
+            }
+          ],
+          "events": [
+            {
+              "name": "openchange",
+              "type": {
+                "text": "UiChangeEvent<boolean, Reason>"
+              },
+              "description": "Runs when the menu wants to open or close. `event.detail.reason` says why, and `event.preventDefault()` stops it."
+            },
+            {
+              "name": "openchangecomplete",
+              "type": {
+                "text": "UiOpenChangeCompleteEvent"
+              },
+              "description": "Runs once the menu has finished opening or closing, after any animation."
+            },
+            {
+              "name": "payloadchange",
+              "type": {
+                "text": "UiChangeEvent<Payload | undefined, MenuPayloadChangeReason>"
+              },
+              "description": "Runs when the payload the content shows changes: a trigger or context area with another payload opens the menu, or takes the open menu over, which fires no `openchange`, and so does a controller's `open({ payload })` on the open menu. `event.preventDefault()` keeps the previous payload."
+            },
+            {
+              "name": "action",
+              "type": {
+                "text": "CustomEvent<{ value: string event?: Event waitUntil: (promise: Promise<unknown>) => void }>"
+              },
+              "description": "Runs for every plain item, including items in submenus, with the item's value. Return a Promise to mark the item pending until it settles: it gets `data-pending`, `aria-busy` and `aria-disabled`, the menu stays open, and choosing it again waits. It closes once the Promise resolves, and a rejection keeps it open with the reason in the item's `error` state until the next try."
+            },
+            {
+              "name": "checkedchange",
+              "type": {
+                "text": "UiDetailedChangeEvent<boolean, MenuCheckedChangeDetails>"
+              },
+              "description": "Runs when any checkbox item in the menu or its submenus toggles, with the item's value in `event.detail.value`. Made for data menus."
+            },
+            {
+              "name": "valuechange",
+              "type": {
+                "text": "UiDetailedChangeEvent<string, MenuValueChangeDetails>"
+              },
+              "description": "Runs when any radio group in the menu or its submenus changes, with the group in `event.detail.group`. Made for data menus."
+            },
+            {
+              "name": "dismissattempt",
+              "type": {
+                "text": "UiDismissAttemptEvent<MenuDismissReason>"
+              },
+              "description": "Runs when `dismissible` refused a dismissal made on purpose: Escape, an outside press, back or a swipe. Focus or the window leaving is refused without it. Ask \"Discard changes?\" here."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuTriggerElement",
+          "tagName": "ui-menu-trigger",
+          "customElement": true,
+          "description": "A wrapper, so the trigger stays a real button with its built-in behavior. With `for=\"menu-id\"`, it opens that menu from anywhere on the page.\n\nPart of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-closed` (Present on a trigger while the menu isn't open from it), `data-open` (Present on the trigger that opened the menu, while it's open).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the trigger from opening the menu. A native button can't be focused or pressed, unless `focusableWhenDisabled` is set.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "focusable-when-disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps a disabled trigger in the tab order with `aria-disabled` instead of the native attribute, so it can host a tooltip that says why. Presses still do nothing.",
+              "default": "false",
+              "fieldName": "focusableWhenDisabled"
+            },
+            {
+              "name": "shortcut",
+              "type": {
+                "text": "string"
+              },
+              "description": "A keyboard shortcut that opens the menu from anywhere, like `\"mod+j\"`. `mod` is Command on Apple platforms and Control elsewhere. Sets `aria-keyshortcuts`.",
+              "fieldName": "shortcut"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "payload",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Data for the content to render when this trigger opens the menu, like the row it belongs to."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the trigger from opening the menu. A native button can't be focused or pressed, unless `focusableWhenDisabled` is set.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "focusableWhenDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps a disabled trigger in the tab order with `aria-disabled` instead of the native attribute, so it can host a tooltip that says why. Presses still do nothing.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "shortcut",
+              "type": {
+                "text": "string"
+              },
+              "description": "A keyboard shortcut that opens the menu from anywhere, like `\"mod+j\"`. `mod` is Command on Apple platforms and Control elsewhere. Sets `aria-keyshortcuts`."
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuContextTriggerElement",
+          "tagName": "ui-menu-context-trigger",
+          "customElement": true,
+          "description": "An area that opens the menu at the pointer on a right-click or a long press, and on Shift+F10.\n\nPart of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-closed` (Present on an area while the menu isn't open from it), `data-disabled` (Present when the area is disabled), `data-open` (Present on the area that opened the menu, while it's open).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops a right-click, a long press or Shift+F10 from opening the menu here. The browser's own menu shows instead.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "payload",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Data for the content to render when this area opens the menu, like the row it belongs to."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops a right-click, a long press or Shift+F10 from opening the menu here. The browser's own menu shows instead.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuContentElement",
+          "tagName": "ui-menu-content",
+          "customElement": true,
+          "description": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-closed` (Present while the menu is closed, including while it animates out), `data-presentation` (How the menu presents this time it's open. Submenus present like their root), `data-nested` (Present on submenus), `data-open` (Present while the menu is open. A submenu trigger has it while its submenu is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the menu animates out. Style the state you animate to), `data-side` (Where the menu ended up, after flipping away from edges), `data-align` (How the menu lines up with its trigger), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "side",
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+              },
+              "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the menu opens on. Submenus open to the side, mirrored in right-to-left layouts.",
+              "default": "\"bottom\"",
+              "fieldName": "side"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "\"center\" | \"start\" | \"end\""
+              },
+              "description": "How the popup lines up with the anchor along that side. `start` and `end` follow the reading direction. How the menu lines up with the trigger along that side.",
+              "default": "\"start\"",
+              "fieldName": "align"
+            },
+            {
+              "name": "side-offset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Gap between the anchor and the popup, in pixels. Gap between the trigger and the menu, in pixels.",
+              "default": "4",
+              "fieldName": "sideOffset"
+            },
+            {
+              "name": "align-offset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shift along the anchor, in pixels. Shift along the trigger, in pixels. Submenus default to lining up their first item with the trigger.",
+              "fieldName": "alignOffset"
+            },
+            {
+              "name": "collision-padding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep from the viewport edges, in pixels.",
+              "default": "8",
+              "fieldName": "collisionPadding"
+            },
+            {
+              "name": "arrow-padding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep between the arrow and the popup's corners, in pixels.",
+              "default": "6",
+              "fieldName": "arrowPadding"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "string"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "fieldName": "container"
+            },
+            {
+              "name": "anchor",
+              "type": {
+                "text": "string"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.",
+              "fieldName": "anchor"
+            },
+            {
+              "name": "final-focus",
+              "type": {
+                "text": "\"none\" | string | \"trigger\""
+              },
+              "description": "Where focus goes when the menu closes while focus is inside it. `\"trigger\"` returns it to the trigger and `\"none\"` leaves it. A CSS selector, an element or a function picks a specific element.",
+              "default": "\"trigger\"",
+              "fieldName": "finalFocus"
+            },
+            {
+              "name": "keep-mounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the menu stays in the page, hidden, while closed. Its content keeps its state between opens.",
+              "default": "false",
+              "fieldName": "keepMounted"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "side",
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+              },
+              "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the menu opens on. Submenus open to the side, mirrored in right-to-left layouts.",
+              "default": "\"bottom\""
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "type": {
+                "text": "\"center\" | \"start\" | \"end\""
+              },
+              "description": "How the popup lines up with the anchor along that side. `start` and `end` follow the reading direction. How the menu lines up with the trigger along that side.",
+              "default": "\"start\""
+            },
+            {
+              "kind": "field",
+              "name": "sideOffset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Gap between the anchor and the popup, in pixels. Gap between the trigger and the menu, in pixels.",
+              "default": "4"
+            },
+            {
+              "kind": "field",
+              "name": "alignOffset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shift along the anchor, in pixels. Shift along the trigger, in pixels. Submenus default to lining up their first item with the trigger."
+            },
+            {
+              "kind": "field",
+              "name": "collisionPadding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep from the viewport edges, in pixels.",
+              "default": "8"
+            },
+            {
+              "kind": "field",
+              "name": "arrowPadding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep between the arrow and the popup's corners, in pixels.",
+              "default": "6"
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "type": {
+                "text": "Element | DocumentFragment | null"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+            },
+            {
+              "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            },
+            {
+              "kind": "field",
+              "name": "finalFocus",
+              "type": {
+                "text": "HTMLElement | \"none\" | string & {} | \"trigger\" | () => HTMLElement | null | undefined"
+              },
+              "description": "Where focus goes when the menu closes while focus is inside it. `\"trigger\"` returns it to the trigger and `\"none\"` leaves it. A CSS selector, an element or a function picks a specific element.",
+              "default": "\"trigger\""
+            },
+            {
+              "kind": "field",
+              "name": "keepMounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the menu stays in the page, hidden, while closed. Its content keeps its state between opens.",
+              "default": "false"
+            }
+          ],
+          "events": [],
+          "cssProperties": [
+            {
+              "name": "--anchor-width",
+              "description": "Width of the anchor, usually the trigger. Use it to match widths."
+            },
+            {
+              "name": "--anchor-height",
+              "description": "Height of the anchor."
+            },
+            {
+              "name": "--available-width",
+              "description": "Space beside the popup, up to the viewport edge. Not inherited either."
+            },
+            {
+              "name": "--available-height",
+              "description": "Space between the anchor and the viewport edge. Use it for max-height. Not inherited, so a child that needs it copies it on the popup, like `[--list-height:var(--available-height)]`, and reads `max-h-(--list-height)`. The first popup registers both names for the whole page with `CSS.registerProperty`, so they don't inherit anywhere. A page that needs them to inherit calls it first, with `inherits: true`. An `@property` rule can't, since a registration in script wins."
+            },
+            {
+              "name": "--transform-origin",
+              "description": "The point on the anchor the popup opens from. Use it to scale from the right place."
+            },
+            {
+              "name": "--arrow-offset",
+              "description": "Where the anchor's center falls along the popup's edge, kept `arrowPadding` from the corners. Position a ::before arrow with it."
+            },
+            {
+              "name": "--drawer-progress",
+              "description": "While it presents as a sheet: how far open the sheet is, from 0 closed to 1 at its largest snap point. Never past 1."
+            },
+            {
+              "name": "--drawer-dim",
+              "description": "While it presents as a sheet: how dim the page behind is, from 0 to 1. The backdrop's opacity follows it."
+            },
+            {
+              "name": "--drawer-expand",
+              "description": "While it presents as a sheet: 0 at the second-largest snap point and below, 1 at the largest. With one snap point, the whole travel."
+            },
+            {
+              "name": "--drawer-stack",
+              "description": "While it presents as a sheet: how many sheets opened from inside this one are open above it, rising smoothly as each one opens. Push it back with it."
+            },
+            {
+              "name": "--sheet-backdrop",
+              "description": "Set it yourself: the color the page dims to while it presents as a sheet. Black at 0.2 by default."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuSubContentElement",
+          "tagName": "ui-menu-sub-content",
+          "customElement": true,
+          "description": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "side",
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+              },
+              "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the menu opens on. Submenus open to the side, mirrored in right-to-left layouts.",
+              "default": "\"bottom\"",
+              "fieldName": "side"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "\"center\" | \"start\" | \"end\""
+              },
+              "description": "How the popup lines up with the anchor along that side. `start` and `end` follow the reading direction. How the menu lines up with the trigger along that side.",
+              "default": "\"start\"",
+              "fieldName": "align"
+            },
+            {
+              "name": "side-offset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Gap between the anchor and the popup, in pixels. Gap between the trigger and the menu, in pixels.",
+              "default": "4",
+              "fieldName": "sideOffset"
+            },
+            {
+              "name": "align-offset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shift along the anchor, in pixels. Shift along the trigger, in pixels. Submenus default to lining up their first item with the trigger.",
+              "fieldName": "alignOffset"
+            },
+            {
+              "name": "collision-padding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep from the viewport edges, in pixels.",
+              "default": "8",
+              "fieldName": "collisionPadding"
+            },
+            {
+              "name": "arrow-padding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep between the arrow and the popup's corners, in pixels.",
+              "default": "6",
+              "fieldName": "arrowPadding"
+            },
+            {
+              "name": "anchor",
+              "type": {
+                "text": "string"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.",
+              "fieldName": "anchor"
+            },
+            {
+              "name": "final-focus",
+              "type": {
+                "text": "\"none\" | string | \"trigger\""
+              },
+              "description": "Where focus goes when the menu closes while focus is inside it. `\"trigger\"` returns it to the trigger and `\"none\"` leaves it. A CSS selector, an element or a function picks a specific element.",
+              "default": "\"trigger\"",
+              "fieldName": "finalFocus"
+            },
+            {
+              "name": "keep-mounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the menu stays in the page, hidden, while closed. Its content keeps its state between opens.",
+              "default": "false",
+              "fieldName": "keepMounted"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "side",
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+              },
+              "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the menu opens on. Submenus open to the side, mirrored in right-to-left layouts.",
+              "default": "\"bottom\""
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "type": {
+                "text": "\"center\" | \"start\" | \"end\""
+              },
+              "description": "How the popup lines up with the anchor along that side. `start` and `end` follow the reading direction. How the menu lines up with the trigger along that side.",
+              "default": "\"start\""
+            },
+            {
+              "kind": "field",
+              "name": "sideOffset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Gap between the anchor and the popup, in pixels. Gap between the trigger and the menu, in pixels.",
+              "default": "4"
+            },
+            {
+              "kind": "field",
+              "name": "alignOffset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shift along the anchor, in pixels. Shift along the trigger, in pixels. Submenus default to lining up their first item with the trigger."
+            },
+            {
+              "kind": "field",
+              "name": "collisionPadding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep from the viewport edges, in pixels.",
+              "default": "8"
+            },
+            {
+              "kind": "field",
+              "name": "arrowPadding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep between the arrow and the popup's corners, in pixels.",
+              "default": "6"
+            },
+            {
+              "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            },
+            {
+              "kind": "field",
+              "name": "finalFocus",
+              "type": {
+                "text": "HTMLElement | \"none\" | string & {} | \"trigger\" | () => HTMLElement | null | undefined"
+              },
+              "description": "Where focus goes when the menu closes while focus is inside it. `\"trigger\"` returns it to the trigger and `\"none\"` leaves it. A CSS selector, an element or a function picks a specific element.",
+              "default": "\"trigger\""
+            },
+            {
+              "kind": "field",
+              "name": "keepMounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the menu stays in the page, hidden, while closed. Its content keeps its state between opens.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuSubTriggerElement",
+          "tagName": "ui-menu-sub-trigger",
+          "customElement": true,
+          "description": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the trigger from opening the menu. A native button can't be focused or pressed, unless `focusableWhenDisabled` is set.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "focusable-when-disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps a disabled trigger in the tab order with `aria-disabled` instead of the native attribute, so it can host a tooltip that says why. Presses still do nothing.",
+              "default": "false",
+              "fieldName": "focusableWhenDisabled"
+            },
+            {
+              "name": "shortcut",
+              "type": {
+                "text": "string"
+              },
+              "description": "A keyboard shortcut that opens the menu from anywhere, like `\"mod+j\"`. `mod` is Command on Apple platforms and Control elsewhere. Sets `aria-keyshortcuts`.",
+              "fieldName": "shortcut"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "payload",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Data for the content to render when this trigger opens the menu, like the row it belongs to."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the trigger from opening the menu. A native button can't be focused or pressed, unless `focusableWhenDisabled` is set.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "focusableWhenDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps a disabled trigger in the tab order with `aria-disabled` instead of the native attribute, so it can host a tooltip that says why. Presses still do nothing.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "shortcut",
+              "type": {
+                "text": "string"
+              },
+              "description": "A keyboard shortcut that opens the menu from anywhere, like `\"mod+j\"`. `mod` is Command on Apple platforms and Control elsewhere. Sets `aria-keyshortcuts`."
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuItemElement",
+          "tagName": "ui-menu-item",
+          "customElement": true,
+          "description": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-disabled` (Present when the item can't be chosen), `data-highlighted` (Present on the item with keyboard focus or under the pointer), `data-has-icon` (Present on an item while it holds an icon part).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Passed to `action` when the item runs.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text typeahead matches, when the content isn't plain text. It isn't the accessible name: use `aria-label` for that.",
+              "fieldName": "label"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the item focusable but stops it from running, as the menu pattern asks. Sets `data-disabled` and `aria-disabled`.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "destructive",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Styles the item as dangerous, like Delete. Sets `data-destructive`.",
+              "fieldName": "destructive"
+            },
+            {
+              "name": "shortcut",
+              "type": {
+                "text": "string"
+              },
+              "description": "A keyboard shortcut like `\"mod+n\"`. Shows `⌘N` on Apple platforms and `Ctrl+N` elsewhere, and sets `aria-keyshortcuts`.",
+              "fieldName": "shortcut"
+            },
+            {
+              "name": "close-on-select",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether running the item closes the menu.",
+              "default": "true",
+              "fieldName": "closeOnSelect"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Passed to `action` when the item runs."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text typeahead matches, when the content isn't plain text. It isn't the accessible name: use `aria-label` for that."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the item focusable but stops it from running, as the menu pattern asks. Sets `data-disabled` and `aria-disabled`.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "destructive",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Styles the item as dangerous, like Delete. Sets `data-destructive`.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "shortcut",
+              "type": {
+                "text": "string"
+              },
+              "description": "A keyboard shortcut like `\"mod+n\"`. Shows `⌘N` on Apple platforms and `Ctrl+N` elsewhere, and sets `aria-keyshortcuts`."
+            },
+            {
+              "kind": "field",
+              "name": "closeOnSelect",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether running the item closes the menu.",
+              "default": "true"
+            }
+          ],
+          "events": [
+            {
+              "name": "select",
+              "type": {
+                "text": "CustomEvent<{ value: Event; } & Pick<UiActionDetail, \"waitUntil\">>"
+              },
+              "description": "Runs when the item is selected, by pointer or keyboard, with the event that selected it, or a new `select` Event when no DOM event did. Call `event.preventDefault()` to keep the menu open and skip `action`. Return a Promise to mark the item pending until it settles, like `action`."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuCheckboxItemElement",
+          "tagName": "ui-menu-checkbox-item",
+          "customElement": true,
+          "description": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-checked` (Present on checked checkbox items, and on the radio item that's its group's value), `data-unchecked` (Present on items that aren't checked), `data-highlighted` (Present on the item with keyboard focus or under the pointer).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifies the item, in the menu's `checkedchange`.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text typeahead matches, when the content isn't plain text. It isn't the accessible name: use `aria-label` for that.",
+              "fieldName": "label"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the item focusable but stops it from toggling, as the menu pattern asks.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the item is checked. Pass it to control the item.",
+              "fieldName": "checked"
+            },
+            {
+              "name": "default-checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the item starts checked, when uncontrolled.",
+              "default": "false",
+              "fieldName": "defaultChecked"
+            },
+            {
+              "name": "close-on-select",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether toggling closes the menu.",
+              "default": "false",
+              "fieldName": "closeOnSelect"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifies the item, in the menu's `checkedchange`."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text typeahead matches, when the content isn't plain text. It isn't the accessible name: use `aria-label` for that."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the item focusable but stops it from toggling, as the menu pattern asks.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the item is checked. Pass it to control the item.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "defaultChecked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the item starts checked, when uncontrolled.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "closeOnSelect",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether toggling closes the menu.",
+              "default": "false"
+            }
+          ],
+          "events": [
+            {
+              "name": "checkedchange",
+              "type": {
+                "text": "CustomEvent<UiChangeDetail<boolean, ChangeDetails<MenuCheckedChangeReason>>>"
+              },
+              "description": "Runs when the item wants to toggle. `event.detail.reason` says why, and `event.preventDefault()` stops it."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuRadioGroupElement",
+          "tagName": "ui-menu-radio-group",
+          "customElement": true,
+          "description": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The selected value. Pass it to control the group. `null` selects nothing.",
+              "fieldName": "value"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value selected at first, when uncontrolled.",
+              "fieldName": "defaultValue"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The selected value. Pass it to control the group. `null` selects nothing."
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The value selected at first, when uncontrolled."
+            }
+          ],
+          "events": [
+            {
+              "name": "valuechange",
+              "type": {
+                "text": "CustomEvent<UiChangeDetail<string, ChangeDetails<MenuValueChangeReason>>>"
+              },
+              "description": "Runs when the selection wants to change. `event.detail.reason` says why, and `event.preventDefault()` stops it."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuRadioItemElement",
+          "tagName": "ui-menu-radio-item",
+          "customElement": true,
+          "description": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-checked` (Present on checked checkbox items, and on the radio item that's its group's value), `data-unchecked` (Present on items that aren't checked), `data-highlighted` (Present on the item with keyboard focus or under the pointer).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected in the group when the item is chosen.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text typeahead matches, when the content isn't plain text. It isn't the accessible name: use `aria-label` for that.",
+              "fieldName": "label"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the item focusable but stops it from being chosen, as the menu pattern asks.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "close-on-select",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether choosing the item closes the menu.",
+              "default": "false",
+              "fieldName": "closeOnSelect"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected in the group when the item is chosen."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text typeahead matches, when the content isn't plain text. It isn't the accessible name: use `aria-label` for that."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the item focusable but stops it from being chosen, as the menu pattern asks.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "closeOnSelect",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether choosing the item closes the menu.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuItemIndicatorElement",
+          "tagName": "ui-menu-item-indicator",
+          "customElement": true,
+          "description": "The check or dot inside a checkbox or radio item.\n\nPart of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-checked` (Present while its item is checked), `data-unchecked` (Present while its item isn't checked, with `keepMounted`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "keep-mounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the indicator stays in the page while its item is unchecked, so it can be styled or animated in both states.",
+              "default": "false",
+              "fieldName": "keepMounted"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "keepMounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the indicator stays in the page while its item is unchecked, so it can be styled or animated in both states.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuGroupElement",
+          "tagName": "ui-menu-group",
+          "customElement": true,
+          "description": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuGroupLabelElement",
+          "tagName": "ui-menu-group-label",
+          "customElement": true,
+          "description": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuSeparatorElement",
+          "tagName": "ui-menu-separator",
+          "customElement": true,
+          "description": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuShortcutElement",
+          "tagName": "ui-menu-shortcut",
+          "customElement": true,
+          "description": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuItemIconElement",
+          "tagName": "ui-menu-item-icon",
+          "customElement": true,
+          "description": "An icon inside an item. Screen readers and typeahead skip it.\n\nPart of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-mirror` (Present on an icon that flips in right-to-left text, with `mirror`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "mirror",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Flips the icon horizontally in right-to-left text, for icons that point a way, like arrows and chevrons. Icons that picture a thing, like a clock or a check, stay as they are.",
+              "default": "false",
+              "fieldName": "mirror"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "mirror",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Flips the icon horizontally in right-to-left text, for icons that point a way, like arrows and chevrons. Icons that picture a thing, like a clock or a check, stay as they are.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu",
+          "declaration": {
+            "name": "UiMenuElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-sub",
+          "declaration": {
+            "name": "UiMenuSubElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-trigger",
+          "declaration": {
+            "name": "UiMenuTriggerElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-context-trigger",
+          "declaration": {
+            "name": "UiMenuContextTriggerElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-content",
+          "declaration": {
+            "name": "UiMenuContentElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-sub-content",
+          "declaration": {
+            "name": "UiMenuSubContentElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-sub-trigger",
+          "declaration": {
+            "name": "UiMenuSubTriggerElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-item",
+          "declaration": {
+            "name": "UiMenuItemElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-checkbox-item",
+          "declaration": {
+            "name": "UiMenuCheckboxItemElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-radio-group",
+          "declaration": {
+            "name": "UiMenuRadioGroupElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-radio-item",
+          "declaration": {
+            "name": "UiMenuRadioItemElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-item-indicator",
+          "declaration": {
+            "name": "UiMenuItemIndicatorElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-group",
+          "declaration": {
+            "name": "UiMenuGroupElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-group-label",
+          "declaration": {
+            "name": "UiMenuGroupLabelElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-separator",
+          "declaration": {
+            "name": "UiMenuSeparatorElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-shortcut",
+          "declaration": {
+            "name": "UiMenuShortcutElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-item-icon",
+          "declaration": {
+            "name": "UiMenuItemIconElement",
+            "module": "dist/entries/menu.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/navigation-menu.js",
       "declarations": [
         {
@@ -9815,6 +12946,497 @@
           "declaration": {
             "name": "UiPopoverArrowElement",
             "module": "dist/entries/popover.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/entries/radio.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiRadioGroupElement",
+          "tagName": "ui-radio-group",
+          "customElement": true,
+          "description": "<ui-radio-group> takes part in forms like native radios that share a name, with no hidden inputs. Each item is a radio, and labels work like they do for native ones.\n\nParts: `<ui-radio>`, `<ui-radio-indicator>`.\n\nDefined by `import \"@ui-sdk/web/radio\"`.\n\nStyling hooks: `data-readonly` (Present when the group is read-only), `data-required` (Present when the group is required), `data-disabled` (Present when disabled, by its own prop, the group or a `<fieldset>`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The checked radio's value. Pass it to control the group. `null` checks nothing.",
+              "fieldName": "value"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The radio checked at first, when uncontrolled. A form reset returns to it.",
+              "fieldName": "defaultValue"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every radio like native ones: they can't be focused or changed, and the value isn't submitted.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "read-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the items focusable and the value submitted, but stops changes.",
+              "fieldName": "readOnly"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission until an item is checked, with the browser's own message.",
+              "fieldName": "required"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the value submits under. Without one, the group submits nothing.",
+              "fieldName": "name"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of a form to belong to, when the group isn't inside that form."
+            },
+            {
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last item to the first.",
+              "default": "true",
+              "fieldName": "loop"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The checked radio's value. Pass it to control the group. `null` checks nothing."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ getValue: () => string | null; setValue: (value: string | null, details?: RadioGroupChangeOptions | undefined) => boolean; focus: () => void; }"
+              },
+              "description": "Checks radios from anywhere. Create one with `createRadioGroupController()`."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form it belongs to, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "description": "The labels that name it, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the value submits under. Without one, the group submits nothing."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "Whether its value is valid, and why not, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message the browser shows while its value isn't valid, else an empty string.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether its value is checked when its form submits: false while it's disabled or read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The radio checked at first, when uncontrolled. A form reset returns to it."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every radio like native ones: they can't be focused or changed, and the value isn't submitted.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the items focusable and the value submitted, but stops changes.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission until an item is checked, with the browser's own message.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last item to the first.",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getValue: () => string | null; setValue: (value: string | null, details?: RadioGroupChangeOptions | undefined) => boolean; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getValue()`: The checked radio's value. `setValue()`: Checks a radio, as a user would. Disabled radios and read-only groups ignore it. `focus()`: Moves focus to the checked radio, or the first one."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it and shows the browser's message.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Makes its value invalid with this message, or valid again with an empty string.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "valuechange",
+              "type": {
+                "text": "UiChangeEvent<string | null, RadioGroupValueChangeReason>"
+              },
+              "description": "Runs when a user or a form reset wants to change the value. `event.detail.reason` says why, and `event.preventDefault()` stops it."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiRadioElement",
+          "tagName": "ui-radio",
+          "customElement": true,
+          "description": "Choose one option, move the selection with arrow keys, and submit it with a form.\n\nUse the following composition to build a `ui-radio-group`:\n\n```text\nui-radio-group\n├── ui-radio\n│   └── ui-radio-indicator\n└── ui-radio\n    └── ui-radio-indicator\n```\n\nGive each radio a `value` and wrap it with its text in a label. The group's value is the checked radio's value, and the indicator shows while its radio is checked.\n\nPart of `<ui-radio-group>`.\n\nDefined by `import \"@ui-sdk/web/radio\"`.\n\nStyling hooks: `data-checked` (Present on the checked radio), `data-readonly` (Present when the group is read-only), `data-required` (Present when the group is required), `data-unchecked` (Present on radios that aren't checked), `data-disabled` (Present when disabled, by its own prop, the group or a `<fieldset>`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the group's value becomes when this item is checked.",
+              "fieldName": "value"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Skips the item, like a disabled native radio: arrow keys pass it and it can't be focused or checked.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-radio-group> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form it belongs to, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "description": "The labels that name it, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "Whether its value is valid, and why not, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message the browser shows while its value isn't valid, else an empty string.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether its value is checked when its form submits: false while it's disabled or read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the group's value becomes when this item is checked."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Skips the item, like a disabled native radio: arrow keys pass it and it can't be focused or checked.",
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it and shows the browser's message.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Makes its value invalid with this message, or valid again with an empty string.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiRadioIndicatorElement",
+          "tagName": "ui-radio-indicator",
+          "customElement": true,
+          "description": "Part of `<ui-radio-group>`.\n\nDefined by `import \"@ui-sdk/web/radio\"`.\n\nStyling hooks: `data-checked` (Present on the checked radio), `data-readonly` (Present when the group is read-only), `data-required` (Present when the group is required), `data-unchecked` (Present on radios that aren't checked), `data-disabled` (Present when disabled, by its own prop, the group or a `<fieldset>`), `data-starting-style` (Present for the indicator's first frame. Style the state you animate from), `data-ending-style` (Present while the indicator animates out. Style the state you animate to).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "keep-mounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the indicator stays in the page while its item is unchecked.",
+              "default": "false",
+              "fieldName": "keepMounted"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-radio-group> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "keepMounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the indicator stays in the page while its item is unchecked.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-radio-group",
+          "declaration": {
+            "name": "UiRadioGroupElement",
+            "module": "dist/entries/radio.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-radio",
+          "declaration": {
+            "name": "UiRadioElement",
+            "module": "dist/entries/radio.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-radio-indicator",
+          "declaration": {
+            "name": "UiRadioIndicatorElement",
+            "module": "dist/entries/radio.js"
           }
         }
       ]
@@ -12169,6 +15791,325 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/switch.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiSwitchElement",
+          "tagName": "ui-switch",
+          "customElement": true,
+          "description": "Turn a setting on or off.\n\nUse the following composition to build a `ui-switch`:\n\n```text\nui-switch\n└── ui-switch-thumb\n```\n\nWrap the switch and its text in a label. The thumb stays mounted and gets the switch's state, so CSS can slide it from one end to the other.\n\nParts: `<ui-switch-thumb>`.\n\nDefined by `import \"@ui-sdk/web/switch\"`.\n\nStyling hooks: `data-checked` (Present while on), `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-unchecked` (Present while off), `data-invalid` (Present while a `Field` around it shows as invalid. The thumb doesn't get it).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it's checked. Pass it to control the checkbox.",
+              "fieldName": "checked"
+            },
+            {
+              "name": "default-checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it's checked at first, when uncontrolled. A form reset returns to it.",
+              "default": "false",
+              "fieldName": "defaultChecked"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables it like a native control: it can't be focused or changed, and isn't submitted.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "read-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps it focusable and submitted, but stops changes.",
+              "fieldName": "readOnly"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission until it's checked, with the browser's own message.",
+              "fieldName": "required"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name it submits under. Without one, it submits nothing.",
+              "fieldName": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "What it submits while checked.",
+              "default": "\"on\"",
+              "fieldName": "value"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of a form to belong to, when it isn't inside that form."
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it's checked. Pass it to control the checkbox."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ toggle: (details?: CheckboxChangeOptions | undefined) => boolean; getChecked: () => boolean; setChecked: (checked: boolean, details?: CheckboxChangeOptions | undefined) => boolean; focus: () => void; }"
+              },
+              "description": "Toggles it from anywhere. Create one with `createSwitchController()`."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form it belongs to, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "description": "The labels that name it, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name it submits under. Without one, it submits nothing."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "Whether its value is valid, and why not, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message the browser shows while its value isn't valid, else an empty string.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether its value is checked when its form submits: false while it's disabled or read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultChecked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it's checked at first, when uncontrolled. A form reset returns to it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables it like a native control: it can't be focused or changed, and isn't submitted.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps it focusable and submitted, but stops changes.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission until it's checked, with the browser's own message.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "What it submits while checked.",
+              "default": "\"on\""
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getChecked: () => boolean; setChecked: (checked: boolean, details?: CheckboxChangeOptions | undefined) => boolean; toggle: (details?: CheckboxChangeOptions | undefined) => boolean; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getChecked()`: Whether it's on. `setChecked()`: Turns it on or off, as a user would. `toggle()`: Turns it on, or off. `focus()`: Moves focus to it."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it and shows the browser's message.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Makes its value invalid with this message, or valid again with an empty string.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "checkedchange",
+              "type": {
+                "text": "UiChangeEvent<boolean, SwitchCheckedChangeReason>"
+              },
+              "description": "Runs when a user or a form reset wants to change it. `event.detail.reason` says why, and `event.preventDefault()` stops it."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiSwitchThumbElement",
+          "tagName": "ui-switch-thumb",
+          "customElement": true,
+          "description": "Part of `<ui-switch>`.\n\nDefined by `import \"@ui-sdk/web/switch\"`.\n\nStyling hooks: `data-checked` (Present while on), `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-unchecked` (Present while off).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-switch> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-switch",
+          "declaration": {
+            "name": "UiSwitchElement",
+            "module": "dist/entries/switch.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-switch-thumb",
+          "declaration": {
+            "name": "UiSwitchThumbElement",
+            "module": "dist/entries/switch.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/tabs.js",
       "declarations": [
         {
@@ -13477,6 +17418,594 @@
           "declaration": {
             "name": "UiToggleGroupElement",
             "module": "dist/entries/toggle.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/entries/tooltip.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiTooltipElement",
+          "tagName": "ui-tooltip",
+          "customElement": true,
+          "description": "Name a control or add a short hint on hover and keyboard focus.\n\nUse the following composition to build a `ui-tooltip`:\n\n```text\nui-tooltip\n├── ui-tooltip-trigger\n│   └── button\n└── ui-tooltip-content\n    ├── ui-tooltip-arrow\n    └── ui-tooltip-shortcut\n```\n\nWrap the trigger and its hint in a tooltip. The trigger wraps your own `<button>` or link, so it keeps everything a native button does. The arrow and the shortcut are optional.\n\nThe content has the `tooltip` role, and it's in the page from the start, hidden, so it names or describes its trigger before focus reaches it. It names a trigger without a name of its own, like a button with only an icon, and describes any other: one with text, an `aria-label` or a `title`. `type=\"label\"` or `type=\"description\"` overrides the guess. Keep it to plain text: a tooltip can't be focused, so links or buttons inside it can't be reached. For anything interactive, use a Popover or a Hover Card.\n\nParts: `<ui-tooltip-trigger>`, `<ui-tooltip-content>`, `<ui-tooltip-arrow>`, `<ui-tooltip-shortcut>`.\n\nDefined by `import \"@ui-sdk/web/tooltip\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "container",
+              "type": {
+                "text": "string"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "fieldName": "container"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tooltip is open. Pass it to control the tooltip.",
+              "fieldName": "open"
+            },
+            {
+              "name": "default-open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tooltip starts open, when uncontrolled.",
+              "default": "false",
+              "fieldName": "defaultOpen"
+            },
+            {
+              "name": "delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds the pointer rests on the trigger before the tooltip opens. While another tooltip is open, or was a moment ago, the next one opens at once, without a provider.",
+              "default": "600",
+              "fieldName": "delay"
+            },
+            {
+              "name": "close-delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds before the tooltip closes once the pointer leaves the trigger and the tooltip.",
+              "default": "0",
+              "fieldName": "closeDelay"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the tooltip from opening. The trigger keeps working.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "toggleable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether pressing the trigger opens and closes the tooltip, so touch screens can show it too. For info buttons whose only job is the tip. The text is announced when a press opens it.",
+              "default": "false",
+              "fieldName": "toggleable"
+            },
+            {
+              "name": "close-on-press",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether pressing the trigger closes the tooltip. Set it to `false` to keep it open, like for a copy button whose tooltip turns into \"Copied\".",
+              "default": "true",
+              "fieldName": "closeOnPress"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "\"label\" | \"description\""
+              },
+              "description": "Whether the tooltip names its trigger (`\"label\"`) or adds a description to it (`\"description\"`). By default it names a trigger that has no name of its own, like an icon button, and describes any other.",
+              "fieldName": "type"
+            },
+            {
+              "name": "shortcut",
+              "type": {
+                "text": "string"
+              },
+              "description": "The keyboard shortcut of what the trigger does, like `\"mod+s\"`, as a hint. A `TooltipShortcut` shows it, and the trigger gets `aria-keyshortcuts`. It doesn't bind the keys: the trigger's own `shortcut`, or `registerShortcut`, does.",
+              "fieldName": "shortcut"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tooltip is open. Pass it to control the tooltip."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "TooltipController<any>"
+              },
+              "description": "Opens, closes and inspects the tooltip from anywhere, and connects triggers outside it. Create one with `createTooltipController()`."
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "type": {
+                "text": "Element | DocumentFragment | null"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+            },
+            {
+              "kind": "field",
+              "name": "defaultOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tooltip starts open, when uncontrolled.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds the pointer rests on the trigger before the tooltip opens. While another tooltip is open, or was a moment ago, the next one opens at once, without a provider.",
+              "default": "600"
+            },
+            {
+              "kind": "field",
+              "name": "closeDelay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds before the tooltip closes once the pointer leaves the trigger and the tooltip.",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the tooltip from opening. The trigger keeps working.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "toggleable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether pressing the trigger opens and closes the tooltip, so touch screens can show it too. For info buttons whose only job is the tip. The text is announced when a press opens it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "closeOnPress",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether pressing the trigger closes the tooltip. Set it to `false` to keep it open, like for a copy button whose tooltip turns into \"Copied\".",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "\"label\" | \"description\""
+              },
+              "description": "Whether the tooltip names its trigger (`\"label\"`) or adds a description to it (`\"description\"`). By default it names a trigger that has no name of its own, like an icon button, and describes any other."
+            },
+            {
+              "kind": "field",
+              "name": "shortcut",
+              "type": {
+                "text": "string"
+              },
+              "description": "The keyboard shortcut of what the trigger does, like `\"mod+s\"`, as a hint. A `TooltipShortcut` shows it, and the trigger gets `aria-keyshortcuts`. It doesn't bind the keys: the trigger's own `shortcut`, or `registerShortcut`, does."
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ isOpen: () => boolean; setOpen: (open: boolean, options?: PopupChangeOptions<TooltipOpenChangeReason> | undefined) => boolean; open: (options?: (PopupChangeOptions<TooltipPayloadChangeReason> & { payload?: Payload | undefined; anchor?: Anchor | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<PopupResult<TooltipOpenChangeReason, string>>; close: (options?: (PopupChangeOptions<TooltipOpenChangeReason> & { returnValue?: string | undefined; }) | undefined) => boolean; toggle: (options?: PopupChangeOptions<TooltipOpenChangeReason> | undefined) => boolean; getPayload: () => Payload | undefined; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `isOpen()`: Whether it's open. False as soon as it starts closing, while it still animates out. `setOpen()`: Opens or closes it. Returns false when the change was canceled or it was already open or closed. `open()`: Opens it, and resolves once it closes, with why, how and any return value. Resolves exactly once and never rejects: on the next close from any source, when `signal` aborts, or with reason `\"unmount\"` when the component leaves the page. `close()`: Closes it. `returnValue` is passed to the promise `open()` returned. Returns false when the close was canceled or it was already closed. `toggle()`: Opens it when it's closed, and closes it when it's open. Returns false when the change was canceled. `getPayload()`: The payload of the last open, from a controller or the trigger that opened it. `focus()`: Moves focus to the trigger that opened it last, or the first trigger."
+            }
+          ],
+          "events": [
+            {
+              "name": "openchange",
+              "type": {
+                "text": "UiChangeEvent<boolean, Reason>"
+              },
+              "description": "Runs when the tooltip wants to open or close. `event.detail.reason` says why, and `event.preventDefault()` stops it."
+            },
+            {
+              "name": "openchangecomplete",
+              "type": {
+                "text": "UiOpenChangeCompleteEvent"
+              },
+              "description": "Runs once the tooltip has finished opening or closing, after any animation."
+            },
+            {
+              "name": "payloadchange",
+              "type": {
+                "text": "UiChangeEvent<Payload | undefined, TooltipPayloadChangeReason>"
+              },
+              "description": "Runs when the payload the content shows changes: a trigger with another payload opens the tooltip, or takes the open tooltip over, which fires no `openchange`, and so does a controller's `open({ payload })` on the open tooltip. `event.preventDefault()` keeps the previous payload."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiTooltipTriggerElement",
+          "tagName": "ui-tooltip-trigger",
+          "customElement": true,
+          "description": "The trigger wraps the user's own button or link, so it stays one. Inside another component's trigger, like <ui-menu-trigger>, it's the button deepest in. With `for=\"tooltip-id\"`, it shows that tooltip from anywhere on the page.\n\nPart of `<ui-tooltip>`.\n\nDefined by `import \"@ui-sdk/web/tooltip\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-tooltip> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "payload",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Data for the content to render when this trigger opens the tooltip, like the row it belongs to."
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiTooltipContentElement",
+          "tagName": "ui-tooltip-content",
+          "customElement": true,
+          "description": "Part of `<ui-tooltip>`.\n\nDefined by `import \"@ui-sdk/web/tooltip\"`.\n\nStyling hooks: `data-closed` (Present while the tooltip is closed, including while it animates out), `data-open` (Present while the tooltip is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the tooltip animates out. Style the state you animate to), `data-side` (Where the tooltip ended up, after flipping away from edges. Set on the arrow too), `data-align` (How the tooltip lines up with its trigger).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "side",
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+              },
+              "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the tooltip opens on.",
+              "default": "\"top\"",
+              "fieldName": "side"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "\"center\" | \"start\" | \"end\""
+              },
+              "description": "How the popup lines up with the anchor along that side. `start` and `end` follow the reading direction. How the tooltip lines up with the trigger along that side.",
+              "default": "\"center\"",
+              "fieldName": "align"
+            },
+            {
+              "name": "side-offset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Gap between the anchor and the popup, in pixels. Gap between the trigger and the tooltip, in pixels.",
+              "default": "4",
+              "fieldName": "sideOffset"
+            },
+            {
+              "name": "align-offset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shift along the anchor, in pixels. Shift along the trigger, in pixels.",
+              "default": "0",
+              "fieldName": "alignOffset"
+            },
+            {
+              "name": "collision-padding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep from the viewport edges, in pixels.",
+              "default": "8",
+              "fieldName": "collisionPadding"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "string"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "fieldName": "container"
+            },
+            {
+              "name": "arrow-padding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep between the arrow and the popup's corners, in pixels.",
+              "default": "6",
+              "fieldName": "arrowPadding"
+            },
+            {
+              "name": "anchor",
+              "type": {
+                "text": "string"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.",
+              "fieldName": "anchor"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-tooltip> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "side",
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+              },
+              "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the tooltip opens on.",
+              "default": "\"top\""
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "type": {
+                "text": "\"center\" | \"start\" | \"end\""
+              },
+              "description": "How the popup lines up with the anchor along that side. `start` and `end` follow the reading direction. How the tooltip lines up with the trigger along that side.",
+              "default": "\"center\""
+            },
+            {
+              "kind": "field",
+              "name": "sideOffset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Gap between the anchor and the popup, in pixels. Gap between the trigger and the tooltip, in pixels.",
+              "default": "4"
+            },
+            {
+              "kind": "field",
+              "name": "alignOffset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shift along the anchor, in pixels. Shift along the trigger, in pixels.",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "collisionPadding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep from the viewport edges, in pixels.",
+              "default": "8"
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "type": {
+                "text": "Element | DocumentFragment | null"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+            },
+            {
+              "kind": "field",
+              "name": "arrowPadding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep between the arrow and the popup's corners, in pixels.",
+              "default": "6"
+            },
+            {
+              "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            }
+          ],
+          "events": [],
+          "cssProperties": [
+            {
+              "name": "--anchor-width",
+              "description": "Width of the anchor, usually the trigger. Use it to match widths."
+            },
+            {
+              "name": "--anchor-height",
+              "description": "Height of the anchor."
+            },
+            {
+              "name": "--available-width",
+              "description": "Space beside the popup, up to the viewport edge. Not inherited either."
+            },
+            {
+              "name": "--available-height",
+              "description": "Space between the anchor and the viewport edge. Use it for max-height. Not inherited, so a child that needs it copies it on the popup, like `[--list-height:var(--available-height)]`, and reads `max-h-(--list-height)`. The first popup registers both names for the whole page with `CSS.registerProperty`, so they don't inherit anywhere. A page that needs them to inherit calls it first, with `inherits: true`. An `@property` rule can't, since a registration in script wins."
+            },
+            {
+              "name": "--transform-origin",
+              "description": "The point on the anchor the popup opens from. Use it to scale from the right place."
+            },
+            {
+              "name": "--arrow-offset",
+              "description": "Where the anchor's center falls along the popup's edge, kept `arrowPadding` from the corners. Position a ::before arrow with it."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiTooltipArrowElement",
+          "tagName": "ui-tooltip-arrow",
+          "customElement": true,
+          "description": "Part of `<ui-tooltip>`.\n\nDefined by `import \"@ui-sdk/web/tooltip\"`.\n\nStyling hooks: `data-closed` (Present while the tooltip is closed, including while it animates out), `data-open` (Present while the tooltip is open), `data-side` (Where the tooltip ended up, after flipping away from edges. Set on the arrow too), `data-align` (How the tooltip lines up with its trigger), `data-arrow-clamped` (Present on the arrow when it stops short of the middle of the trigger, held back by `arrowPadding`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-tooltip> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiTooltipShortcutElement",
+          "tagName": "ui-tooltip-shortcut",
+          "customElement": true,
+          "description": "Shows the tooltip's shortcut, or its own `shortcut`, when it has no text of its own.\n\nPart of `<ui-tooltip>`.\n\nDefined by `import \"@ui-sdk/web/tooltip\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "shortcut",
+              "type": {
+                "text": "string"
+              },
+              "description": "The keys to show, like `\"mod+s\"`. By default, the shortcut of its trigger or component.",
+              "fieldName": "shortcut"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-tooltip> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shortcut",
+              "type": {
+                "text": "string"
+              },
+              "description": "The keys to show, like `\"mod+s\"`. By default, the shortcut of its trigger or component."
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-tooltip",
+          "declaration": {
+            "name": "UiTooltipElement",
+            "module": "dist/entries/tooltip.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-tooltip-trigger",
+          "declaration": {
+            "name": "UiTooltipTriggerElement",
+            "module": "dist/entries/tooltip.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-tooltip-content",
+          "declaration": {
+            "name": "UiTooltipContentElement",
+            "module": "dist/entries/tooltip.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-tooltip-arrow",
+          "declaration": {
+            "name": "UiTooltipArrowElement",
+            "module": "dist/entries/tooltip.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-tooltip-shortcut",
+          "declaration": {
+            "name": "UiTooltipShortcutElement",
+            "module": "dist/entries/tooltip.js"
           }
         }
       ]

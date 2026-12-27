@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "carousel",
+  "type": "registry:ui",
+  "title": "Carousel",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/carousel.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/carousel\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/carousel` Light DOM parts.\n */\nexport const carouselClasses = {\n  root: \"relative w-full\",\n  viewport: \"overflow-hidden rounded-lg\",\n  content: \"flex gap-4\",\n  item: \"min-w-0 shrink-0 grow-0 basis-full\",\n  control:\n    \"inline-flex size-8 items-center justify-center rounded-full border border-input bg-background text-foreground shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50\",\n  indicatorGroup: \"mt-3 flex items-center justify-center gap-1.5\",\n  indicator:\n    \"size-2 rounded-full bg-muted transition-colors data-[selected]:w-5 data-[selected]:bg-primary\",\n} as const;\n"
+    }
+  ]
+}

@@ -118,6 +118,42 @@
       "type": "registry:ui",
       "title": "Command",
       "files": ["registry/ui/command.ts"]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "files": ["registry/ui/tooltip.ts"]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "files": ["registry/ui/checkbox.ts"]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "files": ["registry/ui/switch.ts"]
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "files": ["registry/ui/radio.ts"]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Dropdown & Context Menu",
+      "files": ["registry/ui/menu.ts"]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "files": ["registry/ui/carousel.ts"]
     }
   ]
 }
