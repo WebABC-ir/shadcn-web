@@ -29,7 +29,11 @@ test.describe("autocomplete, date-input, time-input, file-input, listbox, and re
       // 2. Date Input: verify segments render and increment via ArrowUp
       const dateSegments = page.locator("#pg-date-input ui-date-input-segment");
       expect(await dateSegments.count()).toBeGreaterThanOrEqual(3);
-      await dateSegments.first().focus();
+      await page
+        .locator("#pg-date-input")
+        .getByRole("spinbutton")
+        .first()
+        .click();
       await page.keyboard.press("ArrowUp");
       await expect(page.locator("#pg-datetime-status")).not.toHaveText(
         "2026-11-02 · 09:30",
@@ -41,7 +45,11 @@ test.describe("autocomplete, date-input, time-input, file-input, listbox, and re
       const beforeTime = await page
         .locator("#pg-datetime-status")
         .textContent();
-      await timeSegments.first().focus();
+      await page
+        .locator("#pg-time-input")
+        .getByRole("spinbutton")
+        .first()
+        .click();
       await page.keyboard.press("ArrowUp");
       await expect(page.locator("#pg-datetime-status")).not.toHaveText(
         beforeTime ?? "",

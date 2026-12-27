@@ -416,7 +416,7 @@ if (standaloneTriggerMenu) {
   standaloneTriggerMenu.triggers = [
     { char: "@", type: "mention", items: mentionItems },
   ];
-  standaloneTriggerMenu.addEventListener("select", (event) => {
+  standaloneTriggerMenu.addEventListener("itemselect", (event) => {
     const item = (
       event as CustomEvent<{ item?: { label?: string; value?: string } }>
     ).detail?.item;

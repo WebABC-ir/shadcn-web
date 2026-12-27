@@ -37,7 +37,11 @@ test.describe("color-picker, image-cropper, label, timeline, token-input, tree, 
         2,
       );
 
-      // 5. Tree: select dialog.ts and verify status updates
+      // 5. Tree: expand registry/ui, select dialog.ts, and verify status updates
+      await page
+        .locator("#pg-tree")
+        .getByRole("treeitem", { name: "registry/ui" })
+        .click();
       await page
         .locator("#pg-tree")
         .getByRole("treeitem", { name: "dialog.ts" })

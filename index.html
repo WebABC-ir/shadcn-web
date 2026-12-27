@@ -2002,13 +2002,14 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
             <ui-tree
               id="pg-tree"
               aria-label="Registry tree"
-              default-expanded="registry"
               default-value="registry/ui/button.ts"
               class="sc-tree"
             >
               <ui-tree-item value="registry">
                 <ui-tree-item-label class="sc-tree-label">
-                  <ui-tree-item-indicator class="text-xs text-muted-foreground"
+                  <ui-tree-item-indicator
+                    aria-hidden="true"
+                    class="text-xs text-muted-foreground"
                     >▸</ui-tree-item-indicator
                   >
                   <span>registry/ui</span>
