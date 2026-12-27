@@ -26,8 +26,8 @@ Instructions for AI coding agents working in this repository.
 
 Whenever you add, rename, or change dependencies of a file in `registry/`:
 1. Update `registry.json` with accurate `dependencies`, `registryDependencies`, and `files` paths.
-2. Re-run the registry and CSS build scripts (`bun run build:registry` and `bun run build:css`) so `public/r/*.json`, `custom-elements.json`, `html-custom-data.json`, and standalone CSS stay in sync.
-3. Verify each component works in both `dir="ltr"` and `dir="rtl"` and passes keyboard + `axe-core` WCAG AA checks.
+2. Re-run the quality and build pipeline (`bun run build && bun run typecheck && bun run lint && bun run fmt:check && bun test`) so `public/r/*.json`, standalone CSS, types, lint, and tests stay green.
+3. Use `cn` from `"cn"` and `createVariants()` from `registry/lib/variants.ts`—do not add `clsx`, `tailwind-merge`, `class-variance-authority`, or `typescript` back to `package.json`.
 
 ## 4. WordPress Workspace Context
 

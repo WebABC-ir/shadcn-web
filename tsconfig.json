@@ -9,5 +9,5 @@
     "isolatedModules": true,
     "lib": ["ES2022", "DOM", "DOM.Iterable"]
   },
-  "include": ["registry/**/*.ts", "scripts/**/*.mjs"]
+  "include": ["registry/**/*.ts", "scripts/**/*.mjs", "tests/**/*.ts"]
 }

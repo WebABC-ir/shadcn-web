@@ -7,9 +7,9 @@
 | **Web Components & Behaviors** | `@ui-sdk/web` + `@ui-sdk/core` | Native Light DOM custom elements (`<ui-dialog>`, `<ui-combobox>`, `<ui-tabs>`, etc.), keyboard navigation, focus traps, Top Layer popups, ARIA, RTL (`isRTL`), and WebMCP agent bridge |
 | **Styling (Mode A — Modern Apps)** | `tailwindcss` v4 + `@ui-sdk/core/layer.css` | Utility-first styling with shadcn CSS variables (`@theme inline`), logical RTL utilities, and 8 `[data-shadcn-style]` themes |
 | **Styling (Mode B — Standalone / WP)** | Zero-dep CSS bundler (`scripts/build-css.mjs`) | Minified `tokens.css` + 8 structural style sheets + per-component CSS for WordPress/PHP/HTML sites without Tailwind |
-| **Class Ergonomics (Optional)** | `class-variance-authority`, `clsx`, `tailwind-merge` | Variant presets (`cva`) and conflict-free class merging (`cn`) for JS/TS consumers |
+| **Class Ergonomics** | `cn` (`^0.5.2`) + pure `createVariants()` helper | Single shadcn `cn` package (replaces `clsx` + `tailwind-merge`, ~37x faster) + zero-dep `variants.ts` (replaces `class-variance-authority`) |
 | **Icons** | `lucide` / inline SVGs | Framework-agnostic SVG icons (zero React dependency, zero icon-font requests) |
-| **Build & Tooling** | `vite`, `bun`, `typescript` | Registry compilation, docs site, standalone CSS bundling, and example apps |
+| **Build, Lint, Check & Test** | `bun` 1.5 (`bun check`, `bun lint`, `bun fmt`, `bun test`) + `vite` 8 + `tailwindcss` 4.3 | Zero `typescript`, `eslint`, or `prettier` packages required in `devDependencies` |
 | **Distribution** | `shadcn` CLI (`registry.json` -> `public/r/*.json`) + optional CDN loader | Copy-and-own component installation with zero account required |
 | **Verification** | `playwright` + `@axe-core/playwright` | Cross-browser keyboard, RTL, Top Layer, and WCAG AA accessibility testing |
 

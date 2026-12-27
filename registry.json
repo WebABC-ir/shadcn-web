@@ -17,8 +17,15 @@
       "name": "cn",
       "type": "registry:lib",
       "title": "cn Utility",
-      "dependencies": ["clsx", "tailwind-merge"],
+      "dependencies": ["cn"],
       "files": [{ "path": "registry/lib/cn.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "variants",
+      "type": "registry:lib",
+      "title": "Pure Variant Builder (CVA Replacement)",
+      "dependencies": ["cn"],
+      "files": [{ "path": "registry/lib/variants.ts", "type": "registry:lib" }]
     },
     {
       "name": "agent",
@@ -32,8 +39,8 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core", "class-variance-authority"],
-      "registryDependencies": ["cn"],
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core", "cn"],
+      "registryDependencies": ["variants"],
       "files": [{ "path": "registry/ui/button.ts", "type": "registry:ui" }]
     },
     {
