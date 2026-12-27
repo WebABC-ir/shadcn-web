@@ -5,7 +5,7 @@ import path from "node:path";
 const root = path.resolve(import.meta.dir, "..");
 
 describe("registry & IDE metadata outputs", () => {
-  test("public/r/index.json contains all 19 registry items including 15 UI primitives", () => {
+  test("public/r/index.json contains all 25 registry items including 21 UI primitives", () => {
     const indexPath = path.join(root, "public", "r", "index.json");
     expect(fs.existsSync(indexPath)).toBe(true);
 
@@ -15,7 +15,7 @@ describe("registry & IDE metadata outputs", () => {
     };
 
     expect(index.name).toBe("shadcn-web");
-    expect(index.items.length).toBe(19);
+    expect(index.items.length).toBe(25);
 
     const uiNames = index.items
       .filter((item) => item.type === "registry:ui")
@@ -37,10 +37,16 @@ describe("registry & IDE metadata outputs", () => {
       "date-picker",
       "slider",
       "command",
+      "tooltip",
+      "checkbox",
+      "switch",
+      "radio",
+      "menu",
+      "carousel",
     ]);
   });
 
-  test("custom-elements.json covers all 17 backing @ui-sdk/web modules", () => {
+  test("custom-elements.json covers all 23 backing @ui-sdk/web modules", () => {
     const cemPath = path.join(root, "custom-elements.json");
     expect(fs.existsSync(cemPath)).toBe(true);
 
@@ -50,7 +56,7 @@ describe("registry & IDE metadata outputs", () => {
     };
 
     expect(cem.schemaVersion).toBe("2.1.0");
-    expect(cem.modules.length).toBe(17);
+    expect(cem.modules.length).toBe(23);
 
     const modulePaths = new Set(cem.modules.map((m) => m.path));
     for (const entry of [
@@ -71,6 +77,12 @@ describe("registry & IDE metadata outputs", () => {
       "calendar",
       "slider",
       "command",
+      "tooltip",
+      "checkbox",
+      "switch",
+      "radio",
+      "menu",
+      "carousel",
     ]) {
       expect(modulePaths.has(`dist/entries/${entry}.js`)).toBe(true);
     }
@@ -108,6 +120,12 @@ describe("registry & IDE metadata outputs", () => {
       "ui-calendar",
       "ui-slider",
       "ui-command",
+      "ui-tooltip",
+      "ui-checkbox",
+      "ui-switch",
+      "ui-radio-group",
+      "ui-menu",
+      "ui-carousel",
     ]) {
       expect(tagNames.has(expectedTag)).toBe(true);
     }
