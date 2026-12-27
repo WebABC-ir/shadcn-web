@@ -346,6 +346,78 @@
       "type": "registry:ui",
       "title": "Waterfall",
       "files": ["registry/ui/waterfall.ts"]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert & Callout",
+      "files": ["registry/ui/alert.ts"]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "files": ["registry/ui/badge.ts"]
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "Breadcrumbs",
+      "files": ["registry/ui/breadcrumbs.ts"]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "files": ["registry/ui/button-group.ts"]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "files": ["registry/ui/card.ts"]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "files": ["registry/ui/empty-state.ts"]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "files": ["registry/ui/kbd.ts"]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "files": ["registry/ui/skeleton.ts"]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "files": ["registry/ui/spinner.ts"]
+    },
+    {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "files": ["registry/ui/steps.ts"]
+    },
+    {
+      "name": "blockquote",
+      "type": "registry:ui",
+      "title": "Blockquote",
+      "files": ["registry/ui/blockquote.ts"]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "files": ["registry/ui/code-block.ts"]
     }
   ]
 }

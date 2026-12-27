@@ -429,6 +429,96 @@
       "title": "Waterfall",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
       "files": [{ "path": "registry/ui/waterfall.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert & Callout",
+      "dependencies": ["cn"],
+      "registryDependencies": ["variants"],
+      "files": [{ "path": "registry/ui/alert.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "dependencies": ["cn"],
+      "registryDependencies": ["variants"],
+      "files": [{ "path": "registry/ui/badge.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "Breadcrumbs",
+      "files": [{ "path": "registry/ui/breadcrumbs.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "dependencies": ["cn"],
+      "registryDependencies": ["variants"],
+      "files": [
+        { "path": "registry/ui/button-group.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "dependencies": ["cn"],
+      "registryDependencies": ["variants"],
+      "files": [{ "path": "registry/ui/card.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "files": [{ "path": "registry/ui/empty-state.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "dependencies": ["cn"],
+      "registryDependencies": ["variants"],
+      "files": [{ "path": "registry/ui/kbd.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "dependencies": ["cn"],
+      "registryDependencies": ["variants"],
+      "files": [{ "path": "registry/ui/skeleton.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "dependencies": ["cn"],
+      "registryDependencies": ["variants"],
+      "files": [{ "path": "registry/ui/spinner.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "dependencies": ["cn"],
+      "registryDependencies": ["variants"],
+      "files": [{ "path": "registry/ui/steps.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "blockquote",
+      "type": "registry:ui",
+      "title": "Blockquote",
+      "files": [{ "path": "registry/ui/blockquote.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "files": [{ "path": "registry/ui/code-block.ts", "type": "registry:ui" }]
     }
   ]
 }

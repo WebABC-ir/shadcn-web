@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "blockquote",
+  "type": "registry:ui",
+  "title": "Blockquote",
+  "files": [
+    {
+      "path": "registry/ui/blockquote.ts",
+      "type": "registry:ui",
+      "content": "export const blockquotePresets = {\n  root: \"m-0 border-s-2 border-primary ps-4 text-start text-sm italic text-foreground\",\n  footer: \"mt-2 not-italic text-xs font-medium text-muted-foreground\",\n} as const;\n"
+    }
+  ]
+}

@@ -151,4 +151,38 @@ describe("component class presets", () => {
     expect(triggerMenuClasses.content).toContain("text-start");
     expect(waterfallClasses.rowHeader).toContain("pe-2");
   });
+
+  test("zero-JS foundation variant builders and presets expose logical styling", async () => {
+    const { alertClasses } = await import("../registry/ui/alert");
+    const { badgeClasses } = await import("../registry/ui/badge");
+    const { blockquotePresets } = await import("../registry/ui/blockquote");
+    const { breadcrumbsPresets } = await import("../registry/ui/breadcrumbs");
+    const { buttonGroupClasses } = await import("../registry/ui/button-group");
+    const { cardClasses } = await import("../registry/ui/card");
+    const { codeBlockPresets } = await import("../registry/ui/code-block");
+    const { emptyStatePresets } = await import("../registry/ui/empty-state");
+    const { kbdClasses } = await import("../registry/ui/kbd");
+    const { skeletonClasses } = await import("../registry/ui/skeleton");
+    const { spinnerClasses } = await import("../registry/ui/spinner");
+    const { stepsClasses } = await import("../registry/ui/steps");
+
+    expect(alertClasses({ variant: "destructive" })).toContain(
+      "border-s-destructive",
+    );
+    expect(badgeClasses({ variant: "outline", size: "sm" })).toContain(
+      "border-border",
+    );
+    expect(breadcrumbsPresets.nav).toContain("text-start");
+    expect(buttonGroupClasses()).toContain("rounded-s-[var(--radius-control)]");
+    expect(cardClasses({ variant: "interactive" })).toContain("text-start");
+    expect(emptyStatePresets.root).toContain("border-dashed");
+    expect(kbdClasses()).toContain("font-mono");
+    expect(skeletonClasses({ shape: "circle" })).toContain(
+      "motion-reduce:animate-none",
+    );
+    expect(spinnerClasses({ size: "lg" })).toContain("animate-spin");
+    expect(stepsClasses({ orientation: "horizontal" })).toContain("flex-row");
+    expect(blockquotePresets.root).toContain("border-s-2");
+    expect(codeBlockPresets.root).toContain("text-start");
+  });
 });

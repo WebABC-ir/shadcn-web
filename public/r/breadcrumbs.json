@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumbs",
+  "type": "registry:ui",
+  "title": "Breadcrumbs",
+  "files": [
+    {
+      "path": "registry/ui/breadcrumbs.ts",
+      "type": "registry:ui",
+      "content": "export const breadcrumbsPresets = {\n  nav: \"w-full text-start\",\n  list: \"flex flex-wrap items-center gap-1.5 break-words text-sm text-muted-foreground\",\n  item: \"inline-flex items-center gap-1.5\",\n  link: \"transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-[var(--radius-sm)]\",\n  page: \"font-medium text-foreground\",\n  separator: \"select-none text-muted-foreground/70\",\n  ellipsis: \"inline-flex size-6 items-center justify-center text-muted-foreground\",\n} as const;\n"
+    }
+  ]
+}

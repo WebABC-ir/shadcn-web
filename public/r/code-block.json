@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block",
+  "type": "registry:ui",
+  "title": "Code Block",
+  "files": [
+    {
+      "path": "registry/ui/code-block.ts",
+      "type": "registry:ui",
+      "content": "export const codeBlockPresets = {\n  root: \"overflow-hidden rounded-[var(--radius-lg)] border border-border bg-card text-start shadow-[var(--surface-shadow)]\",\n  header:\n    \"flex items-center justify-between gap-2 border-b border-border bg-muted/50 px-3.5 py-2 text-xs text-muted-foreground\",\n  filename: \"font-mono font-medium text-foreground\",\n  pre: \"m-0 overflow-x-auto p-3.5 font-mono text-xs leading-relaxed text-foreground\",\n  code: \"font-mono\",\n} as const;\n"
+    }
+  ]
+}

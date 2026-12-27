@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>shadcn-web — Interactive Playground (53 Primitives + WebMCP)</title>
+    <title>shadcn-web — Interactive Playground (65 Components + WebMCP)</title>
   </head>
   <body>
     <header
@@ -14,7 +14,7 @@
       >
         <div class="flex items-center gap-2.5">
           <span class="text-base font-semibold tracking-tight">shadcn-web</span>
-          <span class="pg-badge">53 primitives</span>
+          <span class="pg-badge">65 components</span>
           <span id="pg-style-badge" class="pg-badge">vega</span>
         </div>
 
@@ -2157,11 +2157,228 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </div>
       </section>
 
-      <!-- Section 10: Keyboard Navigation Map -->
+      <!-- Section 10: Zero-JS CSS/HTML Foundations -->
+      <section
+        id="pg-foundations"
+        aria-labelledby="sec-foundations"
+        class="flex flex-col gap-4"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-foundations" class="text-lg font-semibold">
+            10. Zero-JS CSS/HTML Foundations
+          </h2>
+          <span class="pg-badge"
+            >Alert · Badge · Breadcrumbs · ButtonGroup · Card · EmptyState · Kbd
+            · Skeleton · Spinner · Steps · Blockquote · CodeBlock</span
+          >
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Alert / Callout -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Alert &amp; Callout</h3>
+            <div class="sc-alert sc-alert--info" role="note">
+              <div>
+                <p class="sc-alert-title">Zero-JS CSS Foundation</p>
+                <p class="sc-alert-description">
+                  Pure semantic HTML + logical CSS properties with 0 KB runtime
+                  JavaScript.
+                </p>
+              </div>
+            </div>
+            <div class="sc-alert sc-alert--destructive" role="alert">
+              <div>
+                <p class="sc-alert-title">Destructive Notice</p>
+                <p class="sc-alert-description">
+                  Logical inline-start accent bar flips automatically in RTL.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Badge & Kbd -->
+          <article class="pg-card flex flex-col gap-4">
+            <h3 class="m-0 text-sm font-semibold">Badge &amp; Kbd</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="sc-badge">Default</span>
+              <span class="sc-badge sc-badge--secondary">Secondary</span>
+              <span class="sc-badge sc-badge--outline">Outline</span>
+              <span class="sc-badge sc-badge--destructive">Breaking</span>
+            </div>
+            <div
+              class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground"
+            >
+              <span>Command shortcut:</span>
+              <span class="inline-flex items-center gap-1">
+                <kbd class="sc-kbd">⌘</kbd>
+                <kbd class="sc-kbd">K</kbd>
+              </span>
+            </div>
+          </article>
+
+          <!-- Breadcrumbs & Button Group -->
+          <article class="pg-card flex flex-col gap-4">
+            <h3 class="m-0 text-sm font-semibold">
+              Breadcrumbs &amp; Button Group
+            </h3>
+            <nav aria-label="Breadcrumb">
+              <ol class="sc-breadcrumbs-list">
+                <li class="sc-breadcrumbs-item">
+                  <a href="#sec-overlays" class="sc-breadcrumbs-link">Docs</a>
+                  <span aria-hidden="true">/</span>
+                </li>
+                <li class="sc-breadcrumbs-item">
+                  <a href="#sec-foundations" class="sc-breadcrumbs-link"
+                    >Foundations</a
+                  >
+                  <span aria-hidden="true">/</span>
+                </li>
+                <li class="sc-breadcrumbs-item">
+                  <span class="sc-breadcrumbs-page" aria-current="page"
+                    >Breadcrumbs</span
+                  >
+                </li>
+              </ol>
+            </nav>
+
+            <div class="sc-button-group" role="group" aria-label="View mode">
+              <button type="button" class="sc-btn sc-btn--outline sc-btn--sm">
+                List
+              </button>
+              <button type="button" class="sc-btn sc-btn--outline sc-btn--sm">
+                Grid
+              </button>
+              <button type="button" class="sc-btn sc-btn--outline sc-btn--sm">
+                Board
+              </button>
+            </div>
+          </article>
+
+          <!-- Card -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Card</h3>
+            <div class="sc-card">
+              <div class="sc-card-header">
+                <div>
+                  <h4 class="sc-card-title">Static HTML Ready</h4>
+                  <p class="sc-card-description">
+                    Works in WordPress, Astro, Laravel, or plain HTML.
+                  </p>
+                </div>
+              </div>
+              <div class="sc-card-content">
+                Inherits all 8 structural styles via
+                <code class="font-mono">data-shadcn-style</code>.
+              </div>
+              <div class="sc-card-footer">
+                <button type="button" class="sc-btn sc-btn--sm">Inspect</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Empty State -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Empty State</h3>
+            <div class="sc-empty-state">
+              <div class="sc-empty-state-media" aria-hidden="true">∅</div>
+              <p class="m-0 text-sm font-semibold">No saved presets yet</p>
+              <p class="m-0 max-w-xs text-xs text-muted-foreground">
+                Export your first registry manifest to populate this list.
+              </p>
+              <button type="button" class="sc-btn sc-btn--outline sc-btn--sm">
+                Create Preset
+              </button>
+            </div>
+          </article>
+
+          <!-- Skeleton & Spinner -->
+          <article class="pg-card flex flex-col gap-4">
+            <h3 class="m-0 text-sm font-semibold">Skeleton &amp; Spinner</h3>
+            <div class="flex items-center gap-3">
+              <span
+                class="sc-skeleton sc-skeleton--circle size-10 shrink-0"
+                aria-hidden="true"
+              ></span>
+              <div class="flex flex-1 flex-col gap-2">
+                <span class="sc-skeleton h-3.5 w-3/4" aria-hidden="true"></span>
+                <span class="sc-skeleton h-3 w-1/2" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div
+              class="flex items-center gap-2.5 text-xs text-muted-foreground"
+            >
+              <span
+                class="sc-spinner"
+                role="status"
+                aria-label="Loading registry"
+              ></span>
+              <span>Syncing manifest metadata…</span>
+            </div>
+          </article>
+
+          <!-- Steps -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Steps</h3>
+            <ol class="sc-steps">
+              <li class="sc-steps-item">
+                <span class="sc-steps-marker" data-state="complete">✓</span>
+                <div>
+                  <div class="text-sm font-medium">Install CSS tokens</div>
+                  <div class="text-xs text-muted-foreground">
+                    Load tokens.css and presets.css.
+                  </div>
+                </div>
+              </li>
+              <li class="sc-steps-item">
+                <span class="sc-steps-marker" data-state="current">2</span>
+                <div>
+                  <div class="text-sm font-medium">Drop semantic HTML</div>
+                  <div class="text-xs text-muted-foreground">
+                    Zero hydration cost on static blocks.
+                  </div>
+                </div>
+              </li>
+              <li class="sc-steps-item">
+                <span class="sc-steps-marker" data-state="upcoming">3</span>
+                <div>
+                  <div class="text-sm font-medium">Enhance selectively</div>
+                  <div class="text-xs text-muted-foreground">
+                    Import only interactive primitives needed.
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+          <!-- Blockquote & Code Block -->
+          <article class="pg-card flex flex-col gap-4">
+            <h3 class="m-0 text-sm font-semibold">
+              Blockquote &amp; Code Block
+            </h3>
+            <blockquote class="sc-blockquote">
+              Pure CSS logical properties eliminate separate rtl.css bundles.
+              <footer class="sc-blockquote-footer">
+                shadcn-web architecture guide
+              </footer>
+            </blockquote>
+            <div class="sc-code-block">
+              <div class="sc-code-block-header">
+                <span>registry.html</span>
+                <span>HTML</span>
+              </div>
+              <pre
+                class="sc-code-block-pre"
+              ><code>&lt;span class="sc-badge"&gt;Zero JS&lt;/span&gt;</code></pre>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 11: Keyboard Navigation Map -->
       <section aria-labelledby="sec-keyboard" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-keyboard" class="text-lg font-semibold">
-            10. Keyboard Navigation Map
+            11. Keyboard Navigation Map
           </h2>
           <span class="pg-badge">WAI-ARIA APG · LTR &amp; RTL</span>
         </div>
@@ -2228,11 +2445,11 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </article>
       </section>
 
-      <!-- Section 11: WebMCP Agent Bridge -->
+      <!-- Section 12: WebMCP Agent Bridge -->
       <section aria-labelledby="sec-agent" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-agent" class="text-lg font-semibold">
-            11. WebMCP Agent Bridge Inspector
+            12. WebMCP Agent Bridge Inspector
           </h2>
           <span class="pg-badge">@ui-sdk/web/agent</span>
         </div>

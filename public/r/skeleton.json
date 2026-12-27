@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "dependencies": ["cn"],
+  "registryDependencies": ["variants"],
+  "files": [
+    {
+      "path": "registry/ui/skeleton.ts",
+      "type": "registry:ui",
+      "content": "import { createVariants, type VariantProps } from \"../lib/variants\";\n\nexport const skeletonVariants = createVariants({\n  base: \"block animate-pulse bg-muted motion-reduce:animate-none\",\n  variants: {\n    shape: {\n      default: \"rounded-[var(--radius-md)]\",\n      text: \"h-4 w-full rounded-[var(--radius-sm)]\",\n      circle: \"rounded-full\",\n      card: \"h-32 w-full rounded-[var(--radius-lg)]\",\n    },\n  },\n  defaultVariants: {\n    shape: \"default\",\n  },\n});\n\nexport type SkeletonVariantProps = VariantProps<typeof skeletonVariants>;\n\nexport function skeletonClasses(\n  props?: SkeletonVariantProps & { className?: string },\n): string {\n  return skeletonVariants(props);\n}\n"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dir, "..");
 
-const EXPECTED_PRIMITIVES = [
+const UI_SDK_PRIMITIVES = [
   "button",
   "dialog",
   "combobox",
@@ -60,8 +60,25 @@ const EXPECTED_PRIMITIVES = [
   "waterfall",
 ] as const;
 
-describe("53-primitive registry inventory", () => {
-  test("registry.json declares all 53 ui primitives without duplicates", () => {
+const ZERO_JS_FOUNDATIONS = [
+  "alert",
+  "badge",
+  "breadcrumbs",
+  "button-group",
+  "card",
+  "empty-state",
+  "kbd",
+  "skeleton",
+  "spinner",
+  "steps",
+  "blockquote",
+  "code-block",
+] as const;
+
+const ALL_COMPONENTS = [...UI_SDK_PRIMITIVES, ...ZERO_JS_FOUNDATIONS] as const;
+
+describe("65-component registry inventory (53 @ui-sdk/web + 12 zero-JS foundations)", () => {
+  test("registry.json declares all 65 ui components without duplicates", () => {
     const manifest = JSON.parse(
       fs.readFileSync(path.join(ROOT, "registry.json"), "utf8"),
     ) as { items: Array<{ name: string; type: string }> };
@@ -71,16 +88,16 @@ describe("53-primitive registry inventory", () => {
       .map((item) => item.name);
 
     expect(new Set(uiItems).size).toBe(uiItems.length);
-    expect(uiItems.length).toBe(53);
+    expect(uiItems.length).toBe(65);
 
-    for (const primitive of EXPECTED_PRIMITIVES) {
-      expect(uiItems).toContain(primitive);
+    for (const name of ALL_COMPONENTS) {
+      expect(uiItems).toContain(name);
     }
   });
 
-  test("every primitive module exists, avoids React/Lit, and exports symbols", () => {
-    for (const primitive of EXPECTED_PRIMITIVES) {
-      const filePath = path.join(ROOT, "registry/ui", `${primitive}.ts`);
+  test("every component module exists, avoids React/Lit, and exports symbols", () => {
+    for (const name of ALL_COMPONENTS) {
+      const filePath = path.join(ROOT, "registry/ui", `${name}.ts`);
       expect(fs.existsSync(filePath)).toBe(true);
 
       const source = fs.readFileSync(filePath, "utf8");

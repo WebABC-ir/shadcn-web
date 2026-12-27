@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "dependencies": ["cn"],
+  "registryDependencies": ["variants"],
+  "files": [
+    {
+      "path": "registry/ui/spinner.ts",
+      "type": "registry:ui",
+      "content": "import { createVariants, type VariantProps } from \"../lib/variants\";\n\nexport const spinnerVariants = createVariants({\n  base: \"inline-block animate-spin rounded-full border-2 border-current border-t-transparent text-primary motion-reduce:animate-none\",\n  variants: {\n    size: {\n      sm: \"size-4\",\n      default: \"size-5\",\n      lg: \"size-7 border-[3px]\",\n      xl: \"size-10 border-[3px]\",\n    },\n  },\n  defaultVariants: {\n    size: \"default\",\n  },\n});\n\nexport type SpinnerVariantProps = VariantProps<typeof spinnerVariants>;\n\nexport function spinnerClasses(\n  props?: SpinnerVariantProps & { className?: string },\n): string {\n  return spinnerVariants(props);\n}\n"
+    }
+  ]
+}

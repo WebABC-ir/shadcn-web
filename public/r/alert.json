@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "Alert & Callout",
+  "dependencies": ["cn"],
+  "registryDependencies": ["variants"],
+  "files": [
+    {
+      "path": "registry/ui/alert.ts",
+      "type": "registry:ui",
+      "content": "import { createVariants, type VariantProps } from \"../lib/variants\";\n\nexport const alertVariants = createVariants({\n  base: \"relative flex w-full items-start gap-3 rounded-[var(--radius-lg)] border p-4 text-start text-sm\",\n  variants: {\n    variant: {\n      default: \"border-border bg-card text-card-foreground\",\n      info: \"border-border bg-muted/50 text-foreground\",\n      success: \"border-border bg-secondary text-secondary-foreground\",\n      warning: \"border-border bg-accent text-accent-foreground\",\n      destructive:\n        \"border-border border-s-4 border-s-destructive bg-card text-card-foreground\",\n    },\n  },\n  defaultVariants: {\n    variant: \"default\",\n  },\n});\n\nexport type AlertVariantProps = VariantProps<typeof alertVariants>;\n\nexport function alertClasses(\n  props?: AlertVariantProps & { className?: string },\n): string {\n  return alertVariants(props);\n}\n\nexport const alertPresets = {\n  icon: \"mt-0.5 shrink-0 text-current\",\n  body: \"flex min-w-0 flex-1 flex-col gap-1 text-start\",\n  title: \"font-medium leading-tight tracking-tight\",\n  description: \"text-xs leading-relaxed text-muted-foreground\",\n} as const;\n"
+    }
+  ]
+}
