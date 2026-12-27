@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>shadcn-web — Interactive Playground (27 Primitives + WebMCP)</title>
+    <title>shadcn-web — Interactive Playground (33 Primitives + WebMCP)</title>
   </head>
   <body>
     <header
@@ -14,7 +14,7 @@
       >
         <div class="flex items-center gap-2.5">
           <span class="text-base font-semibold tracking-tight">shadcn-web</span>
-          <span class="pg-badge">27 primitives</span>
+          <span class="pg-badge">33 primitives</span>
           <span id="pg-style-badge" class="pg-badge">vega</span>
         </div>
 
@@ -1126,11 +1126,231 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </div>
       </section>
 
-      <!-- Section 6: Keyboard Navigation Map -->
+      <!-- Section 6: Data Display, Preview & Navigation Utilities -->
+      <section aria-labelledby="sec-display" class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-display" class="text-lg font-semibold">
+            6. Data Display, Preview &amp; Navigation Utilities
+          </h2>
+          <span class="pg-badge"
+            >Avatar · HoverCard · Pagination · Meter · ScrollArea ·
+            Toolbar</span
+          >
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Avatar & Hover Card -->
+          <article class="pg-card flex flex-col gap-4">
+            <h3 class="m-0 text-sm font-semibold">Avatar &amp; Hover Card</h3>
+            <div class="flex flex-wrap items-center gap-4">
+              <ui-avatar class="sc-avatar">
+                <ui-avatar-fallback class="sc-avatar-fallback"
+                  >SW</ui-avatar-fallback
+                >
+              </ui-avatar>
+
+              <ui-hover-card delay="0" close-delay="100">
+                <ui-hover-card-trigger>
+                  <a
+                    href="#sec-display"
+                    class="text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary"
+                    >@shadcn-web</a
+                  >
+                </ui-hover-card-trigger>
+                <ui-hover-card-content hidden class="sc-hover-card-content">
+                  <div class="flex items-start gap-3">
+                    <ui-avatar class="sc-avatar">
+                      <ui-avatar-fallback class="sc-avatar-fallback"
+                        >SW</ui-avatar-fallback
+                      >
+                    </ui-avatar>
+                    <div class="flex flex-col gap-1 text-start">
+                      <strong class="text-sm font-semibold">shadcn-web</strong>
+                      <p class="m-0 text-xs text-muted-foreground">
+                        Zero-React Light DOM registry built on @ui-sdk/web.
+                      </p>
+                    </div>
+                  </div>
+                </ui-hover-card-content>
+              </ui-hover-card>
+            </div>
+          </article>
+
+          <!-- Meter -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Meter</h3>
+            <ui-meter value="68" min="0" max="100" class="sc-meter">
+              <div class="flex items-center justify-between text-xs">
+                <ui-meter-label class="font-medium text-foreground"
+                  >Storage Quota</ui-meter-label
+                >
+                <ui-meter-value
+                  class="font-mono text-muted-foreground tabular-nums"
+                ></ui-meter-value>
+              </div>
+              <ui-meter-track class="sc-meter-track">
+                <ui-meter-indicator
+                  class="sc-meter-indicator"
+                ></ui-meter-indicator>
+              </ui-meter-track>
+            </ui-meter>
+          </article>
+
+          <!-- Pagination -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">Pagination</h3>
+              <span
+                id="pg-pagination-status"
+                class="text-xs text-muted-foreground"
+                >Page 1 of 5</span
+              >
+            </div>
+            <ui-pagination
+              id="pg-pagination"
+              aria-label="Registry pages"
+              page-count="5"
+              default-page="1"
+            >
+              <ui-pagination-list class="sc-pagination-list">
+                <ui-pagination-item>
+                  <ui-pagination-previous>
+                    <button
+                      type="button"
+                      class="sc-pagination-link"
+                      aria-label="Previous page"
+                    >
+                      ‹
+                    </button>
+                  </ui-pagination-previous>
+                </ui-pagination-item>
+                <template>
+                  <ui-pagination-item>
+                    <ui-pagination-link>
+                      <button type="button" class="sc-pagination-link"></button>
+                    </ui-pagination-link>
+                  </ui-pagination-item>
+                </template>
+                <ui-pagination-item>
+                  <ui-pagination-next>
+                    <button
+                      type="button"
+                      class="sc-pagination-link"
+                      aria-label="Next page"
+                    >
+                      ›
+                    </button>
+                  </ui-pagination-next>
+                </ui-pagination-item>
+              </ui-pagination-list>
+            </ui-pagination>
+          </article>
+
+          <!-- Toolbar -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">Toolbar</h3>
+              <span
+                id="pg-toolbar-output"
+                class="text-xs text-muted-foreground"
+              ></span>
+            </div>
+            <ui-toolbar aria-label="Quick Actions" class="sc-toolbar">
+              <ui-toolbar-button>
+                <button
+                  type="button"
+                  class="sc-toolbar-button"
+                  data-pg-toolbar-action="Copy"
+                >
+                  Copy
+                </button>
+              </ui-toolbar-button>
+              <ui-toolbar-button>
+                <button
+                  type="button"
+                  class="sc-toolbar-button"
+                  data-pg-toolbar-action="Inspect"
+                >
+                  Inspect
+                </button>
+              </ui-toolbar-button>
+              <ui-toolbar-separator
+                class="sc-toolbar-separator"
+              ></ui-toolbar-separator>
+              <ui-toolbar-button>
+                <button
+                  type="button"
+                  class="sc-toolbar-button"
+                  data-pg-toolbar-action="Export"
+                >
+                  Export
+                </button>
+              </ui-toolbar-button>
+            </ui-toolbar>
+          </article>
+
+          <!-- Scroll Area -->
+          <article class="pg-card flex flex-col gap-3 md:col-span-2">
+            <h3 class="m-0 text-sm font-semibold">Scroll Area</h3>
+            <ui-scroll-area type="auto" class="sc-scroll-area h-36">
+              <ui-scroll-area-viewport
+                role="region"
+                aria-label="Registry Changelog"
+                class="sc-scroll-area-viewport"
+              >
+                <ui-scroll-area-content class="p-3">
+                  <ul
+                    class="m-0 flex list-none flex-col gap-2 p-0 text-xs text-muted-foreground"
+                  >
+                    <li>
+                      <strong class="text-foreground">v0.1.3</strong> — Added
+                      field, input, textarea, collapsible, progress, separator,
+                      avatar, hover-card, pagination, meter, scroll-area, and
+                      toolbar.
+                    </li>
+                    <li>
+                      <strong class="text-foreground">v0.1.2</strong> — Added
+                      clean-room zero-React Web Components smoke test and
+                      keyboard navigation map.
+                    </li>
+                    <li>
+                      <strong class="text-foreground">v0.1.1</strong> — Added
+                      tooltip, checkbox, switch, radio, menu, and carousel
+                      primitives.
+                    </li>
+                    <li>
+                      <strong class="text-foreground">v0.1.0</strong> — Initial
+                      zero-React, zero-Lit Light DOM registry with 8 shadcn
+                      styles and WebMCP bridge.
+                    </li>
+                    <li>
+                      <strong class="text-foreground">CSS Architecture</strong>
+                      — Dual Tailwind CSS v4 and standalone zero-dependency CSS
+                      using pure CSS Logical Properties.
+                    </li>
+                    <li>
+                      <strong class="text-foreground">IDE Metadata</strong> —
+                      Auto-generated custom-elements.json and VS Code
+                      html-custom-data.json.
+                    </li>
+                  </ul>
+                </ui-scroll-area-content>
+              </ui-scroll-area-viewport>
+              <ui-scroll-area-scrollbar class="sc-scroll-area-scrollbar">
+                <ui-scroll-area-thumb
+                  class="sc-scroll-area-thumb"
+                ></ui-scroll-area-thumb>
+              </ui-scroll-area-scrollbar>
+            </ui-scroll-area>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 7: Keyboard Navigation Map -->
       <section aria-labelledby="sec-keyboard" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-keyboard" class="text-lg font-semibold">
-            6. Keyboard Navigation Map
+            7. Keyboard Navigation Map
           </h2>
           <span class="pg-badge">WAI-ARIA APG · LTR &amp; RTL</span>
         </div>
@@ -1147,7 +1367,7 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
             <tbody class="divide-y divide-border text-xs">
               <tr>
                 <td class="py-2.5 pe-4 font-medium">
-                  Dialog, Alert Dialog, Drawer, Popover, Tooltip
+                  Dialog, Alert Dialog, Drawer, Popover, Tooltip, Hover Card
                 </td>
                 <td class="py-2.5 pe-4 font-mono">Tab / Esc</td>
                 <td class="py-2.5 text-muted-foreground">
@@ -1157,7 +1377,7 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
               </tr>
               <tr>
                 <td class="py-2.5 pe-4 font-medium">
-                  Tabs, Radio Group, Toggle Group, Carousel
+                  Tabs, Radio Group, Toggle Group, Carousel, Toolbar
                 </td>
                 <td class="py-2.5 pe-4 font-mono">
                   ArrowLeft / ArrowRight / Home / End
@@ -1181,14 +1401,15 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
               </tr>
               <tr>
                 <td class="py-2.5 pe-4 font-medium">
-                  Checkbox, Switch, Accordion, Collapsible, Slider, Date Picker
+                  Checkbox, Switch, Accordion, Collapsible, Slider, Date Picker,
+                  Pagination
                 </td>
                 <td class="py-2.5 pe-4 font-mono">
                   Space / Enter / Arrow keys
                 </td>
                 <td class="py-2.5 text-muted-foreground">
-                  Toggles checked or expanded state, steps slider values, and
-                  navigates calendar day grids.
+                  Toggles checked or expanded state, steps slider or page
+                  values, and navigates calendar day grids.
                 </td>
               </tr>
             </tbody>
@@ -1196,11 +1417,11 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </article>
       </section>
 
-      <!-- Section 7: WebMCP Agent Bridge -->
+      <!-- Section 8: WebMCP Agent Bridge -->
       <section aria-labelledby="sec-agent" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-agent" class="text-lg font-semibold">
-            7. WebMCP Agent Bridge Inspector
+            8. WebMCP Agent Bridge Inspector
           </h2>
           <span class="pg-badge">@ui-sdk/web/agent</span>
         </div>

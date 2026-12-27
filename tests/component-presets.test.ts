@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { accordionClasses } from "../registry/ui/accordion";
 import { alertDialogClasses } from "../registry/ui/alert-dialog";
+import { avatarClasses } from "../registry/ui/avatar";
 import { carouselClasses } from "../registry/ui/carousel";
 import { checkboxClasses } from "../registry/ui/checkbox";
 import { collapsibleClasses } from "../registry/ui/collapsible";
@@ -8,11 +9,15 @@ import { commandClasses } from "../registry/ui/command";
 import { calendarClasses, datePickerClasses } from "../registry/ui/date-picker";
 import { drawerClasses, drawerContentVariants } from "../registry/ui/drawer";
 import { fieldClasses } from "../registry/ui/field";
+import { hoverCardClasses } from "../registry/ui/hover-card";
 import { inputClasses } from "../registry/ui/input";
 import { menuClasses } from "../registry/ui/menu";
+import { meterClasses } from "../registry/ui/meter";
 import { navigationMenuClasses } from "../registry/ui/navigation-menu";
+import { paginationClasses } from "../registry/ui/pagination";
 import { progressClasses } from "../registry/ui/progress";
 import { radioClasses } from "../registry/ui/radio";
+import { scrollAreaClasses } from "../registry/ui/scroll-area";
 import { selectClasses } from "../registry/ui/select";
 import { separatorClasses } from "../registry/ui/separator";
 import { sliderClasses } from "../registry/ui/slider";
@@ -23,6 +28,7 @@ import {
   toggleGroupClasses,
   toggleVariants,
 } from "../registry/ui/toggle-group";
+import { toolbarClasses } from "../registry/ui/toolbar";
 import { tooltipClasses } from "../registry/ui/tooltip";
 
 describe("component variant builders", () => {
@@ -84,5 +90,14 @@ describe("component class presets", () => {
     expect(collapsibleClasses.panel).toContain("--collapsible-panel-height");
     expect(progressClasses.indicator).toContain("data-[indeterminate]");
     expect(separatorClasses.root).toContain("data-[orientation=vertical]");
+  });
+
+  test("avatar, hover-card, pagination, meter, scroll-area, and toolbar presets expose logical styling", () => {
+    expect(avatarClasses.root).toContain("rounded-full");
+    expect(hoverCardClasses.content).toContain("text-start");
+    expect(paginationClasses.link).toContain("data-[current]:bg-background");
+    expect(meterClasses.root).toContain("text-start");
+    expect(scrollAreaClasses.scrollbar).toContain("data-[visible]:opacity-100");
+    expect(toolbarClasses.input).toContain("text-start");
   });
 });

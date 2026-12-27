@@ -28,6 +28,12 @@ import "../registry/ui/textarea";
 import "../registry/ui/collapsible";
 import "../registry/ui/progress";
 import "../registry/ui/separator";
+import "../registry/ui/avatar";
+import "../registry/ui/hover-card";
+import "../registry/ui/pagination";
+import "../registry/ui/meter";
+import "../registry/ui/scroll-area";
+import "../registry/ui/toolbar";
 
 import { mountAgentBridge } from "../registry/lib/agent";
 
@@ -95,7 +101,7 @@ confirmBtn?.addEventListener("click", async () => {
 document.getElementById("pg-toast-default")?.addEventListener("click", () => {
   toast({
     title: "Registry synced",
-    description: "31 shadcn-web manifests are up to date.",
+    description: "37 shadcn-web manifests are up to date.",
   });
 });
 
@@ -115,7 +121,7 @@ document.getElementById("pg-toast-error")?.addEventListener("click", () => {
 
 document.getElementById("pg-toast-promise")?.addEventListener("click", () => {
   const job = new Promise<string>((resolve) => {
-    setTimeout(() => resolve("Deployed 27 primitives"), 900);
+    setTimeout(() => resolve("Deployed 33 primitives"), 900);
   });
   toast.promise(job, {
     loading: { title: "Publishing registry..." },
@@ -216,3 +222,24 @@ document
       textareaCounter.textContent = `${value.length} / 160 characters`;
     }
   });
+
+// 9. Pagination status & toolbar action readout
+const paginationStatus = document.getElementById("pg-pagination-status");
+document
+  .getElementById("pg-pagination")
+  ?.addEventListener("pagechange", (event) => {
+    const page = (event as CustomEvent<{ value?: number }>).detail?.value;
+    if (paginationStatus && typeof page === "number") {
+      paginationStatus.textContent = `Page ${page} of 5`;
+    }
+  });
+
+const toolbarOutput = document.getElementById("pg-toolbar-output");
+document.querySelectorAll("[data-pg-toolbar-action]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const action = btn.getAttribute("data-pg-toolbar-action");
+    if (toolbarOutput && action) {
+      toolbarOutput.textContent = `Last action: ${action}`;
+    }
+  });
+});

@@ -34,6 +34,12 @@ const BACKING_MODULES = [
   "collapsible",
   "progress",
   "separator",
+  "avatar",
+  "hover-card",
+  "pagination",
+  "meter",
+  "scroll-area",
+  "toolbar",
 ];
 
 const CORE_TAGS = [
@@ -68,10 +74,16 @@ const CORE_TAGS = [
   "ui-collapsible",
   "ui-progress",
   "ui-separator",
+  "ui-avatar",
+  "ui-hover-card",
+  "ui-pagination",
+  "ui-meter",
+  "ui-scroll-area",
+  "ui-toolbar",
 ];
 
 describe("IDE and Custom Elements metadata", () => {
-  test("custom-elements.json covers all 29 backing @ui-sdk/web modules", () => {
+  test("custom-elements.json covers all 35 backing @ui-sdk/web modules", () => {
     const cemPath = path.join(root, "custom-elements.json");
     expect(fs.existsSync(cemPath)).toBe(true);
 

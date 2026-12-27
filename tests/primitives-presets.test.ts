@@ -16,6 +16,12 @@ const EXTENDED_PRIMITIVES = [
   "collapsible",
   "progress",
   "separator",
+  "avatar",
+  "hover-card",
+  "pagination",
+  "meter",
+  "scroll-area",
+  "toolbar",
 ] as const;
 
 describe("extended primitive modules and logical styling", () => {

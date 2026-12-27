@@ -32,10 +32,16 @@ const EXPECTED_PRIMITIVES = [
   "collapsible",
   "progress",
   "separator",
+  "avatar",
+  "hover-card",
+  "pagination",
+  "meter",
+  "scroll-area",
+  "toolbar",
 ] as const;
 
-describe("27-primitive registry inventory", () => {
-  test("registry.json declares all 27 ui primitives without duplicates", () => {
+describe("33-primitive registry inventory", () => {
+  test("registry.json declares all 33 ui primitives without duplicates", () => {
     const manifest = JSON.parse(
       fs.readFileSync(path.join(ROOT, "registry.json"), "utf8"),
     ) as { items: Array<{ name: string; type: string }> };
@@ -45,7 +51,7 @@ describe("27-primitive registry inventory", () => {
       .map((item) => item.name);
 
     expect(new Set(uiItems).size).toBe(uiItems.length);
-    expect(uiItems.length).toBe(27);
+    expect(uiItems.length).toBe(33);
 
     for (const primitive of EXPECTED_PRIMITIVES) {
       expect(uiItems).toContain(primitive);

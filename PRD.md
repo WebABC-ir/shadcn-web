@@ -71,18 +71,22 @@ Priorities are aligned directly with the interactive primitives previously hand-
 
 ### Fields, Text Inputs, Disclosure & Feedback — 6 Primitives (Shipped)
 
-- `Field` (`ui-field`, `ui-field-set`, `ui-field-label`, `ui-field-description`, `ui-field-error`), `Input` (`ui-input`, `ui-input-group`, `ui-input-clear`), `Textarea` (`ui-textarea` with `auto-resize`), `Collapsible` (`ui-collapsible`), `Progress` (`ui-progress`), and `Separator` (`ui-separator`), bringing the registry to **27 UI primitives** (31 total registry items including `tokens`, `cn`, `variants`, and `agent`).
+- `Field` (`ui-field`, `ui-field-set`, `ui-field-label`, `ui-field-description`, `ui-field-error`), `Input` (`ui-input`, `ui-input-group`, `ui-input-clear`), `Textarea` (`ui-textarea` with `auto-resize`), `Collapsible` (`ui-collapsible`), `Progress` (`ui-progress`), and `Separator` (`ui-separator`).
+
+### Data Display, Preview & Navigation Utilities — 6 Primitives (Shipped)
+
+- `Avatar` (`ui-avatar`), `HoverCard` (`ui-hover-card`), `Pagination` (`ui-pagination`), `Meter` (`ui-meter`), `ScrollArea` (`ui-scroll-area`), and `Toolbar` (`ui-toolbar`), bringing the registry to **33 UI primitives** (37 total registry items including `tokens`, `cn`, `variants`, and `agent`).
 
 ### Docs Playground, Automated Verification & Public Release
 
-- [x] Interactive Vite playground (`index.html` + `src/main.ts`) with live **LTR / RTL toggle**, **8-style switcher (`Vega`–`Rhea`)**, dark mode toggle, **keyboard navigation map**, all 27 interactive primitives, and WebMCP agent inspector.
-- [x] Automated Playwright + `@axe-core/playwright` keyboard and WCAG 2.0/2.1 AA checks in both `dir="ltr"` and `dir="rtl"` (Light & Dark), plus Bun unit tests covering all 27 primitives, presets, RTL logical CSS, and IDE metadata.
-- [x] Clean-room zero-React Web Components smoke test (`bun run test:smoke`) materializing all 31 `public/r/*.json` manifests into a blank Vite + Tailwind v4 project with zero manual fixes.
+- [x] Interactive Vite playground (`index.html` + `src/main.ts`) with live **LTR / RTL toggle**, **8-style switcher (`Vega`–`Rhea`)**, dark mode toggle, **keyboard navigation map**, all 33 interactive primitives, and WebMCP agent inspector.
+- [x] Automated Playwright + `@axe-core/playwright` keyboard and WCAG 2.0/2.1 AA checks in both `dir="ltr"` and `dir="rtl"` (Light & Dark), plus Bun unit tests covering all 33 primitives, presets, RTL logical CSS, and IDE metadata.
+- [x] Clean-room zero-React Web Components smoke test (`bun run test:smoke`) materializing all 37 `public/r/*.json` manifests into a blank Vite + Tailwind v4 project with zero manual fixes.
 - [ ] Hosted GitHub Pages public release (`public/r/*.json`) live verification after configuring `origin` and pushing `v0.1.3`.
 
 ## 8. Success Criteria
 
 - `npx shadcn@latest add` installs cleanly into a blank Vite + Tailwind v4 project with zero manual fixes.
 - Static HTML and WordPress pages without interactive components ship `0 KB` of JS; interactive pages load only the modules used on that page.
-- All 27 UI primitives work identically across all 8 `[data-shadcn-style]` styles and pass Playwright keyboard + `axe-core` WCAG AA checks in both `dir="ltr"` and `dir="rtl"`.
+- All 33 UI primitives work identically across all 8 `[data-shadcn-style]` styles and pass Playwright keyboard + `axe-core` WCAG AA checks in both `dir="ltr"` and `dir="rtl"`.
 - Every interactive component is discoverable and operable via `@ui-sdk/web/agent` (`snapshot`, `query`, `act`).
