@@ -2178,4 +2178,178 @@
     font-size: 0.75rem;
     line-height: 1.6;
   }
+
+  /* Copy Button (Interactive Light DOM) */
+  .sc-copy-button {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Before/After Comparison Slider (Interactive Light DOM) */
+  .sc-before-after {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    user-select: none;
+    touch-action: none;
+  }
+  .sc-before-after-after {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--sc-position, 50%)) 0 0);
+  }
+  [dir="rtl"] .sc-before-after-after {
+    clip-path: inset(0 0 0 calc(100% - var(--sc-position, 50%)));
+  }
+  .sc-before-after-handle {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--sc-position, 50%);
+    z-index: 2;
+    display: flex;
+    width: 2px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary);
+    transform: translateX(-50%);
+    cursor: ew-resize;
+  }
+  [dir="rtl"] .sc-before-after-handle {
+    transform: translateX(50%);
+  }
+  .sc-before-after-handle:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .sc-before-after-knob {
+    display: flex;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-size: 0.75rem;
+    box-shadow: var(--popover-shadow);
+  }
+
+  /* Announcement Bar (Interactive Light DOM) */
+  .sc-announcement-bar {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.625rem;
+    padding-inline: 1rem;
+    border-radius: var(--radius-md);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 0.8125rem;
+    text-align: start;
+  }
+  .sc-announcement-bar[hidden] {
+    display: none;
+  }
+
+  /* Show More (Interactive Light DOM) */
+  .sc-show-more {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: start;
+  }
+  .sc-show-more-content {
+    max-height: 3.5rem;
+    overflow: hidden;
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+  }
+  .sc-show-more[data-expanded] .sc-show-more-content {
+    max-height: none;
+  }
+
+  /* Pricing Toggle (Interactive Light DOM) */
+  .sc-pricing-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: start;
+  }
+  .sc-pricing-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    align-self: flex-start;
+    padding: 0.25rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--muted);
+  }
+  .sc-pricing-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 1.75rem;
+    padding-inline: 0.75rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .sc-pricing-trigger[data-active] {
+    background-color: var(--background);
+    color: var(--foreground);
+    box-shadow: var(--surface-shadow);
+  }
+
+  /* Data Table (Interactive Light DOM) */
+  .sc-data-table {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: start;
+  }
+  .sc-data-table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+  }
+  .sc-data-table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+    font-size: 0.8125rem;
+  }
+  .sc-data-table th {
+    padding-block: 0.5rem;
+    padding-inline: 0.75rem;
+    border-block-end: 1px solid var(--border);
+    background-color: var(--muted);
+    color: var(--foreground);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: start;
+  }
+  .sc-data-table th[data-sort] {
+    cursor: pointer;
+    user-select: none;
+  }
+  .sc-data-table td {
+    padding-block: 0.5rem;
+    padding-inline: 0.75rem;
+    border-block-end: 1px solid var(--border);
+    text-align: start;
+  }
+  .sc-data-table tbody tr:last-child td {
+    border-block-end: 0;
+  }
 }

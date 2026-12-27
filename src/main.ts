@@ -54,6 +54,12 @@ import "../registry/ui/token-input";
 import "../registry/ui/tree";
 import "../registry/ui/trigger-menu";
 import "../registry/ui/waterfall";
+import "../registry/ui/copy-button";
+import "../registry/ui/before-after";
+import "../registry/ui/announcement-bar";
+import "../registry/ui/show-more";
+import "../registry/ui/pricing-toggle";
+import "../registry/ui/data-table";
 
 import { mountAgentBridge } from "../registry/lib/agent";
 

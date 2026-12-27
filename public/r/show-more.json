@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "show-more",
+  "type": "registry:ui",
+  "title": "Show More",
+  "files": [
+    {
+      "path": "registry/ui/show-more.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-show-more>` — Zero-React Light DOM expandable clamp container.\n * Toggles `data-expanded` when `[data-toggle]` is clicked and syncs `aria-expanded`.\n */\nexport class ScShowMoreElement extends HTMLElement {\n  connectedCallback() {\n    this.sync();\n    this.addEventListener(\"click\", this.handleClick);\n  }\n\n  disconnectedCallback() {\n    this.removeEventListener(\"click\", this.handleClick);\n  }\n\n  get expanded(): boolean {\n    return this.hasAttribute(\"expanded\");\n  }\n\n  set expanded(value: boolean) {\n    this.toggleAttribute(\"expanded\", value);\n    this.sync();\n  }\n\n  private sync() {\n    const isExpanded = this.expanded;\n    this.toggleAttribute(\"data-expanded\", isExpanded);\n    const toggle = this.querySelector<HTMLButtonElement>(\"[data-toggle]\");\n    if (toggle) {\n      toggle.setAttribute(\"aria-expanded\", String(isExpanded));\n      const moreLabel = toggle.getAttribute(\"data-more-label\") ?? \"Show more\";\n      const lessLabel = toggle.getAttribute(\"data-less-label\") ?? \"Show less\";\n      toggle.textContent = isExpanded ? lessLabel : moreLabel;\n    }\n  }\n\n  private handleClick = (event: Event) => {\n    const target = event.target;\n    if (!(target instanceof Element) || !target.closest(\"[data-toggle]\")) {\n      return;\n    }\n    this.expanded = !this.expanded;\n    this.dispatchEvent(\n      new CustomEvent(\"expandedchange\", {\n        bubbles: true,\n        detail: { expanded: this.expanded },\n      }),\n    );\n  };\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-show-more\")\n) {\n  customElements.define(\"sc-show-more\", ScShowMoreElement);\n}\n\nexport const showMoreClasses = {\n  root: \"flex flex-col gap-2 text-start\",\n  content: \"relative overflow-hidden text-sm text-muted-foreground\",\n  toggle:\n    \"self-start text-xs font-medium text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-[var(--radius-sm)]\",\n} as const;\n"
+    }
+  ]
+}

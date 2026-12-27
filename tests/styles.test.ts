@@ -4,16 +4,22 @@ import path from "node:path";
 
 const root = path.resolve(import.meta.dir, "..");
 
-const ZERO_JS_FOUNDATIONS = new Set([
+const NON_UI_SDK_MODULES = new Set([
   "alert.ts",
+  "announcement-bar.ts",
   "badge.ts",
+  "before-after.ts",
   "blockquote.ts",
   "breadcrumbs.ts",
   "button-group.ts",
   "card.ts",
   "code-block.ts",
+  "copy-button.ts",
+  "data-table.ts",
   "empty-state.ts",
   "kbd.ts",
+  "pricing-toggle.ts",
+  "show-more.ts",
   "skeleton.ts",
   "spinner.ts",
   "steps.ts",
@@ -41,23 +47,29 @@ describe("RTL logical styles and standalone CSS", () => {
       ".sc-steps",
       ".sc-blockquote",
       ".sc-code-block",
+      ".sc-copy-button",
+      ".sc-before-after",
+      ".sc-announcement-bar",
+      ".sc-show-more",
+      ".sc-pricing-toggle",
+      ".sc-data-table",
     ]) {
       expect(css).toContain(selector);
     }
   });
 
-  test("all registry/ui modules use pure logical utilities and @ui-sdk/web where interactive", () => {
+  test("all registry/ui modules use pure logical utilities and @ui-sdk/web where applicable", () => {
     const uiDir = path.join(root, "registry", "ui");
     const files = fs
       .readdirSync(uiDir)
       .filter((name) => name.endsWith(".ts"))
       .sort();
 
-    expect(files.length).toBe(65);
+    expect(files.length).toBe(71);
 
     for (const file of files) {
       const source = fs.readFileSync(path.join(uiDir, file), "utf8");
-      if (ZERO_JS_FOUNDATIONS.has(file)) {
+      if (NON_UI_SDK_MODULES.has(file)) {
         expect(source).not.toContain("@ui-sdk/web/");
       } else {
         expect(source).toContain("@ui-sdk/web/");

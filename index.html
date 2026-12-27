@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>shadcn-web — Interactive Playground (65 Components + WebMCP)</title>
+    <title>shadcn-web — Interactive Playground (71 Components + WebMCP)</title>
   </head>
   <body>
     <header
@@ -14,7 +14,7 @@
       >
         <div class="flex items-center gap-2.5">
           <span class="text-base font-semibold tracking-tight">shadcn-web</span>
-          <span class="pg-badge">65 components</span>
+          <span class="pg-badge">71 components</span>
           <span id="pg-style-badge" class="pg-badge">vega</span>
         </div>
 
@@ -2374,11 +2374,225 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </div>
       </section>
 
-      <!-- Section 11: Keyboard Navigation Map -->
+      <!-- Section 11: Interactive Light DOM Widgets -->
+      <section
+        id="pg-widgets"
+        aria-labelledby="sec-widgets"
+        class="flex flex-col gap-4"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-widgets" class="text-lg font-semibold">
+            11. Interactive Light DOM Widgets
+          </h2>
+          <span class="pg-badge"
+            >CopyButton · BeforeAfter · AnnouncementBar · ShowMore ·
+            PricingToggle · DataTable</span
+          >
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Copy Button & Announcement Bar -->
+          <article class="pg-card flex flex-col gap-4">
+            <h3 class="m-0 text-sm font-semibold">
+              Copy Button &amp; Announcement Bar
+            </h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <code
+                id="pg-copy-source"
+                class="rounded-md border border-border bg-muted px-2.5 py-1.5 font-mono text-xs"
+                >npx shadcn@latest add @shadcn-web/data-table</code
+              >
+              <sc-copy-button
+                id="pg-copy-button"
+                target="#pg-copy-source"
+                copied-label="Copied"
+                class="sc-copy-button"
+              >
+                <button type="button" class="sc-btn sc-btn--outline sc-btn--sm">
+                  Copy
+                </button>
+              </sc-copy-button>
+            </div>
+
+            <sc-announcement-bar
+              id="pg-announcement"
+              class="sc-announcement-bar"
+              role="region"
+              aria-label="Release announcement"
+            >
+              <span>Zero-React Light DOM widgets are live in v0.1.31.</span>
+              <button
+                type="button"
+                data-dismiss
+                aria-label="Dismiss announcement"
+                class="inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-primary-foreground hover:bg-primary-foreground/15"
+              >
+                ✕
+              </button>
+            </sc-announcement-bar>
+          </article>
+
+          <!-- Before/After Slider -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Before &amp; After Slider</h3>
+            <sc-before-after
+              id="pg-before-after"
+              value="50"
+              class="sc-before-after h-36"
+            >
+              <div
+                class="flex h-full w-full items-center justify-end bg-muted p-4 text-xs font-semibold text-foreground"
+              >
+                After (Logical RTL)
+              </div>
+              <div
+                class="sc-before-after-after flex h-full w-full items-center justify-start bg-secondary p-4 text-xs font-semibold text-secondary-foreground"
+              >
+                Before (Legacy)
+              </div>
+              <div
+                data-handle
+                class="sc-before-after-handle"
+                aria-label="Comparison position"
+              >
+                <span class="sc-before-after-knob" aria-hidden="true">↔</span>
+              </div>
+            </sc-before-after>
+          </article>
+
+          <!-- Show More -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Show More</h3>
+            <sc-show-more id="pg-show-more" class="sc-show-more">
+              <div class="sc-show-more-content">
+                <p class="m-0">
+                  Native Light DOM custom elements upgrade server-rendered HTML
+                  from WordPress, Laravel, Astro, or Rails without bundling a
+                  virtual DOM runtime. Styles cascade naturally via Tailwind CSS
+                  v4 or the standalone logical stylesheet, keeping First Input
+                  Delay and bundle size minimal across LTR and RTL locales.
+                </p>
+              </div>
+              <button
+                type="button"
+                data-toggle
+                data-more-label="Show more"
+                data-less-label="Show less"
+                class="self-start text-xs font-medium text-foreground underline underline-offset-4 hover:text-primary"
+              >
+                Show more
+              </button>
+            </sc-show-more>
+          </article>
+
+          <!-- Pricing Toggle -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Pricing Toggle</h3>
+            <sc-pricing-toggle
+              id="pg-pricing-toggle"
+              period="monthly"
+              class="sc-pricing-toggle"
+            >
+              <div
+                class="sc-pricing-controls"
+                role="group"
+                aria-label="Billing period"
+              >
+                <button
+                  type="button"
+                  data-period-trigger="monthly"
+                  class="sc-pricing-trigger"
+                >
+                  Monthly
+                </button>
+                <button
+                  type="button"
+                  data-period-trigger="yearly"
+                  class="sc-pricing-trigger"
+                >
+                  Yearly
+                </button>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span
+                  id="pg-pro-price"
+                  data-price-monthly="$19/mo"
+                  data-price-yearly="$15/mo"
+                  class="text-2xl font-semibold tracking-tight tabular-nums"
+                  >$19/mo</span
+                >
+                <span class="text-xs text-muted-foreground">Pro workspace</span>
+              </div>
+            </sc-pricing-toggle>
+          </article>
+
+          <!-- Data Table -->
+          <article class="pg-card flex flex-col gap-3 md:col-span-2">
+            <h3 class="m-0 text-sm font-semibold">Data Table</h3>
+            <sc-data-table id="pg-data-table" class="sc-data-table">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <input
+                  type="search"
+                  data-filter
+                  placeholder="Filter primitives..."
+                  aria-label="Filter primitives"
+                  class="sc-input-control max-w-xs"
+                />
+                <span class="text-xs text-muted-foreground"
+                  >Click column headers to sort</span
+                >
+              </div>
+              <div class="sc-data-table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-sort="text" aria-sort="none">
+                        Component
+                      </th>
+                      <th scope="col" data-sort="text" aria-sort="none">
+                        Category
+                      </th>
+                      <th scope="col" data-sort="number" aria-sort="none">
+                        Size (KB)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Dialog</td>
+                      <td>Overlay</td>
+                      <td class="font-mono tabular-nums">4.2</td>
+                    </tr>
+                    <tr>
+                      <td>Badge</td>
+                      <td>Foundation</td>
+                      <td class="font-mono tabular-nums">0.0</td>
+                    </tr>
+                    <tr>
+                      <td>Data Table</td>
+                      <td>Widget</td>
+                      <td class="font-mono tabular-nums">1.8</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p
+                data-empty
+                hidden
+                class="m-0 text-center text-xs text-muted-foreground"
+              >
+                No matching rows.
+              </p>
+            </sc-data-table>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 12: Keyboard Navigation Map -->
       <section aria-labelledby="sec-keyboard" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-keyboard" class="text-lg font-semibold">
-            11. Keyboard Navigation Map
+            12. Keyboard Navigation Map
           </h2>
           <span class="pg-badge">WAI-ARIA APG · LTR &amp; RTL</span>
         </div>
@@ -2445,11 +2659,11 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </article>
       </section>
 
-      <!-- Section 12: WebMCP Agent Bridge -->
+      <!-- Section 13: WebMCP Agent Bridge -->
       <section aria-labelledby="sec-agent" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-agent" class="text-lg font-semibold">
-            12. WebMCP Agent Bridge Inspector
+            13. WebMCP Agent Bridge Inspector
           </h2>
           <span class="pg-badge">@ui-sdk/web/agent</span>
         </div>

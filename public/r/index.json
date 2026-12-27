@@ -418,6 +418,42 @@
       "type": "registry:ui",
       "title": "Code Block",
       "files": ["registry/ui/code-block.ts"]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "files": ["registry/ui/copy-button.ts"]
+    },
+    {
+      "name": "before-after",
+      "type": "registry:ui",
+      "title": "Before & After Slider",
+      "files": ["registry/ui/before-after.ts"]
+    },
+    {
+      "name": "announcement-bar",
+      "type": "registry:ui",
+      "title": "Announcement Bar",
+      "files": ["registry/ui/announcement-bar.ts"]
+    },
+    {
+      "name": "show-more",
+      "type": "registry:ui",
+      "title": "Show More",
+      "files": ["registry/ui/show-more.ts"]
+    },
+    {
+      "name": "pricing-toggle",
+      "type": "registry:ui",
+      "title": "Pricing Toggle",
+      "files": ["registry/ui/pricing-toggle.ts"]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "files": ["registry/ui/data-table.ts"]
     }
   ]
 }
