@@ -34,9 +34,9 @@ Drop straight into **plain HTML, WordPress, HTMX, Laravel, Rails, Django, FastAP
 Every item in `registry.json` compiles to a standard `shadcn` registry manifest under `public/r/<name>.json` (`115` total: `111` UI components + `tokens`, `cn`, `variants`, `agent`):
 
 ```bash
-npx shadcn@latest add https://<your-org>.github.io/shadcn-web/r/tokens.json
-npx shadcn@latest add https://<your-org>.github.io/shadcn-web/r/button.json
-npx shadcn@latest add https://<your-org>.github.io/shadcn-web/r/dialog.json
+npx shadcn@latest add https://webabc-ir.github.io/shadcn-web/r/tokens.json
+npx shadcn@latest add https://webabc-ir.github.io/shadcn-web/r/button.json
+npx shadcn@latest add https://webabc-ir.github.io/shadcn-web/r/dialog.json
 ```
 
 ### 2. Zero-Build HTML + Standalone CSS
