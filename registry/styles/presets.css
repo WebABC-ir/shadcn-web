@@ -1,0 +1,84 @@
+/* 8 Official Shadcn Structural Styles — global on <html> or scoped per container via [data-shadcn-style] */
+@layer styles {
+  /* 1. Vega — Classic balanced shadcn/ui geometry */
+  [data-shadcn-style="vega"] {
+    --radius: 0.5rem;
+    --radius-control: 0.5rem;
+    --control-height: 2.5rem;
+    --control-height-sm: 2rem;
+    --control-padding-x: 1rem;
+    --surface-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  }
+
+  /* 2. Nova — Compact SaaS & workflow density */
+  [data-shadcn-style="nova"] {
+    --radius: 0.425rem;
+    --radius-control: 0.425rem;
+    --control-height: 2.125rem;
+    --control-height-sm: 1.75rem;
+    --control-padding-x: 0.75rem;
+    --surface-shadow: 0 1px 1px 0 rgb(0 0 0 / 0.04);
+  }
+
+  /* 3. Maia — Soft, spacious, pill-friendly consumer UI */
+  [data-shadcn-style="maia"] {
+    --radius: 0.875rem;
+    --radius-control: 9999px;
+    --control-height: 2.75rem;
+    --control-height-sm: 2.25rem;
+    --control-padding-x: 1.25rem;
+    --surface-shadow: 0 4px 12px -2px rgb(0 0 0 / 0.06);
+  }
+
+  /* 4. Lyra — Sharp, boxy developer/technical UI */
+  [data-shadcn-style="lyra"] {
+    --radius: 0px;
+    --radius-control: 0px;
+    --control-height: 2.25rem;
+    --control-height-sm: 1.875rem;
+    --control-padding-x: 0.875rem;
+    --surface-shadow: none;
+    --font-heading: var(--font-mono);
+  }
+
+  /* 5. Mira — Ultra-dense dashboard & data-heavy tool layout */
+  [data-shadcn-style="mira"] {
+    --radius: 0.35rem;
+    --radius-control: 0.35rem;
+    --control-height: 1.875rem;
+    --control-height-sm: 1.625rem;
+    --control-padding-x: 0.625rem;
+    --surface-shadow: none;
+  }
+
+  /* 6. Luma — Breathable, rounded, softly elevated modern OS surfaces */
+  [data-shadcn-style="luma"] {
+    --radius: 0.75rem;
+    --radius-control: 0.75rem;
+    --control-height: 2.5rem;
+    --control-height-sm: 2rem;
+    --control-padding-x: 1.125rem;
+    --surface-shadow: 0 6px 20px -4px rgb(0 0 0 / 0.08), 0 1px 3px 0 rgb(0 0 0 / 0.04);
+  }
+
+  /* 7. Sera — Editorial serif-forward aesthetic */
+  [data-shadcn-style="sera"] {
+    --radius: 0.375rem;
+    --radius-control: 0.375rem;
+    --control-height: 2.5rem;
+    --control-height-sm: 2rem;
+    --control-padding-x: 1.125rem;
+    --font-heading: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+    --surface-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+  }
+
+  /* 8. Rhea — Warm, tactile surface styling with elevated contrast */
+  [data-shadcn-style="rhea"] {
+    --radius: 0.625rem;
+    --radius-control: 0.625rem;
+    --control-height: 2.5rem;
+    --control-height-sm: 2rem;
+    --control-padding-x: 1rem;
+    --surface-shadow: 0 2px 0 0 var(--border);
+  }
+}

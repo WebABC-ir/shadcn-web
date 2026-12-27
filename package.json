@@ -1,0 +1,27 @@
+{
+  "name": "shadcn-web",
+  "version": "0.1.2",
+  "description": "Zero-account, MIT open-source shadcn-compatible Web Components registry built on @ui-sdk/web, Tailwind CSS v4, and the 8 official shadcn structural styles (zero React, zero Lit).",
+  "license": "MIT",
+  "type": "module",
+  "private": false,
+  "scripts": {
+    "build:registry": "node scripts/build-registry.mjs",
+    "build:css": "node scripts/build-css.mjs",
+    "build": "npm run build:registry && npm run build:css",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.17",
+    "@ui-sdk/web": "0.1.0-beta.17",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.2.0"
+  }
+}

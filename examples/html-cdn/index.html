@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-shadcn-style="vega">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>shadcn-web — Zero-React, Zero-Lit Demo</title>
+    <link rel="stylesheet" href="../../dist/css/shadcn-web.min.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 2rem;
+        background: var(--background);
+        color: var(--foreground);
+        font-family: var(--font-sans);
+      }
+      .demo-shell {
+        max-width: 52rem;
+        margin-inline: auto;
+        display: grid;
+        gap: 1.5rem;
+      }
+      .demo-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+        padding: 1rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+      }
+      .demo-card {
+        padding: 1.25rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--card);
+        box-shadow: var(--surface-shadow);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="demo-shell">
+      <header class="demo-bar">
+        <strong>shadcn-web</strong>
+        <label>
+          Style:
+          <select id="style-select" class="sc-combobox-input" style="width: auto; display: inline-flex">
+            <option value="vega">Vega</option>
+            <option value="nova">Nova</option>
+            <option value="maia">Maia</option>
+            <option value="lyra">Lyra</option>
+            <option value="mira">Mira</option>
+            <option value="luma">Luma</option>
+            <option value="sera">Sera</option>
+            <option value="rhea">Rhea</option>
+          </select>
+        </label>
+        <button id="dir-toggle" type="button" class="sc-btn sc-btn--outline sc-btn--sm">
+          Toggle LTR / RTL
+        </button>
+        <button id="theme-toggle" type="button" class="sc-btn sc-btn--outline sc-btn--sm">
+          Toggle Dark
+        </button>
+      </header>
+
+      <section class="demo-card">
+        <h2>1. Button + Dialog + Popover</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center">
+          <ui-button>
+            <button type="button" class="sc-btn">Primary Action</button>
+          </ui-button>
+
+          <ui-dialog>
+            <ui-dialog-trigger>
+              <button type="button" class="sc-btn sc-btn--outline">Open Dialog</button>
+            </ui-dialog-trigger>
+            <ui-dialog-backdrop hidden class="sc-dialog-backdrop"></ui-dialog-backdrop>
+            <ui-dialog-content hidden class="sc-dialog-content">
+              <ui-dialog-title class="sc-dialog-title">Confirm Action</ui-dialog-title>
+              <ui-dialog-description class="sc-dialog-description">
+                Native Top Layer dialog powered by @ui-sdk/web with zero React and zero Lit.
+              </ui-dialog-description>
+              <div class="sc-dialog-footer">
+                <ui-dialog-close>
+                  <button type="button" class="sc-btn sc-btn--outline">Cancel</button>
+                </ui-dialog-close>
+                <ui-dialog-close>
+                  <button type="button" class="sc-btn">Confirm</button>
+                </ui-dialog-close>
+              </div>
+            </ui-dialog-content>
+          </ui-dialog>
+
+          <ui-popover>
+            <ui-popover-trigger>
+              <button type="button" class="sc-btn sc-btn--ghost">Open Popover</button>
+            </ui-popover-trigger>
+            <ui-popover-content hidden class="sc-popover-content">
+              <strong>Zero-React Popover</strong>
+              <p style="margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted-foreground)">
+                Positions in the browser Top Layer and flips automatically in LTR and RTL.
+              </p>
+            </ui-popover-content>
+          </ui-popover>
+        </div>
+      </section>
+
+      <section class="demo-card">
+        <h2>2. Tabs</h2>
+        <ui-tabs default-value="overview">
+          <ui-tabs-list class="sc-tabs-list">
+            <ui-tabs-trigger value="overview" class="sc-tabs-trigger">Overview</ui-tabs-trigger>
+            <ui-tabs-trigger value="rtl" class="sc-tabs-trigger">RTL Support</ui-tabs-trigger>
+            <ui-tabs-trigger value="webmcp" class="sc-tabs-trigger">WebMCP</ui-tabs-trigger>
+          </ui-tabs-list>
+          <ui-tabs-panel value="overview" class="sc-tabs-panel">
+            Static HTML upgrades progressively with keyboard navigation and ARIA.
+          </ui-tabs-panel>
+          <ui-tabs-panel value="rtl" hidden class="sc-tabs-panel">
+            Toggle LTR/RTL above: arrow keys and logical padding flip automatically.
+          </ui-tabs-panel>
+          <ui-tabs-panel value="webmcp" hidden class="sc-tabs-panel">
+            Every control exposes accessible names and state to @ui-sdk/web/agent.
+          </ui-tabs-panel>
+        </ui-tabs>
+      </section>
+
+      <section class="demo-card">
+        <h2>3. Combobox</h2>
+        <ui-combobox>
+          <ui-combobox-input>
+            <input type="text" class="sc-combobox-input" placeholder="Search city..." />
+          </ui-combobox-input>
+          <ui-combobox-content hidden class="sc-combobox-content">
+            <ui-combobox-item value="tehran" class="sc-combobox-item">Tehran / تهران</ui-combobox-item>
+            <ui-combobox-item value="isfahan" class="sc-combobox-item">Isfahan / اصفهان</ui-combobox-item>
+            <ui-combobox-item value="shiraz" class="sc-combobox-item">Shiraz / شیراز</ui-combobox-item>
+            <ui-combobox-item value="mashhad" class="sc-combobox-item">Mashhad / مشهد</ui-combobox-item>
+          </ui-combobox-content>
+        </ui-combobox>
+      </section>
+    </main>
+
+    <!-- Run with Vite (`npx vite`) after `npm install` to resolve `@ui-sdk/web/*` entries -->
+    <script type="module" src="./main.ts"></script>
+    <script>
+      document.getElementById("style-select").addEventListener("change", (e) => {
+        document.documentElement.dataset.shadcnStyle = e.target.value;
+      });
+      document.getElementById("dir-toggle").addEventListener("click", () => {
+        const html = document.documentElement;
+        html.dir = html.dir === "rtl" ? "ltr" : "rtl";
+      });
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+      });
+    </script>
+  </body>
+</html>

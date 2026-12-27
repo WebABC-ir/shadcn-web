@@ -1,0 +1,68 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "shadcn-web",
+  "items": [
+    {
+      "name": "tokens",
+      "type": "registry:style",
+      "title": "Design Tokens & 8 Shadcn Structural Styles",
+      "description": "OKLCH v4 tokens, dark mode, RTL logical properties, and all 8 official [data-shadcn-style] structural styles (Vega through Rhea).",
+      "files": [
+        { "path": "registry/styles/tokens.css", "type": "registry:style" },
+        { "path": "registry/styles/presets.css", "type": "registry:style" },
+        { "path": "registry/styles/theme.css", "type": "registry:style" }
+      ]
+    },
+    {
+      "name": "cn",
+      "type": "registry:lib",
+      "title": "cn Utility",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [{ "path": "registry/lib/cn.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "agent",
+      "type": "registry:lib",
+      "title": "WebMCP Agent Bridge",
+      "description": "Exposes snapshot, query, and act tools from @ui-sdk/web/agent.",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/lib/agent.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core", "class-variance-authority"],
+      "registryDependencies": ["cn"],
+      "files": [{ "path": "registry/ui/button.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/dialog.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/combobox.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/tabs.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/popover.ts", "type": "registry:ui" }]
+    }
+  ]
+}
