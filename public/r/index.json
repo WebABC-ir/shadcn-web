@@ -694,6 +694,12 @@
       "type": "registry:ui",
       "title": "Command Bar",
       "files": ["registry/ui/command-bar.ts"]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme Toggle",
+      "files": ["registry/ui/theme-toggle.ts"]
     }
   ]
 }

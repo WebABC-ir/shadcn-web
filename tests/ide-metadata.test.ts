@@ -168,11 +168,12 @@ const NATIVE_SC_TAGS = [
   "sc-sticky-atc",
   "sc-sticky-header",
   "sc-swatches",
+  "sc-theme-toggle",
   "sc-toc",
 ];
 
 describe("IDE and Custom Elements metadata", () => {
-  test("custom-elements.json covers all 55 backing @ui-sdk/web modules and 46 native sc-* modules", () => {
+  test("custom-elements.json covers all 55 backing @ui-sdk/web modules and 47 native sc-* modules", () => {
     const cemPath = path.join(root, "custom-elements.json");
     expect(fs.existsSync(cemPath)).toBe(true);
 

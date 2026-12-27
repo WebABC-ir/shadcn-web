@@ -33553,6 +33553,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/theme-toggle.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScThemeToggleElement",
+          "description": "`<sc-theme-toggle>` — Zero-React, zero-Lit Light DOM light/dark color-scheme switcher. Toggles `.dark` on `document.documentElement`, persists preference to `localStorage`, syncs `<meta data-shadcn-theme-color data-light=\"...\" data-dark=\"...\">`, updates `[data-theme-icon=\"sun|moon\"]`, and synchronizes multiple toggles on the page.",
+          "tagName": "sc-theme-toggle",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-theme-toggle",
+          "declaration": {
+            "name": "ScThemeToggleElement",
+            "module": "registry/ui/theme-toggle.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/toc.ts",
       "declarations": [
         {

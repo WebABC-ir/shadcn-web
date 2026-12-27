@@ -1,7 +1,7 @@
 {
   "name": "shadcn-web",
-  "version": "0.7.0",
-  "description": "Zero-React, zero-Lit shadcn/ui Web Components registry: 111 Light DOM components built on @ui-sdk/web, Tailwind CSS v4, 8 official shadcn styles, RTL-first, WCAG AA, and WebMCP.",
+  "version": "0.7.1",
+  "description": "Zero-React, zero-Lit shadcn/ui Web Components registry: 112 Light DOM components built on @ui-sdk/web, Tailwind CSS v4, 8 official shadcn styles, RTL-first, WCAG AA, and WebMCP.",
   "repository": {
     "type": "git",
     "url": "https://github.com/WebABC-ir/shadcn-web"

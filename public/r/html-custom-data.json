@@ -15144,6 +15144,13 @@
       }
     },
     {
+      "name": "sc-theme-toggle",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-theme-toggle>` — Zero-React, zero-Lit Light DOM light/dark color-scheme switcher. Toggles `.dark` on `document.documentElement`, persists preference to `localStorage`, syncs `<meta data-shadcn-theme-color data-light=\"...\" data-dark=\"...\">`, updates `[data-theme-icon=\"sun|moon\"]`, and synchronizes multiple toggles on the page.\n\n`import \"registry/ui/theme-toggle.ts\";`"
+      }
+    },
+    {
       "name": "sc-toc",
       "description": {
         "kind": "markdown",

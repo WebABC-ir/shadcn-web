@@ -53,11 +53,13 @@ export class ScCopyButtonElement extends HTMLElement {
     const copiedLabel = this.getAttribute("copied-label") ?? "Copied";
     const duration = Number(this.getAttribute("duration") ?? "2000");
 
-    if (btn) {
+    const labelTarget =
+      btn?.querySelector<HTMLElement>("[data-copy-label]") ?? btn;
+    if (labelTarget) {
       if (this.defaultLabel === null) {
-        this.defaultLabel = btn.textContent;
+        this.defaultLabel = labelTarget.textContent;
       }
-      btn.textContent = copiedLabel;
+      labelTarget.textContent = copiedLabel;
     }
     this.setAttribute("data-copied", "");
 
@@ -72,8 +74,8 @@ export class ScCopyButtonElement extends HTMLElement {
     this.timer = setTimeout(
       () => {
         this.removeAttribute("data-copied");
-        if (btn && this.defaultLabel !== null) {
-          btn.textContent = this.defaultLabel;
+        if (labelTarget && this.defaultLabel !== null) {
+          labelTarget.textContent = this.defaultLabel;
         }
         this.timer = null;
       },
