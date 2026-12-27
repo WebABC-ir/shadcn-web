@@ -26,6 +26,9 @@ const NON_UI_SDK_MODULES = new Set([
   "typed.ts",
   "tilt.ts",
   "reveal.ts",
+  "popup.ts",
+  "range-slider.ts",
+  "toast-trigger.ts",
   "confirm-button.ts",
   "copy-button.ts",
   "countdown.ts",
@@ -152,7 +155,7 @@ describe("RTL logical styles and standalone CSS", () => {
       .filter((name) => name.endsWith(".ts"))
       .sort();
 
-    expect(files.length).toBe(118);
+    expect(files.length).toBe(121);
 
     for (const file of files) {
       const source = fs.readFileSync(path.join(uiDir, file), "utf8");

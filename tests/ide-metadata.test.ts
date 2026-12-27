@@ -153,9 +153,11 @@ const NATIVE_SC_TAGS = [
   "sc-mini-cart",
   "sc-new-items-pill",
   "sc-password-strength",
+  "sc-popup",
   "sc-pricing-toggle",
   "sc-product-gallery",
   "sc-quick-view",
+  "sc-range-slider",
   "sc-reading-progress",
   "sc-reorder-list",
   "sc-reveal",
@@ -174,12 +176,13 @@ const NATIVE_SC_TAGS = [
   "sc-swatches",
   "sc-theme-toggle",
   "sc-tilt",
+  "sc-toast-trigger",
   "sc-toc",
   "sc-typed",
 ];
 
 describe("IDE and Custom Elements metadata", () => {
-  test("custom-elements.json covers all 55 backing @ui-sdk/web modules and 53 native sc-* modules", () => {
+  test("custom-elements.json covers all 55 backing @ui-sdk/web modules and 56 native sc-* modules", () => {
     const cemPath = path.join(root, "custom-elements.json");
     expect(fs.existsSync(cemPath)).toBe(true);
 

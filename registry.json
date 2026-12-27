@@ -1429,6 +1429,39 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "popup",
+      "type": "registry:ui",
+      "title": "Engagement Popup",
+      "files": [
+        {
+          "path": "registry/ui/popup.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:ui",
+      "title": "Range Slider",
+      "files": [
+        {
+          "path": "registry/ui/range-slider.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast-trigger",
+      "type": "registry:ui",
+      "title": "Toast Trigger",
+      "files": [
+        {
+          "path": "registry/ui/toast-trigger.ts",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

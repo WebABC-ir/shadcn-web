@@ -15039,6 +15039,13 @@
       }
     },
     {
+      "name": "sc-popup",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-popup>` — Zero-React, zero-Lit native `<dialog>` engagement popup. Supports `trigger=\"click|delay|scroll|exit\"`, `delay` (ms), `scroll` (%), `cap-hours` (localStorage frequency cap), `[data-popup-open]`, `[data-popup-close]`, backdrop click dismissal, and focus restoration.\n\n`import \"registry/ui/popup.ts\";`"
+      }
+    },
+    {
       "name": "sc-pricing-toggle",
       "description": {
         "kind": "markdown",
@@ -15057,6 +15064,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-quick-view>` — Zero-React, Top-Layer `<dialog>` product quick-view modal. Populates dialog slots from `[data-quick-view-trigger]` attributes (`data-title`, `data-price`, `data-description`, `data-image`) and dispatches `quickviewopen`.\n\n`import \"registry/ui/quick-view.ts\";`"
+      }
+    },
+    {
+      "name": "sc-range-slider",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-range-slider>` — Zero-React, zero-Lit native `<input type=\"range\">` single or dual-thumb range slider with formatted `<output>`, CSS progress variables (`--sc-rs-start`/`--sc-rs-end` + `--bcx-rs-start`/`--bcx-rs-end`), `rangechange` events, and optional URL query-param filter application.\n\n`import \"registry/ui/range-slider.ts\";`"
       }
     },
     {
@@ -15161,7 +15175,7 @@
       "name": "sc-sticky-header",
       "description": {
         "kind": "markdown",
-        "value": "`<sc-sticky-header>` — Zero-React Light DOM sticky header with scroll elevation. Toggles `data-stuck` when the target scroll container (or `window`) scrolls past `threshold` px, and emits `stuckchange`.\n\n`import \"registry/ui/sticky-header.ts\";`"
+        "value": "`<sc-sticky-header>` — Zero-React Light DOM sticky header with scroll elevation and optional hide-on-scroll behavior (`behavior=\"hide\"` or `data-sticky-behavior=\"hide\"`). Toggles `data-stuck` + `is-scrolled` when scrolled past `threshold` px, toggles `data-hidden` + `is-hidden` when scrolling down past `hide-threshold` px, and emits `stuckchange`.\n\n`import \"registry/ui/sticky-header.ts\";`"
       }
     },
     {
@@ -15183,6 +15197,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-tilt>` — Zero-React, zero-Lit 3D hover tilt surface. Respects `prefers-reduced-motion: reduce` and fine-pointer hover capability (`(hover: hover) and (pointer: fine)`), caching layout geometry on `pointerenter` and throttling transforms via `requestAnimationFrame`. Also auto-enhances any element marked with `[data-sc-tilt]` so block/CMS wrappers can attach tilt behavior without an extra wrapper tag.\n\n`import \"registry/ui/tilt.ts\";`"
+      }
+    },
+    {
+      "name": "sc-toast-trigger",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-toast-trigger>` — Zero-React, zero-Lit declarative template toast launcher. Clones its child `<template>` into an accessible `role=\"status\"` toast region on `[data-toast-trigger]` click (or immediately when `auto` is present), auto-dismissing after `duration` ms or on `[data-toast-close]` click.\n\n`import \"registry/ui/toast-trigger.ts\";`"
       }
     },
     {

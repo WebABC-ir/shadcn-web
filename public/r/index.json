@@ -736,6 +736,24 @@
       "type": "registry:ui",
       "title": "Scroll Reveal",
       "files": ["registry/ui/reveal.ts"]
+    },
+    {
+      "name": "popup",
+      "type": "registry:ui",
+      "title": "Engagement Popup",
+      "files": ["registry/ui/popup.ts"]
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:ui",
+      "title": "Range Slider",
+      "files": ["registry/ui/range-slider.ts"]
+    },
+    {
+      "name": "toast-trigger",
+      "type": "registry:ui",
+      "title": "Toast Trigger",
+      "files": ["registry/ui/toast-trigger.ts"]
     }
   ]
 }

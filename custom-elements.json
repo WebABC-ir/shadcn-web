@@ -33163,6 +33163,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/popup.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScPopupElement",
+          "description": "`<sc-popup>` — Zero-React, zero-Lit native `<dialog>` engagement popup. Supports `trigger=\"click|delay|scroll|exit\"`, `delay` (ms), `scroll` (%), `cap-hours` (localStorage frequency cap), `[data-popup-open]`, `[data-popup-close]`, backdrop click dismissal, and focus restoration.",
+          "tagName": "sc-popup",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-popup",
+          "declaration": {
+            "name": "ScPopupElement",
+            "module": "registry/ui/popup.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/pricing-toggle.ts",
       "declarations": [
         {
@@ -33235,6 +33261,32 @@
           "declaration": {
             "name": "ScQuickViewElement",
             "module": "registry/ui/quick-view.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/range-slider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScRangeSliderElement",
+          "description": "`<sc-range-slider>` — Zero-React, zero-Lit native `<input type=\"range\">` single or dual-thumb range slider with formatted `<output>`, CSS progress variables (`--sc-rs-start`/`--sc-rs-end` + `--bcx-rs-start`/`--bcx-rs-end`), `rangechange` events, and optional URL query-param filter application.",
+          "tagName": "sc-range-slider",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-range-slider",
+          "declaration": {
+            "name": "ScRangeSliderElement",
+            "module": "registry/ui/range-slider.ts"
           }
         }
       ]
@@ -33610,7 +33662,7 @@
         {
           "kind": "class",
           "name": "ScStickyHeaderElement",
-          "description": "`<sc-sticky-header>` — Zero-React Light DOM sticky header with scroll elevation. Toggles `data-stuck` when the target scroll container (or `window`) scrolls past `threshold` px, and emits `stuckchange`.",
+          "description": "`<sc-sticky-header>` — Zero-React Light DOM sticky header with scroll elevation and optional hide-on-scroll behavior (`behavior=\"hide\"` or `data-sticky-behavior=\"hide\"`). Toggles `data-stuck` + `is-scrolled` when scrolled past `threshold` px, toggles `data-hidden` + `is-hidden` when scrolling down past `hide-threshold` px, and emits `stuckchange`.",
           "tagName": "sc-sticky-header",
           "customElement": true,
           "superclass": {
@@ -33703,6 +33755,32 @@
           "declaration": {
             "name": "ScTiltElement",
             "module": "registry/ui/tilt.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/toast-trigger.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScToastTriggerElement",
+          "description": "`<sc-toast-trigger>` — Zero-React, zero-Lit declarative template toast launcher. Clones its child `<template>` into an accessible `role=\"status\"` toast region on `[data-toast-trigger]` click (or immediately when `auto` is present), auto-dismissing after `duration` ms or on `[data-toast-close]` click.",
+          "tagName": "sc-toast-trigger",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-toast-trigger",
+          "declaration": {
+            "name": "ScToastTriggerElement",
+            "module": "registry/ui/toast-trigger.ts"
           }
         }
       ]
