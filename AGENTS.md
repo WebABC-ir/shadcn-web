@@ -69,4 +69,4 @@ This repository lives inside `/Users/alib/Studio/dev` alongside `wp-content/them
 
 ## Versioning Policy
 
-- Increment `package.json` patch version sequentially by `0.0.1` on each release/feature commit (`0.1.32`, `0.1.33`, ..., `0.1.99`), then roll over to `0.2.0` after `0.1.99`.
+- Increment `package.json` patch version by `0.0.1` on each commit using 10 patches per minor (`0.1.0`–`0.1.9`, `0.2.0`–`0.2.9`, `0.3.0`–`0.3.9`, etc.), rolling `0.x.9` over to `0.(x+1).0` and appending `(v0.x.y)` to the commit subject.
