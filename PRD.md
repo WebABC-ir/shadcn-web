@@ -103,18 +103,26 @@ Priorities are aligned directly with the interactive primitives previously hand-
 
 ### Workflow, Forms & Content UX — 6 Components (Shipped)
 
-- `Stepper` (`<sc-stepper>`), `Marquee` (`<sc-marquee>`), `CodeTabs` (`<sc-code-tabs>`), `FloatingLabel` (`<sc-floating-label>`), `PasswordStrength` (`<sc-password-strength>`), and `ScrollSpy` (`<sc-scroll-spy>`), bringing the registry to **91 UI components** (**95 total manifests** including `tokens`, `cn`, `variants`, and `agent`).
+- `Stepper` (`<sc-stepper>`), `Marquee` (`<sc-marquee>`), `CodeTabs` (`<sc-code-tabs>`), `FloatingLabel` (`<sc-floating-label>`), `PasswordStrength` (`<sc-password-strength>`), and `ScrollSpy` (`<sc-scroll-spy>`).
+
+### Action Controls & Micro-UI — 6 Components (Shipped)
+
+- `InlineEdit` (`<sc-inline-edit>`), `ConfirmButton` (`<sc-confirm-button>`), `SplitButton` (`<sc-split-button>`), `LoadingButton` (`<sc-loading-button>`), `NewItemsPill` (`<sc-new-items-pill>`), and `ReorderList` (`<sc-reorder-list>`).
+
+### Motion, Feedback & Data Micro-Primitives — 8 Components (Shipped)
+
+- `BlurUpImage` (`<sc-blur-up-image>`), `HoldToConfirm` (`<sc-hold-to-confirm>`), `ExpandingSearch` (`<sc-expanding-search>`), `HideOnScroll` (`<sc-hide-on-scroll>`), `SparkBars` (`<sc-spark-bars>`), `SegmentMeter` (`<sc-segment-meter>`), `LiveActivity` (`<sc-live-activity>`), and `IconMorph` (`<sc-icon-morph>`), bringing the registry to **105 UI components** (**109 total manifests** including `tokens`, `cn`, `variants`, and `agent`).
 
 ### Docs Playground, Automated Verification & Public Release
 
-- [x] Interactive Vite playground (`index.html` + `src/main.ts`) with live **LTR / RTL toggle**, **8-style switcher (`Vega`–`Rhea`)**, dark mode toggle, **keyboard navigation map**, all 91 UI components, and WebMCP agent inspector.
-- [x] Automated Playwright + `@axe-core/playwright` keyboard and WCAG 2.0/2.1 AA checks in both `dir="ltr"` and `dir="rtl"` (Light & Dark, 29 tests passing), plus Bun unit tests covering all 91 components, presets, RTL logical CSS, and IDE metadata.
-- [x] Clean-room zero-React Web Components smoke test (`bun run test:smoke`) materializing all 95 `public/r/*.json` manifests into a blank Vite + Tailwind v4 project with zero manual fixes.
+- [x] Interactive Vite playground (`index.html` + `src/main.ts`) with live **LTR / RTL toggle**, **8-style switcher (`Vega`–`Rhea`)**, dark mode toggle, **keyboard navigation map**, all 105 UI components, and WebMCP agent inspector.
+- [x] Automated Playwright + `@axe-core/playwright` keyboard and WCAG 2.0/2.1 AA checks in both `dir="ltr"` and `dir="rtl"` (Light & Dark, 33 tests passing), plus Bun unit tests covering all 105 components, presets, RTL logical CSS, and IDE metadata.
+- [x] Clean-room zero-React Web Components smoke test (`bun run test:smoke`) materializing all 109 `public/r/*.json` manifests into a blank Vite + Tailwind v4 project with zero manual fixes.
 - [ ] Hosted GitHub Pages public release (`public/r/*.json`) live verification after configuring `origin` and pushing release tags.
 
 ## 8. Success Criteria
 
 - `npx shadcn@latest add` installs cleanly into a blank Vite + Tailwind v4 project with zero manual fixes.
 - Static HTML and WordPress pages without interactive components ship `0 KB` of JS; interactive pages load only the modules used on that page.
-- All 91 UI components work identically across all 8 `[data-shadcn-style]` styles and pass Playwright keyboard + `axe-core` WCAG AA checks in both `dir="ltr"` and `dir="rtl"`.
+- All 105 UI components work identically across all 8 `[data-shadcn-style]` styles and pass Playwright keyboard + `axe-core` WCAG AA checks in both `dir="ltr"` and `dir="rtl"`.
 - Every interactive primitive is discoverable and operable via `@ui-sdk/web/agent` (`snapshot`, `query`, `act`).
