@@ -1495,6 +1495,28 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "files": [
+        {
+          "path": "registry/ui/sheet.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mega-menu",
+      "type": "registry:ui",
+      "title": "Mega Menu",
+      "files": [
+        {
+          "path": "registry/ui/mega-menu.ts",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

@@ -15039,6 +15039,13 @@
       }
     },
     {
+      "name": "sc-mega-menu",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-mega-menu>` — Zero-React Light DOM accessible mega-menu panel controller. Works both as a `<sc-mega-menu>` custom element wrapping a trigger + panel AND via document delegation for `.bc-menu-item--mega` nav items (WordPress `wp_nav_menu`). Supports hover intent (150ms leave delay, touch-safe), click toggle, outside-click dismissal, RTL-aware ArrowLeft/ArrowRight top-bar nav, ArrowDown/Up panel focus, Escape close with focus restoration, and focusout auto-close.\n\n`import \"registry/ui/mega-menu.ts\";`"
+      }
+    },
+    {
       "name": "sc-mini-cart",
       "description": {
         "kind": "markdown",
@@ -15134,6 +15141,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-segment-meter>` — Zero-React Light DOM discrete multi-segment meter. Exposes `role=\"meter\"` with ARIA value attributes, renders `segments` discrete cells, and sets `data-tone=\"default\" | \"warning\" | \"danger\"` by threshold.\n\n`import \"registry/ui/segment-meter.ts\";`"
+      }
+    },
+    {
+      "name": "sc-sheet",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-sheet>` — Zero-React Light DOM accessible off-canvas sheet / drawer. Supports decoupled remote triggers (`[data-sheet-open=\"<id>\"]`, `[data-bc-sheet-open=\"<id>\"]`, `[data-bc-mobile-drawer-open=\"<id>\"]`), close buttons (`[data-sheet-close]`, `[data-bc-sheet-close]`), backdrop click, Tab focus trapping, Escape dismissal, scroll lock, and trigger focus restoration.\n\n`import \"registry/ui/sheet.ts\";`"
       }
     },
     {

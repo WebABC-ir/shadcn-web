@@ -772,6 +772,18 @@
       "type": "registry:ui",
       "title": "Date Popover",
       "files": ["registry/ui/date-popover.ts"]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "files": ["registry/ui/sheet.ts"]
+    },
+    {
+      "name": "mega-menu",
+      "type": "registry:ui",
+      "title": "Mega Menu",
+      "files": ["registry/ui/mega-menu.ts"]
     }
   ]
 }

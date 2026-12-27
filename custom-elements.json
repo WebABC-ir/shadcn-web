@@ -33163,6 +33163,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/mega-menu.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScMegaMenuElement",
+          "description": "`<sc-mega-menu>` — Zero-React Light DOM accessible mega-menu panel controller. Works both as a `<sc-mega-menu>` custom element wrapping a trigger + panel AND via document delegation for `.bc-menu-item--mega` nav items (WordPress `wp_nav_menu`). Supports hover intent (150ms leave delay, touch-safe), click toggle, outside-click dismissal, RTL-aware ArrowLeft/ArrowRight top-bar nav, ArrowDown/Up panel focus, Escape close with focus restoration, and focusout auto-close.",
+          "tagName": "sc-mega-menu",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-mega-menu",
+          "declaration": {
+            "name": "ScMegaMenuElement",
+            "module": "registry/ui/mega-menu.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/mini-cart.ts",
       "declarations": [
         {
@@ -33521,6 +33547,32 @@
           "declaration": {
             "name": "ScSegmentMeterElement",
             "module": "registry/ui/segment-meter.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/sheet.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScSheetElement",
+          "description": "`<sc-sheet>` — Zero-React Light DOM accessible off-canvas sheet / drawer. Supports decoupled remote triggers (`[data-sheet-open=\"<id>\"]`, `[data-bc-sheet-open=\"<id>\"]`, `[data-bc-mobile-drawer-open=\"<id>\"]`), close buttons (`[data-sheet-close]`, `[data-bc-sheet-close]`), backdrop click, Tab focus trapping, Escape dismissal, scroll lock, and trigger focus restoration.",
+          "tagName": "sc-sheet",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-sheet",
+          "declaration": {
+            "name": "ScSheetElement",
+            "module": "registry/ui/sheet.ts"
           }
         }
       ]
