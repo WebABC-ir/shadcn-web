@@ -1,6 +1,4 @@
 import { describe, expect, test } from "bun:test";
-import fs from "node:fs";
-import path from "node:path";
 import { createVariants } from "../registry/lib/variants";
 
 describe("createVariants", () => {
@@ -36,20 +34,5 @@ describe("createVariants", () => {
     expect(out).toContain("font-bold");
     expect(out).toContain("px-4");
     expect(out).not.toContain("px-3");
-  });
-});
-
-describe("registry.json integrity", () => {
-  test("every declared registry file exists on disk", () => {
-    const root = path.resolve(import.meta.dir, "..");
-    const manifest = JSON.parse(
-      fs.readFileSync(path.join(root, "registry.json"), "utf8"),
-    );
-    expect(Array.isArray(manifest.items)).toBe(true);
-    for (const item of manifest.items) {
-      for (const file of item.files) {
-        expect(fs.existsSync(path.join(root, file.path))).toBe(true);
-      }
-    }
   });
 });

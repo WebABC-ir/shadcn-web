@@ -1,0 +1,61 @@
+import { describe, expect, test } from "bun:test";
+import fs from "node:fs";
+import path from "node:path";
+
+const root = path.resolve(import.meta.dir, "..");
+
+describe("registry manifest and built index", () => {
+  test("every file declared in registry.json exists on disk", () => {
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(root, "registry.json"), "utf8"),
+    ) as { items: Array<{ files: Array<{ path: string }> }> };
+
+    expect(Array.isArray(manifest.items)).toBe(true);
+    for (const item of manifest.items) {
+      for (const file of item.files) {
+        expect(fs.existsSync(path.join(root, file.path))).toBe(true);
+      }
+    }
+  });
+
+  test("public/r/index.json contains all 25 items and 21 UI primitives", () => {
+    const indexPath = path.join(root, "public", "r", "index.json");
+    expect(fs.existsSync(indexPath)).toBe(true);
+
+    const index = JSON.parse(fs.readFileSync(indexPath, "utf8")) as {
+      name: string;
+      items: Array<{ name: string; type: string; files: string[] }>;
+    };
+
+    expect(index.name).toBe("shadcn-web");
+    expect(index.items.length).toBe(25);
+
+    const uiNames = index.items
+      .filter((item) => item.type === "registry:ui")
+      .map((item) => item.name);
+
+    expect(uiNames).toEqual([
+      "button",
+      "dialog",
+      "combobox",
+      "tabs",
+      "popover",
+      "alert-dialog",
+      "drawer",
+      "select",
+      "accordion",
+      "toast",
+      "toggle-group",
+      "navigation-menu",
+      "date-picker",
+      "slider",
+      "command",
+      "tooltip",
+      "checkbox",
+      "switch",
+      "radio",
+      "menu",
+      "carousel",
+    ]);
+  });
+});

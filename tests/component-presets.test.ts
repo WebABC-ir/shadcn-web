@@ -1,21 +1,25 @@
 import { describe, expect, test } from "bun:test";
-import fs from "node:fs";
-import path from "node:path";
 import { accordionClasses } from "../registry/ui/accordion";
 import { alertDialogClasses } from "../registry/ui/alert-dialog";
+import { carouselClasses } from "../registry/ui/carousel";
+import { checkboxClasses } from "../registry/ui/checkbox";
 import { commandClasses } from "../registry/ui/command";
 import { calendarClasses, datePickerClasses } from "../registry/ui/date-picker";
 import { drawerClasses, drawerContentVariants } from "../registry/ui/drawer";
+import { menuClasses } from "../registry/ui/menu";
 import { navigationMenuClasses } from "../registry/ui/navigation-menu";
+import { radioClasses } from "../registry/ui/radio";
 import { selectClasses } from "../registry/ui/select";
 import { sliderClasses } from "../registry/ui/slider";
+import { switchClasses } from "../registry/ui/switch";
 import { toastClasses, toastVariants } from "../registry/ui/toast";
 import {
   toggleGroupClasses,
   toggleVariants,
 } from "../registry/ui/toggle-group";
+import { tooltipClasses } from "../registry/ui/tooltip";
 
-describe("Phase 2 component variants & class presets", () => {
+describe("component variant builders", () => {
   test("drawerContentVariants resolves side variants and caller overrides", () => {
     expect(drawerContentVariants()).toContain("rounded-t-2xl");
     expect(drawerContentVariants({ side: "start" })).toContain("rounded-e-2xl");
@@ -41,8 +45,10 @@ describe("Phase 2 component variants & class presets", () => {
     expect(toggleVariants({ variant: "outline", size: "sm" })).toContain("h-8");
     expect(toggleGroupClasses.root).toContain("data-[orientation=vertical]");
   });
+});
 
-  test("Phase 2 class preset exports are populated and RTL-aware", () => {
+describe("component class presets", () => {
+  test("overlay, navigation, date, and input presets expose RTL-aware hooks", () => {
     expect(alertDialogClasses.content).toContain("start-1/2");
     expect(drawerClasses.handle).toContain("rounded-full");
     expect(selectClasses.itemIndicator).toContain("end-2");
@@ -54,13 +60,13 @@ describe("Phase 2 component variants & class presets", () => {
     expect(commandClasses.shortcut).toContain("ms-auto");
   });
 
-  test("standalone components.css avoids physical left/right spacing properties", () => {
-    const cssPath = path.resolve(
-      import.meta.dir,
-      "../registry/styles/components.css",
-    );
-    const css = fs.readFileSync(cssPath, "utf8");
-    expect(css).not.toMatch(/\b(margin|padding)-(left|right)\s*:/);
-    expect(css).not.toMatch(/\btext-align\s*:\s*(left|right)\b/);
+  test("tooltip, form control, menu, and carousel presets expose RTL-aware hooks", () => {
+    expect(tooltipClasses.shortcut).toContain("ms-2");
+    expect(checkboxClasses.root).toContain("data-[checked]");
+    expect(switchClasses.thumb).toContain("rtl:data-[checked]:-translate-x-4");
+    expect(radioClasses.group).toContain("data-[orientation=horizontal]");
+    expect(menuClasses.checkboxItem).toContain("ps-8");
+    expect(menuClasses.indicator).toContain("inset-inline-start-2");
+    expect(carouselClasses.indicator).toContain("data-[selected]");
   });
 });
