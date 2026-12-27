@@ -54,11 +54,9 @@ test.describe("Micro-UI and Action Control widgets E2E and WCAG AA", () => {
         "Action: Save Draft",
       );
 
-      // 5. New Items Pill: clicking reveals updates and hides pill
+      // 5. New Items Pill: clicking reveals items and hides pill
       const pill = page.locator("#pg-new-items-pill");
-      await expect(pill.locator("[data-pill-label]")).toHaveText(
-        "3 new updates",
-      );
+      await expect(pill.locator("[data-pill-label]")).toHaveText("3 new items");
       await pill.locator("button").click();
       await expect(page.locator("#pg-pill-status")).toHaveText(
         "Revealed 3 updates",
