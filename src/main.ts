@@ -167,7 +167,7 @@ confirmBtn?.addEventListener("click", async () => {
 document.getElementById("pg-toast-default")?.addEventListener("click", () => {
   toast({
     title: "Registry synced",
-    description: "57 shadcn-web manifests are up to date.",
+    description: "115 shadcn-web manifests are up to date.",
   });
 });
 
@@ -187,7 +187,7 @@ document.getElementById("pg-toast-error")?.addEventListener("click", () => {
 
 document.getElementById("pg-toast-promise")?.addEventListener("click", () => {
   const job = new Promise<string>((resolve) => {
-    setTimeout(() => resolve("Deployed 53 primitives"), 900);
+    setTimeout(() => resolve("Deployed 111 components"), 900);
   });
   toast.promise(job, {
     loading: { title: "Publishing registry..." },

@@ -39,11 +39,10 @@ This repository lives inside `/Users/alib/Studio/dev` alongside `wp-content/them
 
 ## 5. Versioning & Naming Rules
 
-- **Patch-first default (`0.1.x`)**: Routine fixes, docs, tooling, CI updates, metadata syncs, and incremental primitive additions MUST bump **patch** (`0.1.0` -> `0.1.1`).
-- **Minor bump gate (`0.2.0+`)**: Only bump **minor** when explicitly approved for a major architectural or registry milestone (for example, breaking schema changes or a full public release line). Never jump minor versions for routine feature batches.
+- **10-patch minor cadence**: Increment `package.json` patch version by `0.0.1` on each commit using 10 patches per minor (`0.1.0`–`0.1.9`, `0.2.0`–`0.2.9`, `0.6.0`–`0.6.9`, etc.), rolling `0.x.9` over to `0.(x+1).0` and appending `(v0.x.y)` to the commit subject.
 - **Banned milestone tokens**: Do NOT use `phase`, `wave`, `step`, or `batch` in filenames, test suites, exports, commit subjects, or PR titles.
 - **Descriptive naming**: Name test files and `describe()` blocks after the module or invariant under test (for example, `tests/primitives-inventory.test.ts`, `tests/component-presets.test.ts`).
-- Keep commits small, scoped, and conventional (`feat(ui): ...`, `fix(registry): ...`, `test(unit): ...`, `ci(pages): ...`, `docs: ...`).
+- Keep commits small, scoped, and conventional (`feat(ui): ...`, `fix(registry): ...`, `test(unit): ...`, `docs: ...`).
 - Never commit `node_modules/`, `.env`, or build artifacts outside tracked registry outputs.
 - Pin `@ui-sdk/web` and `@ui-sdk/core` to matching versions during UI SDK beta.
 
