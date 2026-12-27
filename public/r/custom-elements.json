@@ -461,7 +461,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -547,7 +547,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -831,7 +831,7 @@
           "name": "UiAlertDialogContentElement",
           "tagName": "ui-alert-dialog-content",
           "customElement": true,
-          "description": "Part of `<ui-alert-dialog>`.\n\nDefined by `import \"@ui-sdk/web/alert-dialog\"`.\n\nStyling hooks: `data-closed` (Present while the dialog is closed, including while it animates out), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the dialog animates out. Style the state you animate to), `data-keyboard` (Present while the on-screen keyboard covers part of the page).",
+          "description": "Part of `<ui-alert-dialog>`.\n\nDefined by `import \"@ui-sdk/web/alert-dialog\"`.\n\nStyling hooks: `data-closed` (Present while the dialog is closed, including while it animates out), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the dialog animates out. Style the state you animate to).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -841,7 +841,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -849,7 +849,7 @@
               "type": {
                 "text": "\"none\" | string | \"auto\" | \"content\""
               },
-              "description": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears.",
+              "description": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears, unless this is set to something other than `\"auto\"`.",
               "default": "\"auto\"",
               "fieldName": "initialFocus"
             },
@@ -898,19 +898,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "container",
-              "type": {
-                "text": "Element | DocumentFragment | null"
-              },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
-            },
-            {
-              "kind": "field",
               "name": "initialFocus",
               "type": {
                 "text": "HTMLElement | \"none\" | string & {} | \"auto\" | \"content\" | () => HTMLElement | null | undefined"
               },
-              "description": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears.",
+              "description": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears, unless this is set to something other than `\"auto\"`.",
               "default": "\"auto\""
             },
             {
@@ -921,6 +913,14 @@
               },
               "description": "Where focus goes when the dialog closes while focus is inside it.",
               "default": "\"trigger\""
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "type": {
+                "text": "Element | DocumentFragment | null"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -1108,7 +1108,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -1348,7 +1348,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -1504,9 +1504,9 @@
               "kind": "field",
               "name": "api",
               "type": {
-                "text": "{ isOpen: () => boolean; setOpen: (open: boolean, options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean; open: (options?: (AutocompleteChangeOptions<AutocompleteOpenChangeReason> & { signal?: AbortSignal | undefined; }) | undefined) => Promise<PopupResult<AutocompleteOpenChangeReason, never>>; close: (options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean; toggle: (options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean; getValue: () => string; setValue: (value: string, options?: AutocompleteChangeOptions<AutocompleteValueChangeReason> | undefined) => boolean; clear: (options?: AutocompleteChangeOptions<AutocompleteValueChangeReason> | undefined) => boolean; focus: () => void }"
+                "text": "{ isOpen: () => boolean; setOpen: (open: boolean, options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean; open: (options?: (AutocompleteChangeOptions<AutocompleteOpenChangeReason> & { signal?: AbortSignal | undefined; }) | undefined) => Promise<PopupResult<AutocompleteOpenChangeReason, never>>; close: (options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean; toggle: (options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean; getValue: () => string; setValue: (value: string, options?: AutocompleteChangeOptions<AutocompleteValueChangeReason> | undefined) => boolean; clear: (options?: AutocompleteChangeOptions<AutocompleteValueChangeReason> | undefined) => boolean; getHighlighted: () => string | null; highlight: (value: string | null) => boolean; focus: () => void }"
               },
-              "description": "The controller's methods, undefined until the element connects. `isOpen()`: Whether the suggestions are open. `setOpen()`: Opens or closes the suggestions. Returns false when the change was canceled or it was already open or closed. `open()`: Opens the suggestions, and resolves once they close, with why and how. Resolves exactly once and never rejects: on the next close, when `signal` aborts, or with reason `\"unmount\"`. `close()`: Closes the suggestions. Returns false when the close was canceled or it was already closed. `toggle()`: Opens the suggestions when they're closed, and closes them when they're open. Returns false when the change was canceled. `getValue()`: The text. `setValue()`: Changes the text, which filters the suggestions. Returns false when the change was canceled or nothing changed. `clear()`: Empties the field. Returns false when the change was canceled or nothing changed. `focus()`: Moves focus to the field."
+              "description": "The controller's methods, undefined until the element connects. `isOpen()`: Whether the suggestions are open. `setOpen()`: Opens or closes the suggestions. Returns false when the change was canceled or it was already open or closed. `open()`: Opens the suggestions, and resolves once they close, with why and how. Resolves exactly once and never rejects: on the next close, when `signal` aborts, or with reason `\"unmount\"`. `close()`: Closes the suggestions. Returns false when the close was canceled or it was already closed. `toggle()`: Opens the suggestions when they're closed, and closes them when they're open. Returns false when the change was canceled. `getValue()`: The text. `setValue()`: Changes the text, which filters the suggestions. Returns false when the change was canceled or nothing changed. `clear()`: Empties the field. Returns false when the change was canceled or nothing changed. `getHighlighted()`: The value of the highlighted suggestion, or null when none is. `highlight()`: Highlights the suggestion with this value in the open list, scrolled into view, or none with null. Returns false when the suggestions are closed, or no enabled suggestion has the value. `focus()`: Moves focus to the field."
             }
           ],
           "events": [
@@ -1702,7 +1702,7 @@
             {
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the field the suggestions open on.",
               "default": "\"bottom\"",
@@ -1758,7 +1758,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -1796,9 +1796,17 @@
           "members": [
             {
               "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            },
+            {
+              "kind": "field",
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the field the suggestions open on.",
               "default": "\"bottom\""
@@ -1854,15 +1862,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
-            },
-            {
-              "kind": "field",
-              "name": "anchor",
-              "type": {
-                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
-              },
-              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -2789,9 +2789,9 @@
             {
               "name": "weekday-format",
               "type": {
-                "text": "\"narrow\" | \"short\" | \"long\""
+                "text": "\"narrow\" | \"short\" | \"long\" | \"two-letter\""
               },
-              "description": "How weekday headers are written.",
+              "description": "How weekday headers are written: \"S\", \"Sun\", \"Sunday\", or \"Su\" with `two-letter`. Where two letters would repeat, like when every short name starts the same, `two-letter` shows the short names.",
               "default": "\"short\"",
               "fieldName": "weekdayFormat"
             },
@@ -3010,9 +3010,9 @@
               "kind": "field",
               "name": "weekdayFormat",
               "type": {
-                "text": "\"narrow\" | \"short\" | \"long\""
+                "text": "\"narrow\" | \"short\" | \"long\" | \"two-letter\""
               },
-              "description": "How weekday headers are written.",
+              "description": "How weekday headers are written: \"S\", \"Sun\", \"Sunday\", or \"Su\" with `two-letter`. Where two letters would repeat, like when every short name starts the same, `two-letter` shows the short names.",
               "default": "\"short\""
             },
             {
@@ -3552,7 +3552,7 @@
           "name": "UiCarouselElement",
           "tagName": "ui-carousel",
           "customElement": true,
-          "description": "Page through slides with native scrolling, keyboard controls, and optional rotation.\n\nUse the following composition to build a `ui-carousel`:\n\n```text\nui-carousel\n├── ui-carousel-viewport\n│   └── ui-carousel-content\n│       ├── ui-carousel-item\n│       └── ui-carousel-item\n├── ui-carousel-previous\n│   └── button\n└── ui-carousel-next\n    └── button\n```\n\nPut the slides inside a viewport, then add the controls you need.\n\nThe viewport is the scrolling window, and the content is the row of slides inside it, a flex row (a column when vertical). Name the carousel with `aria-label`, like \"Featured products\". Previous, Next, the indicators and the play toggle wrap your own `<button>`: give it text, or an `aria-label` when it holds an icon.\n\nParts: `<ui-carousel-viewport>`, `<ui-carousel-content>`, `<ui-carousel-item>`, `<ui-carousel-previous>`, `<ui-carousel-next>`, `<ui-carousel-play-toggle>`, `<ui-carousel-indicator-group>`, `<ui-carousel-indicator>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-orientation` (Which way the slides scroll, and which arrow keys page), `data-playing` (Present while it rotates on its own), `data-paused` (Present while rotation is paused for now: hovered, the tab hidden, scrolled out of view or held. Pause a progress animation with it).",
+          "description": "Page through slides with native scrolling, keyboard controls, and optional rotation.\n\nUse the following composition to build a `ui-carousel`:\n\n```text\nui-carousel\n├── ui-carousel-viewport\n│   └── ui-carousel-content\n│       ├── ui-carousel-item\n│       └── ui-carousel-item\n├── ui-carousel-previous\n│   └── button\n└── ui-carousel-next\n    └── button\n```\n\nPut the slides inside a viewport, then add the controls you need.\n\nThe viewport is the scrolling window, and the content is the row of slides inside it, a flex row (a column when vertical). Name the carousel with `aria-label`, like \"Featured products\". Previous, Next, the indicators and the play toggle wrap your own `<button>`: give it text, or an `aria-label` when it holds an icon. Screen readers call it a \"carousel\" and each item a \"slide\". In another language, set `aria-roledescription` on `ui-carousel` and each `ui-carousel-item`, and leave it off while the carousel is disabled, since it has no role then.\n\nParts: `<ui-carousel-viewport>`, `<ui-carousel-content>`, `<ui-carousel-item>`, `<ui-carousel-previous>`, `<ui-carousel-next>`, `<ui-carousel-play-toggle>`, `<ui-carousel-indicator-group>`, `<ui-carousel-indicator>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-orientation` (Which way the slides scroll, and which arrow keys page), `data-playing` (Present while it rotates on its own), `data-paused` (Present while rotation is paused for now: hovered, the tab hidden, scrolled out of view or held. Pause a progress animation with it).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -3664,6 +3664,15 @@
               "fieldName": "drag"
             },
             {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it stops being a carousel for now, like at a breakpoint where the slides lay out as a grid. The parts drop their roles, inline styles and listeners, and the controls hide.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
               "name": "debug",
               "type": {
                 "text": "boolean"
@@ -3693,7 +3702,7 @@
               "kind": "field",
               "name": "controller",
               "type": {
-                "text": "{ getPage: () => number; getPageCount: () => number | null; setPage: (page: number, options?: CarouselPageOptions | undefined) => boolean; next: (options?: CarouselPageOptions | undefined) => boolean; previous: (options?: CarouselPageOptions | undefined) => boolean; canNext: () => boolean; canPrevious: () => boolean; getProgress: () => number; isPlaying: () => boolean; setPlaying: (playing: boolean, options?: CarouselPlayingOptions | undefined) => boolean; play: (options?: CarouselPlayingOptions | undefined) => boolean; pause: (options?: CarouselPlayingOptions | undefined) => boolean; }"
+                "text": "{ getPage: () => number; getPageCount: () => number | null; setPage: (page: number, options?: CarouselPageOptions | undefined) => boolean; next: (options?: CarouselPageOptions | undefined) => boolean; previous: (options?: CarouselPageOptions | undefined) => boolean; canNext: () => boolean; canPrevious: () => boolean; subscribe: (listener: () => void) => () => void; getProgress: () => number; isPlaying: () => boolean; setPlaying: (playing: boolean, options?: CarouselPlayingOptions | undefined) => boolean; play: (options?: CarouselPlayingOptions | undefined) => boolean; pause: (options?: CarouselPlayingOptions | undefined) => boolean; }"
               },
               "description": "Pages the carousel from anywhere. Create one with `createCarouselController()`."
             },
@@ -3789,6 +3798,15 @@
             },
             {
               "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it stops being a carousel for now, like at a breakpoint where the slides lay out as a grid. The parts drop their roles, inline styles and listeners, and the controls hide.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
               "name": "debug",
               "type": {
                 "text": "boolean"
@@ -3802,7 +3820,7 @@
               "type": {
                 "text": "{ getPage: () => number; getPageCount: () => number | null; setPage: (page: number, options?: CarouselPageOptions | undefined) => boolean; next: (options?: CarouselPageOptions | undefined) => boolean; previous: (options?: CarouselPageOptions | undefined) => boolean; canNext: () => boolean; canPrevious: () => boolean; getProgress: () => number; isPlaying: () => boolean; setPlaying: (playing: boolean, options?: CarouselPlayingOptions | undefined) => boolean; play: (options?: CarouselPlayingOptions | undefined) => boolean; pause: (options?: CarouselPlayingOptions | undefined) => boolean }"
               },
-              "description": "The controller's methods, undefined until the element connects. `getPage()`: The current page, from 1. `getPageCount()`: How many pages there are, or null before the carousel has measured its slides. `setPage()`: Goes to a page, from 1, clamped to the pages there are. Returns false when canceled or already there. `next()`: Goes to the next page, or the first one after the last with `loop`. Returns false at the end. `previous()`: Goes to the previous page, or the last one before the first with `loop`. Returns false at the start. `canNext()`: Whether there's a next page, always with `loop`. `canPrevious()`: Whether there's a previous page, always with `loop`. `getProgress()`: How far the slides have scrolled, from 0 at the first page to 1 at the last, or round the loop. Also `--carousel-progress` on the root. `isPlaying()`: Whether it rotates on its own. `setPlaying()`: Starts or stops rotation. Returns false when canceled or unchanged. `play()`: Starts rotation. `pause()`: Stops rotation."
+              "description": "The controller's methods, undefined until the element connects. `getPage()`: The current page, from 1. `getPageCount()`: How many pages there are, or null before the carousel has measured its slides. `setPage()`: Goes to a page, from 1, clamped to the pages there are. Returns false when canceled, already there, or not a whole number. `next()`: Goes to the next page, or the first one after the last with `loop`. Returns false at the end. `previous()`: Goes to the previous page, or the last one before the first with `loop`. Returns false at the start. `canNext()`: Whether there's a next page, always with `loop`. `canPrevious()`: Whether there's a previous page, always with `loop`. `getProgress()`: How far the slides have scrolled, from 0 at the first page to 1 at the last, or round the loop. Also `--carousel-progress` on the root. `isPlaying()`: Whether it rotates on its own. `setPlaying()`: Starts or stops rotation. Returns false when canceled or unchanged. `play()`: Starts rotation. `pause()`: Stops rotation."
             }
           ],
           "events": [
@@ -3836,6 +3854,10 @@
             {
               "name": "--carousel-progress",
               "description": "How far the slides have scrolled, from 0 at the first page to 1 at the last, or round the loop. It follows every frame of a scroll or spring."
+            },
+            {
+              "name": "--carousel-page-height",
+              "description": "The height of the tallest slide on the current page, like `320px`. Give the viewport this height to follow it."
             }
           ]
         },
@@ -3893,7 +3915,13 @@
             }
           ],
           "members": [],
-          "events": []
+          "events": [],
+          "cssProperties": [
+            {
+              "name": "--carousel-display",
+              "description": "Set it yourself: how the content lays out its slides, like `grid`. Flex by default."
+            }
+          ]
         },
         {
           "kind": "class",
@@ -3921,7 +3949,13 @@
             }
           ],
           "members": [],
-          "events": []
+          "events": [],
+          "cssProperties": [
+            {
+              "name": "--carousel-item-progress",
+              "description": "How far the slide is from its page's resting place, from -1 a page behind to 1 a page ahead, and 0 at rest. It follows every frame of a scroll or spring."
+            }
+          ]
         },
         {
           "kind": "class",
@@ -5009,7 +5043,7 @@
           "name": "UiColorPickerElement",
           "tagName": "ui-color-picker",
           "customElement": true,
-          "description": "Choose a color by dragging across an area and along sliders, typing any CSS color, or picking a preset.\n\nUse the following composition to build a `ui-color-picker`:\n\n```text\nui-color-picker\n├── ui-color-picker-area\n│   ├── ui-color-picker-area-canvas\n│   └── ui-color-picker-area-thumb\n├── ui-color-picker-slider\n│   └── ui-color-picker-slider-thumb\n├── ui-color-picker-slider\n│   └── ui-color-picker-slider-thumb\n├── ui-color-picker-swatch\n├── ui-color-picker-input\n├── ui-color-picker-channel-input\n├── ui-color-picker-eye-dropper\n└── ui-color-picker-swatches\n    ├── ui-color-picker-swatch-item\n    └── ui-color-picker-swatch-item\n```\n\nEvery part is optional, so use the ones your picker needs.\n\n- **ui-color-picker** holds the value and is a group around the parts.\n- **ui-color-picker-area** edits two channels, like saturation across and brightness up. A press moves the thumb there and starts a drag. Its background is `--color-area-background`, so give it a size and that background.\n- **ui-color-picker-area-canvas** paints the area pixel by pixel, for channels no gradient can draw, like OKLCH's chroma and lightness.\n- **ui-color-picker-area-thumb** shows where the color sits in the area. It's a slider that screen readers hear as both channels.\n- **ui-color-picker-slider** edits one `channel`, like `hue` or `alpha`, drawn by `--color-slider-background`.\n- **ui-color-picker-slider-thumb** shows where the channel sits along its slider.\n- **ui-color-picker-swatch** shows the color, named for screen readers, like \"vivid blue\".\n- **ui-color-picker-input** wraps an `<input>`, which reads any CSS color when you press Enter or leave it. Text that isn't a color goes back to the value.\n- **ui-color-picker-channel-input** edits one `channel` as a number, in the units people read it in, like 0 to 255 for red.\n- **ui-color-picker-eye-dropper** picks a color from anywhere on the screen, where the browser can.\n- **ui-color-picker-swatches** and **ui-color-picker-swatch-item** are a list of preset colors.\n\nEach part writes the color as `--color-picker-color`, so a thumb or a swatch fills itself with `background: var(--color-picker-color)`. The picker is form-associated, so it submits its value like a native input. The inputs, the canvas, the eye dropper and preset items use the `<input>`, `<canvas>` or `<button>` you put inside them, or make one.\n\nParts: `<ui-color-picker-area>`, `<ui-color-picker-area-thumb>`, `<ui-color-picker-area-canvas>`, `<ui-color-picker-slider>`, `<ui-color-picker-slider-thumb>`, `<ui-color-picker-input>`, `<ui-color-picker-channel-input>`, `<ui-color-picker-swatch>`, `<ui-color-picker-eye-dropper>`, `<ui-color-picker-swatches>`, `<ui-color-picker-swatch-item>`.\n\nDefined by `import \"@ui-sdk/web/color-picker\"`.\n\nStyling hooks: `data-disabled` (Present when the picker is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the picker shows its color but can't change it), `data-required` (Present when the picker is required), `data-out-of-gamut` (Present while a drag or a key holds a color outside the gamut. The value is the closest color inside, and the parts move there once the change commits).",
+          "description": "Choose a color by dragging across an area and along sliders, typing any CSS color, or picking a preset.\n\nUse the following composition to build a `ui-color-picker`:\n\n```text\nui-color-picker\n├── ui-color-picker-area\n│   ├── ui-color-picker-area-canvas\n│   └── ui-color-picker-area-thumb\n├── ui-color-picker-slider\n│   └── ui-color-picker-slider-thumb\n├── ui-color-picker-slider\n│   └── ui-color-picker-slider-thumb\n├── ui-color-picker-swatch\n├── ui-color-picker-input\n├── ui-color-picker-channel-input\n├── ui-color-picker-eye-dropper\n└── ui-color-picker-swatches\n    ├── ui-color-picker-swatch-item\n    └── ui-color-picker-swatch-item\n```\n\nEvery part is optional, so use the ones your picker needs.\n\n- **ui-color-picker** holds the value and is a group around the parts.\n- **ui-color-picker-area** edits two channels, like saturation across and brightness up. A press moves the thumb there and starts a drag. Its background is `--color-area-background`, so give it a size and that background.\n- **ui-color-picker-area-canvas** paints the area pixel by pixel, for channels no gradient can draw, like OKLCH's chroma and lightness.\n- **ui-color-picker-area-thumb** shows where the color sits in the area. It's a slider that screen readers hear as both channels.\n- **ui-color-picker-slider** edits one `channel`, like `hue` or `alpha`, drawn by `--color-slider-background`. A hue slider also sets `--color-slider-spectrum`, every hue at full saturation.\n- **ui-color-picker-slider-thumb** shows where the channel sits along its slider.\n- **ui-color-picker-swatch** shows the color, named for screen readers, like \"vivid blue\".\n- **ui-color-picker-input** wraps an `<input>`, which reads any CSS color when you press Enter or leave it. Text that isn't a color goes back to the value.\n- **ui-color-picker-channel-input** edits one `channel` as a number, in the units people read it in, like 0 to 255 for red.\n- **ui-color-picker-eye-dropper** picks a color from anywhere on the screen, where the browser can.\n- **ui-color-picker-swatches** and **ui-color-picker-swatch-item** are a list of preset colors.\n\nEach part writes the color as `--color-picker-color`, so a thumb or a swatch fills itself with `background: var(--color-picker-color)`. The picker is form-associated, so it submits its value like a native input. The inputs, the canvas, the eye dropper and preset items use the `<input>`, `<canvas>` or `<button>` you put inside them, or make one.\n\nParts: `<ui-color-picker-area>`, `<ui-color-picker-area-thumb>`, `<ui-color-picker-area-canvas>`, `<ui-color-picker-slider>`, `<ui-color-picker-slider-thumb>`, `<ui-color-picker-input>`, `<ui-color-picker-channel-input>`, `<ui-color-picker-swatch>`, `<ui-color-picker-eye-dropper>`, `<ui-color-picker-swatches>`, `<ui-color-picker-swatch-item>`.\n\nDefined by `import \"@ui-sdk/web/color-picker\"`.\n\nStyling hooks: `data-disabled` (Present when the picker is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the picker shows its color but can't change it), `data-required` (Present when the picker is required), `data-out-of-gamut` (Present while a drag or a key holds a color outside the gamut. The value is the closest color inside, and the parts move there once the change commits).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -5518,6 +5552,10 @@
             {
               "name": "--color-slider-background",
               "description": "A gradient through the slider's channel, with the other channels as they are."
+            },
+            {
+              "name": "--color-slider-spectrum",
+              "description": "On a hue slider, every hue at full saturation, whatever the color's other channels. Use `background: var(--color-slider-spectrum)` for a hue track that doesn't fade as the color goes gray or dark."
             }
           ]
         },
@@ -5862,7 +5900,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -6219,7 +6257,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -6433,9 +6471,9 @@
             {
               "name": "querychange",
               "type": {
-                "text": "UiChangeEvent<string, ComboboxQueryChangeReason>"
+                "text": "UiDetailedChangeEvent< string, TextChangeDetails<ComboboxQueryChangeReason> >"
               },
-              "description": "Runs when the input's text wants to change: typing, choosing an item, or closing with text that wasn't chosen."
+              "description": "Runs when the input's text wants to change: typing, choosing an item, or closing with text that wasn't chosen. While an input method composes, `event.detail.composing` is `true`; search once it's `false`."
             },
             {
               "name": "openchange",
@@ -6622,7 +6660,7 @@
             {
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the input the list opens on.",
               "default": "\"bottom\"",
@@ -6678,7 +6716,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -6716,9 +6754,17 @@
           "members": [
             {
               "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            },
+            {
+              "kind": "field",
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the input the list opens on.",
               "default": "\"bottom\""
@@ -6774,15 +6820,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
-            },
-            {
-              "kind": "field",
-              "name": "anchor",
-              "type": {
-                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
-              },
-              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -6938,6 +6976,14 @@
           "members": [
             {
               "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "What the value becomes when the item is chosen. A string, or any value with `itemToValue`."
+            },
+            {
+              "kind": "field",
               "name": "label",
               "type": {
                 "text": "string"
@@ -6968,14 +7014,6 @@
                 "text": "number"
               },
               "description": "The item's position among all visible items, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`."
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "type": {
-                "text": "unknown"
-              },
-              "description": "What the value becomes when the item is chosen. A string, or any value with `itemToValue`."
             }
           ],
           "events": []
@@ -7700,7 +7738,7 @@
           "name": "UiCommandElement",
           "tagName": "ui-command",
           "customElement": true,
-          "description": "Search commands, run actions, and open pages of more choices.\n\nUse the following composition to build a `ui-command`:\n\n```text\nui-command\n├── ui-command-input\n│   └── input\n├── ui-command-empty\n└── ui-command-list\n    ├── ui-command-item\n    └── ui-command-item\n```\n\nGive the input an accessible name and each command a unique value. `ui-command-input` wraps a native input. Keep empty and status messages outside the list, which holds commands and groups. The `action` event reports the value of the command that ran in `event.detail.value`; use it to perform the action.\n\nUse `ui-command-group` and `ui-command-group-label` to name related commands, with a `ui-command-separator` between groups. Groups and separators disappear when filtering leaves them empty.\n\nParts: `<ui-command-input>`, `<ui-command-list>`, `<ui-command-item-text>`, `<ui-command-item>`, `<ui-command-shortcut>`, `<ui-command-page>`, `<ui-command-item-icon>`, `<ui-command-group>`, `<ui-command-group-label>`, `<ui-command-separator>`, `<ui-command-empty>`, `<ui-command-status>`.\n\nDefined by `import \"@ui-sdk/web/command\"`.\n\nStyling hooks: `data-loading` (Present while results load, with `status=\"loading\"`).",
+          "description": "Search commands, run actions, and open pages of more choices.\n\nUse the following composition to build a `ui-command`:\n\n```text\nui-command\n├── ui-command-input\n│   └── input\n├── ui-command-empty\n└── ui-command-list\n    ├── ui-command-item\n    └── ui-command-item\n```\n\nGive the input an accessible name and each command a unique value. `ui-command-input` wraps a native input. Keep empty and status messages outside the list, which holds commands and groups. The `action` event reports the value of the command that ran in `event.detail.value`; use it to perform the action.\n\nUse `ui-command-group` and `ui-command-group-label` to name related commands, with a `ui-command-separator` between groups. Groups and separators disappear when filtering leaves them empty.\n\nParts: `<ui-command-input>`, `<ui-command-list>`, `<ui-command-item-text>`, `<ui-command-item>`, `<ui-command-shortcut>`, `<ui-command-page>`, `<ui-command-item-icon>`, `<ui-command-group>`, `<ui-command-group-label>`, `<ui-command-separator>`, `<ui-command-empty>`, `<ui-command-status>`.\n\nDefined by `import \"@ui-sdk/web/command\"`.\n\nStyling hooks: `data-loading` (Present while results load, with `status=\"loading\"`), `data-modality` (Whether the keyboard or a pointer is in use, for focus styles).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -7958,14 +7996,14 @@
             {
               "name": "valuechange",
               "type": {
-                "text": "UiChangeEvent<string | null, CommandValueChangeReason>"
+                "text": "UiDetailedChangeEvent<string | null, CommandValueChangeDetails>"
               },
               "description": "Runs when the highlight moves: arrow keys, the pointer, typing, a page change or a controller. `event.detail.index` says where the command is, for virtualized lists."
             },
             {
               "name": "querychange",
               "type": {
-                "text": "UiChangeEvent<string, CommandQueryChangeReason>"
+                "text": "UiDetailedChangeEvent< string, TextChangeDetails<CommandQueryChangeReason> >"
               },
               "description": "Runs when the search text wants to change: typing, opening a page, going back, or a controller."
             },
@@ -7979,7 +8017,7 @@
             {
               "name": "action",
               "type": {
-                "text": "CustomEvent<{ value: string waitUntil: (promise: Promise<unknown>) => void }>"
+                "text": "CustomEvent<{ value: string event?: Event source: ChangeSource waitUntil: (promise: Promise<unknown>) => void }>"
               },
               "description": "Runs when a command runs, with its value: Enter, a click, or its shortcut. Return a Promise to mark the command pending until it settles: it gets `data-pending`, `aria-busy` and `aria-disabled`, and running it again waits. A rejection puts the reason in its `error` state until the next run."
             },
@@ -8213,9 +8251,9 @@
             {
               "name": "select",
               "type": {
-                "text": "CustomEvent<{ value: Event; } & Pick<UiActionDetail, \"waitUntil\">>"
+                "text": "CustomEvent<Omit<ActionDetails, \"cancel\" | \"canceled\"> & { value: Event; } & Pick<UiActionDetail, \"waitUntil\">>"
               },
-              "description": "Runs when the command runs, before `action`, with the click or key press that ran it, or a new `select` Event for a shortcut or a controller's `run()`. Call `event.preventDefault()` to skip `action` and the page. Return a Promise to mark the command pending until it settles, like `action`."
+              "description": "Runs when the command runs, before `action`, with the click or key press that ran it, or a new `select` Event for a shortcut or a controller's `run()`. Call `event.preventDefault()` to skip `action` and the page. Return a Promise to mark the command pending until it settles, like `action`. `event.detail.source` says how it was chosen, like `\"agent\"`."
             }
           ]
         },
@@ -9110,9 +9148,9 @@
             {
               "name": "weekday-format",
               "type": {
-                "text": "\"narrow\" | \"short\" | \"long\""
+                "text": "\"narrow\" | \"short\" | \"long\" | \"two-letter\""
               },
-              "description": "How weekday headers are written.",
+              "description": "How weekday headers are written: \"S\", \"Sun\", \"Sunday\", or \"Su\" with `two-letter`. Where two letters would repeat, like when every short name starts the same, `two-letter` shows the short names.",
               "default": "\"short\"",
               "fieldName": "weekdayFormat"
             },
@@ -9188,7 +9226,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -9482,9 +9520,9 @@
               "kind": "field",
               "name": "weekdayFormat",
               "type": {
-                "text": "\"narrow\" | \"short\" | \"long\""
+                "text": "\"narrow\" | \"short\" | \"long\" | \"two-letter\""
               },
-              "description": "How weekday headers are written.",
+              "description": "How weekday headers are written: \"S\", \"Sun\", \"Sunday\", or \"Su\" with `two-letter`. Where two letters would repeat, like when every short name starts the same, `two-letter` shows the short names.",
               "default": "\"short\""
             },
             {
@@ -9561,7 +9599,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -9829,7 +9867,7 @@
             {
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the input the popup opens on.",
               "default": "\"bottom\"",
@@ -9885,7 +9923,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -9932,9 +9970,26 @@
           "members": [
             {
               "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            },
+            {
+              "kind": "field",
+              "name": "finalFocus",
+              "type": {
+                "text": "HTMLElement | \"none\" | string & {} | \"trigger\" | () => HTMLElement | null | undefined"
+              },
+              "description": "Where focus goes when the popup closes while focus is inside it.",
+              "default": "\"trigger\""
+            },
+            {
+              "kind": "field",
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the input the popup opens on.",
               "default": "\"bottom\""
@@ -9990,24 +10045,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
-            },
-            {
-              "kind": "field",
-              "name": "anchor",
-              "type": {
-                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
-              },
-              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
-            },
-            {
-              "kind": "field",
-              "name": "finalFocus",
-              "type": {
-                "text": "HTMLElement | \"none\" | string & {} | \"trigger\" | () => HTMLElement | null | undefined"
-              },
-              "description": "Where focus goes when the popup closes while focus is inside it.",
-              "default": "\"trigger\""
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -10311,7 +10349,7 @@
           "name": "UiDialogElement",
           "tagName": "ui-dialog",
           "customElement": true,
-          "description": "Open a focused task over the page.\n\nUse the following composition to build a `ui-dialog`:\n\n```text\nui-dialog\n├── ui-dialog-trigger\n│   └── button\n├── ui-dialog-backdrop\n└── ui-dialog-content\n    ├── ui-dialog-title\n    ├── ui-dialog-description\n    └── ui-dialog-close\n        └── button\n```\n\nThe title names the dialog; the description gives it context. A dialog can have several Close parts, each wrapping its own native button. Give an icon-only close button an accessible name, as the first example does. Give the content and backdrop `hidden` to keep them hidden before the elements upgrade.\n\nThe backdrop is optional. Without one, style the content’s `::backdrop`. For a question that requires an explicit answer, use Alert Dialog.\n\nParts: `<ui-dialog-trigger>`, `<ui-dialog-close>`, `<ui-dialog-shortcut>`, `<ui-dialog-backdrop>`, `<ui-dialog-content>`, `<ui-dialog-title>`, `<ui-dialog-description>`.\n\nDefined by `import \"@ui-sdk/web/dialog\"`.",
+          "description": "Open a focused task over the page.\n\nUse the following composition to build a `ui-dialog`:\n\n```text\nui-dialog\n├── ui-dialog-trigger\n│   └── button\n├── ui-dialog-backdrop\n└── ui-dialog-content\n    ├── ui-dialog-title\n    ├── ui-dialog-description\n    └── ui-dialog-close\n        └── button\n```\n\nThe title names the dialog; the description gives it context. A dialog can have several Close parts, each wrapping its own native button. Give an icon-only close button an accessible name, as the first example does. Give the content and backdrop `hidden` to keep them hidden before the elements upgrade.\n\nThe backdrop is optional. Without one, style the content’s `::backdrop`. For a question that requires an explicit answer, use Alert Dialog.\n\nParts: `<ui-dialog-viewport>`, `<ui-dialog-trigger>`, `<ui-dialog-close>`, `<ui-dialog-shortcut>`, `<ui-dialog-backdrop>`, `<ui-dialog-content>`, `<ui-dialog-title>`, `<ui-dialog-description>`.\n\nDefined by `import \"@ui-sdk/web/dialog\"`.",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -10321,7 +10359,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -10434,7 +10472,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -10537,7 +10575,54 @@
               },
               "description": "Runs when the payload the content shows changes: a trigger with another payload opens the dialog, or takes a non-modal dialog over while it's open, which fires no `openchange`, and so does a controller's `open({ payload })` on the open dialog. `event.preventDefault()` keeps the previous payload."
             }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiDialogViewportElement",
+          "tagName": "ui-dialog-viewport",
+          "customElement": true,
+          "description": "Around the content, it goes into the top layer in its stead. One a sheet made for itself isn't the author's.\n\nPart of `<ui-dialog>`.\n\nDefined by `import \"@ui-sdk/web/dialog\"`.\n\nStyling hooks: `data-closed` (Present while the dialog is closed, including while it animates out), `data-presentation` (How the dialog presents this time it's open), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "keep-mounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it stays in the page, hidden, while the dialog is closed, with the content and the backdrop.",
+              "default": "false",
+              "fieldName": "keepMounted"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-dialog> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
           ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "keepMounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it stays in the page, hidden, while the dialog is closed, with the content and the backdrop.",
+              "default": "false"
+            }
+          ],
+          "events": [],
           "cssProperties": [
             {
               "name": "--keyboard-inset",
@@ -10763,7 +10848,7 @@
           "name": "UiDialogContentElement",
           "tagName": "ui-dialog-content",
           "customElement": true,
-          "description": "Part of `<ui-dialog>`.\n\nDefined by `import \"@ui-sdk/web/dialog\"`.\n\nStyling hooks: `data-closed` (Present while the dialog is closed, including while it animates out), `data-presentation` (How the dialog presents this time it's open), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the dialog animates out. Style the state you animate to), `data-keyboard` (Present while the on-screen keyboard covers part of the page).",
+          "description": "Part of `<ui-dialog>`.\n\nDefined by `import \"@ui-sdk/web/dialog\"`.\n\nStyling hooks: `data-closed` (Present while the dialog is closed, including while it animates out), `data-viewport` (Present on the content while it sits in a viewport), `data-presentation` (How the dialog presents this time it's open), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the dialog animates out. Style the state you animate to).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -10773,7 +10858,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -10781,7 +10866,7 @@
               "type": {
                 "text": "\"none\" | string | \"auto\" | \"content\""
               },
-              "description": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears.",
+              "description": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears, unless this is set to something other than `\"auto\"`.",
               "default": "\"auto\"",
               "fieldName": "initialFocus"
             },
@@ -10830,19 +10915,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "container",
-              "type": {
-                "text": "Element | DocumentFragment | null"
-              },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
-            },
-            {
-              "kind": "field",
               "name": "initialFocus",
               "type": {
                 "text": "HTMLElement | \"none\" | string & {} | \"auto\" | \"content\" | () => HTMLElement | null | undefined"
               },
-              "description": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears.",
+              "description": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears, unless this is set to something other than `\"auto\"`.",
               "default": "\"auto\""
             },
             {
@@ -10853,6 +10930,14 @@
               },
               "description": "Where focus goes when the dialog closes while focus is inside it.",
               "default": "\"trigger\""
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "type": {
+                "text": "Element | DocumentFragment | null"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -10985,6 +11070,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "ui-dialog-viewport",
+          "declaration": {
+            "name": "UiDialogViewportElement",
+            "module": "dist/entries/dialog.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "ui-dialog-trigger",
           "declaration": {
             "name": "UiDialogTriggerElement",
@@ -11060,7 +11153,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -11153,7 +11246,7 @@
             {
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "The edge it comes from. `\"start\"` and `\"end\"` follow the writing direction.",
               "default": "\"bottom\"",
@@ -11259,7 +11352,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -11328,7 +11421,7 @@
               "kind": "field",
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "The edge it comes from. `\"start\"` and `\"end\"` follow the writing direction.",
               "default": "\"bottom\""
@@ -11639,7 +11732,7 @@
           "name": "UiDrawerViewportElement",
           "tagName": "ui-drawer-viewport",
           "customElement": true,
-          "description": "Part of `<ui-drawer>`.\n\nDefined by `import \"@ui-sdk/web/drawer\"`.\n\nStyling hooks: `data-side` (The edge it comes from, with `start` and `end` resolved for the writing direction), `data-closed` (Present while the drawer is closed, including while it animates out), `data-open` (Present while the drawer is open. On a trigger, while it's open from that trigger), `data-keyboard` (Present on the viewport while the on-screen keyboard covers part of the page).",
+          "description": "Part of `<ui-drawer>`.\n\nDefined by `import \"@ui-sdk/web/drawer\"`.\n\nStyling hooks: `data-side` (The edge it comes from, with `start` and `end` resolved for the writing direction), `data-closed` (Present while the drawer is closed, including while it animates out), `data-open` (Present while the drawer is open. On a trigger, while it's open from that trigger).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -11695,7 +11788,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -11703,7 +11796,7 @@
               "type": {
                 "text": "\"none\" | string | \"auto\" | \"content\""
               },
-              "description": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears.",
+              "description": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears, unless this is set to something other than `\"auto\"`.",
               "default": "\"auto\"",
               "fieldName": "initialFocus"
             },
@@ -11743,19 +11836,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "container",
-              "type": {
-                "text": "Element | DocumentFragment | null"
-              },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
-            },
-            {
-              "kind": "field",
               "name": "initialFocus",
               "type": {
                 "text": "HTMLElement | \"none\" | string & {} | \"auto\" | \"content\" | () => HTMLElement | null | undefined"
               },
-              "description": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears.",
+              "description": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears, unless this is set to something other than `\"auto\"`.",
               "default": "\"auto\""
             },
             {
@@ -11766,6 +11851,14 @@
               },
               "description": "Where focus goes when the dialog closes while focus is inside it.",
               "default": "\"trigger\""
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "type": {
+                "text": "Element | DocumentFragment | null"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -12754,7 +12847,7 @@
           "name": "UiFileInputDropzoneElement",
           "tagName": "ui-file-input-dropzone",
           "customElement": true,
-          "description": "`paste-target` is \"document\" or a CSS selector.\n\nPart of `<ui-file-input>`.\n\nDefined by `import \"@ui-sdk/web/file-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-dragging` (Present while files are dragged over the zone, or the window with `target=\"document\"`), `data-drag-accept` (Present while dragged files look acceptable, from their types and count), `data-drag-reject` (Present while a dragged file has a type `accept` rules out, or there are too many).",
+          "description": "`paste-target` is \"document\" or a CSS selector. The property also takes an element or a function that returns one.\n\nPart of `<ui-file-input>`.\n\nDefined by `import \"@ui-sdk/web/file-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-dragging` (Present while files are dragged over the zone, or the window with `target=\"document\"`), `data-drag-accept` (Present while dragged files look acceptable, from their types and count), `data-drag-reject` (Present while a dragged file has a type `accept` rules out, or there are too many).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -12773,7 +12866,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Somewhere else to take pasted files from, on top of pastes while focus is inside the zone: `\"document\"`, an element, a CSS selector, or a function that returns an element, like a prompt's text area. Text pastes are left alone.",
+              "description": "Somewhere else to take pasted files from, on top of pastes while focus is inside the zone: `\"document\"`, an element, a CSS selector, or a function that returns an element, like a prompt's text area. Text pastes are left alone, even with a picture of the text beside it, like cells copied from a spreadsheet.",
               "fieldName": "pasteTarget"
             },
             {
@@ -12794,20 +12887,20 @@
           "members": [
             {
               "kind": "field",
+              "name": "pasteTarget",
+              "type": {
+                "text": "string | Element | () => Element | null | undefined | null"
+              },
+              "description": "Somewhere else to take pasted files from, on top of pastes while focus is inside the zone: `\"document\"`, an element, a CSS selector, or a function that returns an element, like a prompt's text area. Text pastes are left alone, even with a picture of the text beside it, like cells copied from a spreadsheet."
+            },
+            {
+              "kind": "field",
               "name": "target",
               "type": {
                 "text": "\"document\" | \"element\""
               },
               "description": "Where it takes drops. `\"document\"` takes files dropped anywhere on the page, and the zone shows `data-dragging` while files are over the window, so it can be a full-page overlay.",
               "default": "\"element\""
-            },
-            {
-              "kind": "field",
-              "name": "pasteTarget",
-              "type": {
-                "text": "string | Element | () => Element | null | undefined | null"
-              },
-              "description": "Somewhere else to take pasted files from, on top of pastes while focus is inside the zone: `\"document\"`, an element, a CSS selector, or a function that returns an element, like a prompt's text area. Text pastes are left alone."
             }
           ],
           "events": []
@@ -12969,7 +13062,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -13048,7 +13141,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -13171,7 +13264,7 @@
             {
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the card opens on.",
               "default": "\"bottom\"",
@@ -13218,7 +13311,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -13265,9 +13358,17 @@
           "members": [
             {
               "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            },
+            {
+              "kind": "field",
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the card opens on.",
               "default": "\"bottom\""
@@ -13314,7 +13415,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -13324,14 +13425,6 @@
               },
               "description": "Space to keep between the arrow and the popup's corners, in pixels.",
               "default": "6"
-            },
-            {
-              "kind": "field",
-              "name": "anchor",
-              "type": {
-                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
-              },
-              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
             },
             {
               "kind": "field",
@@ -13542,8 +13635,7 @@
               "type": {
                 "text": "ImageCrop"
               },
-              "description": "The crop at first, when uncontrolled.",
-              "default": "once the image loads, a crop at `aspectRatio` in the middle: four fifths of the largest in a box, the largest in a frame"
+              "description": "The crop at first, when uncontrolled."
             },
             {
               "kind": "field",
@@ -14210,7 +14302,7 @@
           "name": "UiListboxElement",
           "tagName": "ui-listbox",
           "customElement": true,
-          "description": "Choose one or several options from an always-visible list.\n\nUse the following composition to build a `ui-listbox`:\n\n```text\nui-listbox\n├── ui-listbox-item\n│   └── ui-listbox-item-indicator\n└── ui-listbox-item\n    └── ui-listbox-item-indicator\n```\n\nGive the list an accessible name and each option a unique value. `ui-listbox-item-indicator` shows its content when that option is selected.\n\nYou can also name the list with a Field label or `aria-labelledby`. Keep buttons, search fields, and empty messages outside the list: its contents should be options, groups, and separators.\n\nParts: `<ui-listbox-item>`, `<ui-listbox-item-indicator>`, `<ui-listbox-item-icon>`, `<ui-listbox-group>`, `<ui-listbox-group-label>`, `<ui-listbox-separator>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`.\n\nStyling hooks: `data-orientation` (Which arrow keys move between items), `data-disabled` (Present when the listbox is disabled, by its own prop, a Field or a `<fieldset>`), `data-readonly` (Present when the listbox is read-only), `data-required` (Present when the listbox is required), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up).",
+          "description": "Choose one or several options from an always-visible list.\n\nUse the following composition to build a `ui-listbox`:\n\n```text\nui-listbox\n├── ui-listbox-item\n│   └── ui-listbox-item-indicator\n└── ui-listbox-item\n    └── ui-listbox-item-indicator\n```\n\nGive the list an accessible name and each option a unique value. `ui-listbox-item-indicator` shows its content when that option is selected.\n\nYou can also name the list with a Field label or `aria-labelledby`. Keep buttons, search fields, and empty messages outside the list: its contents should be options, groups, and separators.\n\nParts: `<ui-listbox-item>`, `<ui-listbox-item-indicator>`, `<ui-listbox-item-icon>`, `<ui-listbox-group>`, `<ui-listbox-group-label>`, `<ui-listbox-separator>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`.\n\nStyling hooks: `data-orientation` (Which arrow keys move between items), `data-disabled` (Present when the listbox is disabled, by its own prop, a Field or a `<fieldset>`), `data-readonly` (Present when the listbox is read-only), `data-required` (Present when the listbox is required), `data-modality` (Whether the keyboard or a pointer is in use, for focus styles), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -14950,7 +15042,7 @@
           "name": "UiMenuElement",
           "tagName": "ui-menu",
           "customElement": true,
-          "description": "Choose actions and settings from a button or a context menu.\n\nUse the following composition to build a `ui-menu`:\n\n```text\nui-menu\n├── ui-menu-trigger\n│   └── button\n└── ui-menu-content\n    ├── ui-menu-item\n    └── ui-menu-item\n```\n\nGive items a `value` and handle the menu’s `action` event to run the selected command. A Group and GroupLabel can organize related actions; a Separator divides them without becoming a focus stop.\n\nPass a promise to `event.detail.waitUntil()` in the menu’s `action` listener or an item’s `select` listener to keep the item pending. It gets `data-pending`, `aria-busy` and `aria-disabled`, the menu stays open, and choosing it again does nothing until the promise settles. The menu closes once it resolves. A rejection keeps it open and puts the reason in the item’s `error` state until the next try. After a second, screen readers hear the `pending-announcement` attribute, “Loading” by default.\n\nParts: `<ui-menu-trigger>`, `<ui-menu-context-trigger>`, `<ui-menu-content>`, `<ui-menu-sub-content>`, `<ui-menu-sub-trigger>`, `<ui-menu-item>`, `<ui-menu-checkbox-item>`, `<ui-menu-radio-group>`, `<ui-menu-radio-item>`, `<ui-menu-item-indicator>`, `<ui-menu-group>`, `<ui-menu-group-label>`, `<ui-menu-separator>`, `<ui-menu-shortcut>`, `<ui-menu-item-icon>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.",
+          "description": "Choose actions and settings from a button or a context menu.\n\nUse the following composition to build a `ui-menu`:\n\n```text\nui-menu\n├── ui-menu-trigger\n│   └── button\n└── ui-menu-content\n    ├── ui-menu-item\n    └── ui-menu-item\n```\n\nGive items a `value` and handle the menu’s `action` event to run the selected command. A Group and GroupLabel can organize related actions; a Separator divides them without becoming a focus stop.\n\nPass a promise to `event.detail.waitUntil()` in the menu’s `action` listener or an item’s `select` listener to keep the item pending. It gets `data-pending`, `aria-busy` and `aria-disabled`, the menu stays open, and choosing it again does nothing until the promise settles. The menu closes once it resolves. A rejection keeps it open and puts the reason in the item’s `error` state until the next try. After a second, screen readers hear the `pending-announcement` attribute, “Loading” by default.\n\nParts: `<ui-menu-trigger>`, `<ui-menu-context-trigger>`, `<ui-menu-content>`, `<ui-menu-sub-content>`, `<ui-menu-sub-trigger>`, `<ui-menu-item>`, `<ui-menu-checkbox-item>`, `<ui-menu-radio-group>`, `<ui-menu-radio-item>`, `<ui-menu-item-indicator>`, `<ui-menu-group>`, `<ui-menu-group-label>`, `<ui-menu-separator>`, `<ui-menu-shortcut>`, `<ui-menu-item-icon>`, `<ui-menu-arrow>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -14960,7 +15052,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -15083,7 +15175,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -15200,7 +15292,7 @@
             {
               "name": "action",
               "type": {
-                "text": "CustomEvent<{ value: string event?: Event waitUntil: (promise: Promise<unknown>) => void }>"
+                "text": "CustomEvent<{ value: string event?: Event source: ChangeSource waitUntil: (promise: Promise<unknown>) => void }>"
               },
               "description": "Runs for every plain item, including items in submenus, with the item's value. Return a Promise to mark the item pending until it settles: it gets `data-pending`, `aria-busy` and `aria-disabled`, the menu stays open, and choosing it again waits. It closes once the Promise resolves, and a rejection keeps it open with the reason in the item's `error` state until the next try."
             },
@@ -15236,7 +15328,7 @@
           "name": "UiMenuSubElement",
           "tagName": "ui-menu-sub",
           "customElement": true,
-          "description": "A submenu inside the menu: its <ui-menu-sub-trigger> is an item that opens its <ui-menu-sub-content> beside it.\n\nParts: `<ui-menu-trigger>`, `<ui-menu-context-trigger>`, `<ui-menu-content>`, `<ui-menu-sub-content>`, `<ui-menu-sub-trigger>`, `<ui-menu-item>`, `<ui-menu-checkbox-item>`, `<ui-menu-radio-group>`, `<ui-menu-radio-item>`, `<ui-menu-item-indicator>`, `<ui-menu-group>`, `<ui-menu-group-label>`, `<ui-menu-separator>`, `<ui-menu-shortcut>`, `<ui-menu-item-icon>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.",
+          "description": "A submenu inside the menu: its <ui-menu-sub-trigger> is an item that opens its <ui-menu-sub-content> beside it.\n\nParts: `<ui-menu-trigger>`, `<ui-menu-context-trigger>`, `<ui-menu-content>`, `<ui-menu-sub-content>`, `<ui-menu-sub-trigger>`, `<ui-menu-item>`, `<ui-menu-checkbox-item>`, `<ui-menu-radio-group>`, `<ui-menu-radio-item>`, `<ui-menu-item-indicator>`, `<ui-menu-group>`, `<ui-menu-group-label>`, `<ui-menu-separator>`, `<ui-menu-shortcut>`, `<ui-menu-item-icon>`, `<ui-menu-arrow>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -15382,7 +15474,7 @@
             {
               "name": "action",
               "type": {
-                "text": "CustomEvent<{ value: string event?: Event waitUntil: (promise: Promise<unknown>) => void }>"
+                "text": "CustomEvent<{ value: string event?: Event source: ChangeSource waitUntil: (promise: Promise<unknown>) => void }>"
               },
               "description": "Runs for every plain item, including items in submenus, with the item's value. Return a Promise to mark the item pending until it settles: it gets `data-pending`, `aria-busy` and `aria-disabled`, the menu stays open, and choosing it again waits. It closes once the Promise resolves, and a rejection keeps it open with the reason in the item's `error` state until the next try."
             },
@@ -15551,7 +15643,7 @@
           "name": "UiMenuContentElement",
           "tagName": "ui-menu-content",
           "customElement": true,
-          "description": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-closed` (Present while the menu is closed, including while it animates out), `data-presentation` (How the menu presents this time it's open. Submenus present like their root), `data-nested` (Present on submenus), `data-open` (Present while the menu is open. A submenu trigger has it while its submenu is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the menu animates out. Style the state you animate to), `data-side` (Where the menu ended up, after flipping away from edges), `data-align` (How the menu lines up with its trigger), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up).",
+          "description": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-closed` (Present while the menu is closed, including while it animates out), `data-presentation` (How the menu presents this time it's open. Submenus present like their root), `data-nested` (Present on submenus), `data-open` (Present while the menu is open. A submenu trigger has it while its submenu is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the menu animates out. Style the state you animate to), `data-side` (Where the menu ended up, after flipping away from edges), `data-align` (How the menu lines up with its trigger), `data-modality` (Whether the keyboard or a pointer is in use, for focus styles), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -15559,7 +15651,7 @@
             {
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the menu opens on. Submenus open to the side, mirrored in right-to-left layouts.",
               "default": "\"bottom\"",
@@ -15614,7 +15706,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -15661,9 +15753,26 @@
           "members": [
             {
               "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            },
+            {
+              "kind": "field",
+              "name": "finalFocus",
+              "type": {
+                "text": "HTMLElement | \"none\" | string & {} | \"trigger\" | () => HTMLElement | null | undefined"
+              },
+              "description": "Where focus goes when the menu closes while focus is inside it. `\"trigger\"` returns it to the trigger and `\"none\"` leaves it. A CSS selector, an element or a function picks a specific element.",
+              "default": "\"trigger\""
+            },
+            {
+              "kind": "field",
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the menu opens on. Submenus open to the side, mirrored in right-to-left layouts.",
               "default": "\"bottom\""
@@ -15718,24 +15827,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
-            },
-            {
-              "kind": "field",
-              "name": "anchor",
-              "type": {
-                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
-              },
-              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
-            },
-            {
-              "kind": "field",
-              "name": "finalFocus",
-              "type": {
-                "text": "HTMLElement | \"none\" | string & {} | \"trigger\" | () => HTMLElement | null | undefined"
-              },
-              "description": "Where focus goes when the menu closes while focus is inside it. `\"trigger\"` returns it to the trigger and `\"none\"` leaves it. A CSS selector, an element or a function picks a specific element.",
-              "default": "\"trigger\""
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -15808,7 +15900,7 @@
             {
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the menu opens on. Submenus open to the side, mirrored in right-to-left layouts.",
               "default": "\"bottom\"",
@@ -15902,9 +15994,26 @@
           "members": [
             {
               "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            },
+            {
+              "kind": "field",
+              "name": "finalFocus",
+              "type": {
+                "text": "HTMLElement | \"none\" | string & {} | \"trigger\" | () => HTMLElement | null | undefined"
+              },
+              "description": "Where focus goes when the menu closes while focus is inside it. `\"trigger\"` returns it to the trigger and `\"none\"` leaves it. A CSS selector, an element or a function picks a specific element.",
+              "default": "\"trigger\""
+            },
+            {
+              "kind": "field",
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the menu opens on. Submenus open to the side, mirrored in right-to-left layouts.",
               "default": "\"bottom\""
@@ -15952,23 +16061,6 @@
               },
               "description": "Space to keep between the arrow and the popup's corners, in pixels.",
               "default": "6"
-            },
-            {
-              "kind": "field",
-              "name": "anchor",
-              "type": {
-                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
-              },
-              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
-            },
-            {
-              "kind": "field",
-              "name": "finalFocus",
-              "type": {
-                "text": "HTMLElement | \"none\" | string & {} | \"trigger\" | () => HTMLElement | null | undefined"
-              },
-              "description": "Where focus goes when the menu closes while focus is inside it. `\"trigger\"` returns it to the trigger and `\"none\"` leaves it. A CSS selector, an element or a function picks a specific element.",
-              "default": "\"trigger\""
             },
             {
               "kind": "field",
@@ -16202,9 +16294,9 @@
             {
               "name": "select",
               "type": {
-                "text": "CustomEvent<{ value: Event; } & Pick<UiActionDetail, \"waitUntil\">>"
+                "text": "CustomEvent<Omit<ActionDetails, \"cancel\" | \"canceled\"> & { value: Event; } & Pick<UiActionDetail, \"waitUntil\">>"
               },
-              "description": "Runs when the item is selected, by pointer or keyboard, with the event that selected it, or a new `select` Event when no DOM event did. Call `event.preventDefault()` to keep the menu open and skip `action`. Return a Promise to mark the item pending until it settles, like `action`."
+              "description": "Runs when the item is selected, by pointer or keyboard, with the event that selected it, or a new `select` Event when no DOM event did. Call `event.preventDefault()` to keep the menu open and skip `action`. Return a Promise to mark the item pending until it settles, like `action`. `event.detail.source` says how it was chosen, like `\"agent\"`."
             }
           ]
         },
@@ -16717,6 +16809,34 @@
             }
           ],
           "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiMenuArrowElement",
+          "tagName": "ui-menu-arrow",
+          "customElement": true,
+          "description": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-closed` (Present while the menu is closed, including while it animates out), `data-open` (Present while the menu is open), `data-side` (Where the menu ended up, after flipping away from edges), `data-align` (How the menu lines up with its trigger), `data-arrow-clamped` (Present on the arrow when it stops short of the middle of the trigger, held back by `arrowPadding`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
         }
       ],
       "exports": [
@@ -16853,6 +16973,14 @@
           "name": "ui-menu-item-icon",
           "declaration": {
             "name": "UiMenuItemIconElement",
+            "module": "dist/entries/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-arrow",
+          "declaration": {
+            "name": "UiMenuArrowElement",
             "module": "dist/entries/menu.js"
           }
         }
@@ -17296,7 +17424,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -17393,7 +17521,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -17610,7 +17738,7 @@
             {
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger it opens on: below a horizontal menu, at the inline end of a vertical one.",
               "default": "\"bottom\"",
@@ -17705,9 +17833,17 @@
           "members": [
             {
               "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            },
+            {
+              "kind": "field",
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger it opens on: below a horizontal menu, at the inline end of a vertical one.",
               "default": "\"bottom\""
@@ -17756,14 +17892,6 @@
               },
               "description": "Space to keep between the arrow and the popup's corners, in pixels.",
               "default": "6"
-            },
-            {
-              "kind": "field",
-              "name": "anchor",
-              "type": {
-                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
-              },
-              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
             },
             {
               "kind": "field",
@@ -17921,7 +18049,7 @@
           "name": "UiNavigationMenuViewportElement",
           "tagName": "ui-navigation-menu-viewport",
           "customElement": true,
-          "description": "Part of `<ui-navigation-menu>`.\n\nDefined by `import \"@ui-sdk/web/navigation-menu\"`.\n\nStyling hooks: `data-orientation` (Which arrow keys move between the items, and where panels open), `data-closed` (Present while every panel is closed, including while it animates out), `data-open` (Present while a panel is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while it animates out. Style the state you animate to), `data-side` (Where the viewport, or a content without one, ended up after flipping away from edges), `data-align` (How it lines up with the trigger).",
+          "description": "Part of `<ui-navigation-menu>`.\n\nDefined by `import \"@ui-sdk/web/navigation-menu\"`.\n\nStyling hooks: `data-closed` (Present while every panel is closed, including while it animates out), `data-orientation` (Which arrow keys move between the items, and where panels open), `data-open` (Present while a panel is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while it animates out. Style the state you animate to), `data-side` (Where the viewport, or a content without one, ended up after flipping away from edges), `data-align` (How it lines up with the trigger).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -17929,7 +18057,7 @@
             {
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger it opens on: below a horizontal menu, at the inline end of a vertical one.",
               "default": "\"bottom\"",
@@ -18006,9 +18134,17 @@
           "members": [
             {
               "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            },
+            {
+              "kind": "field",
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger it opens on: below a horizontal menu, at the inline end of a vertical one.",
               "default": "\"bottom\""
@@ -18057,14 +18193,6 @@
               },
               "description": "Space to keep between the arrow and the popup's corners, in pixels.",
               "default": "6"
-            },
-            {
-              "kind": "field",
-              "name": "anchor",
-              "type": {
-                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
-              },
-              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
             }
           ],
           "events": [],
@@ -18114,6 +18242,14 @@
           },
           "attributes": [
             {
+              "name": "follow-hover",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it follows the top-level trigger or link under the pointer, and goes back to the open or current one when the pointer leaves the list.",
+              "fieldName": "followHover"
+            },
+            {
               "name": "for",
               "type": {
                 "text": "string"
@@ -18128,7 +18264,17 @@
               "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "kind": "field",
+              "name": "followHover",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it follows the top-level trigger or link under the pointer, and goes back to the open or current one when the pointer leaves the list.",
+              "default": "false"
+            }
+          ],
           "events": [],
           "cssProperties": [
             {
@@ -19475,6 +19621,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "ui-toast-progress",
+          "declaration": {
+            "name": "UiToastProgressElement",
+            "module": "dist/entries/toast.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "ui-toast-action",
           "declaration": {
             "name": "UiToastActionElement",
@@ -20263,7 +20417,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -20369,7 +20523,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -20662,7 +20816,7 @@
             {
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the popover opens on.",
               "default": "\"bottom\"",
@@ -20709,7 +20863,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -20734,7 +20888,7 @@
               "type": {
                 "text": "\"none\" | string | \"auto\" | \"content\""
               },
-              "description": "Where focus goes when the popover opens. Opening on hover never moves focus, and opening with touch focuses the popover itself so no on-screen keyboard appears.",
+              "description": "Where focus goes when the popover opens. Opening on hover never moves focus, and opening with touch focuses the popover itself so no on-screen keyboard appears, unless this is set to something other than `\"auto\"`.",
               "default": "\"auto\"",
               "fieldName": "initialFocus"
             },
@@ -20783,9 +20937,35 @@
           "members": [
             {
               "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            },
+            {
+              "kind": "field",
+              "name": "initialFocus",
+              "type": {
+                "text": "HTMLElement | \"none\" | string & {} | \"auto\" | \"content\" | () => HTMLElement | null | undefined"
+              },
+              "description": "Where focus goes when the popover opens. Opening on hover never moves focus, and opening with touch focuses the popover itself so no on-screen keyboard appears, unless this is set to something other than `\"auto\"`.",
+              "default": "\"auto\""
+            },
+            {
+              "kind": "field",
+              "name": "finalFocus",
+              "type": {
+                "text": "HTMLElement | \"none\" | string & {} | \"trigger\" | () => HTMLElement | null | undefined"
+              },
+              "description": "Where focus goes when the popover closes while focus is inside it.",
+              "default": "\"trigger\""
+            },
+            {
+              "kind": "field",
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the popover opens on.",
               "default": "\"bottom\""
@@ -20832,7 +21012,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -20842,32 +21022,6 @@
               },
               "description": "Space to keep between the arrow and the popup's corners, in pixels.",
               "default": "6"
-            },
-            {
-              "kind": "field",
-              "name": "anchor",
-              "type": {
-                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
-              },
-              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
-            },
-            {
-              "kind": "field",
-              "name": "initialFocus",
-              "type": {
-                "text": "HTMLElement | \"none\" | string & {} | \"auto\" | \"content\" | () => HTMLElement | null | undefined"
-              },
-              "description": "Where focus goes when the popover opens. Opening on hover never moves focus, and opening with touch focuses the popover itself so no on-screen keyboard appears.",
-              "default": "\"auto\""
-            },
-            {
-              "kind": "field",
-              "name": "finalFocus",
-              "type": {
-                "text": "HTMLElement | \"none\" | string & {} | \"trigger\" | () => HTMLElement | null | undefined"
-              },
-              "description": "Where focus goes when the popover closes while focus is inside it.",
-              "default": "\"trigger\""
             },
             {
               "kind": "field",
@@ -21969,6 +22123,15 @@
               "fieldName": "loop"
             },
             {
+              "name": "preview-on-hover",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a pointer over the stars previews the score it would pick.",
+              "default": "true",
+              "fieldName": "previewOnHover"
+            },
+            {
               "name": "debug",
               "type": {
                 "text": "boolean"
@@ -22129,6 +22292,15 @@
             },
             {
               "kind": "field",
+              "name": "previewOnHover",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a pointer over the stars previews the score it would pick.",
+              "default": "true"
+            },
+            {
+              "kind": "field",
               "name": "debug",
               "type": {
                 "text": "boolean"
@@ -22142,7 +22314,7 @@
               "type": {
                 "text": "{ getValue: () => number | null; setValue: (value: number | null, details?: RatingChangeOptions | undefined) => boolean; focus: () => void }"
               },
-              "description": "The controller's methods, undefined until the element connects. `getValue()`: The score, or `null` before anyone rates. `setValue()`: Sets the score, as a user would. Disabled and read-only ratings ignore it. `focus()`: Moves focus to the checked star, or the first one."
+              "description": "The controller's methods, undefined until the element connects. `getValue()`: The score, or `null` before anyone rates. `setValue()`: Sets the score, as a user would. Disabled and read-only ratings ignore it, and it returns false for a score no star has. `focus()`: Moves focus to the checked star, or the first one."
             },
             {
               "kind": "method",
@@ -22200,7 +22372,7 @@
           "name": "UiRatingItemElement",
           "tagName": "ui-rating-item",
           "customElement": true,
-          "description": "Part of `<ui-rating>`.\n\nDefined by `import \"@ui-sdk/web/rating\"`.\n\nStyling hooks: `data-filled` (Present on stars the shown score covers whole), `data-partial` (Present on the star the shown score covers part of, like the last of 2.5), `data-checked` (Present on the star the score ends in), `data-disabled` (Present when the rating is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the rating only shows its score), `data-highlighted` (Present on the stars up to the score a pointer previews).",
+          "description": "A star isn't a choice, its radios are: like core, it's keyed by nothing, so an agent doesn't offer the stars as items.\n\nPart of `<ui-rating>`.\n\nDefined by `import \"@ui-sdk/web/rating\"`.\n\nStyling hooks: `data-filled` (Present on stars the shown score covers whole), `data-partial` (Present on the star the shown score covers part of, like the last of 2.5), `data-checked` (Present on the star the score ends in), `data-disabled` (Present when the rating is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the rating only shows its score), `data-highlighted` (Present on the stars up to the score a pointer previews).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -23145,7 +23317,7 @@
           "name": "UiSegmentedControlElement",
           "tagName": "ui-segmented-control",
           "customElement": true,
-          "description": "Pick one of a few options from a row of buttons, with an indicator that slides to the choice.\n\nUse the following composition to build a `ui-segmented-control`:\n\n```text\nui-segmented-control\n├── ui-segmented-control-indicator\n├── ui-segmented-control-item\n└── ui-segmented-control-item\n```\n\nGive each item a `value`. The control's value is the checked item's value, and the indicator sits behind that item.\n\nParts: `<ui-segmented-control-item>`, `<ui-segmented-control-indicator>`.\n\nDefined by `import \"@ui-sdk/web/segmented-control\"`.\n\nStyling hooks: `data-orientation` (Which way the items run), `data-readonly` (Present when the control is read-only), `data-required` (Present when the control is required), `data-disabled` (Present when disabled, by its own prop, the control or a `<fieldset>`).",
+          "description": "Pick one of a few options from a row of buttons, with an indicator that slides to the choice.\n\nUse the following composition to build a `ui-segmented-control`:\n\n```text\nui-segmented-control\n├── ui-segmented-control-indicator\n├── ui-segmented-control-item\n└── ui-segmented-control-item\n```\n\nGive each item a `value`. The control's value is the checked item's value, and the indicator sits behind that item. Values are strings, so for numbers, like a range of days, pass `String(days)` and turn the new value back with `Number(value)`.\n\nParts: `<ui-segmented-control-item>`, `<ui-segmented-control-indicator>`.\n\nDefined by `import \"@ui-sdk/web/segmented-control\"`.\n\nStyling hooks: `data-orientation` (Which way the items run), `data-readonly` (Present when the control is read-only), `data-required` (Present when the control is required), `data-disabled` (Present when disabled, by its own prop, the control or a `<fieldset>`).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -23575,11 +23747,19 @@
           "name": "UiSegmentedControlIndicatorElement",
           "tagName": "ui-segmented-control-indicator",
           "customElement": true,
-          "description": "Part of `<ui-segmented-control>`.\n\nDefined by `import \"@ui-sdk/web/segmented-control\"`.\n\nStyling hooks: `data-orientation` (Which way the items run), `data-activation-direction`.",
+          "description": "Part of `<ui-segmented-control>`.\n\nDefined by `import \"@ui-sdk/web/segmented-control\"`.\n\nStyling hooks: `data-orientation` (Which way the items run), `data-activation-direction`, `data-visible` (Present once the indicator has a position. Its variables are unset until then).",
           "superclass": {
             "name": "HTMLElement"
           },
           "attributes": [
+            {
+              "name": "follow-hover",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it follows the item under the pointer, and goes back to the checked one when the pointer leaves the control.",
+              "fieldName": "followHover"
+            },
             {
               "name": "for",
               "type": {
@@ -23595,7 +23775,17 @@
               "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "kind": "field",
+              "name": "followHover",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it follows the item under the pointer, and goes back to the checked one when the pointer leaves the control.",
+              "default": "false"
+            }
+          ],
           "events": [],
           "cssProperties": [
             {
@@ -23661,7 +23851,7 @@
           "name": "UiSelectElement",
           "tagName": "ui-select",
           "customElement": true,
-          "description": "Choose one value or several from a popup list.\n\nUse the following composition to build a `ui-select`:\n\n```text\nui-select\n├── ui-select-label\n├── ui-select-trigger\n│   └── button\n│       └── ui-select-value\n└── ui-select-content\n    ├── ui-select-item\n    └── ui-select-item\n```\n\nStart with a label, a trigger, and a list of items. `ui-select-value` shows the selected item's label inside the trigger. `ui-select-label` names the trigger; inside a Field, use its `ui-field-label` instead, as the examples do.\n\nParts: `<ui-select-label>`, `<ui-select-trigger>`, `<ui-select-value>`, `<ui-select-clear>`, `<ui-select-content>`, `<ui-select-list>`, `<ui-select-input>`, `<ui-select-empty>`, `<ui-select-status>`, `<ui-select-item-text>`, `<ui-select-select-all>`, `<ui-select-item>`, `<ui-select-item-indicator>`, `<ui-select-item-icon>`, `<ui-select-value-icon>`, `<ui-select-group>`, `<ui-select-group-label>`, `<ui-select-separator>`, `<ui-select-arrow>`.\n\nDefined by `import \"@ui-sdk/web/select\"`.",
+          "description": "Choose one value or several from a popup list.\n\nUse the following composition to build a `ui-select`:\n\n```text\nui-select\n├── ui-select-label\n├── ui-select-trigger\n│   └── button\n│       └── ui-select-value\n└── ui-select-content\n    ├── ui-select-item\n    └── ui-select-item\n```\n\nStart with a label, a trigger, and a list of items. `ui-select-value` shows the selected item's label inside the trigger. `ui-select-label` names the trigger; inside a Field, use its `ui-field-label` instead, as the examples do.\n\nParts: `<ui-select-label>`, `<ui-select-trigger>`, `<ui-select-value>`, `<ui-select-clear>`, `<ui-select-content>`, `<ui-select-list>`, `<ui-select-input>`, `<ui-select-empty>`, `<ui-select-status>`, `<ui-select-item-text>`, `<ui-select-select-all>`, `<ui-select-item>`, `<ui-select-item-indicator>`, `<ui-select-item-icon>`, `<ui-select-value-icon>`, `<ui-select-group>`, `<ui-select-group-label>`, `<ui-select-separator>`, `<ui-select-arrow>`, `<ui-select-scroll-up-arrow>`, `<ui-select-scroll-down-arrow>`.\n\nDefined by `import \"@ui-sdk/web/select\"`.",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -23671,7 +23861,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -24009,7 +24199,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -24218,7 +24408,7 @@
             {
               "name": "querychange",
               "type": {
-                "text": "UiChangeEvent<string, SelectQueryChangeReason>"
+                "text": "UiDetailedChangeEvent< string, TextChangeDetails<SelectQueryChangeReason> >"
               },
               "description": "Runs when the search field's text wants to change: typing, or closing the list, which empties it."
             },
@@ -24461,7 +24651,7 @@
             {
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the list opens on.",
               "default": "\"bottom\"",
@@ -24517,7 +24707,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -24536,6 +24726,24 @@
               "description": "Whether the list overlaps the trigger so the selected item sits on it, like a native select on macOS. Falls back to opening below when there isn't room, and for touch.",
               "default": "false",
               "fieldName": "alignItemWithTrigger"
+            },
+            {
+              "name": "initial-focus",
+              "type": {
+                "text": "\"none\" | string | \"auto\" | \"content\""
+              },
+              "description": "Where focus goes when the list opens. Opening with touch focuses the list itself so no on-screen keyboard appears, unless this is set to something other than `\"auto\"`.",
+              "default": "\"auto\"",
+              "fieldName": "initialFocus"
+            },
+            {
+              "name": "final-focus",
+              "type": {
+                "text": "\"none\" | string | \"trigger\""
+              },
+              "description": "Where focus goes when the list closes while focus is inside it.",
+              "default": "\"trigger\"",
+              "fieldName": "finalFocus"
             },
             {
               "name": "keep-mounted",
@@ -24564,9 +24772,35 @@
           "members": [
             {
               "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            },
+            {
+              "kind": "field",
+              "name": "initialFocus",
+              "type": {
+                "text": "HTMLElement | \"none\" | string & {} | \"auto\" | \"content\" | () => HTMLElement | null | undefined"
+              },
+              "description": "Where focus goes when the list opens. Opening with touch focuses the list itself so no on-screen keyboard appears, unless this is set to something other than `\"auto\"`.",
+              "default": "\"auto\""
+            },
+            {
+              "kind": "field",
+              "name": "finalFocus",
+              "type": {
+                "text": "HTMLElement | \"none\" | string & {} | \"trigger\" | () => HTMLElement | null | undefined"
+              },
+              "description": "Where focus goes when the list closes while focus is inside it.",
+              "default": "\"trigger\""
+            },
+            {
+              "kind": "field",
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the list opens on.",
               "default": "\"bottom\""
@@ -24622,15 +24856,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
-            },
-            {
-              "kind": "field",
-              "name": "anchor",
-              "type": {
-                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
-              },
-              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -25187,6 +25413,62 @@
           ],
           "members": [],
           "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiSelectScrollUpArrowElement",
+          "tagName": "ui-select-scroll-up-arrow",
+          "customElement": true,
+          "description": "Part of `<ui-select>`.\n\nDefined by `import \"@ui-sdk/web/select\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-select> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiSelectScrollDownArrowElement",
+          "tagName": "ui-select-scroll-down-arrow",
+          "customElement": true,
+          "description": "Part of `<ui-select>`.\n\nDefined by `import \"@ui-sdk/web/select\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-select> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
         }
       ],
       "exports": [
@@ -25347,6 +25629,22 @@
           "name": "ui-select-arrow",
           "declaration": {
             "name": "UiSelectArrowElement",
+            "module": "dist/entries/select.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-select-scroll-up-arrow",
+          "declaration": {
+            "name": "UiSelectScrollUpArrowElement",
+            "module": "dist/entries/select.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-select-scroll-down-arrow",
+          "declaration": {
+            "name": "UiSelectScrollDownArrowElement",
             "module": "dist/entries/select.js"
           }
         }
@@ -25520,6 +25818,15 @@
               "description": "The slider's axis. Vertical sliders grow upward.",
               "default": "\"horizontal\"",
               "fieldName": "orientation"
+            },
+            {
+              "name": "thumb-alignment",
+              "type": {
+                "text": "\"center\" | \"edge\""
+              },
+              "description": "Where a thumb sits on its value. `center` centers it there, so at the ends half of it hangs past the track. `edge` keeps it inside: at `min` its start edge meets the track's start, at `max` its end edge meets the track's end, and its center moves evenly between.",
+              "default": "\"center\"",
+              "fieldName": "thumbAlignment"
             },
             {
               "name": "disabled",
@@ -25717,6 +26024,15 @@
               },
               "description": "The slider's axis. Vertical sliders grow upward.",
               "default": "\"horizontal\""
+            },
+            {
+              "kind": "field",
+              "name": "thumbAlignment",
+              "type": {
+                "text": "\"center\" | \"edge\""
+              },
+              "description": "Where a thumb sits on its value. `center` centers it there, so at the ends half of it hangs past the track. `edge` keeps it inside: at `min` its start edge meets the track's start, at `max` its end edge meets the track's end, and its center moves evenly between.",
+              "default": "\"center\""
             },
             {
               "kind": "field",
@@ -26702,11 +27018,19 @@
           "name": "UiTabsIndicatorElement",
           "tagName": "ui-tabs-indicator",
           "customElement": true,
-          "description": "Part of `<ui-tabs>`.\n\nDefined by `import \"@ui-sdk/web/tabs\"`.\n\nStyling hooks: `data-orientation` (Which arrow keys move between tabs), `data-activation-direction` (Which way the last selection moved on screen. Use it to slide panels in from the right side).",
+          "description": "Part of `<ui-tabs>`.\n\nDefined by `import \"@ui-sdk/web/tabs\"`.\n\nStyling hooks: `data-orientation` (Which arrow keys move between tabs), `data-activation-direction` (Which way the last selection moved on screen. Use it to slide panels in from the right side), `data-visible` (Present once the indicator has a position. Its variables are unset until then).",
           "superclass": {
             "name": "HTMLElement"
           },
           "attributes": [
+            {
+              "name": "follow-hover",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it follows the tab under the pointer, and goes back to the selected one when the pointer leaves the list.",
+              "fieldName": "followHover"
+            },
             {
               "name": "for",
               "type": {
@@ -26722,7 +27046,17 @@
               "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "kind": "field",
+              "name": "followHover",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it follows the tab under the pointer, and goes back to the selected one when the pointer leaves the list.",
+              "default": "false"
+            }
+          ],
           "events": [],
           "cssProperties": [
             {
@@ -27811,7 +28145,7 @@
           "name": "UiToastRegionElement",
           "tagName": "ui-toast-region",
           "customElement": true,
-          "description": "<ui-toast-region> shows a toaster's toasts. Place it once. Without children it renders each toast from its data. With a <template> holding a <ui-toast>, it clones that for each toast, and parts without content of their own show the toast's. An empty close button shows the toast's cancel, and hides without one: <ui-toast-region side=\"bottom\" align=\"end\"> <template> <ui-toast class=\"toast\"> <ui-toast-title></ui-toast-title> <ui-toast-description></ui-toast-description> <ui-toast-action><button></button></ui-toast-action> <ui-toast-close><button></button></ui-toast-close> </ui-toast> </template> </ui-toast-region>\n\nParts: `<ui-toast>`, `<ui-toast-title>`, `<ui-toast-description>`, `<ui-toast-action>`, `<ui-toast-close>`.\n\nDefined by `import \"@ui-sdk/web/toast\"`.\n\nStyling hooks: `data-side` (The edge of the viewport the region sits on), `data-align` (Where along that edge), `data-expanded` (Present while the stack is expanded: hovered, focused, or always with `expanded`), `data-keyboard` (Present on the region while the on-screen keyboard covers part of the page).",
+          "description": "<ui-toast-region> shows a toaster's toasts. Place it once. Without children it renders each toast from its data. With a <template> holding a <ui-toast>, it clones that for each toast, and parts without content of their own show the toast's. An empty close button shows the toast's cancel, and hides without one: <ui-toast-region side=\"bottom\" align=\"end\"> <template> <ui-toast class=\"toast\"> <ui-toast-title></ui-toast-title> <ui-toast-description></ui-toast-description> <ui-toast-action><button></button></ui-toast-action> <ui-toast-close><button></button></ui-toast-close> </ui-toast> </template> </ui-toast-region>\n\nParts: `<ui-toast>`, `<ui-toast-title>`, `<ui-toast-description>`, `<ui-toast-progress>`, `<ui-toast-action>`, `<ui-toast-close>`.\n\nDefined by `import \"@ui-sdk/web/toast\"`.\n\nStyling hooks: `data-side` (The edge of the viewport the region sits on), `data-align` (Where along that edge), `data-expanded` (Present while the stack is expanded: hovered, focused from the keyboard, or always with `expanded`).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -27848,7 +28182,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the stack is always expanded. Otherwise it expands while the pointer or focus is in it.",
+              "description": "Whether the stack is always expanded. Otherwise it expands while the pointer or keyboard focus is in it.",
               "default": "false",
               "fieldName": "expanded"
             },
@@ -27860,6 +28194,24 @@
               "description": "The key that moves focus into the region and back, like `\"F6\"` or `\"alt+t\"`. `null` turns it off.",
               "default": "\"F6\"",
               "fieldName": "shortcut"
+            },
+            {
+              "name": "pause-on-hover",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the pointer resting on the region pauses its toasts' timers. Focus in the region always does.",
+              "default": "true",
+              "fieldName": "pauseOnHover"
+            },
+            {
+              "name": "pause-on-window-blur",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the window losing focus, like to another app, pauses the timers. A hidden page always does.",
+              "default": "true",
+              "fieldName": "pauseOnWindowBlur"
             },
             {
               "name": "pending-announcement",
@@ -27929,7 +28281,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the stack is always expanded. Otherwise it expands while the pointer or focus is in it.",
+              "description": "Whether the stack is always expanded. Otherwise it expands while the pointer or keyboard focus is in it.",
               "default": "false"
             },
             {
@@ -27940,6 +28292,24 @@
               },
               "description": "The key that moves focus into the region and back, like `\"F6\"` or `\"alt+t\"`. `null` turns it off.",
               "default": "\"F6\""
+            },
+            {
+              "kind": "field",
+              "name": "pauseOnHover",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the pointer resting on the region pauses its toasts' timers. Focus in the region always does.",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "pauseOnWindowBlur",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the window losing focus, like to another app, pauses the timers. A hidden page always does.",
+              "default": "true"
             },
             {
               "kind": "field",
@@ -28005,7 +28375,7 @@
           "name": "UiToastElement",
           "tagName": "ui-toast",
           "customElement": true,
-          "description": "Part of `<ui-toast-region>`.\n\nDefined by `import \"@ui-sdk/web/toast\"`.\n\nStyling hooks: `data-type` (What the toast is about), `data-front` (Present on the newest toast, in front of a collapsed stack. A closing toast keeps it while it animates out), `data-expanded` (Present while the stack is expanded: hovered, focused, or always with `expanded`), `data-starting-style` (Present for a toast's first frame. Style the state you animate from), `data-ending-style` (Present while a toast animates out. Style the state you animate to).",
+          "description": "Part of `<ui-toast-region>`.\n\nDefined by `import \"@ui-sdk/web/toast\"`.\n\nStyling hooks: `data-type` (What the toast is about), `data-front` (Present on the newest toast, in front of a collapsed stack. A closing toast keeps it while it animates out), `data-expanded` (Present while the stack is expanded: hovered, focused from the keyboard, or always with `expanded`), `data-starting-style` (Present for a toast's first frame. Style the state you animate from), `data-ending-style` (Present while a toast animates out. Style the state you animate to), `data-paused` (Present on a toast while its timer is paused: the pointer or keyboard focus is in the region, the page or its window is away, it's being swiped, or one of its actions is pending. Pause a progress animation with it).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -28047,6 +28417,10 @@
             {
               "name": "--toast-swipe-y",
               "description": "How far a swipe moved the toast up or down, in pixels."
+            },
+            {
+              "name": "--toast-duration",
+              "description": "How long the toast's timer runs, like `5000ms`. Time a progress bar's animation with it. Not set on a toast that stays until it's dismissed."
             }
           ]
         },
@@ -28084,6 +28458,34 @@
           "tagName": "ui-toast-description",
           "customElement": true,
           "description": "Part of `<ui-toast-region>`.\n\nDefined by `import \"@ui-sdk/web/toast\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-toast-region> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiToastProgressElement",
+          "tagName": "ui-toast-progress",
+          "customElement": true,
+          "description": "A bar that runs out with the toast's timer. Animate it over `--toast-duration`. Hidden for a toast that stays until it's dismissed.\n\nPart of `<ui-toast-region>`.\n\nDefined by `import \"@ui-sdk/web/toast\"`.\n\nStyling hooks: `data-paused` (Present while the toast's timer is paused, and while the toast closes).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -28219,6 +28621,14 @@
         },
         {
           "kind": "custom-element-definition",
+          "name": "ui-toast-progress",
+          "declaration": {
+            "name": "UiToastProgressElement",
+            "module": "dist/entries/toast.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
           "name": "ui-toast-action",
           "declaration": {
             "name": "UiToastActionElement",
@@ -28244,7 +28654,7 @@
           "name": "UiToggleElement",
           "tagName": "ui-toggle",
           "customElement": true,
-          "description": "Keep a button pressed, or group toggles with a shared value and arrow-key navigation.\n\nUse the following composition to build a `ui-toggle`:\n\n```text\nui-toggle\n└── button\n    └── ui-toggle-icon\n```\n\nAnd a `ui-toggle-group`:\n\n```text\nui-toggle-group\n├── ui-toggle\n│   └── button\n│       └── ui-toggle-icon\n└── ui-toggle\n    └── button\n        └── ui-toggle-icon\n```\n\n`ui-toggle` wraps a native button, which reports its state with `aria-pressed`. `ui-toggle-icon` is optional: it holds an icon and hides it from screen readers. In a group, give each toggle a `value`; the group's value lists the pressed ones.\n\nParts: `<ui-toggle-icon>`.\n\nDefined by `import \"@ui-sdk/web/toggle\"`.\n\nStyling hooks: `data-pressed` (Present while pressed), `data-disabled` (Present when disabled, by its own prop or its group), `data-orientation` (Inside a group, the group's orientation), `data-has-icon` (Present while the toggle holds an icon part).",
+          "description": "Keep a button pressed, or group toggles with a shared value and arrow-key navigation.\n\nUse the following composition to build a `ui-toggle`:\n\n```text\nui-toggle\n└── button\n    └── ui-toggle-icon\n```\n\nAnd a `ui-toggle-group`:\n\n```text\nui-toggle-group\n├── ui-toggle\n│   └── button\n│       └── ui-toggle-icon\n└── ui-toggle\n    └── button\n        └── ui-toggle-icon\n```\n\n`ui-toggle` wraps a native button, which reports its state with `aria-pressed`. `ui-toggle-icon` is optional: it holds an icon and hides it from screen readers. In a group, give each toggle a `value`; the group's value lists the pressed ones.\n\nParts: `<ui-toggle-icon>`.\n\nDefined by `import \"@ui-sdk/web/toggle\"`.\n\nStyling hooks: `data-pressed` (Present while pressed), `data-disabled` (Present when disabled, by its own prop or its group), `data-orientation` (Inside a group, the group's orientation), `data-has-icon` (Present while the toggle holds an icon part), `data-mixed` (Present while `pressed` is `mixed`, partly pressed).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -28252,15 +28662,15 @@
             {
               "name": "pressed",
               "type": {
-                "text": "boolean"
+                "text": "boolean | \"mixed\""
               },
-              "description": "Whether it's pressed. Pass it to control the toggle. Inside a group, the group's value decides.",
+              "description": "Whether it's pressed. Pass it to control the toggle. `\"mixed\"` shows it as partly pressed, like Bold over text that's only partly bold, and a press asks for `true`. Inside a group, the group's value decides.",
               "fieldName": "pressed"
             },
             {
               "name": "default-pressed",
               "type": {
-                "text": "boolean"
+                "text": "boolean | \"mixed\""
               },
               "description": "Whether it's pressed at first, when uncontrolled.",
               "default": "false",
@@ -28306,9 +28716,9 @@
               "kind": "field",
               "name": "pressed",
               "type": {
-                "text": "boolean"
+                "text": "boolean | \"mixed\""
               },
-              "description": "Whether it's pressed. Pass it to control the toggle. Inside a group, the group's value decides."
+              "description": "Whether it's pressed. Pass it to control the toggle. `\"mixed\"` shows it as partly pressed, like Bold over text that's only partly bold, and a press asks for `true`. Inside a group, the group's value decides."
             },
             {
               "kind": "field",
@@ -28322,7 +28732,7 @@
               "kind": "field",
               "name": "defaultPressed",
               "type": {
-                "text": "boolean"
+                "text": "boolean | \"mixed\""
               },
               "description": "Whether it's pressed at first, when uncontrolled.",
               "default": "false"
@@ -28469,7 +28879,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the pressed toggle can be unpressed when only one may be pressed. With `false`, one toggle stays pressed once any is. Ignored with `multiple`.",
+              "description": "Whether the pressed toggle can be unpressed when only one may be pressed. With `false`, one toggle stays pressed once any is, though `setValue([])` still clears it. Ignored with `multiple`.",
               "default": "true",
               "fieldName": "deselectable"
             },
@@ -28550,7 +28960,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the pressed toggle can be unpressed when only one may be pressed. With `false`, one toggle stays pressed once any is. Ignored with `multiple`.",
+              "description": "Whether the pressed toggle can be unpressed when only one may be pressed. With `false`, one toggle stays pressed once any is, though `setValue([])` still clears it. Ignored with `multiple`.",
               "default": "true"
             },
             {
@@ -28912,7 +29322,7 @@
               "type": {
                 "text": "{ getValue: () => TokenInputValue; setValue: (value: TokenInputValue, options?: TokenInputChangeOptions | undefined) => boolean; getText: (codec?: TokenCodec | undefined) => string; getLabel: () => string; insert: (content: string | TokenInputValue | Token, options?: (TokenInputChangeOptions & { at?: \"end\" | TextRange | \"caret\" | undefined; resolve?: PromiseLike<void | Partial<Token>> | undefined; }) | undefined) => boolean; updateToken: (id: string, patch: Partial<Omit<Token, \"id\">>) => boolean; removeToken: (id: string, options?: TokenInputChangeOptions | undefined) => boolean; undo: () => boolean; redo: () => boolean; canUndo: () => boolean; canRedo: () => boolean; clear: (options?: TokenInputChangeOptions | undefined) => boolean; focus: (options?: { at?: \"start\" | \"end\" | undefined; } | undefined) => void }"
               },
-              "description": "The controller's methods, undefined until the element connects. `getValue()`: The value: text and tokens. `setValue()`: Replaces the value as one undoable step. Returns false when the change was canceled or nothing changed. `getText()`: The value as codec text, like `Ask [@Ada](mention:ada)`. `getLabel()`: The value as people read it, with each token's label. `insert()`: Inserts text, a token or a value at the caret, the end or a range, as one undoable step. With `resolve`, a token is pending until it settles: updated with what it resolves to, removed if it rejects. Returns false when the change was canceled. `updateToken()`: Changes a token's status, data or label without an undo step or a caret move. Returns false when there's no such token or nothing changed. `removeToken()`: Removes a token as one undoable step. Returns false when the change was canceled or nothing changed. `undo()`: Undoes the last step. Returns false when there was none or the change was canceled. `redo()`: Redoes the last undone step. Returns false when there was none or the change was canceled. `canUndo()`: Whether there's a step to undo. `canRedo()`: Whether there's a step to redo. `clear()`: Empties the input as one undoable step. Returns false when the change was canceled or nothing changed. `focus()`: Focuses the editor, with the caret at its start or end."
+              "description": "The controller's methods, undefined until the element connects. `getValue()`: The value: text and tokens. `setValue()`: Replaces the value as one undoable step. Returns false when the change was canceled or nothing changed. `getText()`: The value as codec text, like `Ask [@Ada](mention:ada)`. `getLabel()`: The value as people read it, with each token's label. `insert()`: Inserts text, a token or a value at the caret, the end or a range, as one undoable step. With `resolve`, a token is pending until it settles: updated with what it resolves to, removed if it rejects. A lone token gets a space after it unless whitespace follows, and the caret lands after that space. Returns false when the change was canceled. `updateToken()`: Changes a token's status, data or label without an undo step or a caret move. Returns false when there's no such token or nothing changed. `removeToken()`: Removes a token as one undoable step. Returns false when the change was canceled or nothing changed. `undo()`: Undoes the last step. Returns false when there was none or the change was canceled. `redo()`: Redoes the last undone step. Returns false when there was none or the change was canceled. `canUndo()`: Whether there's a step to undo. `canRedo()`: Whether there's a step to redo. `clear()`: Empties the input as one undoable step. Returns false when the change was canceled or nothing changed. `focus()`: Focuses the editor, with the caret at its start or end."
             },
             {
               "kind": "method",
@@ -29145,7 +29555,7 @@
           "name": "UiToolbarElement",
           "tagName": "ui-toolbar",
           "customElement": true,
-          "description": "Give buttons, toggles, menus and fields one tab stop with arrow-key navigation.\n\nUse the following composition to build a `ui-toolbar`:\n\n```text\nui-toolbar\n├── ui-toolbar-button\n│   └── button\n├── ui-toolbar-separator\n├── ui-toolbar-group\n│   ├── ui-toolbar-button\n│   │   └── button\n│   └── ui-toolbar-button\n│       └── button\n├── ui-toolbar-link\n│   └── a\n└── ui-toolbar-input\n    └── input\n```\n\nPut buttons, links and fields straight inside the toolbar, each in its part: a native `button` in `ui-toolbar-button`, a link in `ui-toolbar-link` and an `input` in `ui-toolbar-input`. `ui-toolbar-group` names a set of related items, and `ui-toolbar-separator` draws a line between sets. Toggles and toggle groups join the toolbar on their own, and menu and select triggers join through `ui-toolbar-button`.\n\nParts: `<ui-toolbar-button>`, `<ui-toolbar-input>`, `<ui-toolbar-link>`, `<ui-toolbar-group>`, `<ui-toolbar-separator>`.\n\nDefined by `import \"@ui-sdk/web/toolbar\"`.\n\nStyling hooks: `data-orientation` (The toolbar's orientation. On a separator, which way the line runs: across the toolbar), `data-disabled` (Present when disabled, by the item itself, its group or the toolbar).",
+          "description": "Give buttons, toggles, menus and fields one tab stop with arrow-key navigation.\n\nUse the following composition to build a `ui-toolbar`:\n\n```text\nui-toolbar\n├── ui-toolbar-button\n│   └── button\n├── ui-toolbar-separator\n├── ui-toolbar-group\n│   ├── ui-toolbar-button\n│   │   └── button\n│   └── ui-toolbar-button\n│       └── button\n├── ui-toolbar-link\n│   └── a\n└── ui-toolbar-input\n    └── input\n```\n\nPut buttons, links and fields straight inside the toolbar, each in its part: a native `button` in `ui-toolbar-button`, a link in `ui-toolbar-link` and an `input` in `ui-toolbar-input`. `ui-toolbar-group` names a set of related items, and `ui-toolbar-separator` draws a line between sets. Toggles, toggle groups and segmented controls join the toolbar on their own, and menu and select triggers join through `ui-toolbar-button`.\n\nParts: `<ui-toolbar-button>`, `<ui-toolbar-input>`, `<ui-toolbar-link>`, `<ui-toolbar-group>`, `<ui-toolbar-separator>`.\n\nDefined by `import \"@ui-sdk/web/toolbar\"`.\n\nStyling hooks: `data-orientation` (The toolbar's orientation. On a separator, which way the line runs: across the toolbar), `data-disabled` (Present when disabled, by the item itself, its group or the toolbar).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -29525,7 +29935,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -29638,7 +30048,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -29795,7 +30205,7 @@
             {
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the tooltip opens on.",
               "default": "\"top\"",
@@ -29842,7 +30252,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -29880,9 +30290,17 @@
           "members": [
             {
               "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            },
+            {
+              "kind": "field",
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the tooltip opens on.",
               "default": "\"top\""
@@ -29929,7 +30347,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -29939,14 +30357,6 @@
               },
               "description": "Space to keep between the arrow and the popup's corners, in pixels.",
               "default": "6"
-            },
-            {
-              "kind": "field",
-              "name": "anchor",
-              "type": {
-                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
-              },
-              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
             }
           ],
           "events": [],
@@ -30493,7 +30903,7 @@
             {
               "name": "action",
               "type": {
-                "text": "CustomEvent<{ value: string event?: Event waitUntil: (promise: Promise<unknown>) => void }>"
+                "text": "CustomEvent<{ value: string event?: Event source: ChangeSource waitUntil: (promise: Promise<unknown>) => void }>"
               },
               "description": "Runs when an item is pressed or Enter is pressed on it, apart from selecting it, like opening a file. Return a Promise to mark the item pending until it settles."
             },
@@ -30831,7 +31241,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -30934,7 +31344,7 @@
               "kind": "field",
               "name": "controller",
               "type": {
-                "text": "{ isOpen: () => boolean; setOpen: (open: boolean, options?: TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> | undefined) => boolean; open: (options?: (TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> & { trigger?: string | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<PopupResult<TriggerMenuOpenChangeReason, never>>; close: (options?: TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> | undefined) => boolean; getQuery: () => string; getMatch: () => TriggerMatch | null; insert: (content: string | Token) => void; focus: () => void; }"
+                "text": "{ isOpen: () => boolean; setOpen: (open: boolean, options?: TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> | undefined) => boolean; open: (options?: (TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> & { trigger?: string | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<PopupResult<TriggerMenuOpenChangeReason, never>>; close: (options?: TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> | undefined) => boolean; getQuery: () => string; getMatch: () => TriggerMatch | null; insert: (content: string | Token) => boolean; choose: (value: string) => boolean; focus: () => void; }"
               },
               "description": "Opens, closes and inserts from anywhere. Create one with `createTriggerMenuController()`."
             },
@@ -30944,7 +31354,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -31013,9 +31423,9 @@
               "kind": "field",
               "name": "api",
               "type": {
-                "text": "{ isOpen: () => boolean; setOpen: (open: boolean, options?: TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> | undefined) => boolean; open: (options?: (TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> & { trigger?: string | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<PopupResult<TriggerMenuOpenChangeReason, never>>; close: (options?: TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> | undefined) => boolean; getQuery: () => string; getMatch: () => TriggerMatch | null; insert: (content: string | Token) => void; focus: () => void }"
+                "text": "{ isOpen: () => boolean; setOpen: (open: boolean, options?: TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> | undefined) => boolean; open: (options?: (TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> & { trigger?: string | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<PopupResult<TriggerMenuOpenChangeReason, never>>; close: (options?: TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> | undefined) => boolean; getQuery: () => string; getMatch: () => TriggerMatch | null; insert: (content: string | Token) => boolean; choose: (value: string) => boolean; focus: () => void }"
               },
-              "description": "The controller's methods, undefined until the element connects. `isOpen()`: Whether the menu is open. `setOpen()`: Opens or closes the menu. Opening needs a match; see `open()` for one that types the trigger. Returns false when the change was canceled or it was already open or closed. `open()`: Opens the menu for `trigger`, typing it at the caret first unless a match for it is already there, and resolves once it closes. Resolves exactly once and never rejects. `close()`: Closes the menu. The match isn't dismissed, so typing in it opens it again. Returns false when the close was canceled or it was already closed. `getQuery()`: The text after the trigger, or after the current argument's start. Empty while closed. `getMatch()`: The current match, or null. `insert()`: Replaces the current match with text or a token, or inserts at the caret without one. `focus()`: Moves focus to the editor."
+              "description": "The controller's methods, undefined until the element connects. `isOpen()`: Whether the menu is open. `setOpen()`: Opens or closes the menu. Opening needs a match; see `open()` for one that types the trigger. Returns false when the change was canceled or it was already open or closed. `open()`: Opens the menu for `trigger`, typing it at the caret first unless a match for it is already there, and resolves once it closes. Resolves exactly once and never rejects. `close()`: Closes the menu. The match isn't dismissed, so typing in it opens it again. Returns false when the close was canceled or it was already closed. `getQuery()`: The text after the trigger, or after the current argument's start. Empty while closed. `getMatch()`: The current match, or null. `insert()`: Replaces the current match with text or a token, or inserts at the caret without one. An editor with no caret gets focus first. Returns false when it still has none. `choose()`: Chooses an item of the open menu by its value, as Enter on it does: the item's `select`, the menu's, then the insertion. Returns false when the menu is closed or the item is missing or disabled. `focus()`: Moves focus to the editor."
             }
           ],
           "events": [
@@ -31046,6 +31456,13 @@
                 "text": "CustomEvent< Omit< TriggerMenuSelectDetails<string>, \"preventDefault\" | \"defaultPrevented\" > & { value: string } >"
               },
               "description": "Runs when an item, with every required argument, is chosen. The default insertion follows unless `event.detail.preventDefault()`. Return a Promise and a token is inserted at once as pending, updated with what it resolves to and removed if it rejects; the menu closes either way."
+            },
+            {
+              "name": "highlight",
+              "type": {
+                "text": "UiHighlightEvent"
+              },
+              "description": "Runs when the highlight moves, with the item's index among the visible items, so a virtualized list can scroll to it."
             },
             {
               "name": "dismissattempt",
@@ -31082,7 +31499,7 @@
           "name": "UiTriggerMenuContentElement",
           "tagName": "ui-trigger-menu-content",
           "customElement": true,
-          "description": "Part of `<ui-trigger-menu>`.\n\nDefined by `import \"@ui-sdk/web/trigger-menu\"`.\n\nStyling hooks: `data-closed` (Present while the list is closed, including while it animates out), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the list animates out. Style the state you animate to), `data-side` (Where the list ended up, after flipping away from edges), `data-align` (How the list lines up with the trigger), `data-open` (Present while the list is open), `data-trigger` (The trigger of the current match, like `@`, while there is one), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up).",
+          "description": "Part of `<ui-trigger-menu>`.\n\nDefined by `import \"@ui-sdk/web/trigger-menu\"`.\n\nStyling hooks: `data-closed` (Present while the list is closed, including while it animates out), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the list animates out. Style the state you animate to), `data-side` (Where the list ended up, after flipping away from edges), `data-align` (How the list lines up with the trigger), `data-modality` (Whether the keyboard or a pointer is in use, for focus styles), `data-open` (Present while the list is open), `data-trigger` (The trigger of the current match, like `@`, while there is one), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up).",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -31090,7 +31507,7 @@
             {
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the list opens on.",
               "default": "\"bottom\"",
@@ -31146,7 +31563,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.",
               "fieldName": "container"
             },
             {
@@ -31184,9 +31601,17 @@
           "members": [
             {
               "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            },
+            {
+              "kind": "field",
               "name": "side",
               "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\""
               },
               "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the list opens on.",
               "default": "\"bottom\""
@@ -31242,15 +31667,7 @@
               "type": {
                 "text": "Element | DocumentFragment | null"
               },
-              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
-            },
-            {
-              "kind": "field",
-              "name": "anchor",
-              "type": {
-                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
-              },
-              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own."
             },
             {
               "kind": "field",
@@ -31361,6 +31778,14 @@
               "fieldName": "disabled"
             },
             {
+              "name": "index",
+              "type": {
+                "text": "number"
+              },
+              "description": "The item's position among all items, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`.",
+              "fieldName": "index"
+            },
+            {
               "name": "for",
               "type": {
                 "text": "string"
@@ -31408,6 +31833,14 @@
               },
               "description": "Keeps the item from being chosen. It can still be highlighted, as the listbox pattern asks.",
               "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "index",
+              "type": {
+                "text": "number"
+              },
+              "description": "The item's position among all items, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`."
             }
           ],
           "events": []

@@ -202,7 +202,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -374,21 +374,21 @@
       "name": "ui-alert-dialog-content",
       "description": {
         "kind": "markdown",
-        "value": "Part of `<ui-alert-dialog>`.\n\nDefined by `import \"@ui-sdk/web/alert-dialog\"`.\n\nStyling hooks: `data-closed` (Present while the dialog is closed, including while it animates out), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the dialog animates out. Style the state you animate to), `data-keyboard` (Present while the on-screen keyboard covers part of the page)."
+        "value": "Part of `<ui-alert-dialog>`.\n\nDefined by `import \"@ui-sdk/web/alert-dialog\"`.\n\nStyling hooks: `data-closed` (Present while the dialog is closed, including while it animates out), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the dialog animates out. Style the state you animate to)."
       },
       "attributes": [
         {
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
           "name": "initial-focus",
           "description": {
             "kind": "markdown",
-            "value": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears.\n\n`\"none\" | string | \"auto\" | \"content\"`"
+            "value": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears, unless this is set to something other than `\"auto\"`.\n\n`\"none\" | string | \"auto\" | \"content\"`"
           }
         },
         {
@@ -490,7 +490,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -760,7 +760,7 @@
           "name": "side",
           "description": {
             "kind": "markdown",
-            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the field the suggestions open on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the field the suggestions open on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\"`"
           },
           "values": [
             {
@@ -780,6 +780,12 @@
             },
             {
               "name": "end"
+            },
+            {
+              "name": "inline-start"
+            },
+            {
+              "name": "inline-end"
             }
           ]
         },
@@ -833,7 +839,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -1378,7 +1384,7 @@
           "name": "weekday-format",
           "description": {
             "kind": "markdown",
-            "value": "How weekday headers are written.\n\n`\"narrow\" | \"short\" | \"long\"`"
+            "value": "How weekday headers are written: \"S\", \"Sun\", \"Sunday\", or \"Su\" with `two-letter`. Where two letters would repeat, like when every short name starts the same, `two-letter` shows the short names.\n\n`\"narrow\" | \"short\" | \"long\" | \"two-letter\"`"
           },
           "values": [
             {
@@ -1389,6 +1395,9 @@
             },
             {
               "name": "long"
+            },
+            {
+              "name": "two-letter"
             }
           ]
         },
@@ -1705,7 +1714,7 @@
       "name": "ui-carousel",
       "description": {
         "kind": "markdown",
-        "value": "Page through slides with native scrolling, keyboard controls, and optional rotation.\n\nUse the following composition to build a `ui-carousel`:\n\n```text\nui-carousel\n├── ui-carousel-viewport\n│   └── ui-carousel-content\n│       ├── ui-carousel-item\n│       └── ui-carousel-item\n├── ui-carousel-previous\n│   └── button\n└── ui-carousel-next\n    └── button\n```\n\nPut the slides inside a viewport, then add the controls you need.\n\nThe viewport is the scrolling window, and the content is the row of slides inside it, a flex row (a column when vertical). Name the carousel with `aria-label`, like \"Featured products\". Previous, Next, the indicators and the play toggle wrap your own `<button>`: give it text, or an `aria-label` when it holds an icon.\n\nParts: `<ui-carousel-viewport>`, `<ui-carousel-content>`, `<ui-carousel-item>`, `<ui-carousel-previous>`, `<ui-carousel-next>`, `<ui-carousel-play-toggle>`, `<ui-carousel-indicator-group>`, `<ui-carousel-indicator>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-orientation` (Which way the slides scroll, and which arrow keys page), `data-playing` (Present while it rotates on its own), `data-paused` (Present while rotation is paused for now: hovered, the tab hidden, scrolled out of view or held. Pause a progress animation with it)."
+        "value": "Page through slides with native scrolling, keyboard controls, and optional rotation.\n\nUse the following composition to build a `ui-carousel`:\n\n```text\nui-carousel\n├── ui-carousel-viewport\n│   └── ui-carousel-content\n│       ├── ui-carousel-item\n│       └── ui-carousel-item\n├── ui-carousel-previous\n│   └── button\n└── ui-carousel-next\n    └── button\n```\n\nPut the slides inside a viewport, then add the controls you need.\n\nThe viewport is the scrolling window, and the content is the row of slides inside it, a flex row (a column when vertical). Name the carousel with `aria-label`, like \"Featured products\". Previous, Next, the indicators and the play toggle wrap your own `<button>`: give it text, or an `aria-label` when it holds an icon. Screen readers call it a \"carousel\" and each item a \"slide\". In another language, set `aria-roledescription` on `ui-carousel` and each `ui-carousel-item`, and leave it off while the carousel is disabled, since it has no role then.\n\nParts: `<ui-carousel-viewport>`, `<ui-carousel-content>`, `<ui-carousel-item>`, `<ui-carousel-previous>`, `<ui-carousel-next>`, `<ui-carousel-play-toggle>`, `<ui-carousel-indicator-group>`, `<ui-carousel-indicator>`.\n\nDefined by `import \"@ui-sdk/web/carousel\"`.\n\nStyling hooks: `data-orientation` (Which way the slides scroll, and which arrow keys page), `data-playing` (Present while it rotates on its own), `data-paused` (Present while rotation is paused for now: hovered, the tab hidden, scrolled out of view or held. Pause a progress animation with it)."
       },
       "attributes": [
         {
@@ -1814,6 +1823,14 @@
           "description": {
             "kind": "markdown",
             "value": "Whether swiping, dragging and scrolling move the slides. Without it, only the parts, keys and controllers do.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether it stops being a carousel for now, like at a breakpoint where the slides lay out as a grid. The parts drop their roles, inline styles and listeners, and the controls hide.\n\n`boolean`"
           },
           "valueSet": "v"
         },
@@ -2287,7 +2304,7 @@
       "name": "ui-color-picker",
       "description": {
         "kind": "markdown",
-        "value": "Choose a color by dragging across an area and along sliders, typing any CSS color, or picking a preset.\n\nUse the following composition to build a `ui-color-picker`:\n\n```text\nui-color-picker\n├── ui-color-picker-area\n│   ├── ui-color-picker-area-canvas\n│   └── ui-color-picker-area-thumb\n├── ui-color-picker-slider\n│   └── ui-color-picker-slider-thumb\n├── ui-color-picker-slider\n│   └── ui-color-picker-slider-thumb\n├── ui-color-picker-swatch\n├── ui-color-picker-input\n├── ui-color-picker-channel-input\n├── ui-color-picker-eye-dropper\n└── ui-color-picker-swatches\n    ├── ui-color-picker-swatch-item\n    └── ui-color-picker-swatch-item\n```\n\nEvery part is optional, so use the ones your picker needs.\n\n- **ui-color-picker** holds the value and is a group around the parts.\n- **ui-color-picker-area** edits two channels, like saturation across and brightness up. A press moves the thumb there and starts a drag. Its background is `--color-area-background`, so give it a size and that background.\n- **ui-color-picker-area-canvas** paints the area pixel by pixel, for channels no gradient can draw, like OKLCH's chroma and lightness.\n- **ui-color-picker-area-thumb** shows where the color sits in the area. It's a slider that screen readers hear as both channels.\n- **ui-color-picker-slider** edits one `channel`, like `hue` or `alpha`, drawn by `--color-slider-background`.\n- **ui-color-picker-slider-thumb** shows where the channel sits along its slider.\n- **ui-color-picker-swatch** shows the color, named for screen readers, like \"vivid blue\".\n- **ui-color-picker-input** wraps an `<input>`, which reads any CSS color when you press Enter or leave it. Text that isn't a color goes back to the value.\n- **ui-color-picker-channel-input** edits one `channel` as a number, in the units people read it in, like 0 to 255 for red.\n- **ui-color-picker-eye-dropper** picks a color from anywhere on the screen, where the browser can.\n- **ui-color-picker-swatches** and **ui-color-picker-swatch-item** are a list of preset colors.\n\nEach part writes the color as `--color-picker-color`, so a thumb or a swatch fills itself with `background: var(--color-picker-color)`. The picker is form-associated, so it submits its value like a native input. The inputs, the canvas, the eye dropper and preset items use the `<input>`, `<canvas>` or `<button>` you put inside them, or make one.\n\nParts: `<ui-color-picker-area>`, `<ui-color-picker-area-thumb>`, `<ui-color-picker-area-canvas>`, `<ui-color-picker-slider>`, `<ui-color-picker-slider-thumb>`, `<ui-color-picker-input>`, `<ui-color-picker-channel-input>`, `<ui-color-picker-swatch>`, `<ui-color-picker-eye-dropper>`, `<ui-color-picker-swatches>`, `<ui-color-picker-swatch-item>`.\n\nDefined by `import \"@ui-sdk/web/color-picker\"`.\n\nStyling hooks: `data-disabled` (Present when the picker is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the picker shows its color but can't change it), `data-required` (Present when the picker is required), `data-out-of-gamut` (Present while a drag or a key holds a color outside the gamut. The value is the closest color inside, and the parts move there once the change commits)."
+        "value": "Choose a color by dragging across an area and along sliders, typing any CSS color, or picking a preset.\n\nUse the following composition to build a `ui-color-picker`:\n\n```text\nui-color-picker\n├── ui-color-picker-area\n│   ├── ui-color-picker-area-canvas\n│   └── ui-color-picker-area-thumb\n├── ui-color-picker-slider\n│   └── ui-color-picker-slider-thumb\n├── ui-color-picker-slider\n│   └── ui-color-picker-slider-thumb\n├── ui-color-picker-swatch\n├── ui-color-picker-input\n├── ui-color-picker-channel-input\n├── ui-color-picker-eye-dropper\n└── ui-color-picker-swatches\n    ├── ui-color-picker-swatch-item\n    └── ui-color-picker-swatch-item\n```\n\nEvery part is optional, so use the ones your picker needs.\n\n- **ui-color-picker** holds the value and is a group around the parts.\n- **ui-color-picker-area** edits two channels, like saturation across and brightness up. A press moves the thumb there and starts a drag. Its background is `--color-area-background`, so give it a size and that background.\n- **ui-color-picker-area-canvas** paints the area pixel by pixel, for channels no gradient can draw, like OKLCH's chroma and lightness.\n- **ui-color-picker-area-thumb** shows where the color sits in the area. It's a slider that screen readers hear as both channels.\n- **ui-color-picker-slider** edits one `channel`, like `hue` or `alpha`, drawn by `--color-slider-background`. A hue slider also sets `--color-slider-spectrum`, every hue at full saturation.\n- **ui-color-picker-slider-thumb** shows where the channel sits along its slider.\n- **ui-color-picker-swatch** shows the color, named for screen readers, like \"vivid blue\".\n- **ui-color-picker-input** wraps an `<input>`, which reads any CSS color when you press Enter or leave it. Text that isn't a color goes back to the value.\n- **ui-color-picker-channel-input** edits one `channel` as a number, in the units people read it in, like 0 to 255 for red.\n- **ui-color-picker-eye-dropper** picks a color from anywhere on the screen, where the browser can.\n- **ui-color-picker-swatches** and **ui-color-picker-swatch-item** are a list of preset colors.\n\nEach part writes the color as `--color-picker-color`, so a thumb or a swatch fills itself with `background: var(--color-picker-color)`. The picker is form-associated, so it submits its value like a native input. The inputs, the canvas, the eye dropper and preset items use the `<input>`, `<canvas>` or `<button>` you put inside them, or make one.\n\nParts: `<ui-color-picker-area>`, `<ui-color-picker-area-thumb>`, `<ui-color-picker-area-canvas>`, `<ui-color-picker-slider>`, `<ui-color-picker-slider-thumb>`, `<ui-color-picker-input>`, `<ui-color-picker-channel-input>`, `<ui-color-picker-swatch>`, `<ui-color-picker-eye-dropper>`, `<ui-color-picker-swatches>`, `<ui-color-picker-swatch-item>`.\n\nDefined by `import \"@ui-sdk/web/color-picker\"`.\n\nStyling hooks: `data-disabled` (Present when the picker is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the picker shows its color but can't change it), `data-required` (Present when the picker is required), `data-out-of-gamut` (Present while a drag or a key holds a color outside the gamut. The value is the closest color inside, and the parts move there once the change commits)."
       },
       "attributes": [
         {
@@ -2826,7 +2843,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -3123,7 +3140,7 @@
           "name": "side",
           "description": {
             "kind": "markdown",
-            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the input the list opens on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the input the list opens on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\"`"
           },
           "values": [
             {
@@ -3143,6 +3160,12 @@
             },
             {
               "name": "end"
+            },
+            {
+              "name": "inline-start"
+            },
+            {
+              "name": "inline-end"
             }
           ]
         },
@@ -3196,7 +3219,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -3725,7 +3748,7 @@
       "name": "ui-command",
       "description": {
         "kind": "markdown",
-        "value": "Search commands, run actions, and open pages of more choices.\n\nUse the following composition to build a `ui-command`:\n\n```text\nui-command\n├── ui-command-input\n│   └── input\n├── ui-command-empty\n└── ui-command-list\n    ├── ui-command-item\n    └── ui-command-item\n```\n\nGive the input an accessible name and each command a unique value. `ui-command-input` wraps a native input. Keep empty and status messages outside the list, which holds commands and groups. The `action` event reports the value of the command that ran in `event.detail.value`; use it to perform the action.\n\nUse `ui-command-group` and `ui-command-group-label` to name related commands, with a `ui-command-separator` between groups. Groups and separators disappear when filtering leaves them empty.\n\nParts: `<ui-command-input>`, `<ui-command-list>`, `<ui-command-item-text>`, `<ui-command-item>`, `<ui-command-shortcut>`, `<ui-command-page>`, `<ui-command-item-icon>`, `<ui-command-group>`, `<ui-command-group-label>`, `<ui-command-separator>`, `<ui-command-empty>`, `<ui-command-status>`.\n\nDefined by `import \"@ui-sdk/web/command\"`.\n\nStyling hooks: `data-loading` (Present while results load, with `status=\"loading\"`)."
+        "value": "Search commands, run actions, and open pages of more choices.\n\nUse the following composition to build a `ui-command`:\n\n```text\nui-command\n├── ui-command-input\n│   └── input\n├── ui-command-empty\n└── ui-command-list\n    ├── ui-command-item\n    └── ui-command-item\n```\n\nGive the input an accessible name and each command a unique value. `ui-command-input` wraps a native input. Keep empty and status messages outside the list, which holds commands and groups. The `action` event reports the value of the command that ran in `event.detail.value`; use it to perform the action.\n\nUse `ui-command-group` and `ui-command-group-label` to name related commands, with a `ui-command-separator` between groups. Groups and separators disappear when filtering leaves them empty.\n\nParts: `<ui-command-input>`, `<ui-command-list>`, `<ui-command-item-text>`, `<ui-command-item>`, `<ui-command-shortcut>`, `<ui-command-page>`, `<ui-command-item-icon>`, `<ui-command-group>`, `<ui-command-group-label>`, `<ui-command-separator>`, `<ui-command-empty>`, `<ui-command-status>`.\n\nDefined by `import \"@ui-sdk/web/command\"`.\n\nStyling hooks: `data-loading` (Present while results load, with `status=\"loading\"`), `data-modality` (Whether the keyboard or a pointer is in use, for focus styles)."
       },
       "attributes": [
         {
@@ -4419,7 +4442,7 @@
           "name": "weekday-format",
           "description": {
             "kind": "markdown",
-            "value": "How weekday headers are written.\n\n`\"narrow\" | \"short\" | \"long\"`"
+            "value": "How weekday headers are written: \"S\", \"Sun\", \"Sunday\", or \"Su\" with `two-letter`. Where two letters would repeat, like when every short name starts the same, `two-letter` shows the short names.\n\n`\"narrow\" | \"short\" | \"long\" | \"two-letter\"`"
           },
           "values": [
             {
@@ -4430,6 +4453,9 @@
             },
             {
               "name": "long"
+            },
+            {
+              "name": "two-letter"
             }
           ]
         },
@@ -4507,7 +4533,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -4686,7 +4712,7 @@
           "name": "side",
           "description": {
             "kind": "markdown",
-            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the input the popup opens on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the input the popup opens on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\"`"
           },
           "values": [
             {
@@ -4706,6 +4732,12 @@
             },
             {
               "name": "end"
+            },
+            {
+              "name": "inline-start"
+            },
+            {
+              "name": "inline-end"
             }
           ]
         },
@@ -4759,7 +4791,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -4868,14 +4900,14 @@
       "name": "ui-dialog",
       "description": {
         "kind": "markdown",
-        "value": "Open a focused task over the page.\n\nUse the following composition to build a `ui-dialog`:\n\n```text\nui-dialog\n├── ui-dialog-trigger\n│   └── button\n├── ui-dialog-backdrop\n└── ui-dialog-content\n    ├── ui-dialog-title\n    ├── ui-dialog-description\n    └── ui-dialog-close\n        └── button\n```\n\nThe title names the dialog; the description gives it context. A dialog can have several Close parts, each wrapping its own native button. Give an icon-only close button an accessible name, as the first example does. Give the content and backdrop `hidden` to keep them hidden before the elements upgrade.\n\nThe backdrop is optional. Without one, style the content’s `::backdrop`. For a question that requires an explicit answer, use Alert Dialog.\n\nParts: `<ui-dialog-trigger>`, `<ui-dialog-close>`, `<ui-dialog-shortcut>`, `<ui-dialog-backdrop>`, `<ui-dialog-content>`, `<ui-dialog-title>`, `<ui-dialog-description>`.\n\nDefined by `import \"@ui-sdk/web/dialog\"`."
+        "value": "Open a focused task over the page.\n\nUse the following composition to build a `ui-dialog`:\n\n```text\nui-dialog\n├── ui-dialog-trigger\n│   └── button\n├── ui-dialog-backdrop\n└── ui-dialog-content\n    ├── ui-dialog-title\n    ├── ui-dialog-description\n    └── ui-dialog-close\n        └── button\n```\n\nThe title names the dialog; the description gives it context. A dialog can have several Close parts, each wrapping its own native button. Give an icon-only close button an accessible name, as the first example does. Give the content and backdrop `hidden` to keep them hidden before the elements upgrade.\n\nThe backdrop is optional. Without one, style the content’s `::backdrop`. For a question that requires an explicit answer, use Alert Dialog.\n\nParts: `<ui-dialog-viewport>`, `<ui-dialog-trigger>`, `<ui-dialog-close>`, `<ui-dialog-shortcut>`, `<ui-dialog-backdrop>`, `<ui-dialog-content>`, `<ui-dialog-title>`, `<ui-dialog-description>`.\n\nDefined by `import \"@ui-sdk/web/dialog\"`."
       },
       "attributes": [
         {
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -4954,6 +4986,38 @@
           "description": {
             "kind": "markdown",
             "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-dialog-viewport",
+      "description": {
+        "kind": "markdown",
+        "value": "Around the content, it goes into the top layer in its stead. One a sheet made for itself isn't the author's.\n\nPart of `<ui-dialog>`.\n\nDefined by `import \"@ui-sdk/web/dialog\"`.\n\nStyling hooks: `data-closed` (Present while the dialog is closed, including while it animates out), `data-presentation` (How the dialog presents this time it's open), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger)."
+      },
+      "attributes": [
+        {
+          "name": "keep-mounted",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether it stays in the page, hidden, while the dialog is closed, with the content and the backdrop.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-dialog> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
           },
           "valueSet": "v"
         }
@@ -5080,21 +5144,21 @@
       "name": "ui-dialog-content",
       "description": {
         "kind": "markdown",
-        "value": "Part of `<ui-dialog>`.\n\nDefined by `import \"@ui-sdk/web/dialog\"`.\n\nStyling hooks: `data-closed` (Present while the dialog is closed, including while it animates out), `data-presentation` (How the dialog presents this time it's open), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the dialog animates out. Style the state you animate to), `data-keyboard` (Present while the on-screen keyboard covers part of the page)."
+        "value": "Part of `<ui-dialog>`.\n\nDefined by `import \"@ui-sdk/web/dialog\"`.\n\nStyling hooks: `data-closed` (Present while the dialog is closed, including while it animates out), `data-viewport` (Present on the content while it sits in a viewport), `data-presentation` (How the dialog presents this time it's open), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the dialog animates out. Style the state you animate to)."
       },
       "attributes": [
         {
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
           "name": "initial-focus",
           "description": {
             "kind": "markdown",
-            "value": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears.\n\n`\"none\" | string | \"auto\" | \"content\"`"
+            "value": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears, unless this is set to something other than `\"auto\"`.\n\n`\"none\" | string | \"auto\" | \"content\"`"
           }
         },
         {
@@ -5196,7 +5260,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -5277,7 +5341,7 @@
           "name": "side",
           "description": {
             "kind": "markdown",
-            "value": "The edge it comes from. `\"start\"` and `\"end\"` follow the writing direction.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+            "value": "The edge it comes from. `\"start\"` and `\"end\"` follow the writing direction.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\"`"
           },
           "values": [
             {
@@ -5297,6 +5361,12 @@
             },
             {
               "name": "end"
+            },
+            {
+              "name": "inline-start"
+            },
+            {
+              "name": "inline-end"
             }
           ]
         },
@@ -5480,7 +5550,7 @@
       "name": "ui-drawer-viewport",
       "description": {
         "kind": "markdown",
-        "value": "Part of `<ui-drawer>`.\n\nDefined by `import \"@ui-sdk/web/drawer\"`.\n\nStyling hooks: `data-side` (The edge it comes from, with `start` and `end` resolved for the writing direction), `data-closed` (Present while the drawer is closed, including while it animates out), `data-open` (Present while the drawer is open. On a trigger, while it's open from that trigger), `data-keyboard` (Present on the viewport while the on-screen keyboard covers part of the page)."
+        "value": "Part of `<ui-drawer>`.\n\nDefined by `import \"@ui-sdk/web/drawer\"`.\n\nStyling hooks: `data-side` (The edge it comes from, with `start` and `end` resolved for the writing direction), `data-closed` (Present while the drawer is closed, including while it animates out), `data-open` (Present while the drawer is open. On a trigger, while it's open from that trigger)."
       },
       "attributes": [
         {
@@ -5511,14 +5581,14 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
           "name": "initial-focus",
           "description": {
             "kind": "markdown",
-            "value": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears.\n\n`\"none\" | string | \"auto\" | \"content\"`"
+            "value": "Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears, unless this is set to something other than `\"auto\"`.\n\n`\"none\" | string | \"auto\" | \"content\"`"
           }
         },
         {
@@ -5944,7 +6014,7 @@
       "name": "ui-file-input-dropzone",
       "description": {
         "kind": "markdown",
-        "value": "`paste-target` is \"document\" or a CSS selector.\n\nPart of `<ui-file-input>`.\n\nDefined by `import \"@ui-sdk/web/file-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-dragging` (Present while files are dragged over the zone, or the window with `target=\"document\"`), `data-drag-accept` (Present while dragged files look acceptable, from their types and count), `data-drag-reject` (Present while a dragged file has a type `accept` rules out, or there are too many)."
+        "value": "`paste-target` is \"document\" or a CSS selector. The property also takes an element or a function that returns one.\n\nPart of `<ui-file-input>`.\n\nDefined by `import \"@ui-sdk/web/file-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-dragging` (Present while files are dragged over the zone, or the window with `target=\"document\"`), `data-drag-accept` (Present while dragged files look acceptable, from their types and count), `data-drag-reject` (Present while a dragged file has a type `accept` rules out, or there are too many)."
       },
       "attributes": [
         {
@@ -5966,7 +6036,7 @@
           "name": "paste-target",
           "description": {
             "kind": "markdown",
-            "value": "Somewhere else to take pasted files from, on top of pastes while focus is inside the zone: `\"document\"`, an element, a CSS selector, or a function that returns an element, like a prompt's text area. Text pastes are left alone.\n\n`string`"
+            "value": "Somewhere else to take pasted files from, on top of pastes while focus is inside the zone: `\"document\"`, an element, a CSS selector, or a function that returns an element, like a prompt's text area. Text pastes are left alone, even with a picture of the text beside it, like cells copied from a spreadsheet.\n\n`string`"
           }
         },
         {
@@ -6061,7 +6131,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -6139,7 +6209,7 @@
           "name": "side",
           "description": {
             "kind": "markdown",
-            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the card opens on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the card opens on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\"`"
           },
           "values": [
             {
@@ -6159,6 +6229,12 @@
             },
             {
               "name": "end"
+            },
+            {
+              "name": "inline-start"
+            },
+            {
+              "name": "inline-end"
             }
           ]
         },
@@ -6205,7 +6281,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -6708,7 +6784,7 @@
       "name": "ui-listbox",
       "description": {
         "kind": "markdown",
-        "value": "Choose one or several options from an always-visible list.\n\nUse the following composition to build a `ui-listbox`:\n\n```text\nui-listbox\n├── ui-listbox-item\n│   └── ui-listbox-item-indicator\n└── ui-listbox-item\n    └── ui-listbox-item-indicator\n```\n\nGive the list an accessible name and each option a unique value. `ui-listbox-item-indicator` shows its content when that option is selected.\n\nYou can also name the list with a Field label or `aria-labelledby`. Keep buttons, search fields, and empty messages outside the list: its contents should be options, groups, and separators.\n\nParts: `<ui-listbox-item>`, `<ui-listbox-item-indicator>`, `<ui-listbox-item-icon>`, `<ui-listbox-group>`, `<ui-listbox-group-label>`, `<ui-listbox-separator>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`.\n\nStyling hooks: `data-orientation` (Which arrow keys move between items), `data-disabled` (Present when the listbox is disabled, by its own prop, a Field or a `<fieldset>`), `data-readonly` (Present when the listbox is read-only), `data-required` (Present when the listbox is required), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up)."
+        "value": "Choose one or several options from an always-visible list.\n\nUse the following composition to build a `ui-listbox`:\n\n```text\nui-listbox\n├── ui-listbox-item\n│   └── ui-listbox-item-indicator\n└── ui-listbox-item\n    └── ui-listbox-item-indicator\n```\n\nGive the list an accessible name and each option a unique value. `ui-listbox-item-indicator` shows its content when that option is selected.\n\nYou can also name the list with a Field label or `aria-labelledby`. Keep buttons, search fields, and empty messages outside the list: its contents should be options, groups, and separators.\n\nParts: `<ui-listbox-item>`, `<ui-listbox-item-indicator>`, `<ui-listbox-item-icon>`, `<ui-listbox-group>`, `<ui-listbox-group-label>`, `<ui-listbox-separator>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`.\n\nStyling hooks: `data-orientation` (Which arrow keys move between items), `data-disabled` (Present when the listbox is disabled, by its own prop, a Field or a `<fieldset>`), `data-readonly` (Present when the listbox is read-only), `data-required` (Present when the listbox is required), `data-modality` (Whether the keyboard or a pointer is in use, for focus styles), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up)."
       },
       "attributes": [
         {
@@ -7036,14 +7112,14 @@
       "name": "ui-menu",
       "description": {
         "kind": "markdown",
-        "value": "Choose actions and settings from a button or a context menu.\n\nUse the following composition to build a `ui-menu`:\n\n```text\nui-menu\n├── ui-menu-trigger\n│   └── button\n└── ui-menu-content\n    ├── ui-menu-item\n    └── ui-menu-item\n```\n\nGive items a `value` and handle the menu’s `action` event to run the selected command. A Group and GroupLabel can organize related actions; a Separator divides them without becoming a focus stop.\n\nPass a promise to `event.detail.waitUntil()` in the menu’s `action` listener or an item’s `select` listener to keep the item pending. It gets `data-pending`, `aria-busy` and `aria-disabled`, the menu stays open, and choosing it again does nothing until the promise settles. The menu closes once it resolves. A rejection keeps it open and puts the reason in the item’s `error` state until the next try. After a second, screen readers hear the `pending-announcement` attribute, “Loading” by default.\n\nParts: `<ui-menu-trigger>`, `<ui-menu-context-trigger>`, `<ui-menu-content>`, `<ui-menu-sub-content>`, `<ui-menu-sub-trigger>`, `<ui-menu-item>`, `<ui-menu-checkbox-item>`, `<ui-menu-radio-group>`, `<ui-menu-radio-item>`, `<ui-menu-item-indicator>`, `<ui-menu-group>`, `<ui-menu-group-label>`, `<ui-menu-separator>`, `<ui-menu-shortcut>`, `<ui-menu-item-icon>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`."
+        "value": "Choose actions and settings from a button or a context menu.\n\nUse the following composition to build a `ui-menu`:\n\n```text\nui-menu\n├── ui-menu-trigger\n│   └── button\n└── ui-menu-content\n    ├── ui-menu-item\n    └── ui-menu-item\n```\n\nGive items a `value` and handle the menu’s `action` event to run the selected command. A Group and GroupLabel can organize related actions; a Separator divides them without becoming a focus stop.\n\nPass a promise to `event.detail.waitUntil()` in the menu’s `action` listener or an item’s `select` listener to keep the item pending. It gets `data-pending`, `aria-busy` and `aria-disabled`, the menu stays open, and choosing it again does nothing until the promise settles. The menu closes once it resolves. A rejection keeps it open and puts the reason in the item’s `error` state until the next try. After a second, screen readers hear the `pending-announcement` attribute, “Loading” by default.\n\nParts: `<ui-menu-trigger>`, `<ui-menu-context-trigger>`, `<ui-menu-content>`, `<ui-menu-sub-content>`, `<ui-menu-sub-trigger>`, `<ui-menu-item>`, `<ui-menu-checkbox-item>`, `<ui-menu-radio-group>`, `<ui-menu-radio-item>`, `<ui-menu-item-indicator>`, `<ui-menu-group>`, `<ui-menu-group-label>`, `<ui-menu-separator>`, `<ui-menu-shortcut>`, `<ui-menu-item-icon>`, `<ui-menu-arrow>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`."
       },
       "attributes": [
         {
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -7139,7 +7215,7 @@
       "name": "ui-menu-sub",
       "description": {
         "kind": "markdown",
-        "value": "A submenu inside the menu: its <ui-menu-sub-trigger> is an item that opens its <ui-menu-sub-content> beside it.\n\nParts: `<ui-menu-trigger>`, `<ui-menu-context-trigger>`, `<ui-menu-content>`, `<ui-menu-sub-content>`, `<ui-menu-sub-trigger>`, `<ui-menu-item>`, `<ui-menu-checkbox-item>`, `<ui-menu-radio-group>`, `<ui-menu-radio-item>`, `<ui-menu-item-indicator>`, `<ui-menu-group>`, `<ui-menu-group-label>`, `<ui-menu-separator>`, `<ui-menu-shortcut>`, `<ui-menu-item-icon>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`."
+        "value": "A submenu inside the menu: its <ui-menu-sub-trigger> is an item that opens its <ui-menu-sub-content> beside it.\n\nParts: `<ui-menu-trigger>`, `<ui-menu-context-trigger>`, `<ui-menu-content>`, `<ui-menu-sub-content>`, `<ui-menu-sub-trigger>`, `<ui-menu-item>`, `<ui-menu-checkbox-item>`, `<ui-menu-radio-group>`, `<ui-menu-radio-item>`, `<ui-menu-item-indicator>`, `<ui-menu-group>`, `<ui-menu-group-label>`, `<ui-menu-separator>`, `<ui-menu-shortcut>`, `<ui-menu-item-icon>`, `<ui-menu-arrow>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`."
       },
       "attributes": [
         {
@@ -7265,14 +7341,14 @@
       "name": "ui-menu-content",
       "description": {
         "kind": "markdown",
-        "value": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-closed` (Present while the menu is closed, including while it animates out), `data-presentation` (How the menu presents this time it's open. Submenus present like their root), `data-nested` (Present on submenus), `data-open` (Present while the menu is open. A submenu trigger has it while its submenu is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the menu animates out. Style the state you animate to), `data-side` (Where the menu ended up, after flipping away from edges), `data-align` (How the menu lines up with its trigger), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up)."
+        "value": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-closed` (Present while the menu is closed, including while it animates out), `data-presentation` (How the menu presents this time it's open. Submenus present like their root), `data-nested` (Present on submenus), `data-open` (Present while the menu is open. A submenu trigger has it while its submenu is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the menu animates out. Style the state you animate to), `data-side` (Where the menu ended up, after flipping away from edges), `data-align` (How the menu lines up with its trigger), `data-modality` (Whether the keyboard or a pointer is in use, for focus styles), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up)."
       },
       "attributes": [
         {
           "name": "side",
           "description": {
             "kind": "markdown",
-            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the menu opens on. Submenus open to the side, mirrored in right-to-left layouts.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the menu opens on. Submenus open to the side, mirrored in right-to-left layouts.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\"`"
           },
           "values": [
             {
@@ -7292,6 +7368,12 @@
             },
             {
               "name": "end"
+            },
+            {
+              "name": "inline-start"
+            },
+            {
+              "name": "inline-end"
             }
           ]
         },
@@ -7345,7 +7427,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -7398,7 +7480,7 @@
           "name": "side",
           "description": {
             "kind": "markdown",
-            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the menu opens on. Submenus open to the side, mirrored in right-to-left layouts.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the menu opens on. Submenus open to the side, mirrored in right-to-left layouts.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\"`"
           },
           "values": [
             {
@@ -7418,6 +7500,12 @@
             },
             {
               "name": "end"
+            },
+            {
+              "name": "inline-start"
+            },
+            {
+              "name": "inline-end"
             }
           ]
         },
@@ -7945,6 +8033,30 @@
       ]
     },
     {
+      "name": "ui-menu-arrow",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-menu>` or `<ui-menu-sub>`.\n\nDefined by `import \"@ui-sdk/web/menu\"`.\n\nStyling hooks: `data-closed` (Present while the menu is closed, including while it animates out), `data-open` (Present while the menu is open), `data-side` (Where the menu ended up, after flipping away from edges), `data-align` (How the menu lines up with its trigger), `data-arrow-clamped` (Present on the arrow when it stops short of the middle of the trigger, held back by `arrowPadding`)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-menu> or <ui-menu-sub> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
       "name": "ui-menubar",
       "description": {
         "kind": "markdown",
@@ -8151,7 +8263,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -8313,7 +8425,7 @@
           "name": "side",
           "description": {
             "kind": "markdown",
-            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger it opens on: below a horizontal menu, at the inline end of a vertical one.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger it opens on: below a horizontal menu, at the inline end of a vertical one.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\"`"
           },
           "values": [
             {
@@ -8333,6 +8445,12 @@
             },
             {
               "name": "end"
+            },
+            {
+              "name": "inline-start"
+            },
+            {
+              "name": "inline-end"
             }
           ]
         },
@@ -8490,14 +8608,14 @@
       "name": "ui-navigation-menu-viewport",
       "description": {
         "kind": "markdown",
-        "value": "Part of `<ui-navigation-menu>`.\n\nDefined by `import \"@ui-sdk/web/navigation-menu\"`.\n\nStyling hooks: `data-orientation` (Which arrow keys move between the items, and where panels open), `data-closed` (Present while every panel is closed, including while it animates out), `data-open` (Present while a panel is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while it animates out. Style the state you animate to), `data-side` (Where the viewport, or a content without one, ended up after flipping away from edges), `data-align` (How it lines up with the trigger)."
+        "value": "Part of `<ui-navigation-menu>`.\n\nDefined by `import \"@ui-sdk/web/navigation-menu\"`.\n\nStyling hooks: `data-closed` (Present while every panel is closed, including while it animates out), `data-orientation` (Which arrow keys move between the items, and where panels open), `data-open` (Present while a panel is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while it animates out. Style the state you animate to), `data-side` (Where the viewport, or a content without one, ended up after flipping away from edges), `data-align` (How it lines up with the trigger)."
       },
       "attributes": [
         {
           "name": "side",
           "description": {
             "kind": "markdown",
-            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger it opens on: below a horizontal menu, at the inline end of a vertical one.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger it opens on: below a horizontal menu, at the inline end of a vertical one.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\"`"
           },
           "values": [
             {
@@ -8517,6 +8635,12 @@
             },
             {
               "name": "end"
+            },
+            {
+              "name": "inline-start"
+            },
+            {
+              "name": "inline-end"
             }
           ]
         },
@@ -8597,6 +8721,14 @@
         "value": "Part of `<ui-navigation-menu>`.\n\nDefined by `import \"@ui-sdk/web/navigation-menu\"`.\n\nStyling hooks: `data-orientation` (Which arrow keys move between the items, and where panels open), `data-closed` (Present while every panel is closed), `data-open` (Present while a panel is open, so it sits under a trigger), `data-visible` (Present while there's a trigger or a current page's link to sit under)."
       },
       "attributes": [
+        {
+          "name": "follow-hover",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether it follows the top-level trigger or link under the pointer, and goes back to the open or current one when the pointer leaves the list.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
         {
           "name": "for",
           "description": {
@@ -9133,7 +9265,7 @@
       "name": "ui-toast-region",
       "description": {
         "kind": "markdown",
-        "value": "<ui-toast-region> shows a toaster's toasts. Place it once. Without children it renders each toast from its data. With a <template> holding a <ui-toast>, it clones that for each toast, and parts without content of their own show the toast's. An empty close button shows the toast's cancel, and hides without one: <ui-toast-region side=\"bottom\" align=\"end\"> <template> <ui-toast class=\"toast\"> <ui-toast-title></ui-toast-title> <ui-toast-description></ui-toast-description> <ui-toast-action><button></button></ui-toast-action> <ui-toast-close><button></button></ui-toast-close> </ui-toast> </template> </ui-toast-region>\n\nParts: `<ui-toast>`, `<ui-toast-title>`, `<ui-toast-description>`, `<ui-toast-action>`, `<ui-toast-close>`.\n\nDefined by `import \"@ui-sdk/web/toast\"`.\n\nStyling hooks: `data-side` (The edge of the viewport the region sits on), `data-align` (Where along that edge), `data-expanded` (Present while the stack is expanded: hovered, focused, or always with `expanded`), `data-keyboard` (Present on the region while the on-screen keyboard covers part of the page)."
+        "value": "<ui-toast-region> shows a toaster's toasts. Place it once. Without children it renders each toast from its data. With a <template> holding a <ui-toast>, it clones that for each toast, and parts without content of their own show the toast's. An empty close button shows the toast's cancel, and hides without one: <ui-toast-region side=\"bottom\" align=\"end\"> <template> <ui-toast class=\"toast\"> <ui-toast-title></ui-toast-title> <ui-toast-description></ui-toast-description> <ui-toast-action><button></button></ui-toast-action> <ui-toast-close><button></button></ui-toast-close> </ui-toast> </template> </ui-toast-region>\n\nParts: `<ui-toast>`, `<ui-toast-title>`, `<ui-toast-description>`, `<ui-toast-progress>`, `<ui-toast-action>`, `<ui-toast-close>`.\n\nDefined by `import \"@ui-sdk/web/toast\"`.\n\nStyling hooks: `data-side` (The edge of the viewport the region sits on), `data-align` (Where along that edge), `data-expanded` (Present while the stack is expanded: hovered, focused from the keyboard, or always with `expanded`)."
       },
       "attributes": [
         {
@@ -9180,7 +9312,7 @@
           "name": "expanded",
           "description": {
             "kind": "markdown",
-            "value": "Whether the stack is always expanded. Otherwise it expands while the pointer or focus is in it.\n\n`boolean`"
+            "value": "Whether the stack is always expanded. Otherwise it expands while the pointer or keyboard focus is in it.\n\n`boolean`"
           },
           "valueSet": "v"
         },
@@ -9190,6 +9322,22 @@
             "kind": "markdown",
             "value": "The key that moves focus into the region and back, like `\"F6\"` or `\"alt+t\"`. `null` turns it off.\n\n`string`"
           }
+        },
+        {
+          "name": "pause-on-hover",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the pointer resting on the region pauses its toasts' timers. Focus in the region always does.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "pause-on-window-blur",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the window losing focus, like to another app, pauses the timers. A hidden page always does.\n\n`boolean`"
+          },
+          "valueSet": "v"
         },
         {
           "name": "pending-announcement",
@@ -9212,7 +9360,7 @@
       "name": "ui-toast",
       "description": {
         "kind": "markdown",
-        "value": "Part of `<ui-toast-region>`.\n\nDefined by `import \"@ui-sdk/web/toast\"`.\n\nStyling hooks: `data-type` (What the toast is about), `data-front` (Present on the newest toast, in front of a collapsed stack. A closing toast keeps it while it animates out), `data-expanded` (Present while the stack is expanded: hovered, focused, or always with `expanded`), `data-starting-style` (Present for a toast's first frame. Style the state you animate from), `data-ending-style` (Present while a toast animates out. Style the state you animate to)."
+        "value": "Part of `<ui-toast-region>`.\n\nDefined by `import \"@ui-sdk/web/toast\"`.\n\nStyling hooks: `data-type` (What the toast is about), `data-front` (Present on the newest toast, in front of a collapsed stack. A closing toast keeps it while it animates out), `data-expanded` (Present while the stack is expanded: hovered, focused from the keyboard, or always with `expanded`), `data-starting-style` (Present for a toast's first frame. Style the state you animate from), `data-ending-style` (Present while a toast animates out. Style the state you animate to), `data-paused` (Present on a toast while its timer is paused: the pointer or keyboard focus is in the region, the page or its window is away, it's being swiped, or one of its actions is pending. Pause a progress animation with it)."
       },
       "attributes": [
         {
@@ -9261,6 +9409,30 @@
       "description": {
         "kind": "markdown",
         "value": "Part of `<ui-toast-region>`.\n\nDefined by `import \"@ui-sdk/web/toast\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-toast-region> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-toast-progress",
+      "description": {
+        "kind": "markdown",
+        "value": "A bar that runs out with the toast's timer. Animate it over `--toast-duration`. Hidden for a toast that stays until it's dismissed.\n\nPart of `<ui-toast-region>`.\n\nDefined by `import \"@ui-sdk/web/toast\"`.\n\nStyling hooks: `data-paused` (Present while the toast's timer is paused, and while the toast closes)."
       },
       "attributes": [
         {
@@ -9673,7 +9845,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -9854,7 +10026,7 @@
           "name": "side",
           "description": {
             "kind": "markdown",
-            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the popover opens on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the popover opens on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\"`"
           },
           "values": [
             {
@@ -9874,6 +10046,12 @@
             },
             {
               "name": "end"
+            },
+            {
+              "name": "inline-start"
+            },
+            {
+              "name": "inline-end"
             }
           ]
         },
@@ -9920,7 +10098,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -9941,7 +10119,7 @@
           "name": "initial-focus",
           "description": {
             "kind": "markdown",
-            "value": "Where focus goes when the popover opens. Opening on hover never moves focus, and opening with touch focuses the popover itself so no on-screen keyboard appears.\n\n`\"none\" | string | \"auto\" | \"content\"`"
+            "value": "Where focus goes when the popover opens. Opening on hover never moves focus, and opening with touch focuses the popover itself so no on-screen keyboard appears, unless this is set to something other than `\"auto\"`.\n\n`\"none\" | string | \"auto\" | \"content\"`"
           }
         },
         {
@@ -10435,6 +10613,14 @@
           "valueSet": "v"
         },
         {
+          "name": "preview-on-hover",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether a pointer over the stars previews the score it would pick.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
           "name": "debug",
           "description": {
             "kind": "markdown",
@@ -10448,7 +10634,7 @@
       "name": "ui-rating-item",
       "description": {
         "kind": "markdown",
-        "value": "Part of `<ui-rating>`.\n\nDefined by `import \"@ui-sdk/web/rating\"`.\n\nStyling hooks: `data-filled` (Present on stars the shown score covers whole), `data-partial` (Present on the star the shown score covers part of, like the last of 2.5), `data-checked` (Present on the star the score ends in), `data-disabled` (Present when the rating is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the rating only shows its score), `data-highlighted` (Present on the stars up to the score a pointer previews)."
+        "value": "A star isn't a choice, its radios are: like core, it's keyed by nothing, so an agent doesn't offer the stars as items.\n\nPart of `<ui-rating>`.\n\nDefined by `import \"@ui-sdk/web/rating\"`.\n\nStyling hooks: `data-filled` (Present on stars the shown score covers whole), `data-partial` (Present on the star the shown score covers part of, like the last of 2.5), `data-checked` (Present on the star the score ends in), `data-disabled` (Present when the rating is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the rating only shows its score), `data-highlighted` (Present on the stars up to the score a pointer previews)."
       },
       "attributes": [
         {
@@ -10896,7 +11082,7 @@
       "name": "ui-segmented-control",
       "description": {
         "kind": "markdown",
-        "value": "Pick one of a few options from a row of buttons, with an indicator that slides to the choice.\n\nUse the following composition to build a `ui-segmented-control`:\n\n```text\nui-segmented-control\n├── ui-segmented-control-indicator\n├── ui-segmented-control-item\n└── ui-segmented-control-item\n```\n\nGive each item a `value`. The control's value is the checked item's value, and the indicator sits behind that item.\n\nParts: `<ui-segmented-control-item>`, `<ui-segmented-control-indicator>`.\n\nDefined by `import \"@ui-sdk/web/segmented-control\"`.\n\nStyling hooks: `data-orientation` (Which way the items run), `data-readonly` (Present when the control is read-only), `data-required` (Present when the control is required), `data-disabled` (Present when disabled, by its own prop, the control or a `<fieldset>`)."
+        "value": "Pick one of a few options from a row of buttons, with an indicator that slides to the choice.\n\nUse the following composition to build a `ui-segmented-control`:\n\n```text\nui-segmented-control\n├── ui-segmented-control-indicator\n├── ui-segmented-control-item\n└── ui-segmented-control-item\n```\n\nGive each item a `value`. The control's value is the checked item's value, and the indicator sits behind that item. Values are strings, so for numbers, like a range of days, pass `String(days)` and turn the new value back with `Number(value)`.\n\nParts: `<ui-segmented-control-item>`, `<ui-segmented-control-indicator>`.\n\nDefined by `import \"@ui-sdk/web/segmented-control\"`.\n\nStyling hooks: `data-orientation` (Which way the items run), `data-readonly` (Present when the control is read-only), `data-required` (Present when the control is required), `data-disabled` (Present when disabled, by its own prop, the control or a `<fieldset>`)."
       },
       "attributes": [
         {
@@ -11027,9 +11213,17 @@
       "name": "ui-segmented-control-indicator",
       "description": {
         "kind": "markdown",
-        "value": "Part of `<ui-segmented-control>`.\n\nDefined by `import \"@ui-sdk/web/segmented-control\"`.\n\nStyling hooks: `data-orientation` (Which way the items run), `data-activation-direction`."
+        "value": "Part of `<ui-segmented-control>`.\n\nDefined by `import \"@ui-sdk/web/segmented-control\"`.\n\nStyling hooks: `data-orientation` (Which way the items run), `data-activation-direction`, `data-visible` (Present once the indicator has a position. Its variables are unset until then)."
       },
       "attributes": [
+        {
+          "name": "follow-hover",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether it follows the item under the pointer, and goes back to the checked one when the pointer leaves the control.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
         {
           "name": "for",
           "description": {
@@ -11051,14 +11245,14 @@
       "name": "ui-select",
       "description": {
         "kind": "markdown",
-        "value": "Choose one value or several from a popup list.\n\nUse the following composition to build a `ui-select`:\n\n```text\nui-select\n├── ui-select-label\n├── ui-select-trigger\n│   └── button\n│       └── ui-select-value\n└── ui-select-content\n    ├── ui-select-item\n    └── ui-select-item\n```\n\nStart with a label, a trigger, and a list of items. `ui-select-value` shows the selected item's label inside the trigger. `ui-select-label` names the trigger; inside a Field, use its `ui-field-label` instead, as the examples do.\n\nParts: `<ui-select-label>`, `<ui-select-trigger>`, `<ui-select-value>`, `<ui-select-clear>`, `<ui-select-content>`, `<ui-select-list>`, `<ui-select-input>`, `<ui-select-empty>`, `<ui-select-status>`, `<ui-select-item-text>`, `<ui-select-select-all>`, `<ui-select-item>`, `<ui-select-item-indicator>`, `<ui-select-item-icon>`, `<ui-select-value-icon>`, `<ui-select-group>`, `<ui-select-group-label>`, `<ui-select-separator>`, `<ui-select-arrow>`.\n\nDefined by `import \"@ui-sdk/web/select\"`."
+        "value": "Choose one value or several from a popup list.\n\nUse the following composition to build a `ui-select`:\n\n```text\nui-select\n├── ui-select-label\n├── ui-select-trigger\n│   └── button\n│       └── ui-select-value\n└── ui-select-content\n    ├── ui-select-item\n    └── ui-select-item\n```\n\nStart with a label, a trigger, and a list of items. `ui-select-value` shows the selected item's label inside the trigger. `ui-select-label` names the trigger; inside a Field, use its `ui-field-label` instead, as the examples do.\n\nParts: `<ui-select-label>`, `<ui-select-trigger>`, `<ui-select-value>`, `<ui-select-clear>`, `<ui-select-content>`, `<ui-select-list>`, `<ui-select-input>`, `<ui-select-empty>`, `<ui-select-status>`, `<ui-select-item-text>`, `<ui-select-select-all>`, `<ui-select-item>`, `<ui-select-item-indicator>`, `<ui-select-item-icon>`, `<ui-select-value-icon>`, `<ui-select-group>`, `<ui-select-group-label>`, `<ui-select-separator>`, `<ui-select-arrow>`, `<ui-select-scroll-up-arrow>`, `<ui-select-scroll-down-arrow>`.\n\nDefined by `import \"@ui-sdk/web/select\"`."
       },
       "attributes": [
         {
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -11370,7 +11564,7 @@
           "name": "side",
           "description": {
             "kind": "markdown",
-            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the list opens on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the list opens on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\"`"
           },
           "values": [
             {
@@ -11390,6 +11584,12 @@
             },
             {
               "name": "end"
+            },
+            {
+              "name": "inline-start"
+            },
+            {
+              "name": "inline-end"
             }
           ]
         },
@@ -11443,7 +11643,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -11460,6 +11660,20 @@
             "value": "Whether the list overlaps the trigger so the selected item sits on it, like a native select on macOS. Falls back to opening below when there isn't room, and for touch.\n\n`boolean`"
           },
           "valueSet": "v"
+        },
+        {
+          "name": "initial-focus",
+          "description": {
+            "kind": "markdown",
+            "value": "Where focus goes when the list opens. Opening with touch focuses the list itself so no on-screen keyboard appears, unless this is set to something other than `\"auto\"`.\n\n`\"none\" | string | \"auto\" | \"content\"`"
+          }
+        },
+        {
+          "name": "final-focus",
+          "description": {
+            "kind": "markdown",
+            "value": "Where focus goes when the list closes while focus is inside it.\n\n`\"none\" | string | \"trigger\"`"
+          }
         },
         {
           "name": "keep-mounted",
@@ -11860,6 +12074,54 @@
       ]
     },
     {
+      "name": "ui-select-scroll-up-arrow",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-select>`.\n\nDefined by `import \"@ui-sdk/web/select\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-select> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-select-scroll-down-arrow",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-select>`.\n\nDefined by `import \"@ui-sdk/web/select\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-select> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
       "name": "ui-separator",
       "description": {
         "kind": "markdown",
@@ -11967,6 +12229,21 @@
             },
             {
               "name": "vertical"
+            }
+          ]
+        },
+        {
+          "name": "thumb-alignment",
+          "description": {
+            "kind": "markdown",
+            "value": "Where a thumb sits on its value. `center` centers it there, so at the ends half of it hangs past the track. `edge` keeps it inside: at `min` its start edge meets the track's start, at `max` its end edge meets the track's end, and its center moves evenly between.\n\n`\"center\" | \"edge\"`"
+          },
+          "values": [
+            {
+              "name": "center"
+            },
+            {
+              "name": "edge"
             }
           ]
         },
@@ -12438,9 +12715,17 @@
       "name": "ui-tabs-indicator",
       "description": {
         "kind": "markdown",
-        "value": "Part of `<ui-tabs>`.\n\nDefined by `import \"@ui-sdk/web/tabs\"`.\n\nStyling hooks: `data-orientation` (Which arrow keys move between tabs), `data-activation-direction` (Which way the last selection moved on screen. Use it to slide panels in from the right side)."
+        "value": "Part of `<ui-tabs>`.\n\nDefined by `import \"@ui-sdk/web/tabs\"`.\n\nStyling hooks: `data-orientation` (Which arrow keys move between tabs), `data-activation-direction` (Which way the last selection moved on screen. Use it to slide panels in from the right side), `data-visible` (Present once the indicator has a position. Its variables are unset until then)."
       },
       "attributes": [
+        {
+          "name": "follow-hover",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether it follows the tab under the pointer, and goes back to the selected one when the pointer leaves the list.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
         {
           "name": "for",
           "description": {
@@ -12860,24 +13145,22 @@
       "name": "ui-toggle",
       "description": {
         "kind": "markdown",
-        "value": "Keep a button pressed, or group toggles with a shared value and arrow-key navigation.\n\nUse the following composition to build a `ui-toggle`:\n\n```text\nui-toggle\n└── button\n    └── ui-toggle-icon\n```\n\nAnd a `ui-toggle-group`:\n\n```text\nui-toggle-group\n├── ui-toggle\n│   └── button\n│       └── ui-toggle-icon\n└── ui-toggle\n    └── button\n        └── ui-toggle-icon\n```\n\n`ui-toggle` wraps a native button, which reports its state with `aria-pressed`. `ui-toggle-icon` is optional: it holds an icon and hides it from screen readers. In a group, give each toggle a `value`; the group's value lists the pressed ones.\n\nParts: `<ui-toggle-icon>`.\n\nDefined by `import \"@ui-sdk/web/toggle\"`.\n\nStyling hooks: `data-pressed` (Present while pressed), `data-disabled` (Present when disabled, by its own prop or its group), `data-orientation` (Inside a group, the group's orientation), `data-has-icon` (Present while the toggle holds an icon part)."
+        "value": "Keep a button pressed, or group toggles with a shared value and arrow-key navigation.\n\nUse the following composition to build a `ui-toggle`:\n\n```text\nui-toggle\n└── button\n    └── ui-toggle-icon\n```\n\nAnd a `ui-toggle-group`:\n\n```text\nui-toggle-group\n├── ui-toggle\n│   └── button\n│       └── ui-toggle-icon\n└── ui-toggle\n    └── button\n        └── ui-toggle-icon\n```\n\n`ui-toggle` wraps a native button, which reports its state with `aria-pressed`. `ui-toggle-icon` is optional: it holds an icon and hides it from screen readers. In a group, give each toggle a `value`; the group's value lists the pressed ones.\n\nParts: `<ui-toggle-icon>`.\n\nDefined by `import \"@ui-sdk/web/toggle\"`.\n\nStyling hooks: `data-pressed` (Present while pressed), `data-disabled` (Present when disabled, by its own prop or its group), `data-orientation` (Inside a group, the group's orientation), `data-has-icon` (Present while the toggle holds an icon part), `data-mixed` (Present while `pressed` is `mixed`, partly pressed)."
       },
       "attributes": [
         {
           "name": "pressed",
           "description": {
             "kind": "markdown",
-            "value": "Whether it's pressed. Pass it to control the toggle. Inside a group, the group's value decides.\n\n`boolean`"
-          },
-          "valueSet": "v"
+            "value": "Whether it's pressed. Pass it to control the toggle. `\"mixed\"` shows it as partly pressed, like Bold over text that's only partly bold, and a press asks for `true`. Inside a group, the group's value decides.\n\n`boolean | \"mixed\"`"
+          }
         },
         {
           "name": "default-pressed",
           "description": {
             "kind": "markdown",
-            "value": "Whether it's pressed at first, when uncontrolled.\n\n`boolean`"
-          },
-          "valueSet": "v"
+            "value": "Whether it's pressed at first, when uncontrolled.\n\n`boolean | \"mixed\"`"
+          }
         },
         {
           "name": "value",
@@ -12977,7 +13260,7 @@
           "name": "deselectable",
           "description": {
             "kind": "markdown",
-            "value": "Whether the pressed toggle can be unpressed when only one may be pressed. With `false`, one toggle stays pressed once any is. Ignored with `multiple`.\n\n`boolean`"
+            "value": "Whether the pressed toggle can be unpressed when only one may be pressed. With `false`, one toggle stays pressed once any is, though `setValue([])` still clears it. Ignored with `multiple`.\n\n`boolean`"
           },
           "valueSet": "v"
         },
@@ -13229,7 +13512,7 @@
       "name": "ui-toolbar",
       "description": {
         "kind": "markdown",
-        "value": "Give buttons, toggles, menus and fields one tab stop with arrow-key navigation.\n\nUse the following composition to build a `ui-toolbar`:\n\n```text\nui-toolbar\n├── ui-toolbar-button\n│   └── button\n├── ui-toolbar-separator\n├── ui-toolbar-group\n│   ├── ui-toolbar-button\n│   │   └── button\n│   └── ui-toolbar-button\n│       └── button\n├── ui-toolbar-link\n│   └── a\n└── ui-toolbar-input\n    └── input\n```\n\nPut buttons, links and fields straight inside the toolbar, each in its part: a native `button` in `ui-toolbar-button`, a link in `ui-toolbar-link` and an `input` in `ui-toolbar-input`. `ui-toolbar-group` names a set of related items, and `ui-toolbar-separator` draws a line between sets. Toggles and toggle groups join the toolbar on their own, and menu and select triggers join through `ui-toolbar-button`.\n\nParts: `<ui-toolbar-button>`, `<ui-toolbar-input>`, `<ui-toolbar-link>`, `<ui-toolbar-group>`, `<ui-toolbar-separator>`.\n\nDefined by `import \"@ui-sdk/web/toolbar\"`.\n\nStyling hooks: `data-orientation` (The toolbar's orientation. On a separator, which way the line runs: across the toolbar), `data-disabled` (Present when disabled, by the item itself, its group or the toolbar)."
+        "value": "Give buttons, toggles, menus and fields one tab stop with arrow-key navigation.\n\nUse the following composition to build a `ui-toolbar`:\n\n```text\nui-toolbar\n├── ui-toolbar-button\n│   └── button\n├── ui-toolbar-separator\n├── ui-toolbar-group\n│   ├── ui-toolbar-button\n│   │   └── button\n│   └── ui-toolbar-button\n│       └── button\n├── ui-toolbar-link\n│   └── a\n└── ui-toolbar-input\n    └── input\n```\n\nPut buttons, links and fields straight inside the toolbar, each in its part: a native `button` in `ui-toolbar-button`, a link in `ui-toolbar-link` and an `input` in `ui-toolbar-input`. `ui-toolbar-group` names a set of related items, and `ui-toolbar-separator` draws a line between sets. Toggles, toggle groups and segmented controls join the toolbar on their own, and menu and select triggers join through `ui-toolbar-button`.\n\nParts: `<ui-toolbar-button>`, `<ui-toolbar-input>`, `<ui-toolbar-link>`, `<ui-toolbar-group>`, `<ui-toolbar-separator>`.\n\nDefined by `import \"@ui-sdk/web/toolbar\"`.\n\nStyling hooks: `data-orientation` (The toolbar's orientation. On a separator, which way the line runs: across the toolbar), `data-disabled` (Present when disabled, by the item itself, its group or the toolbar)."
       },
       "attributes": [
         {
@@ -13420,7 +13703,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -13536,7 +13819,7 @@
           "name": "side",
           "description": {
             "kind": "markdown",
-            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the tooltip opens on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the tooltip opens on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\"`"
           },
           "values": [
             {
@@ -13556,6 +13839,12 @@
             },
             {
               "name": "end"
+            },
+            {
+              "name": "inline-start"
+            },
+            {
+              "name": "inline-end"
             }
           ]
         },
@@ -13602,7 +13891,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -14043,7 +14332,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -14140,14 +14429,14 @@
       "name": "ui-trigger-menu-content",
       "description": {
         "kind": "markdown",
-        "value": "Part of `<ui-trigger-menu>`.\n\nDefined by `import \"@ui-sdk/web/trigger-menu\"`.\n\nStyling hooks: `data-closed` (Present while the list is closed, including while it animates out), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the list animates out. Style the state you animate to), `data-side` (Where the list ended up, after flipping away from edges), `data-align` (How the list lines up with the trigger), `data-open` (Present while the list is open), `data-trigger` (The trigger of the current match, like `@`, while there is one), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up)."
+        "value": "Part of `<ui-trigger-menu>`.\n\nDefined by `import \"@ui-sdk/web/trigger-menu\"`.\n\nStyling hooks: `data-closed` (Present while the list is closed, including while it animates out), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the list animates out. Style the state you animate to), `data-side` (Where the list ended up, after flipping away from edges), `data-align` (How the list lines up with the trigger), `data-modality` (Whether the keyboard or a pointer is in use, for focus styles), `data-open` (Present while the list is open), `data-trigger` (The trigger of the current match, like `@`, while there is one), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up)."
       },
       "attributes": [
         {
           "name": "side",
           "description": {
             "kind": "markdown",
-            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the list opens on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the list opens on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\" | \"inline-start\" | \"inline-end\"`"
           },
           "values": [
             {
@@ -14167,6 +14456,12 @@
             },
             {
               "name": "end"
+            },
+            {
+              "name": "inline-start"
+            },
+            {
+              "name": "inline-end"
             }
           ]
         },
@@ -14220,7 +14515,7 @@
           "name": "container",
           "description": {
             "kind": "markdown",
-            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.\n\n`string`"
           }
         },
         {
@@ -14314,6 +14609,13 @@
             "value": "Keeps the item from being chosen. It can still be highlighted, as the listbox pattern asks.\n\n`boolean`"
           },
           "valueSet": "v"
+        },
+        {
+          "name": "index",
+          "description": {
+            "kind": "markdown",
+            "value": "The item's position among all items, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`.\n\n`number`"
+          }
         },
         {
           "name": "for",
