@@ -21,7 +21,7 @@ describe("RTL logical styles and standalone CSS", () => {
       .filter((name) => name.endsWith(".ts"))
       .sort();
 
-    expect(files.length).toBe(33);
+    expect(files.length).toBe(39);
 
     for (const file of files) {
       const source = fs.readFileSync(path.join(uiDir, file), "utf8");

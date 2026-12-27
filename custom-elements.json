@@ -12369,6 +12369,142 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/menubar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiMenubarElement",
+          "tagName": "ui-menubar",
+          "customElement": true,
+          "description": "Move between an application’s menus with one tab stop.\n\nUse the following composition to build a `ui-menubar`:\n\n```text\nui-menubar\n├── ui-menu\n│   ├── ui-menu-trigger\n│   │   └── button\n│   └── ui-menu-content\n│       ├── ui-menu-item\n│       └── ui-menu-item\n└── ui-menu\n    ├── ui-menu-trigger\n    │   └── button\n    └── ui-menu-content\n        ├── ui-menu-item\n        └── ui-menu-item\n```\n\nEach Menu joins its surrounding Menubar automatically. There are no separate menubar trigger or item components. Name the bar with `aria-label` when people need to distinguish it from another one.\n\nDefined by `import \"@ui-sdk/web/menubar\"`.\n\nStyling hooks: `data-orientation` (Which arrow keys move between menus), `data-disabled` (Present when the whole menubar is disabled), `data-open` (Present while one of its menus is open).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "Which arrow keys move between menus: left and right, or up and down. A vertical menubar opens its menus to the side.",
+              "default": "\"horizontal\"",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last menu to the first, between triggers and between open menus.",
+              "default": "true",
+              "fieldName": "loop"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops every menu from opening. Triggers stay focusable with `aria-disabled`, so the menubar keeps its tab stop and stays discoverable.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "modal",
+              "type": {
+                "text": "boolean | \"pointer\""
+              },
+              "description": "The `modal` setting of every menu in the menubar that doesn't set its own. `\"pointer\"`: an outside press only closes the open menu. `true`: also locks scroll, traps focus and makes the rest of the page inert, except the menubar. `false`: outside presses reach what they hit.",
+              "default": "\"pointer\"",
+              "fieldName": "modal"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ focus: () => void; isOpen: () => boolean; close: (options?: ChangeOptions<MenuOpenChangeReason> | undefined) => boolean; }"
+              },
+              "description": "Opens, closes and focuses the menubar from anywhere. Create one with `createMenubarController()`."
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "Which arrow keys move between menus: left and right, or up and down. A vertical menubar opens its menus to the side.",
+              "default": "\"horizontal\""
+            },
+            {
+              "kind": "field",
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last menu to the first, between triggers and between open menus.",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops every menu from opening. Triggers stay focusable with `aria-disabled`, so the menubar keeps its tab stop and stays discoverable.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "modal",
+              "type": {
+                "text": "boolean | \"pointer\""
+              },
+              "description": "The `modal` setting of every menu in the menubar that doesn't set its own. `\"pointer\"`: an outside press only closes the open menu. `true`: also locks scroll, traps focus and makes the rest of the page inert, except the menubar. `false`: outside presses reach what they hit.",
+              "default": "\"pointer\""
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ focus: () => void; isOpen: () => boolean; close: (options?: ChangeOptions<MenuOpenChangeReason> | undefined) => boolean }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `focus()`: Moves focus to the trigger that holds the menubar's tab stop: the one used last, or the first. `isOpen()`: Whether one of its menus is open. `close()`: Closes the open menu, if any, and its submenus. Returns false when the close was canceled or it was already closed."
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menubar",
+          "declaration": {
+            "name": "UiMenubarElement",
+            "module": "dist/entries/menubar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/meter.js",
       "declarations": [
         {
@@ -13608,6 +13744,1114 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/number-input.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiNumberInputElement",
+          "tagName": "ui-number-input",
+          "customElement": true,
+          "description": "Enter numbers, step through values, and format them for a locale.\n\nUse the following composition to build a `ui-number-input`:\n\n```text\nui-number-input\n├── ui-number-input-scrub-area\n│   └── ui-number-input-scrub-area-cursor\n└── ui-number-input-group\n    ├── ui-number-input-decrement\n    │   └── button\n    ├── ui-number-input-control\n    │   └── input\n    └── ui-number-input-increment\n        └── button\n```\n\n`ui-number-input` holds the numeric value. `ui-number-input-group` wraps the text input and the optional step buttons. `ui-number-input-control` wraps your own `<input>`, and `ui-number-input-decrement` and `ui-number-input-increment` wrap your own `<button>`s, which change the value and repeat while held. Put input styles and accessible names on those native elements. `ui-number-input-scrub-area` is optional and changes the value as you drag it.\n\nTyping updates the value when the text is valid and within bounds. Enter or blur commits it: the text is parsed, clamped, snapped to the step, and formatted. An empty input has the value `null`.\n\nParts: `<ui-number-input-group>`, `<ui-number-input-control>`, `<ui-number-input-increment>`, `<ui-number-input-decrement>`, `<ui-number-input-scrub-area>`, `<ui-number-input-scrub-area-cursor>`.\n\nDefined by `import \"@ui-sdk/web/number-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-scrubbing` (Present while a drag on the scrub area changes the value).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "The value, or null for an empty field. Pass it to control the field.",
+              "fieldName": "value"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "number"
+              },
+              "description": "The value at first, when uncontrolled. A form reset returns to it.",
+              "default": "null",
+              "fieldName": "defaultValue"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "description": "The lowest value. Typed values below it are raised to it when committed.",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "The highest value. Typed values above it are lowered to it when committed.",
+              "fieldName": "max"
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "How far one step moves. Committed values snap to steps from `min`, or from 0 without one.",
+              "default": "1, or the smallest percent a percent format shows, like 0.01",
+              "fieldName": "step"
+            },
+            {
+              "name": "large-step",
+              "type": {
+                "text": "number"
+              },
+              "description": "How far Page Up, Page Down, and Shift with an arrow key, a button, the wheel or a scrub move.",
+              "default": "10 steps",
+              "fieldName": "largeStep"
+            },
+            {
+              "name": "small-step",
+              "type": {
+                "text": "number"
+              },
+              "description": "How far Alt (Option on a Mac) with an arrow key, the wheel or a scrub moves, for fine changes. Values it reaches snap to it rather than to `step`.",
+              "default": "a tenth of a step",
+              "fieldName": "smallStep"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "The locale for formatting and reading typed numbers. Defaults to the page's `lang`, or the browser's language without one, once the page is interactive. Server markup uses English until then, so it never disagrees with the client.",
+              "fieldName": "locale"
+            },
+            {
+              "name": "wheel",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets the mouse wheel step the value while the input has focus.",
+              "default": "false",
+              "fieldName": "wheel"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables it like a native control: it can't be focused or changed, and isn't submitted.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "read-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps it focusable and submitted, but stops changes.",
+              "fieldName": "readOnly"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission while it's empty, with the browser's own message.",
+              "fieldName": "required"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name it submits under. The number is submitted as is, like `1234.5`, never formatted.",
+              "fieldName": "name"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of a form to belong to, when it isn't inside that form."
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "number | null"
+              },
+              "description": "The value, or null for an empty field. Pass it to control the field."
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "type": {
+                "text": "NumberFormatOptions"
+              },
+              "description": "How the value shows: `Intl.NumberFormat` options, like `{ style: \"currency\", currency: \"USD\" }`. Typing accepts the same format in the locale, and percents are fractions: 50% is 0.5."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ getValue: () => number | null; setValue: (value: number | null, options?: NumberInputChangeOptions | undefined) => boolean; increment: (options?: (NumberInputChangeOptions & { large?: boolean | undefined; }) | undefined) => boolean; decrement: (options?: (NumberInputChangeOptions & { large?: boolean | undefined; }) | undefined) => boolean; focus: () => void; }"
+              },
+              "description": "Steps it from anywhere. Create one with `createNumberInputController()`."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form it belongs to, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "description": "The labels that name it, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name it submits under. The number is submitted as is, like `1234.5`, never formatted."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "Whether its value is valid, and why not, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message the browser shows while its value isn't valid, else an empty string.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether its value is checked when its form submits: false while it's disabled or read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "number | null"
+              },
+              "description": "The value at first, when uncontrolled. A form reset returns to it.",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "description": "The lowest value. Typed values below it are raised to it when committed."
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "The highest value. Typed values above it are lowered to it when committed."
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "How far one step moves. Committed values snap to steps from `min`, or from 0 without one.",
+              "default": "1, or the smallest percent a percent format shows, like 0.01"
+            },
+            {
+              "kind": "field",
+              "name": "largeStep",
+              "type": {
+                "text": "number"
+              },
+              "description": "How far Page Up, Page Down, and Shift with an arrow key, a button, the wheel or a scrub move.",
+              "default": "10 steps"
+            },
+            {
+              "kind": "field",
+              "name": "smallStep",
+              "type": {
+                "text": "number"
+              },
+              "description": "How far Alt (Option on a Mac) with an arrow key, the wheel or a scrub moves, for fine changes. Values it reaches snap to it rather than to `step`.",
+              "default": "a tenth of a step"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "The locale for formatting and reading typed numbers. Defaults to the page's `lang`, or the browser's language without one, once the page is interactive. Server markup uses English until then, so it never disagrees with the client."
+            },
+            {
+              "kind": "field",
+              "name": "wheel",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets the mouse wheel step the value while the input has focus.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables it like a native control: it can't be focused or changed, and isn't submitted.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps it focusable and submitted, but stops changes.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission while it's empty, with the browser's own message.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getValue: () => number | null; setValue: (value: number | null, options?: NumberInputChangeOptions | undefined) => boolean; increment: (options?: (NumberInputChangeOptions & { large?: boolean | undefined; }) | undefined) => boolean; decrement: (options?: (NumberInputChangeOptions & { large?: boolean | undefined; }) | undefined) => boolean; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getValue()`: The value, or null when the field is empty. `setValue()`: Sets the value, as a user would. It's clamped and snapped to the step. `increment()`: Steps the value up, by `largeStep` with `{ large: true }`. `decrement()`: Steps the value down, by `largeStep` with `{ large: true }`. `focus()`: Moves focus to the input."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it and shows the browser's message.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Makes its value invalid with this message, or valid again with an empty string.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "valuechange",
+              "type": {
+                "text": "UiChangeEvent<number | null, NumberInputValueChangeReason>"
+              },
+              "description": "Runs when the value changes: as a typed number becomes valid, and on every step. `event.preventDefault()` stops it."
+            },
+            {
+              "name": "valuecommit",
+              "type": {
+                "text": "UiDetailedChangeEvent< number | null, CommitDetails<NumberInputValueChangeReason> >"
+              },
+              "description": "Runs once an interaction that changed the value ends: typing is committed, a key or a button is released, or a scrub ends. For saving."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiNumberInputGroupElement",
+          "tagName": "ui-number-input-group",
+          "customElement": true,
+          "description": "Part of `<ui-number-input>`.\n\nDefined by `import \"@ui-sdk/web/number-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-scrubbing` (Present while a drag on the scrub area changes the value).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-number-input> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiNumberInputControlElement",
+          "tagName": "ui-number-input-control",
+          "customElement": true,
+          "description": "These wrap your own <input> and <button>s, so they keep their native behavior. `disabled` on a step button's element or on its <button> disables it.\n\nPart of `<ui-number-input>`.\n\nDefined by `import \"@ui-sdk/web/number-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-scrubbing` (Present while a drag on the scrub area changes the value).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-number-input> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiNumberInputIncrementElement",
+          "tagName": "ui-number-input-increment",
+          "customElement": true,
+          "description": "Part of `<ui-number-input>`.\n\nDefined by `import \"@ui-sdk/web/number-input\"`.\n\nStyling hooks: `data-disabled` (Present when the button can't step: it or the field is disabled, the field is read-only, or the value is at `max`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-scrubbing` (Present while a drag on the scrub area changes the value).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Turns off this button alone. Pressing, clicking or holding it doesn't step.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-number-input> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Turns off this button alone. Pressing, clicking or holding it doesn't step.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiNumberInputDecrementElement",
+          "tagName": "ui-number-input-decrement",
+          "customElement": true,
+          "description": "Part of `<ui-number-input>`.\n\nDefined by `import \"@ui-sdk/web/number-input\"`.\n\nStyling hooks: `data-disabled` (Present when the button can't step: it or the field is disabled, the field is read-only, or the value is at `min`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-at-bound`, `data-scrubbing` (Present while a drag on the scrub area changes the value).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Turns off this button alone. Pressing, clicking or holding it doesn't step.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-number-input> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Turns off this button alone. Pressing, clicking or holding it doesn't step.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiNumberInputScrubAreaElement",
+          "tagName": "ui-number-input-scrub-area",
+          "customElement": true,
+          "description": "Any number of scrub areas, anywhere inside, or anywhere on the page with `for=\"<number input id>\"`, like an icon in a toolbar.\n\nPart of `<ui-number-input>`.\n\nDefined by `import \"@ui-sdk/web/number-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-orientation` (Which way to drag), `data-scrubbing` (Present while a drag on the scrub area changes the value).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "Which way to drag: right and up increase.",
+              "default": "\"horizontal\"",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "pixels-per-step",
+              "type": {
+                "text": "number"
+              },
+              "description": "How far the pointer moves for one step, in CSS pixels.",
+              "default": "2",
+              "fieldName": "pixelsPerStep"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-number-input> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "Which way to drag: right and up increase.",
+              "default": "\"horizontal\""
+            },
+            {
+              "kind": "field",
+              "name": "pixelsPerStep",
+              "type": {
+                "text": "number"
+              },
+              "description": "How far the pointer moves for one step, in CSS pixels.",
+              "default": "2"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiNumberInputScrubAreaCursorElement",
+          "tagName": "ui-number-input-scrub-area-cursor",
+          "customElement": true,
+          "description": "Part of `<ui-number-input>`.\n\nDefined by `import \"@ui-sdk/web/number-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-scrubbing` (Present while a drag on the scrub area changes the value).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-number-input> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-number-input",
+          "declaration": {
+            "name": "UiNumberInputElement",
+            "module": "dist/entries/number-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-number-input-group",
+          "declaration": {
+            "name": "UiNumberInputGroupElement",
+            "module": "dist/entries/number-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-number-input-control",
+          "declaration": {
+            "name": "UiNumberInputControlElement",
+            "module": "dist/entries/number-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-number-input-increment",
+          "declaration": {
+            "name": "UiNumberInputIncrementElement",
+            "module": "dist/entries/number-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-number-input-decrement",
+          "declaration": {
+            "name": "UiNumberInputDecrementElement",
+            "module": "dist/entries/number-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-number-input-scrub-area",
+          "declaration": {
+            "name": "UiNumberInputScrubAreaElement",
+            "module": "dist/entries/number-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-number-input-scrub-area-cursor",
+          "declaration": {
+            "name": "UiNumberInputScrubAreaCursorElement",
+            "module": "dist/entries/number-input.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/entries/otp-input.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiOtpInputElement",
+          "tagName": "ui-otp-input",
+          "customElement": true,
+          "description": "Enter a one-time code with support for pasting, autofill, and native form validation.\n\nUse the following composition to build a `ui-otp-input`:\n\n```text\nui-otp-input\n└── ui-otp-input-group\n    ├── ui-otp-input-slot\n    └── ui-otp-input-slot\n```\n\n`ui-otp-input` creates the native input and holds the code. `ui-otp-input-group` lays out a run of slots. Each `ui-otp-input-slot` displays the character at its place among the input's slots, or at its zero-based `index` if you set one. Add `ui-otp-input-separator` between groups when the code is easier to read in sections, like the dash in the example above.\n\nGroups and separators change the presentation of one value. They do not create additional fields or tab stops: the slots display the value of a single native input, which handles selection, paste, undo, form submission, and autofill. It uses `autocomplete=\"one-time-code\"` so supported browsers and password managers can offer a saved or received code.\n\nParts: `<ui-otp-input-control>`, `<ui-otp-input-group>`, `<ui-otp-input-slot>`, `<ui-otp-input-separator>`.\n\nDefined by `import \"@ui-sdk/web/otp-input\"`.\n\nStyling hooks: `data-complete` (Present while every slot is filled), `data-filled` (Present while the code holds any character), `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-focused` (Present while the input has focus).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The code, for a controlled input.",
+              "fieldName": "value"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The code it starts with, when uncontrolled. A form reset returns here.",
+              "default": "\"\"",
+              "fieldName": "defaultValue"
+            },
+            {
+              "name": "max-length",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many characters the code has, one slot each.",
+              "default": "6",
+              "fieldName": "maxLength"
+            },
+            {
+              "name": "pattern",
+              "type": {
+                "text": "\"digits\" | \"letters\" | \"alphanumeric\""
+              },
+              "description": "Which characters it accepts: `\"digits\"`, `\"letters\"`, `\"alphanumeric\"`, or a regular expression each character must match, like `/[A-F0-9]/i`. Anything else typed, pasted or dropped is ignored.",
+              "default": "\"digits\"",
+              "fieldName": "pattern"
+            },
+            {
+              "name": "input-mode",
+              "type": {
+                "text": "\"none\" | \"text\" | \"tel\" | \"numeric\" | \"decimal\""
+              },
+              "description": "The keyboard touch screens show.",
+              "default": "\"numeric\" for digits, \"text\" otherwise",
+              "fieldName": "inputMode"
+            },
+            {
+              "name": "text-align",
+              "type": {
+                "text": "\"center\" | \"start\" | \"end\""
+              },
+              "description": "Where the invisible input keeps its text and caret. It decides where the browser puts its own popups, like the paste menu on phones. `\"start\"` and `\"end\"` follow the reading direction.",
+              "default": "\"start\"",
+              "fieldName": "textAlign"
+            },
+            {
+              "name": "auto-complete",
+              "type": {
+                "text": "string"
+              },
+              "description": "The input's `autocomplete`. `\"one-time-code\"` lets phones offer a code from a message, and password managers fill it.",
+              "default": "\"one-time-code\"",
+              "fieldName": "autoComplete"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables it like a native input: it can't be focused, and isn't submitted.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "read-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes it read-only: focusable and submitted, but the code can't change.",
+              "fieldName": "readOnly"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires a code before the form submits. A partial code is too short either way.",
+              "fieldName": "required"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name it submits the code under.",
+              "fieldName": "name"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of a form to belong to, when it isn't inside that form.",
+              "fieldName": "form"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The code, for a controlled input."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ getValue: () => string; setValue: (value: string, options?: OTPInputChangeOptions | undefined) => boolean; clear: (options?: OTPInputChangeOptions | undefined) => boolean; focus: () => void; }"
+              },
+              "description": "Reads and writes the code from anywhere. Create one with `createOTPInputController()`."
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "The code it starts with, when uncontrolled. A form reset returns here.",
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "maxLength",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many characters the code has, one slot each.",
+              "default": "6"
+            },
+            {
+              "kind": "field",
+              "name": "pattern",
+              "type": {
+                "text": "RegExp | \"digits\" | \"letters\" | \"alphanumeric\""
+              },
+              "description": "Which characters it accepts: `\"digits\"`, `\"letters\"`, `\"alphanumeric\"`, or a regular expression each character must match, like `/[A-F0-9]/i`. Anything else typed, pasted or dropped is ignored.",
+              "default": "\"digits\""
+            },
+            {
+              "kind": "field",
+              "name": "inputMode",
+              "type": {
+                "text": "\"none\" | \"text\" | \"tel\" | \"numeric\" | \"decimal\""
+              },
+              "description": "The keyboard touch screens show.",
+              "default": "\"numeric\" for digits, \"text\" otherwise"
+            },
+            {
+              "kind": "field",
+              "name": "textAlign",
+              "type": {
+                "text": "\"center\" | \"start\" | \"end\""
+              },
+              "description": "Where the invisible input keeps its text and caret. It decides where the browser puts its own popups, like the paste menu on phones. `\"start\"` and `\"end\"` follow the reading direction.",
+              "default": "\"start\""
+            },
+            {
+              "kind": "field",
+              "name": "autoComplete",
+              "type": {
+                "text": "string"
+              },
+              "description": "The input's `autocomplete`. `\"one-time-code\"` lets phones offer a code from a message, and password managers fill it.",
+              "default": "\"one-time-code\""
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables it like a native input: it can't be focused, and isn't submitted.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes it read-only: focusable and submitted, but the code can't change.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires a code before the form submits. A partial code is too short either way.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name it submits the code under."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of a form to belong to, when it isn't inside that form."
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getValue: () => string; setValue: (value: string, options?: OTPInputChangeOptions | undefined) => boolean; clear: (options?: OTPInputChangeOptions | undefined) => boolean; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getValue()`: The code. `setValue()`: Sets the code, as typing it would. Characters that don't fit the pattern are dropped. Returns false when the change was canceled or nothing changed. `clear()`: Empties the code. Returns false when the change was canceled or nothing changed. `focus()`: Moves focus to the input."
+            }
+          ],
+          "events": [
+            {
+              "name": "valuechange",
+              "type": {
+                "text": "UiChangeEvent<string, OTPInputValueChangeReason>"
+              },
+              "description": "Runs when the code changes: typing or deleting (`\"input-change\"`), a paste (`\"paste\"`), the browser's undo and redo, a form reset, or a controller. Autofill and codes from the keyboard's suggestions are `\"input-change\"`. `event.preventDefault()` keeps the code as it was."
+            },
+            {
+              "name": "valuecommit",
+              "type": {
+                "text": "UiDetailedChangeEvent< string, CommitDetails<OTPInputValueChangeReason> >"
+              },
+              "description": "Runs when a change fills every slot, with the whole code, like to verify it. A controller filling it counts, so does a code that changes while full."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiOtpInputControlElement",
+          "tagName": "ui-otp-input-control",
+          "customElement": true,
+          "description": "Part of `<ui-otp-input>`.\n\nDefined by `import \"@ui-sdk/web/otp-input\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-otp-input> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiOtpInputGroupElement",
+          "tagName": "ui-otp-input-group",
+          "customElement": true,
+          "description": "Part of `<ui-otp-input>`.\n\nDefined by `import \"@ui-sdk/web/otp-input\"`.\n\nStyling hooks: `data-complete` (Present while every slot is filled), `data-filled` (Present while the code holds any character), `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-focused` (Present while the input has focus).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-otp-input> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiOtpInputSlotElement",
+          "tagName": "ui-otp-input-slot",
+          "customElement": true,
+          "description": "Part of `<ui-otp-input>`.\n\nDefined by `import \"@ui-sdk/web/otp-input\"`.\n\nStyling hooks: `data-filled` (Present while the slot holds a character), `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-active` (Present on the slot typing goes to: the selected character, or the empty slot after the last one. Only while focused), `data-fake-caret` (Present on the active slot while it's empty. Draw a blinking caret in it; the input's own caret is hidden).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "index",
+              "type": {
+                "text": "number"
+              },
+              "description": "Which character of the code the slot shows, from 0.",
+              "fieldName": "index"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-otp-input> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "index",
+              "type": {
+                "text": "number"
+              },
+              "description": "Which character of the code the slot shows, from 0."
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiOtpInputSeparatorElement",
+          "tagName": "ui-otp-input-separator",
+          "customElement": true,
+          "description": "Part of `<ui-otp-input>`.\n\nDefined by `import \"@ui-sdk/web/otp-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-otp-input> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-otp-input",
+          "declaration": {
+            "name": "UiOtpInputElement",
+            "module": "dist/entries/otp-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-otp-input-control",
+          "declaration": {
+            "name": "UiOtpInputControlElement",
+            "module": "dist/entries/otp-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-otp-input-group",
+          "declaration": {
+            "name": "UiOtpInputGroupElement",
+            "module": "dist/entries/otp-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-otp-input-slot",
+          "declaration": {
+            "name": "UiOtpInputSlotElement",
+            "module": "dist/entries/otp-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-otp-input-separator",
+          "declaration": {
+            "name": "UiOtpInputSeparatorElement",
+            "module": "dist/entries/otp-input.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/overlays.js",
       "declarations": [
         {
@@ -14248,6 +15492,263 @@
           "declaration": {
             "name": "UiPaginationEllipsisElement",
             "module": "dist/entries/pagination.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/entries/password-input.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiPasswordInputElement",
+          "tagName": "ui-password-input",
+          "customElement": true,
+          "description": "Enter a password, show or hide it, and use it in a native form.\n\nUse the following composition to build a `ui-password-input`:\n\n```text\nui-password-input\n├── input\n└── ui-password-input-toggle\n    └── button\n```\n\n`ui-password-input` holds the value and visibility state. It connects to your native input and to the button inside `ui-password-input-toggle`. The toggle switches the input between `password` and `text`, and its button is a `type=\"button\"`, so pressing Enter in the input still submits the form.\n\nPut form options such as `name`, `form`, `required`, `disabled`, and `read-only` on `ui-password-input`. Put other native input attributes, such as `autocomplete`, `placeholder` or `id`, on the `<input>`.\n\nParts: `<ui-password-input-toggle>`.\n\nDefined by `import \"@ui-sdk/web/password-input\"`.\n\nStyling hooks: `data-visible` (Present while the password is shown, so the field is a text field), `data-filled` (Present while the field holds any text), `data-disabled` (Present when disabled, by its own prop, a Field or a `<fieldset>`), `data-readonly` (Present when the field is read-only), `data-required` (Present when a password is required), `data-capslock` (Present while Caps Lock is on and the field has focus).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value, for a controlled field.",
+              "fieldName": "value"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value it starts with. A form reset returns here.",
+              "fieldName": "defaultValue"
+            },
+            {
+              "name": "visible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the password is shown. Pass it to control it.",
+              "fieldName": "visible"
+            },
+            {
+              "name": "default-visible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the password is shown at first, when uncontrolled.",
+              "default": "false",
+              "fieldName": "defaultVisible"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the password submits under. Inside a Field, the Field's name.",
+              "fieldName": "name"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the form the field belongs to, when it isn't inside it.",
+              "fieldName": "form"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a password is required to submit the form.",
+              "fieldName": "required"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the field and the toggle. Inside a Field or a disabled `<fieldset>`, they follow it.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "read-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the field read-only. The toggle still shows and hides it.",
+              "fieldName": "readOnly"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value, for a controlled field."
+            },
+            {
+              "kind": "field",
+              "name": "visible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the password is shown. Pass it to control it."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ getValue: () => string; setValue: (value: string, options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean; clear: (options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean; isVisible: () => boolean; setVisible: (visible: boolean, options?: ChangeOptions<PasswordInputVisibleChangeReason> | undefined) => boolean; toggleVisible: (options?: ChangeOptions<PasswordInputVisibleChangeReason> | undefined) => boolean; focus: () => void; }"
+              },
+              "description": "Reads, writes, shows and hides it from anywhere. Create one with `createPasswordInputController()`."
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value it starts with. A form reset returns here."
+            },
+            {
+              "kind": "field",
+              "name": "defaultVisible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the password is shown at first, when uncontrolled.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the password submits under. Inside a Field, the Field's name."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the form the field belongs to, when it isn't inside it."
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a password is required to submit the form.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the field and the toggle. Inside a Field or a disabled `<fieldset>`, they follow it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the field read-only. The toggle still shows and hides it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getValue: () => string; setValue: (value: string, options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean; clear: (options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean; isVisible: () => boolean; setVisible: (visible: boolean, options?: ChangeOptions<PasswordInputVisibleChangeReason> | undefined) => boolean; toggleVisible: (options?: ChangeOptions<PasswordInputVisibleChangeReason> | undefined) => boolean; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getValue()`: The current value. `setValue()`: Sets the value as if the user typed it, so `input` fires. Returns false when the change was canceled or nothing changed. `clear()`: Empties the field, as if the user deleted the text, so `input` fires. Returns false when the change was canceled or nothing changed. `isVisible()`: Whether the password is shown. `setVisible()`: Shows or hides the password. Returns false when canceled. `toggleVisible()`: Shows the password if it's hidden, and hides it if it's shown. Returns false when canceled. `focus()`: Moves focus to the field."
+            }
+          ],
+          "events": [
+            {
+              "name": "valuechange",
+              "type": {
+                "text": "UiChangeEvent<string, InputValueChangeReason>"
+              },
+              "description": "Called when the user changes the value: typing (`\"input-change\"`), a Clear part (`\"clear-press\"`), a form reset (`\"reset\"`) or a controller (`\"imperative\"`). `event.preventDefault()` keeps the value as it was."
+            },
+            {
+              "name": "visiblechange",
+              "type": {
+                "text": "UiChangeEvent<boolean, PasswordInputVisibleChangeReason>"
+              },
+              "description": "Runs when the password wants to be shown or hidden: the toggle (`\"toggle-press\"`), submitting or resetting its form (`\"form-submit\"`, `\"reset\"`), the page being hidden (`\"page-hide\"`) or a controller (`\"imperative\"`). `event.preventDefault()` keeps it as it was; the field is a password field while the browser reads a submitted form either way."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiPasswordInputToggleElement",
+          "tagName": "ui-password-input-toggle",
+          "customElement": true,
+          "description": "Part of `<ui-password-input>`.\n\nDefined by `import \"@ui-sdk/web/password-input\"`.\n\nStyling hooks: `data-visible` (Present while the password is shown, so the field is a text field), `data-filled` (Present while the field holds any text), `data-disabled` (Present when disabled, by its own prop, a Field or a `<fieldset>`), `data-readonly` (Present when the field is read-only), `data-required` (Present when a password is required), `data-capslock` (Present while Caps Lock is on and the field has focus).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-password-input> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-password-input",
+          "declaration": {
+            "name": "UiPasswordInputElement",
+            "module": "dist/entries/password-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-password-input-toggle",
+          "declaration": {
+            "name": "UiPasswordInputToggleElement",
+            "module": "dist/entries/password-input.js"
           }
         }
       ]
@@ -15874,6 +17375,478 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/rating.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiRatingElement",
+          "tagName": "ui-rating",
+          "customElement": true,
+          "description": "Pick a score from a row of stars, whole or half, with a preview as the pointer moves over them.\n\nUse the following composition to build a `ui-rating`:\n\n```text\nui-rating\n└── template\n    └── ui-rating-item\n```\n\n`ui-rating` renders a `ui-rating-item` per star, copied from the one in its `<template>`, and the radios inside each. Without a template, the items are empty.\n\nParts: `<ui-rating-item>`, `<ui-rating-radio>`.\n\nDefined by `import \"@ui-sdk/web/rating\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "The score. Pass it to control the rating. `null` means no score yet.",
+              "fieldName": "value"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "number"
+              },
+              "description": "The score at first, when uncontrolled. A form reset returns to it.",
+              "fieldName": "defaultValue"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many stars there are.",
+              "default": "5",
+              "fieldName": "max"
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "The smallest change, as a fraction of a star: `0.5` makes half stars, each half its own radio.",
+              "default": "1",
+              "fieldName": "step"
+            },
+            {
+              "name": "deselectable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets a press on the checked star clear the score.",
+              "fieldName": "deselectable"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every star: they can't be focused or changed, and the score isn't submitted.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "read-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the score as an image, named by `getValueLabel`, that can't be changed. Any score shows, like an average of 4.2.",
+              "fieldName": "readOnly"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission until there's a score, with the browser's own message.",
+              "fieldName": "required"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the score submits under. Without one, the rating submits nothing.",
+              "fieldName": "name"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of a form to belong to, when the rating isn't inside that form."
+            },
+            {
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last star to the first.",
+              "default": "false",
+              "fieldName": "loop"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "number | null"
+              },
+              "description": "The score. Pass it to control the rating. `null` means no score yet."
+            },
+            {
+              "kind": "field",
+              "name": "getValueLabel",
+              "type": {
+                "text": "(value: number, max: number) => string"
+              },
+              "description": "Names a score, for each star's radio and for a read-only rating.",
+              "default": "(value) => value === 1 ? \"1 star\" : `${value} stars"
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ getValue: () => number | null; setValue: (value: number | null, details?: RatingChangeOptions | undefined) => boolean; focus: () => void; }"
+              },
+              "description": "Sets the score from anywhere. Create one with `createRatingController()`."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form it belongs to, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "description": "The labels that name it, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the score submits under. Without one, the rating submits nothing."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "Whether its value is valid, and why not, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message the browser shows while its value isn't valid, else an empty string.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether its value is checked when its form submits: false while it's disabled or read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "number | null"
+              },
+              "description": "The score at first, when uncontrolled. A form reset returns to it."
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many stars there are.",
+              "default": "5"
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "The smallest change, as a fraction of a star: `0.5` makes half stars, each half its own radio.",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "deselectable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets a press on the checked star clear the score.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every star: they can't be focused or changed, and the score isn't submitted.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the score as an image, named by `getValueLabel`, that can't be changed. Any score shows, like an average of 4.2.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission until there's a score, with the browser's own message.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last star to the first.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getValue: () => number | null; setValue: (value: number | null, details?: RatingChangeOptions | undefined) => boolean; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getValue()`: The score, or `null` before anyone rates. `setValue()`: Sets the score, as a user would. Disabled and read-only ratings ignore it. `focus()`: Moves focus to the checked star, or the first one."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it and shows the browser's message.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Makes its value invalid with this message, or valid again with an empty string.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "valuechange",
+              "type": {
+                "text": "UiChangeEvent<number | null, RatingValueChangeReason>"
+              },
+              "description": "Runs when a user or a form reset wants to change the score. `event.detail.reason` says why, and `event.preventDefault()` stops it."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiRatingItemElement",
+          "tagName": "ui-rating-item",
+          "customElement": true,
+          "description": "Part of `<ui-rating>`.\n\nDefined by `import \"@ui-sdk/web/rating\"`.\n\nStyling hooks: `data-filled` (Present on stars the shown score covers whole), `data-partial` (Present on the star the shown score covers part of, like the last of 2.5), `data-checked` (Present on the star the score ends in), `data-disabled` (Present when the rating is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the rating only shows its score), `data-highlighted` (Present on the stars up to the score a pointer previews).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "index",
+              "type": {
+                "text": "number"
+              },
+              "description": "Which star this is, from 1.",
+              "fieldName": "index"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-rating> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "index",
+              "type": {
+                "text": "number"
+              },
+              "description": "Which star this is, from 1."
+            }
+          ],
+          "events": [],
+          "cssProperties": [
+            {
+              "name": "--rating-fill",
+              "description": "How much of the star the shown score covers, from 0 to 1."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiRatingRadioElement",
+          "tagName": "ui-rating-radio",
+          "customElement": true,
+          "description": "Part of `<ui-rating>`.\n\nDefined by `import \"@ui-sdk/web/rating\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the group's value becomes when this item is checked.",
+              "fieldName": "value"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Skips the item, like a disabled native radio: arrow keys pass it and it can't be focused or checked.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-rating> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the group's value becomes when this item is checked."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Skips the item, like a disabled native radio: arrow keys pass it and it can't be focused or checked.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-rating",
+          "declaration": {
+            "name": "UiRatingElement",
+            "module": "dist/entries/rating.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-rating-item",
+          "declaration": {
+            "name": "UiRatingItemElement",
+            "module": "dist/entries/rating.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-rating-radio",
+          "declaration": {
+            "name": "UiRatingRadioElement",
+            "module": "dist/entries/rating.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/scroll-area.js",
       "declarations": [
         {
@@ -16262,6 +18235,522 @@
           "declaration": {
             "name": "UiScrollAreaScrollToEndElement",
             "module": "dist/entries/scroll-area.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/entries/segmented-control.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiSegmentedControlElement",
+          "tagName": "ui-segmented-control",
+          "customElement": true,
+          "description": "Pick one of a few options from a row of buttons, with an indicator that slides to the choice.\n\nUse the following composition to build a `ui-segmented-control`:\n\n```text\nui-segmented-control\n├── ui-segmented-control-indicator\n├── ui-segmented-control-item\n└── ui-segmented-control-item\n```\n\nGive each item a `value`. The control's value is the checked item's value, and the indicator sits behind that item.\n\nParts: `<ui-segmented-control-item>`, `<ui-segmented-control-indicator>`.\n\nDefined by `import \"@ui-sdk/web/segmented-control\"`.\n\nStyling hooks: `data-orientation` (Which way the items run), `data-readonly` (Present when the control is read-only), `data-required` (Present when the control is required), `data-disabled` (Present when disabled, by its own prop, the control or a `<fieldset>`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The checked item's value. Pass it to control the segmented control. `null` checks nothing.",
+              "fieldName": "value"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The item checked at first, when uncontrolled. A form reset returns to it.",
+              "fieldName": "defaultValue"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every item: they can't be focused or changed, and the value isn't submitted.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "read-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the items focusable and the value submitted, but stops changes.",
+              "fieldName": "readOnly"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission until an item is checked, with the browser's own message.",
+              "fieldName": "required"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the value submits under. Without one, the segmented control submits nothing.",
+              "fieldName": "name"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of a form to belong to, when the segmented control isn't inside that form."
+            },
+            {
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last item to the first.",
+              "default": "true",
+              "fieldName": "loop"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "Which way the items run, for styling and for screen readers. Arrow keys on both axes move between items either way, as in any radio group.",
+              "default": "\"horizontal\"",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The checked item's value. Pass it to control the segmented control. `null` checks nothing."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ getValue: () => string | null; setValue: (value: string | null, details?: SegmentedControlChangeOptions | undefined) => boolean; focus: () => void; }"
+              },
+              "description": "Checks items from anywhere. Create one with `createSegmentedControlController()`."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form it belongs to, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "description": "The labels that name it, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the value submits under. Without one, the segmented control submits nothing."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "Whether its value is valid, and why not, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message the browser shows while its value isn't valid, else an empty string.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether its value is checked when its form submits: false while it's disabled or read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The item checked at first, when uncontrolled. A form reset returns to it."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every item: they can't be focused or changed, and the value isn't submitted.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the items focusable and the value submitted, but stops changes.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission until an item is checked, with the browser's own message.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last item to the first.",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "Which way the items run, for styling and for screen readers. Arrow keys on both axes move between items either way, as in any radio group.",
+              "default": "\"horizontal\""
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getValue: () => string | null; setValue: (value: string | null, details?: SegmentedControlChangeOptions | undefined) => boolean; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getValue()`: The checked item's value. `setValue()`: Checks an item, as a user would. Disabled items and read-only controls ignore it. `focus()`: Moves focus to the checked item, or the first one."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it and shows the browser's message.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Makes its value invalid with this message, or valid again with an empty string.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "valuechange",
+              "type": {
+                "text": "UiChangeEvent<string | null, SegmentedControlValueChangeReason>"
+              },
+              "description": "Runs when a user or a form reset wants to change the value. `event.detail.reason` says why, and `event.preventDefault()` stops it."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiSegmentedControlItemElement",
+          "tagName": "ui-segmented-control-item",
+          "customElement": true,
+          "description": "Form-associated, so a <label> around or pointing at an item checks it.\n\nPart of `<ui-segmented-control>`.\n\nDefined by `import \"@ui-sdk/web/segmented-control\"`.\n\nStyling hooks: `data-checked` (Present on the checked item), `data-readonly` (Present when the control is read-only), `data-required` (Present when the control is required), `data-unchecked` (Present on items that aren't checked), `data-disabled` (Present when disabled, by its own prop, the control or a `<fieldset>`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the group's value becomes when this item is checked.",
+              "fieldName": "value"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Skips the item, like a disabled native radio: arrow keys pass it and it can't be focused or checked.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-segmented-control> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form it belongs to, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "description": "The labels that name it, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "Whether its value is valid, and why not, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message the browser shows while its value isn't valid, else an empty string.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether its value is checked when its form submits: false while it's disabled or read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the group's value becomes when this item is checked."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Skips the item, like a disabled native radio: arrow keys pass it and it can't be focused or checked.",
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it and shows the browser's message.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Makes its value invalid with this message, or valid again with an empty string.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiSegmentedControlIndicatorElement",
+          "tagName": "ui-segmented-control-indicator",
+          "customElement": true,
+          "description": "Part of `<ui-segmented-control>`.\n\nDefined by `import \"@ui-sdk/web/segmented-control\"`.\n\nStyling hooks: `data-orientation` (Which way the items run), `data-activation-direction`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-segmented-control> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": [],
+          "cssProperties": [
+            {
+              "name": "--segmented-control-indicator-left",
+              "description": "Distance from the control's left edge to the checked item."
+            },
+            {
+              "name": "--segmented-control-indicator-right",
+              "description": "Distance from the control's right edge to the checked item."
+            },
+            {
+              "name": "--segmented-control-indicator-top",
+              "description": "Distance from the control's top edge to the checked item."
+            },
+            {
+              "name": "--segmented-control-indicator-bottom",
+              "description": "Distance from the control's bottom edge to the checked item."
+            },
+            {
+              "name": "--segmented-control-indicator-width",
+              "description": "Width of the checked item."
+            },
+            {
+              "name": "--segmented-control-indicator-height",
+              "description": "Height of the checked item."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-segmented-control",
+          "declaration": {
+            "name": "UiSegmentedControlElement",
+            "module": "dist/entries/segmented-control.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-segmented-control-item",
+          "declaration": {
+            "name": "UiSegmentedControlItemElement",
+            "module": "dist/entries/segmented-control.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-segmented-control-indicator",
+          "declaration": {
+            "name": "UiSegmentedControlIndicatorElement",
+            "module": "dist/entries/segmented-control.js"
           }
         }
       ]

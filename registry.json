@@ -275,6 +275,54 @@
       "title": "Toolbar",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
       "files": [{ "path": "registry/ui/toolbar.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number Input",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [
+        { "path": "registry/ui/number-input.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP Input",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/otp-input.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password Input",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [
+        { "path": "registry/ui/password-input.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/rating.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [
+        { "path": "registry/ui/segmented-control.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/menubar.ts", "type": "registry:ui" }]
     }
   ]
 }

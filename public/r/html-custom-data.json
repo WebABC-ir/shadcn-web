@@ -5732,6 +5732,61 @@
       ]
     },
     {
+      "name": "ui-menubar",
+      "description": {
+        "kind": "markdown",
+        "value": "Move between an application’s menus with one tab stop.\n\nUse the following composition to build a `ui-menubar`:\n\n```text\nui-menubar\n├── ui-menu\n│   ├── ui-menu-trigger\n│   │   └── button\n│   └── ui-menu-content\n│       ├── ui-menu-item\n│       └── ui-menu-item\n└── ui-menu\n    ├── ui-menu-trigger\n    │   └── button\n    └── ui-menu-content\n        ├── ui-menu-item\n        └── ui-menu-item\n```\n\nEach Menu joins its surrounding Menubar automatically. There are no separate menubar trigger or item components. Name the bar with `aria-label` when people need to distinguish it from another one.\n\nDefined by `import \"@ui-sdk/web/menubar\"`.\n\nStyling hooks: `data-orientation` (Which arrow keys move between menus), `data-disabled` (Present when the whole menubar is disabled), `data-open` (Present while one of its menus is open)."
+      },
+      "attributes": [
+        {
+          "name": "orientation",
+          "description": {
+            "kind": "markdown",
+            "value": "Which arrow keys move between menus: left and right, or up and down. A vertical menubar opens its menus to the side.\n\n`\"horizontal\" | \"vertical\"`"
+          },
+          "values": [
+            {
+              "name": "horizontal"
+            },
+            {
+              "name": "vertical"
+            }
+          ]
+        },
+        {
+          "name": "loop",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether arrow keys wrap from the last menu to the first, between triggers and between open menus.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Stops every menu from opening. Triggers stay focusable with `aria-disabled`, so the menubar keeps its tab stop and stays discoverable.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "modal",
+          "description": {
+            "kind": "markdown",
+            "value": "The `modal` setting of every menu in the menubar that doesn't set its own. `\"pointer\"`: an outside press only closes the open menu. `true`: also locks scroll, traps focus and makes the rest of the page inert, except the menubar. `false`: outside presses reach what they hit.\n\n`boolean | \"pointer\"`"
+          }
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
       "name": "ui-meter",
       "description": {
         "kind": "markdown",
@@ -6347,6 +6402,521 @@
       ]
     },
     {
+      "name": "ui-number-input",
+      "description": {
+        "kind": "markdown",
+        "value": "Enter numbers, step through values, and format them for a locale.\n\nUse the following composition to build a `ui-number-input`:\n\n```text\nui-number-input\n├── ui-number-input-scrub-area\n│   └── ui-number-input-scrub-area-cursor\n└── ui-number-input-group\n    ├── ui-number-input-decrement\n    │   └── button\n    ├── ui-number-input-control\n    │   └── input\n    └── ui-number-input-increment\n        └── button\n```\n\n`ui-number-input` holds the numeric value. `ui-number-input-group` wraps the text input and the optional step buttons. `ui-number-input-control` wraps your own `<input>`, and `ui-number-input-decrement` and `ui-number-input-increment` wrap your own `<button>`s, which change the value and repeat while held. Put input styles and accessible names on those native elements. `ui-number-input-scrub-area` is optional and changes the value as you drag it.\n\nTyping updates the value when the text is valid and within bounds. Enter or blur commits it: the text is parsed, clamped, snapped to the step, and formatted. An empty input has the value `null`.\n\nParts: `<ui-number-input-group>`, `<ui-number-input-control>`, `<ui-number-input-increment>`, `<ui-number-input-decrement>`, `<ui-number-input-scrub-area>`, `<ui-number-input-scrub-area-cursor>`.\n\nDefined by `import \"@ui-sdk/web/number-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-scrubbing` (Present while a drag on the scrub area changes the value)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The value, or null for an empty field. Pass it to control the field.\n\n`number`"
+          }
+        },
+        {
+          "name": "default-value",
+          "description": {
+            "kind": "markdown",
+            "value": "The value at first, when uncontrolled. A form reset returns to it.\n\n`number`"
+          }
+        },
+        {
+          "name": "min",
+          "description": {
+            "kind": "markdown",
+            "value": "The lowest value. Typed values below it are raised to it when committed.\n\n`number`"
+          }
+        },
+        {
+          "name": "max",
+          "description": {
+            "kind": "markdown",
+            "value": "The highest value. Typed values above it are lowered to it when committed.\n\n`number`"
+          }
+        },
+        {
+          "name": "step",
+          "description": {
+            "kind": "markdown",
+            "value": "How far one step moves. Committed values snap to steps from `min`, or from 0 without one.\n\n`number`"
+          }
+        },
+        {
+          "name": "large-step",
+          "description": {
+            "kind": "markdown",
+            "value": "How far Page Up, Page Down, and Shift with an arrow key, a button, the wheel or a scrub move.\n\n`number`"
+          }
+        },
+        {
+          "name": "small-step",
+          "description": {
+            "kind": "markdown",
+            "value": "How far Alt (Option on a Mac) with an arrow key, the wheel or a scrub moves, for fine changes. Values it reaches snap to it rather than to `step`.\n\n`number`"
+          }
+        },
+        {
+          "name": "locale",
+          "description": {
+            "kind": "markdown",
+            "value": "The locale for formatting and reading typed numbers. Defaults to the page's `lang`, or the browser's language without one, once the page is interactive. Server markup uses English until then, so it never disagrees with the client.\n\n`string`"
+          }
+        },
+        {
+          "name": "wheel",
+          "description": {
+            "kind": "markdown",
+            "value": "Lets the mouse wheel step the value while the input has focus.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Disables it like a native control: it can't be focused or changed, and isn't submitted.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "read-only",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps it focusable and submitted, but stops changes.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "required",
+          "description": {
+            "kind": "markdown",
+            "value": "Blocks form submission while it's empty, with the browser's own message.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "name",
+          "description": {
+            "kind": "markdown",
+            "value": "The name it submits under. The number is submitted as is, like `1234.5`, never formatted.\n\n`string`"
+          }
+        },
+        {
+          "name": "form",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of a form to belong to, when it isn't inside that form.\n\n`string`"
+          }
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-number-input-group",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-number-input>`.\n\nDefined by `import \"@ui-sdk/web/number-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-scrubbing` (Present while a drag on the scrub area changes the value)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-number-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-number-input-control",
+      "description": {
+        "kind": "markdown",
+        "value": "These wrap your own <input> and <button>s, so they keep their native behavior. `disabled` on a step button's element or on its <button> disables it.\n\nPart of `<ui-number-input>`.\n\nDefined by `import \"@ui-sdk/web/number-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-scrubbing` (Present while a drag on the scrub area changes the value)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-number-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-number-input-increment",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-number-input>`.\n\nDefined by `import \"@ui-sdk/web/number-input\"`.\n\nStyling hooks: `data-disabled` (Present when the button can't step: it or the field is disabled, the field is read-only, or the value is at `max`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-scrubbing` (Present while a drag on the scrub area changes the value)."
+      },
+      "attributes": [
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Turns off this button alone. Pressing, clicking or holding it doesn't step.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-number-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-number-input-decrement",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-number-input>`.\n\nDefined by `import \"@ui-sdk/web/number-input\"`.\n\nStyling hooks: `data-disabled` (Present when the button can't step: it or the field is disabled, the field is read-only, or the value is at `min`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-at-bound`, `data-scrubbing` (Present while a drag on the scrub area changes the value)."
+      },
+      "attributes": [
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Turns off this button alone. Pressing, clicking or holding it doesn't step.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-number-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-number-input-scrub-area",
+      "description": {
+        "kind": "markdown",
+        "value": "Any number of scrub areas, anywhere inside, or anywhere on the page with `for=\"<number input id>\"`, like an icon in a toolbar.\n\nPart of `<ui-number-input>`.\n\nDefined by `import \"@ui-sdk/web/number-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-orientation` (Which way to drag), `data-scrubbing` (Present while a drag on the scrub area changes the value)."
+      },
+      "attributes": [
+        {
+          "name": "orientation",
+          "description": {
+            "kind": "markdown",
+            "value": "Which way to drag: right and up increase.\n\n`\"horizontal\" | \"vertical\"`"
+          },
+          "values": [
+            {
+              "name": "horizontal"
+            },
+            {
+              "name": "vertical"
+            }
+          ]
+        },
+        {
+          "name": "pixels-per-step",
+          "description": {
+            "kind": "markdown",
+            "value": "How far the pointer moves for one step, in CSS pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-number-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-number-input-scrub-area-cursor",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-number-input>`.\n\nDefined by `import \"@ui-sdk/web/number-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-scrubbing` (Present while a drag on the scrub area changes the value)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-number-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-otp-input",
+      "description": {
+        "kind": "markdown",
+        "value": "Enter a one-time code with support for pasting, autofill, and native form validation.\n\nUse the following composition to build a `ui-otp-input`:\n\n```text\nui-otp-input\n└── ui-otp-input-group\n    ├── ui-otp-input-slot\n    └── ui-otp-input-slot\n```\n\n`ui-otp-input` creates the native input and holds the code. `ui-otp-input-group` lays out a run of slots. Each `ui-otp-input-slot` displays the character at its place among the input's slots, or at its zero-based `index` if you set one. Add `ui-otp-input-separator` between groups when the code is easier to read in sections, like the dash in the example above.\n\nGroups and separators change the presentation of one value. They do not create additional fields or tab stops: the slots display the value of a single native input, which handles selection, paste, undo, form submission, and autofill. It uses `autocomplete=\"one-time-code\"` so supported browsers and password managers can offer a saved or received code.\n\nParts: `<ui-otp-input-control>`, `<ui-otp-input-group>`, `<ui-otp-input-slot>`, `<ui-otp-input-separator>`.\n\nDefined by `import \"@ui-sdk/web/otp-input\"`.\n\nStyling hooks: `data-complete` (Present while every slot is filled), `data-filled` (Present while the code holds any character), `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-focused` (Present while the input has focus)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The code, for a controlled input.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-value",
+          "description": {
+            "kind": "markdown",
+            "value": "The code it starts with, when uncontrolled. A form reset returns here.\n\n`string`"
+          }
+        },
+        {
+          "name": "max-length",
+          "description": {
+            "kind": "markdown",
+            "value": "How many characters the code has, one slot each.\n\n`number`"
+          }
+        },
+        {
+          "name": "pattern",
+          "description": {
+            "kind": "markdown",
+            "value": "Which characters it accepts: `\"digits\"`, `\"letters\"`, `\"alphanumeric\"`, or a regular expression each character must match, like `/[A-F0-9]/i`. Anything else typed, pasted or dropped is ignored.\n\n`\"digits\" | \"letters\" | \"alphanumeric\"`"
+          },
+          "values": [
+            {
+              "name": "digits"
+            },
+            {
+              "name": "letters"
+            },
+            {
+              "name": "alphanumeric"
+            }
+          ]
+        },
+        {
+          "name": "input-mode",
+          "description": {
+            "kind": "markdown",
+            "value": "The keyboard touch screens show.\n\n`\"none\" | \"text\" | \"tel\" | \"numeric\" | \"decimal\"`"
+          },
+          "values": [
+            {
+              "name": "none"
+            },
+            {
+              "name": "text"
+            },
+            {
+              "name": "tel"
+            },
+            {
+              "name": "numeric"
+            },
+            {
+              "name": "decimal"
+            }
+          ]
+        },
+        {
+          "name": "text-align",
+          "description": {
+            "kind": "markdown",
+            "value": "Where the invisible input keeps its text and caret. It decides where the browser puts its own popups, like the paste menu on phones. `\"start\"` and `\"end\"` follow the reading direction.\n\n`\"center\" | \"start\" | \"end\"`"
+          },
+          "values": [
+            {
+              "name": "center"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
+        },
+        {
+          "name": "auto-complete",
+          "description": {
+            "kind": "markdown",
+            "value": "The input's `autocomplete`. `\"one-time-code\"` lets phones offer a code from a message, and password managers fill it.\n\n`string`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Disables it like a native input: it can't be focused, and isn't submitted.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "read-only",
+          "description": {
+            "kind": "markdown",
+            "value": "Makes it read-only: focusable and submitted, but the code can't change.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "required",
+          "description": {
+            "kind": "markdown",
+            "value": "Requires a code before the form submits. A partial code is too short either way.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "name",
+          "description": {
+            "kind": "markdown",
+            "value": "The name it submits the code under.\n\n`string`"
+          }
+        },
+        {
+          "name": "form",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of a form to belong to, when it isn't inside that form.\n\n`string`"
+          }
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-otp-input-control",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-otp-input>`.\n\nDefined by `import \"@ui-sdk/web/otp-input\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-otp-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-otp-input-group",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-otp-input>`.\n\nDefined by `import \"@ui-sdk/web/otp-input\"`.\n\nStyling hooks: `data-complete` (Present while every slot is filled), `data-filled` (Present while the code holds any character), `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-focused` (Present while the input has focus)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-otp-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-otp-input-slot",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-otp-input>`.\n\nDefined by `import \"@ui-sdk/web/otp-input\"`.\n\nStyling hooks: `data-filled` (Present while the slot holds a character), `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-active` (Present on the slot typing goes to: the selected character, or the empty slot after the last one. Only while focused), `data-fake-caret` (Present on the active slot while it's empty. Draw a blinking caret in it; the input's own caret is hidden)."
+      },
+      "attributes": [
+        {
+          "name": "index",
+          "description": {
+            "kind": "markdown",
+            "value": "Which character of the code the slot shows, from 0.\n\n`number`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-otp-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-otp-input-separator",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-otp-input>`.\n\nDefined by `import \"@ui-sdk/web/otp-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-otp-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
       "name": "ui-toast-region",
       "description": {
         "kind": "markdown",
@@ -6775,6 +7345,107 @@
             "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
           },
           "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-password-input",
+      "description": {
+        "kind": "markdown",
+        "value": "Enter a password, show or hide it, and use it in a native form.\n\nUse the following composition to build a `ui-password-input`:\n\n```text\nui-password-input\n├── input\n└── ui-password-input-toggle\n    └── button\n```\n\n`ui-password-input` holds the value and visibility state. It connects to your native input and to the button inside `ui-password-input-toggle`. The toggle switches the input between `password` and `text`, and its button is a `type=\"button\"`, so pressing Enter in the input still submits the form.\n\nPut form options such as `name`, `form`, `required`, `disabled`, and `read-only` on `ui-password-input`. Put other native input attributes, such as `autocomplete`, `placeholder` or `id`, on the `<input>`.\n\nParts: `<ui-password-input-toggle>`.\n\nDefined by `import \"@ui-sdk/web/password-input\"`.\n\nStyling hooks: `data-visible` (Present while the password is shown, so the field is a text field), `data-filled` (Present while the field holds any text), `data-disabled` (Present when disabled, by its own prop, a Field or a `<fieldset>`), `data-readonly` (Present when the field is read-only), `data-required` (Present when a password is required), `data-capslock` (Present while Caps Lock is on and the field has focus)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The value, for a controlled field.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-value",
+          "description": {
+            "kind": "markdown",
+            "value": "The value it starts with. A form reset returns here.\n\n`string`"
+          }
+        },
+        {
+          "name": "visible",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the password is shown. Pass it to control it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "default-visible",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the password is shown at first, when uncontrolled.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "name",
+          "description": {
+            "kind": "markdown",
+            "value": "The name the password submits under. Inside a Field, the Field's name.\n\n`string`"
+          }
+        },
+        {
+          "name": "form",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the form the field belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "required",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether a password is required to submit the form.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Disables the field and the toggle. Inside a Field or a disabled `<fieldset>`, they follow it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "read-only",
+          "description": {
+            "kind": "markdown",
+            "value": "Makes the field read-only. The toggle still shows and hides it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-password-input-toggle",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-password-input>`.\n\nDefined by `import \"@ui-sdk/web/password-input\"`.\n\nStyling hooks: `data-visible` (Present while the password is shown, so the field is a text field), `data-filled` (Present while the field holds any text), `data-disabled` (Present when disabled, by its own prop, a Field or a `<fieldset>`), `data-readonly` (Present when the field is read-only), `data-required` (Present when a password is required), `data-capslock` (Present while Caps Lock is on and the field has focus)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-password-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
         }
       ]
     },
@@ -7462,6 +8133,175 @@
       ]
     },
     {
+      "name": "ui-rating",
+      "description": {
+        "kind": "markdown",
+        "value": "Pick a score from a row of stars, whole or half, with a preview as the pointer moves over them.\n\nUse the following composition to build a `ui-rating`:\n\n```text\nui-rating\n└── template\n    └── ui-rating-item\n```\n\n`ui-rating` renders a `ui-rating-item` per star, copied from the one in its `<template>`, and the radios inside each. Without a template, the items are empty.\n\nParts: `<ui-rating-item>`, `<ui-rating-radio>`.\n\nDefined by `import \"@ui-sdk/web/rating\"`."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The score. Pass it to control the rating. `null` means no score yet.\n\n`number`"
+          }
+        },
+        {
+          "name": "default-value",
+          "description": {
+            "kind": "markdown",
+            "value": "The score at first, when uncontrolled. A form reset returns to it.\n\n`number`"
+          }
+        },
+        {
+          "name": "max",
+          "description": {
+            "kind": "markdown",
+            "value": "How many stars there are.\n\n`number`"
+          }
+        },
+        {
+          "name": "step",
+          "description": {
+            "kind": "markdown",
+            "value": "The smallest change, as a fraction of a star: `0.5` makes half stars, each half its own radio.\n\n`number`"
+          }
+        },
+        {
+          "name": "deselectable",
+          "description": {
+            "kind": "markdown",
+            "value": "Lets a press on the checked star clear the score.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Disables every star: they can't be focused or changed, and the score isn't submitted.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "read-only",
+          "description": {
+            "kind": "markdown",
+            "value": "Shows the score as an image, named by `getValueLabel`, that can't be changed. Any score shows, like an average of 4.2.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "required",
+          "description": {
+            "kind": "markdown",
+            "value": "Blocks form submission until there's a score, with the browser's own message.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "name",
+          "description": {
+            "kind": "markdown",
+            "value": "The name the score submits under. Without one, the rating submits nothing.\n\n`string`"
+          }
+        },
+        {
+          "name": "form",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of a form to belong to, when the rating isn't inside that form.\n\n`string`"
+          }
+        },
+        {
+          "name": "loop",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether arrow keys wrap from the last star to the first.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-rating-item",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-rating>`.\n\nDefined by `import \"@ui-sdk/web/rating\"`.\n\nStyling hooks: `data-filled` (Present on stars the shown score covers whole), `data-partial` (Present on the star the shown score covers part of, like the last of 2.5), `data-checked` (Present on the star the score ends in), `data-disabled` (Present when the rating is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the rating only shows its score), `data-highlighted` (Present on the stars up to the score a pointer previews)."
+      },
+      "attributes": [
+        {
+          "name": "index",
+          "description": {
+            "kind": "markdown",
+            "value": "Which star this is, from 1.\n\n`number`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-rating> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-rating-radio",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-rating>`.\n\nDefined by `import \"@ui-sdk/web/rating\"`."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "What the group's value becomes when this item is checked.\n\n`string`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Skips the item, like a disabled native radio: arrow keys pass it and it can't be focused or checked.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-rating> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
       "name": "ui-scroll-area",
       "description": {
         "kind": "markdown",
@@ -7662,6 +8502,161 @@
             "kind": "markdown",
             "value": "The id of the <ui-scroll-area> it belongs to, when it isn't inside it.\n\n`string`"
           }
+        }
+      ]
+    },
+    {
+      "name": "ui-segmented-control",
+      "description": {
+        "kind": "markdown",
+        "value": "Pick one of a few options from a row of buttons, with an indicator that slides to the choice.\n\nUse the following composition to build a `ui-segmented-control`:\n\n```text\nui-segmented-control\n├── ui-segmented-control-indicator\n├── ui-segmented-control-item\n└── ui-segmented-control-item\n```\n\nGive each item a `value`. The control's value is the checked item's value, and the indicator sits behind that item.\n\nParts: `<ui-segmented-control-item>`, `<ui-segmented-control-indicator>`.\n\nDefined by `import \"@ui-sdk/web/segmented-control\"`.\n\nStyling hooks: `data-orientation` (Which way the items run), `data-readonly` (Present when the control is read-only), `data-required` (Present when the control is required), `data-disabled` (Present when disabled, by its own prop, the control or a `<fieldset>`)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The checked item's value. Pass it to control the segmented control. `null` checks nothing.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-value",
+          "description": {
+            "kind": "markdown",
+            "value": "The item checked at first, when uncontrolled. A form reset returns to it.\n\n`string`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Disables every item: they can't be focused or changed, and the value isn't submitted.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "read-only",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps the items focusable and the value submitted, but stops changes.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "required",
+          "description": {
+            "kind": "markdown",
+            "value": "Blocks form submission until an item is checked, with the browser's own message.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "name",
+          "description": {
+            "kind": "markdown",
+            "value": "The name the value submits under. Without one, the segmented control submits nothing.\n\n`string`"
+          }
+        },
+        {
+          "name": "form",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of a form to belong to, when the segmented control isn't inside that form.\n\n`string`"
+          }
+        },
+        {
+          "name": "loop",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether arrow keys wrap from the last item to the first.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "orientation",
+          "description": {
+            "kind": "markdown",
+            "value": "Which way the items run, for styling and for screen readers. Arrow keys on both axes move between items either way, as in any radio group.\n\n`\"horizontal\" | \"vertical\"`"
+          },
+          "values": [
+            {
+              "name": "horizontal"
+            },
+            {
+              "name": "vertical"
+            }
+          ]
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-segmented-control-item",
+      "description": {
+        "kind": "markdown",
+        "value": "Form-associated, so a <label> around or pointing at an item checks it.\n\nPart of `<ui-segmented-control>`.\n\nDefined by `import \"@ui-sdk/web/segmented-control\"`.\n\nStyling hooks: `data-checked` (Present on the checked item), `data-readonly` (Present when the control is read-only), `data-required` (Present when the control is required), `data-unchecked` (Present on items that aren't checked), `data-disabled` (Present when disabled, by its own prop, the control or a `<fieldset>`)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "What the group's value becomes when this item is checked.\n\n`string`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Skips the item, like a disabled native radio: arrow keys pass it and it can't be focused or checked.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-segmented-control> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-segmented-control-indicator",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-segmented-control>`.\n\nDefined by `import \"@ui-sdk/web/segmented-control\"`.\n\nStyling hooks: `data-orientation` (Which way the items run), `data-activation-direction`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-segmented-control> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
         }
       ]
     },

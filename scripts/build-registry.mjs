@@ -16,7 +16,7 @@ const registryPath = path.join(root, "registry.json");
 const outDir = path.join(root, "public", "r");
 
 /**
- * Exact `@ui-sdk/web/*` entry modules backing the 33 shadcn-web UI primitives
+ * Exact `@ui-sdk/web/*` entry modules backing the 39 shadcn-web UI primitives
  * (plus `overlays` for `<ui-overlay-host>` and `calendar` embedded by `date-picker`).
  */
 const UI_SDK_ENTRIES = new Set([
@@ -37,14 +37,20 @@ const UI_SDK_ENTRIES = new Set([
   "hover-card",
   "input",
   "menu",
+  "menubar",
   "meter",
   "navigation-menu",
+  "number-input",
+  "otp-input",
   "overlays",
   "pagination",
+  "password-input",
   "popover",
   "progress",
   "radio",
+  "rating",
   "scroll-area",
+  "segmented-control",
   "select",
   "separator",
   "slider",

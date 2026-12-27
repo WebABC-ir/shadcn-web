@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-input",
+  "type": "registry:ui",
+  "title": "Number Input",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/number-input.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/number-input\";\n\nexport { createNumberInputController } from \"@ui-sdk/web/number-input\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/number-input` Light DOM parts.\n */\nexport const numberInputClasses = {\n  root: \"flex flex-col gap-1.5 text-start\",\n  group:\n    \"inline-flex items-center overflow-hidden rounded-md border border-border bg-background shadow-xs focus-within:outline-2 focus-within:outline-ring\",\n  decrement:\n    \"inline-flex size-9 items-center justify-center border-e border-border bg-background text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50\",\n  increment:\n    \"inline-flex size-9 items-center justify-center border-s border-border bg-background text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50\",\n  control:\n    \"h-9 w-16 bg-transparent px-2 text-center font-mono text-sm tabular-nums text-foreground outline-none\",\n  scrubArea: \"inline-flex cursor-ew-resize items-center gap-2 select-none\",\n} as const;\n"
+    }
+  ]
+}

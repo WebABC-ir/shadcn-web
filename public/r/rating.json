@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating",
+  "type": "registry:ui",
+  "title": "Rating",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/rating.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/rating\";\n\nexport { createRatingController, ratingItemValues } from \"@ui-sdk/web/rating\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/rating` Light DOM parts.\n */\nexport const ratingClasses = {\n  root: \"inline-flex items-center gap-1 data-[disabled]:opacity-50\",\n  item: \"relative inline-flex size-5 items-center justify-center text-muted-foreground transition-colors data-[filled]:text-primary data-[highlighted]:text-primary/80\",\n} as const;\n"
+    }
+  ]
+}

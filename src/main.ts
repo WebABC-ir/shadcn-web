@@ -34,6 +34,12 @@ import "../registry/ui/pagination";
 import "../registry/ui/meter";
 import "../registry/ui/scroll-area";
 import "../registry/ui/toolbar";
+import "../registry/ui/number-input";
+import "../registry/ui/otp-input";
+import "../registry/ui/password-input";
+import "../registry/ui/rating";
+import "../registry/ui/segmented-control";
+import "../registry/ui/menubar";
 
 import { mountAgentBridge } from "../registry/lib/agent";
 
@@ -101,7 +107,7 @@ confirmBtn?.addEventListener("click", async () => {
 document.getElementById("pg-toast-default")?.addEventListener("click", () => {
   toast({
     title: "Registry synced",
-    description: "37 shadcn-web manifests are up to date.",
+    description: "43 shadcn-web manifests are up to date.",
   });
 });
 
@@ -121,7 +127,7 @@ document.getElementById("pg-toast-error")?.addEventListener("click", () => {
 
 document.getElementById("pg-toast-promise")?.addEventListener("click", () => {
   const job = new Promise<string>((resolve) => {
-    setTimeout(() => resolve("Deployed 33 primitives"), 900);
+    setTimeout(() => resolve("Deployed 39 primitives"), 900);
   });
   toast.promise(job, {
     loading: { title: "Publishing registry..." },
@@ -240,6 +246,37 @@ document.querySelectorAll("[data-pg-toolbar-action]").forEach((btn) => {
     const action = btn.getAttribute("data-pg-toolbar-action");
     if (toolbarOutput && action) {
       toolbarOutput.textContent = `Last action: ${action}`;
+    }
+  });
+});
+
+// 10. Specialized inputs, rating, segmented control & menubar readouts
+const ratingStatus = document.getElementById("pg-rating-status");
+document
+  .getElementById("pg-rating")
+  ?.addEventListener("valuechange", (event) => {
+    const value = (event as CustomEvent<{ value?: number }>).detail?.value;
+    if (ratingStatus && typeof value === "number") {
+      ratingStatus.textContent = `Rating: ${value} / 5`;
+    }
+  });
+
+const segmentedStatus = document.getElementById("pg-segmented-status");
+document
+  .getElementById("pg-segmented")
+  ?.addEventListener("valuechange", (event) => {
+    const value = (event as CustomEvent<{ value?: string }>).detail?.value;
+    if (segmentedStatus && value) {
+      segmentedStatus.textContent = `Mode: ${value}`;
+    }
+  });
+
+const menubarStatus = document.getElementById("pg-menubar-status");
+document.querySelectorAll("[data-pg-menubar-action]").forEach((item) => {
+  item.addEventListener("select", () => {
+    const action = item.getAttribute("data-pg-menubar-action");
+    if (menubarStatus && action) {
+      menubarStatus.textContent = `Command: ${action}`;
     }
   });
 });

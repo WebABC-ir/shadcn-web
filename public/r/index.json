@@ -226,6 +226,42 @@
       "type": "registry:ui",
       "title": "Toolbar",
       "files": ["registry/ui/toolbar.ts"]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number Input",
+      "files": ["registry/ui/number-input.ts"]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP Input",
+      "files": ["registry/ui/otp-input.ts"]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password Input",
+      "files": ["registry/ui/password-input.ts"]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "files": ["registry/ui/rating.ts"]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "files": ["registry/ui/segmented-control.ts"]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "files": ["registry/ui/menubar.ts"]
     }
   ]
 }

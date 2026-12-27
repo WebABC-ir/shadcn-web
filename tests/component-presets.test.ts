@@ -12,12 +12,18 @@ import { fieldClasses } from "../registry/ui/field";
 import { hoverCardClasses } from "../registry/ui/hover-card";
 import { inputClasses } from "../registry/ui/input";
 import { menuClasses } from "../registry/ui/menu";
+import { menubarClasses } from "../registry/ui/menubar";
 import { meterClasses } from "../registry/ui/meter";
 import { navigationMenuClasses } from "../registry/ui/navigation-menu";
+import { numberInputClasses } from "../registry/ui/number-input";
+import { otpInputClasses } from "../registry/ui/otp-input";
 import { paginationClasses } from "../registry/ui/pagination";
+import { passwordInputClasses } from "../registry/ui/password-input";
 import { progressClasses } from "../registry/ui/progress";
 import { radioClasses } from "../registry/ui/radio";
+import { ratingClasses } from "../registry/ui/rating";
 import { scrollAreaClasses } from "../registry/ui/scroll-area";
+import { segmentedControlClasses } from "../registry/ui/segmented-control";
 import { selectClasses } from "../registry/ui/select";
 import { separatorClasses } from "../registry/ui/separator";
 import { sliderClasses } from "../registry/ui/slider";
@@ -99,5 +105,16 @@ describe("component class presets", () => {
     expect(meterClasses.root).toContain("text-start");
     expect(scrollAreaClasses.scrollbar).toContain("data-[visible]:opacity-100");
     expect(toolbarClasses.input).toContain("text-start");
+  });
+
+  test("number-input, otp-input, password-input, rating, segmented-control, and menubar presets expose logical styling", () => {
+    expect(numberInputClasses.decrement).toContain("border-e");
+    expect(otpInputClasses.slot).toContain("first:rounded-s-md");
+    expect(passwordInputClasses.control).toContain("text-start");
+    expect(ratingClasses.item).toContain("data-[filled]:text-primary");
+    expect(segmentedControlClasses.indicator).toContain(
+      "--segmented-control-indicator-width",
+    );
+    expect(menubarClasses.content).toContain("text-start");
   });
 });

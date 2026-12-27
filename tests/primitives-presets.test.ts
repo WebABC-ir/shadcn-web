@@ -22,6 +22,12 @@ const EXTENDED_PRIMITIVES = [
   "meter",
   "scroll-area",
   "toolbar",
+  "number-input",
+  "otp-input",
+  "password-input",
+  "rating",
+  "segmented-control",
+  "menubar",
 ] as const;
 
 describe("extended primitive modules and logical styling", () => {

@@ -40,6 +40,12 @@ const BACKING_MODULES = [
   "meter",
   "scroll-area",
   "toolbar",
+  "number-input",
+  "otp-input",
+  "password-input",
+  "rating",
+  "segmented-control",
+  "menubar",
 ];
 
 const CORE_TAGS = [
@@ -80,10 +86,16 @@ const CORE_TAGS = [
   "ui-meter",
   "ui-scroll-area",
   "ui-toolbar",
+  "ui-number-input",
+  "ui-otp-input",
+  "ui-password-input",
+  "ui-rating",
+  "ui-segmented-control",
+  "ui-menubar",
 ];
 
 describe("IDE and Custom Elements metadata", () => {
-  test("custom-elements.json covers all 35 backing @ui-sdk/web modules", () => {
+  test("custom-elements.json covers all 41 backing @ui-sdk/web modules", () => {
     const cemPath = path.join(root, "custom-elements.json");
     expect(fs.existsSync(cemPath)).toBe(true);
 

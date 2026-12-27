@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-input",
+  "type": "registry:ui",
+  "title": "OTP Input",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/otp-input.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/otp-input\";\n\nexport { createOTPInputController } from \"@ui-sdk/web/otp-input\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/otp-input` Light DOM parts.\n */\nexport const otpInputClasses = {\n  root: \"inline-flex items-center gap-2\",\n  group: \"inline-flex items-center\",\n  slot: \"relative grid size-10 place-items-center border border-border bg-background font-mono text-sm font-medium tabular-nums text-foreground first:rounded-s-md last:rounded-e-md -ms-px first:ms-0 data-[active]:z-10 data-[active]:border-ring data-[active]:outline-2 data-[active]:outline-ring data-[disabled]:opacity-50\",\n  separator: \"inline-flex items-center justify-center text-muted-foreground\",\n} as const;\n"
+    }
+  ]
+}

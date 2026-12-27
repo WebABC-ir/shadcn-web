@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>shadcn-web — Interactive Playground (33 Primitives + WebMCP)</title>
+    <title>shadcn-web — Interactive Playground (39 Primitives + WebMCP)</title>
   </head>
   <body>
     <header
@@ -14,7 +14,7 @@
       >
         <div class="flex items-center gap-2.5">
           <span class="text-base font-semibold tracking-tight">shadcn-web</span>
-          <span class="pg-badge">33 primitives</span>
+          <span class="pg-badge">39 primitives</span>
           <span id="pg-style-badge" class="pg-badge">vega</span>
         </div>
 
@@ -1110,7 +1110,7 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
             <div
               class="flex flex-wrap items-center gap-3 text-xs text-muted-foreground"
             >
-              <span>27 UI Primitives</span>
+              <span>39 UI Primitives</span>
               <ui-separator
                 orientation="vertical"
                 class="sc-separator h-4"
@@ -1346,11 +1346,236 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </div>
       </section>
 
-      <!-- Section 7: Keyboard Navigation Map -->
+      <!-- Section 7: Specialized Inputs, Rating, Segmented Control & Menubar -->
+      <section aria-labelledby="sec-specialized" class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-specialized" class="text-lg font-semibold">
+            7. Specialized Inputs, Rating &amp; Menubar
+          </h2>
+          <span class="pg-badge"
+            >NumberInput · OTPInput · PasswordInput · Rating · SegmentedControl
+            · Menubar</span
+          >
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Number Input -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Number Input</h3>
+            <ui-number-input
+              id="pg-number-input"
+              default-value="3"
+              min="1"
+              max="10"
+              step="1"
+              class="sc-number-input"
+            >
+              <ui-number-input-group class="sc-number-input-group">
+                <ui-number-input-decrement>
+                  <button
+                    type="button"
+                    class="sc-number-input-btn"
+                    aria-label="Decrease quantity"
+                  ></button>
+                </ui-number-input-decrement>
+                <ui-number-input-control>
+                  <input
+                    aria-label="Quantity"
+                    class="sc-number-input-control"
+                  />
+                </ui-number-input-control>
+                <ui-number-input-increment>
+                  <button
+                    type="button"
+                    class="sc-number-input-btn"
+                    aria-label="Increase quantity"
+                  ></button>
+                </ui-number-input-increment>
+              </ui-number-input-group>
+            </ui-number-input>
+          </article>
+
+          <!-- OTP Input -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">OTP Input</h3>
+            <ui-otp-input
+              id="pg-otp"
+              max-length="6"
+              pattern="digits"
+              aria-label="Verification code"
+              class="sc-otp-input"
+            >
+              <ui-otp-input-group class="sc-otp-group">
+                <ui-otp-input-slot class="sc-otp-slot"></ui-otp-input-slot>
+                <ui-otp-input-slot class="sc-otp-slot"></ui-otp-input-slot>
+                <ui-otp-input-slot class="sc-otp-slot"></ui-otp-input-slot>
+              </ui-otp-input-group>
+              <ui-otp-input-separator
+                class="sc-otp-separator"
+                aria-hidden="true"
+              ></ui-otp-input-separator>
+              <ui-otp-input-group class="sc-otp-group">
+                <ui-otp-input-slot class="sc-otp-slot"></ui-otp-input-slot>
+                <ui-otp-input-slot class="sc-otp-slot"></ui-otp-input-slot>
+                <ui-otp-input-slot class="sc-otp-slot"></ui-otp-input-slot>
+              </ui-otp-input-group>
+            </ui-otp-input>
+          </article>
+
+          <!-- Password Input -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Password Input</h3>
+            <ui-field name="api-secret" class="sc-field">
+              <ui-field-label class="sc-field-label">API Secret</ui-field-label>
+              <ui-password-input
+                id="pg-password"
+                name="api-secret"
+                class="sc-password-input"
+              >
+                <input
+                  id="pg-password-control"
+                  type="password"
+                  value="shadcn-web-secret"
+                  placeholder="Enter secret..."
+                  class="sc-password-control"
+                />
+                <ui-password-input-toggle>
+                  <button
+                    type="button"
+                    class="sc-password-toggle"
+                    aria-label="Show password"
+                  ></button>
+                </ui-password-input-toggle>
+              </ui-password-input>
+            </ui-field>
+          </article>
+
+          <!-- Rating -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">Rating</h3>
+              <span id="pg-rating-status" class="text-xs text-muted-foreground"
+                >Rating: 4 / 5</span
+              >
+            </div>
+            <ui-rating
+              id="pg-rating"
+              aria-label="Registry rating"
+              default-value="4"
+              max="5"
+              class="sc-rating"
+            >
+              <template>
+                <ui-rating-item class="sc-rating-item"></ui-rating-item>
+              </template>
+            </ui-rating>
+          </article>
+
+          <!-- Segmented Control -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">Segmented Control</h3>
+              <span
+                id="pg-segmented-status"
+                class="text-xs text-muted-foreground"
+                >Mode: tailwind</span
+              >
+            </div>
+            <ui-segmented-control
+              id="pg-segmented"
+              aria-label="Output format"
+              default-value="tailwind"
+              class="sc-segmented-control"
+            >
+              <ui-segmented-control-indicator
+                class="sc-segmented-control-indicator"
+              ></ui-segmented-control-indicator>
+              <ui-segmented-control-item
+                value="tailwind"
+                class="sc-segmented-control-item"
+              >
+                Tailwind
+              </ui-segmented-control-item>
+              <ui-segmented-control-item
+                value="standalone"
+                class="sc-segmented-control-item"
+              >
+                Standalone
+              </ui-segmented-control-item>
+              <ui-segmented-control-item
+                value="webmcp"
+                class="sc-segmented-control-item"
+              >
+                WebMCP
+              </ui-segmented-control-item>
+            </ui-segmented-control>
+          </article>
+
+          <!-- Menubar -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">Menubar</h3>
+              <span
+                id="pg-menubar-status"
+                class="text-xs text-muted-foreground"
+              ></span>
+            </div>
+            <ui-menubar aria-label="Workspace menubar" class="sc-menubar">
+              <ui-menu>
+                <ui-menu-trigger>
+                  <button type="button" class="sc-menubar-trigger">File</button>
+                </ui-menu-trigger>
+                <ui-menu-content hidden class="sc-menu-content">
+                  <ui-menu-item
+                    value="new-manifest"
+                    class="sc-menu-item"
+                    data-pg-menubar-action="New Manifest"
+                  >
+                    New Manifest
+                  </ui-menu-item>
+                  <ui-menu-separator
+                    class="sc-menu-separator"
+                  ></ui-menu-separator>
+                  <ui-menu-item
+                    value="export-css"
+                    class="sc-menu-item"
+                    data-pg-menubar-action="Export CSS"
+                  >
+                    Export CSS
+                  </ui-menu-item>
+                </ui-menu-content>
+              </ui-menu>
+              <ui-menu>
+                <ui-menu-trigger>
+                  <button type="button" class="sc-menubar-trigger">View</button>
+                </ui-menu-trigger>
+                <ui-menu-content hidden class="sc-menu-content">
+                  <ui-menu-item
+                    value="show-tokens"
+                    class="sc-menu-item"
+                    data-pg-menubar-action="Show Tokens"
+                  >
+                    Show Tokens
+                  </ui-menu-item>
+                  <ui-menu-item
+                    value="inspect-aria"
+                    class="sc-menu-item"
+                    data-pg-menubar-action="Inspect ARIA"
+                  >
+                    Inspect ARIA
+                  </ui-menu-item>
+                </ui-menu-content>
+              </ui-menu>
+            </ui-menubar>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 8: Keyboard Navigation Map -->
       <section aria-labelledby="sec-keyboard" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-keyboard" class="text-lg font-semibold">
-            7. Keyboard Navigation Map
+            8. Keyboard Navigation Map
           </h2>
           <span class="pg-badge">WAI-ARIA APG · LTR &amp; RTL</span>
         </div>
@@ -1417,11 +1642,11 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </article>
       </section>
 
-      <!-- Section 8: WebMCP Agent Bridge -->
+      <!-- Section 9: WebMCP Agent Bridge -->
       <section aria-labelledby="sec-agent" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-agent" class="text-lg font-semibold">
-            8. WebMCP Agent Bridge Inspector
+            9. WebMCP Agent Bridge Inspector
           </h2>
           <span class="pg-badge">@ui-sdk/web/agent</span>
         </div>
