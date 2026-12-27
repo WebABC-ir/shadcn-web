@@ -126,27 +126,33 @@ const NATIVE_SC_TAGS = [
   "sc-announcement-bar",
   "sc-back-to-top",
   "sc-before-after",
+  "sc-code-tabs",
   "sc-copy-button",
   "sc-countdown",
   "sc-counter",
   "sc-data-table",
   "sc-filter-bar",
+  "sc-floating-label",
   "sc-infinite-scroll",
   "sc-lightbox",
+  "sc-marquee",
   "sc-mini-cart",
+  "sc-password-strength",
   "sc-pricing-toggle",
   "sc-product-gallery",
   "sc-quick-view",
   "sc-reading-progress",
+  "sc-scroll-spy",
   "sc-show-more",
   "sc-sidebar",
+  "sc-stepper",
   "sc-sticky-atc",
   "sc-swatches",
   "sc-toc",
 ];
 
 describe("IDE and Custom Elements metadata", () => {
-  test("custom-elements.json covers all 55 backing @ui-sdk/web modules and 20 native sc-* modules", () => {
+  test("custom-elements.json covers all 55 backing @ui-sdk/web modules and 26 native sc-* modules", () => {
     const cemPath = path.join(root, "custom-elements.json");
     expect(fs.existsSync(cemPath)).toBe(true);
 

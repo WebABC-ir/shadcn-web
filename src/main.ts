@@ -74,6 +74,12 @@ import "../registry/ui/quick-view";
 import "../registry/ui/product-gallery";
 import "../registry/ui/sticky-atc";
 import "../registry/ui/filter-bar";
+import "../registry/ui/stepper";
+import "../registry/ui/marquee";
+import "../registry/ui/code-tabs";
+import "../registry/ui/floating-label";
+import "../registry/ui/password-strength";
+import "../registry/ui/scroll-spy";
 
 import { mountAgentBridge } from "../registry/lib/agent";
 

@@ -40,7 +40,7 @@ test.describe("navigation, media, scroll, and feed widgets E2E and WCAG AA", () 
       await expect(page.locator("#pg-countdown [data-hours]")).toHaveText(
         /^\d{2}$/,
       );
-      await expect(page.locator("#pg-counter")).toContainText("85+");
+      await expect(page.locator("#pg-counter")).toContainText("91+");
 
       // 4. Reading Progress & Back to Top: expose progressbar role and visible control
       await expect(page.locator("#pg-reading-progress")).toHaveAttribute(

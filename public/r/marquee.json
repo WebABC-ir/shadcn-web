@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee",
+  "type": "registry:ui",
+  "title": "Marquee",
+  "files": [
+    {
+      "path": "registry/ui/marquee.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-marquee>` — Zero-React Light DOM accessible horizontal marquee.\n * Supports pause-on-hover/focus, explicit `[data-marquee-toggle]` button\n * (`aria-pressed`), `prefers-reduced-motion`, and dispatches `marqueetoggle`.\n */\nexport class ScMarqueeElement extends HTMLElement {\n  private paused = false;\n\n  connectedCallback() {\n    const reduced =\n      typeof window !== \"undefined\" &&\n      typeof window.matchMedia === \"function\" &&\n      window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    this.setPaused(this.hasAttribute(\"paused\") || reduced, false);\n    this.addEventListener(\"click\", this.handleClick);\n  }\n\n  disconnectedCallback() {\n    this.removeEventListener(\"click\", this.handleClick);\n  }\n\n  setPaused(nextPaused: boolean, emit = true) {\n    this.paused = nextPaused;\n    this.toggleAttribute(\"data-paused\", this.paused);\n\n    const toggle = this.querySelector<HTMLButtonElement>(\n      \"[data-marquee-toggle]\",\n    );\n    if (toggle) {\n      toggle.setAttribute(\"aria-pressed\", String(this.paused));\n      const playLabel = toggle.getAttribute(\"data-play-label\") ?? \"Play\";\n      const pauseLabel = toggle.getAttribute(\"data-pause-label\") ?? \"Pause\";\n      toggle.textContent = this.paused ? playLabel : pauseLabel;\n    }\n\n    if (emit) {\n      this.dispatchEvent(\n        new CustomEvent(\"marqueetoggle\", {\n          bubbles: true,\n          detail: { paused: this.paused },\n        }),\n      );\n    }\n  }\n\n  private handleClick = (event: Event) => {\n    const target = event.target;\n    if (!(target instanceof Element)) return;\n    if (target.closest(\"[data-marquee-toggle]\")) {\n      this.setPaused(!this.paused);\n    }\n  };\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-marquee\")\n) {\n  customElements.define(\"sc-marquee\", ScMarqueeElement);\n}\n\nexport const marqueeClasses = {\n  root: \"flex flex-col gap-2 text-start\",\n  viewport:\n    \"relative w-full overflow-hidden rounded-[var(--radius-md)] border border-border bg-muted/30 py-2.5\",\n  track: \"flex w-max items-center gap-4 px-3\",\n} as const;\n"
+    }
+  ]
+}

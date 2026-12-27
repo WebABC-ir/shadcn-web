@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>shadcn-web — Interactive Playground (85 Components + WebMCP)</title>
+    <title>shadcn-web — Interactive Playground (91 Components + WebMCP)</title>
   </head>
   <body>
     <header
@@ -14,7 +14,7 @@
       >
         <div class="flex items-center gap-2.5">
           <span class="text-base font-semibold tracking-tight">shadcn-web</span>
-          <span class="pg-badge">85 components</span>
+          <span class="pg-badge">91 components</span>
           <span id="pg-style-badge" class="pg-badge">vega</span>
         </div>
 
@@ -2733,11 +2733,11 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
               <sc-counter
                 id="pg-counter"
                 from="0"
-                to="85"
+                to="91"
                 duration="0"
                 suffix="+"
                 class="sc-counter text-lg"
-                >85+</sc-counter
+                >91+</sc-counter
               >
             </div>
           </article>
@@ -3245,11 +3245,243 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </div>
       </section>
 
-      <!-- Section 14: Keyboard Navigation Map -->
+      <!-- Section 14: Workflow, Forms & Content UX -->
+      <section
+        id="pg-workflow-ux"
+        aria-labelledby="sec-workflow-ux"
+        class="flex flex-col gap-4"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-workflow-ux" class="text-lg font-semibold">
+            14. Workflow, Forms &amp; Content UX
+          </h2>
+          <span class="pg-badge"
+            >Stepper · Marquee · CodeTabs · FloatingLabel · PasswordStrength ·
+            ScrollSpy</span
+          >
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Stepper -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Stepper</h3>
+            <sc-stepper id="pg-stepper" step="1" class="sc-stepper">
+              <div
+                class="sc-stepper-list"
+                role="group"
+                aria-label="Setup steps"
+              >
+                <button
+                  type="button"
+                  data-step-trigger="1"
+                  class="sc-stepper-trigger"
+                >
+                  1. Install
+                </button>
+                <button
+                  type="button"
+                  data-step-trigger="2"
+                  class="sc-stepper-trigger"
+                >
+                  2. Theme
+                </button>
+                <button
+                  type="button"
+                  data-step-trigger="3"
+                  class="sc-stepper-trigger"
+                >
+                  3. Ship
+                </button>
+              </div>
+              <div data-step-panel="1" class="sc-stepper-panel">
+                Step 1: Add tokens and primitives via the shadcn CLI.
+              </div>
+              <div data-step-panel="2" hidden class="sc-stepper-panel">
+                Step 2: Pick one of the 8 structural styles on &lt;html&gt;.
+              </div>
+              <div data-step-panel="3" hidden class="sc-stepper-panel">
+                Step 3: Deploy with 0 KB React runtime.
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-step-prev
+                  class="sc-btn sc-btn--outline sc-btn--sm"
+                >
+                  Previous
+                </button>
+                <button type="button" data-step-next class="sc-btn sc-btn--sm">
+                  Next
+                </button>
+              </div>
+            </sc-stepper>
+          </article>
+
+          <!-- Code Tabs -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Code Tabs</h3>
+            <sc-code-tabs
+              id="pg-code-tabs"
+              sync-key="pkg-mgr"
+              value="bun"
+              class="sc-code-tabs"
+            >
+              <div
+                data-code-tablist
+                aria-label="Package manager"
+                class="sc-code-tabs-header"
+              >
+                <button type="button" data-code-tab="bun" class="sc-code-tab">
+                  bun
+                </button>
+                <button type="button" data-code-tab="npm" class="sc-code-tab">
+                  npm
+                </button>
+                <button type="button" data-code-tab="pnpm" class="sc-code-tab">
+                  pnpm
+                </button>
+              </div>
+              <pre
+                data-code-panel="bun"
+                class="sc-code-tab-panel"
+              ><code>bunx shadcn@latest add @shadcn-web/stepper</code></pre>
+              <pre
+                data-code-panel="npm"
+                hidden
+                class="sc-code-tab-panel"
+              ><code>npx shadcn@latest add @shadcn-web/stepper</code></pre>
+              <pre
+                data-code-panel="pnpm"
+                hidden
+                class="sc-code-tab-panel"
+              ><code>pnpm dlx shadcn@latest add @shadcn-web/stepper</code></pre>
+            </sc-code-tabs>
+          </article>
+
+          <!-- Floating Label -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Floating Label</h3>
+            <sc-floating-label id="pg-floating-label" class="sc-floating-label">
+              <input
+                id="pg-floating-email"
+                type="email"
+                class="sc-floating-label-input"
+                placeholder=" "
+              />
+              <label for="pg-floating-email" class="sc-floating-label-text"
+                >Work Email</label
+              >
+            </sc-floating-label>
+          </article>
+
+          <!-- Password Strength -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Password Strength</h3>
+            <sc-password-strength
+              id="pg-password-strength"
+              class="sc-password-strength"
+            >
+              <label
+                for="pg-strength-input"
+                class="text-xs font-medium text-foreground"
+                >New Password</label
+              >
+              <input
+                id="pg-strength-input"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Enter password..."
+                class="sc-input-control"
+              />
+              <div
+                role="meter"
+                aria-label="Password strength"
+                aria-valuemin="0"
+                aria-valuemax="4"
+                aria-valuenow="0"
+                class="sc-password-strength-bars"
+              >
+                <span data-strength-bar class="sc-password-strength-bar"></span>
+                <span data-strength-bar class="sc-password-strength-bar"></span>
+                <span data-strength-bar class="sc-password-strength-bar"></span>
+                <span data-strength-bar class="sc-password-strength-bar"></span>
+              </div>
+              <span class="text-xs text-muted-foreground"
+                >Strength:
+                <strong data-strength-label class="font-medium text-foreground"
+                  >Empty</strong
+                ></span
+              >
+            </sc-password-strength>
+          </article>
+
+          <!-- Marquee -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">Marquee</h3>
+              <span class="text-xs text-muted-foreground"
+                >Reduced-motion safe</span
+              >
+            </div>
+            <sc-marquee id="pg-marquee" class="sc-marquee">
+              <div class="sc-marquee-viewport">
+                <div data-marquee-track class="sc-marquee-track">
+                  <span class="sc-badge sc-badge--outline">WordPress</span>
+                  <span class="sc-badge sc-badge--outline">Laravel</span>
+                  <span class="sc-badge sc-badge--outline">Astro</span>
+                  <span class="sc-badge sc-badge--outline">HTMX</span>
+                  <span class="sc-badge sc-badge--outline">Rails</span>
+                  <span class="sc-badge sc-badge--outline">React 19</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-marquee-toggle
+                data-pause-label="Pause marquee"
+                data-play-label="Play marquee"
+                class="sc-btn sc-btn--outline sc-btn--sm self-start"
+              >
+                Pause marquee
+              </button>
+            </sc-marquee>
+          </article>
+
+          <!-- Scroll Spy -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Scroll Spy</h3>
+            <sc-scroll-spy id="pg-scroll-spy" class="sc-scroll-spy">
+              <nav aria-label="Section spy navigation">
+                <div class="sc-scroll-spy-list">
+                  <a
+                    href="#sec-overlays"
+                    data-spy-link
+                    class="sc-scroll-spy-link"
+                    >Overlays</a
+                  >
+                  <a
+                    href="#sec-commerce"
+                    data-spy-link
+                    class="sc-scroll-spy-link"
+                    >Commerce</a
+                  >
+                  <a
+                    href="#sec-workflow-ux"
+                    data-spy-link
+                    class="sc-scroll-spy-link"
+                    >Workflow UX</a
+                  >
+                </div>
+              </nav>
+            </sc-scroll-spy>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 15: Keyboard Navigation Map -->
       <section aria-labelledby="sec-keyboard" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-keyboard" class="text-lg font-semibold">
-            14. Keyboard Navigation Map
+            15. Keyboard Navigation Map
           </h2>
           <span class="pg-badge">WAI-ARIA APG · LTR &amp; RTL</span>
         </div>
@@ -3316,11 +3548,11 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </article>
       </section>
 
-      <!-- Section 15: WebMCP Agent Bridge -->
+      <!-- Section 16: WebMCP Agent Bridge -->
       <section aria-labelledby="sec-agent" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-agent" class="text-lg font-semibold">
-            15. WebMCP Agent Bridge Inspector
+            16. WebMCP Agent Bridge Inspector
           </h2>
           <span class="pg-badge">@ui-sdk/web/agent</span>
         </div>

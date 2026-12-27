@@ -32461,6 +32461,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/code-tabs.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScCodeTabsElement",
+          "description": "`<sc-code-tabs>` — Zero-React Light DOM synced package-manager / language code tabs. Manages `role=\"tablist\"` / `role=\"tab\"` / `role=\"tabpanel\"`, RTL-aware arrow keys, cross-instance `sync-key` synchronization, and dispatches `codetabchange`.",
+          "tagName": "sc-code-tabs",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-code-tabs",
+          "declaration": {
+            "name": "ScCodeTabsElement",
+            "module": "registry/ui/code-tabs.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/copy-button.ts",
       "declarations": [
         {
@@ -32591,6 +32617,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/floating-label.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScFloatingLabelElement",
+          "description": "`<sc-floating-label>` — Zero-React Light DOM progressive-enhancement floating label field. Tracks `data-filled` and `data-focused` on its native Light DOM `<input>`, `<textarea>`, or `<select>` while preserving native `<label for>` accessibility.",
+          "tagName": "sc-floating-label",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-floating-label",
+          "declaration": {
+            "name": "ScFloatingLabelElement",
+            "module": "registry/ui/floating-label.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/infinite-scroll.ts",
       "declarations": [
         {
@@ -32643,6 +32695,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/marquee.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScMarqueeElement",
+          "description": "`<sc-marquee>` — Zero-React Light DOM accessible horizontal marquee. Supports pause-on-hover/focus, explicit `[data-marquee-toggle]` button (`aria-pressed`), `prefers-reduced-motion`, and dispatches `marqueetoggle`.",
+          "tagName": "sc-marquee",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-marquee",
+          "declaration": {
+            "name": "ScMarqueeElement",
+            "module": "registry/ui/marquee.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/mini-cart.ts",
       "declarations": [
         {
@@ -32663,6 +32741,32 @@
           "declaration": {
             "name": "ScMiniCartElement",
             "module": "registry/ui/mini-cart.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/password-strength.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScPasswordStrengthElement",
+          "description": "`<sc-password-strength>` — Zero-React Light DOM live password strength meter. Evaluates a target `<input>` (`target=\"#selector\"` or nested input), updates `role=\"meter\"` (`aria-valuenow` 0..4), `[data-strength-label]`, `data-level`, and dispatches `strengthchange`.",
+          "tagName": "sc-password-strength",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-password-strength",
+          "declaration": {
+            "name": "ScPasswordStrengthElement",
+            "module": "registry/ui/password-strength.ts"
           }
         }
       ]
@@ -32773,6 +32877,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/scroll-spy.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScScrollSpyElement",
+          "description": "`<sc-scroll-spy>` — Zero-React Light DOM horizontal or vertical section spy nav. Observes linked section IDs via IntersectionObserver and updates `[data-spy-link]` (`aria-current=\"location\"`, `data-active`), dispatching `spychange`.",
+          "tagName": "sc-scroll-spy",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-scroll-spy",
+          "declaration": {
+            "name": "ScScrollSpyElement",
+            "module": "registry/ui/scroll-spy.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/show-more.ts",
       "declarations": [
         {
@@ -32819,6 +32949,32 @@
           "declaration": {
             "name": "ScSidebarElement",
             "module": "registry/ui/sidebar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/stepper.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScStepperElement",
+          "description": "`<sc-stepper>` — Zero-React Light DOM interactive multi-step wizard. Manages `[data-step-trigger]` buttons (`aria-current=\"step\"`, `data-state`), `[data-step-panel]` visibility, `[data-step-prev]`/`[data-step-next]` navigation, and dispatches `stepchange`.",
+          "tagName": "sc-stepper",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-stepper",
+          "declaration": {
+            "name": "ScStepperElement",
+            "module": "registry/ui/stepper.ts"
           }
         }
       ]

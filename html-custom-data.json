@@ -14850,6 +14850,13 @@
       }
     },
     {
+      "name": "sc-code-tabs",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-code-tabs>` — Zero-React Light DOM synced package-manager / language code tabs. Manages `role=\"tablist\"` / `role=\"tab\"` / `role=\"tabpanel\"`, RTL-aware arrow keys, cross-instance `sync-key` synchronization, and dispatches `codetabchange`.\n\n`import \"registry/ui/code-tabs.ts\";`"
+      }
+    },
+    {
       "name": "sc-copy-button",
       "description": {
         "kind": "markdown",
@@ -14885,6 +14892,13 @@
       }
     },
     {
+      "name": "sc-floating-label",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-floating-label>` — Zero-React Light DOM progressive-enhancement floating label field. Tracks `data-filled` and `data-focused` on its native Light DOM `<input>`, `<textarea>`, or `<select>` while preserving native `<label for>` accessibility.\n\n`import \"registry/ui/floating-label.ts\";`"
+      }
+    },
+    {
       "name": "sc-infinite-scroll",
       "description": {
         "kind": "markdown",
@@ -14899,10 +14913,24 @@
       }
     },
     {
+      "name": "sc-marquee",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-marquee>` — Zero-React Light DOM accessible horizontal marquee. Supports pause-on-hover/focus, explicit `[data-marquee-toggle]` button (`aria-pressed`), `prefers-reduced-motion`, and dispatches `marqueetoggle`.\n\n`import \"registry/ui/marquee.ts\";`"
+      }
+    },
+    {
       "name": "sc-mini-cart",
       "description": {
         "kind": "markdown",
         "value": "`<sc-mini-cart>` — Zero-React Light DOM cart state controller. Manages `[data-cart-item]` rows (`data-price`, `data-qty`), increment/decrement/remove buttons, live `[data-cart-count]` & `[data-cart-subtotal]`, and dispatches `cartchange`.\n\n`import \"registry/ui/mini-cart.ts\";`"
+      }
+    },
+    {
+      "name": "sc-password-strength",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-password-strength>` — Zero-React Light DOM live password strength meter. Evaluates a target `<input>` (`target=\"#selector\"` or nested input), updates `role=\"meter\"` (`aria-valuenow` 0..4), `[data-strength-label]`, `data-level`, and dispatches `strengthchange`.\n\n`import \"registry/ui/password-strength.ts\";`"
       }
     },
     {
@@ -14934,6 +14962,13 @@
       }
     },
     {
+      "name": "sc-scroll-spy",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-scroll-spy>` — Zero-React Light DOM horizontal or vertical section spy nav. Observes linked section IDs via IntersectionObserver and updates `[data-spy-link]` (`aria-current=\"location\"`, `data-active`), dispatching `spychange`.\n\n`import \"registry/ui/scroll-spy.ts\";`"
+      }
+    },
+    {
       "name": "sc-show-more",
       "description": {
         "kind": "markdown",
@@ -14945,6 +14980,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-sidebar>` — Zero-React Light DOM collapsible navigation rail. Toggles `data-collapsed` via `[data-sidebar-toggle]` buttons, persists state when `storage-key` is provided, and dispatches `collapsechange`.\n\n`import \"registry/ui/sidebar.ts\";`"
+      }
+    },
+    {
+      "name": "sc-stepper",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-stepper>` — Zero-React Light DOM interactive multi-step wizard. Manages `[data-step-trigger]` buttons (`aria-current=\"step\"`, `data-state`), `[data-step-panel]` visibility, `[data-step-prev]`/`[data-step-next]` navigation, and dispatches `stepchange`.\n\n`import \"registry/ui/stepper.ts\";`"
       }
     },
     {

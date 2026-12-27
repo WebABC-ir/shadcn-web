@@ -538,6 +538,42 @@
       "type": "registry:ui",
       "title": "Filter Bar",
       "files": ["registry/ui/filter-bar.ts"]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "files": ["registry/ui/stepper.ts"]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "files": ["registry/ui/marquee.ts"]
+    },
+    {
+      "name": "code-tabs",
+      "type": "registry:ui",
+      "title": "Code Tabs",
+      "files": ["registry/ui/code-tabs.ts"]
+    },
+    {
+      "name": "floating-label",
+      "type": "registry:ui",
+      "title": "Floating Label",
+      "files": ["registry/ui/floating-label.ts"]
+    },
+    {
+      "name": "password-strength",
+      "type": "registry:ui",
+      "title": "Password Strength",
+      "files": ["registry/ui/password-strength.ts"]
+    },
+    {
+      "name": "scroll-spy",
+      "type": "registry:ui",
+      "title": "Scroll Spy",
+      "files": ["registry/ui/scroll-spy.ts"]
     }
   ]
 }
