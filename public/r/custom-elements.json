@@ -32726,7 +32726,7 @@
         {
           "kind": "class",
           "name": "ScEmbedLiteElement",
-          "description": "`<sc-embed-lite>` — Zero-React, zero-Lit click-to-load iframe facade. Preconnects the embed origin on hover/focus and swaps the poster for a live `<iframe>` on click of `[data-embed-play]` (or any `<button>`), saving hundreds of KB on initial load for YouTube, Vimeo, and third-party embeds.",
+          "description": "`<sc-embed-lite>` — Zero-React, zero-Lit click-to-load media facade. Preconnects the embed origin on hover/focus and swaps the poster for a live `<iframe>` or `<video>` on click of `[data-embed-play]` (or any `<button>`), saving hundreds of KB on initial load for YouTube, Vimeo, MP4/WebM, and embeds. When `mode=\"dialog\"` (or a nested `<dialog>` + `[data-embed-slot]` is present), clicking `[data-embed-play]` opens the native `<dialog>` modal, mounts the media inside `[data-embed-slot]`, and unmounts it + restores focus on close.",
           "tagName": "sc-embed-lite",
           "customElement": true,
           "superclass": {
@@ -33293,6 +33293,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/reveal.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScRevealElement",
+          "description": "`<sc-reveal>` — Zero-React, zero-Lit scroll entrance reveal element. Marks elements revealed (`data-revealed` + `is-inview` class) via a shared `IntersectionObserver`, and immediately reveals everything when `prefers-reduced-motion: reduce` is active or `IntersectionObserver` is unavailable. Also auto-enhances any element marked with `[data-sc-reveal]`, and exports zero-JS CSS utility presets (`nativeRevealClasses`, `nativeSmoothScrollClasses`).",
+          "tagName": "sc-reveal",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-reveal",
+          "declaration": {
+            "name": "ScRevealElement",
+            "module": "registry/ui/reveal.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/scroll-shadow.ts",
       "declarations": [
         {
@@ -33651,6 +33677,32 @@
           "declaration": {
             "name": "ScThemeToggleElement",
             "module": "registry/ui/theme-toggle.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/tilt.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScTiltElement",
+          "description": "`<sc-tilt>` — Zero-React, zero-Lit 3D hover tilt surface. Respects `prefers-reduced-motion: reduce` and fine-pointer hover capability (`(hover: hover) and (pointer: fine)`), caching layout geometry on `pointerenter` and throttling transforms via `requestAnimationFrame`. Also auto-enhances any element marked with `[data-sc-tilt]` so block/CMS wrappers can attach tilt behavior without an extra wrapper tag.",
+          "tagName": "sc-tilt",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-tilt",
+          "declaration": {
+            "name": "ScTiltElement",
+            "module": "registry/ui/tilt.ts"
           }
         }
       ]

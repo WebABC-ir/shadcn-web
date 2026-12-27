@@ -14923,7 +14923,7 @@
       "name": "sc-embed-lite",
       "description": {
         "kind": "markdown",
-        "value": "`<sc-embed-lite>` — Zero-React, zero-Lit click-to-load iframe facade. Preconnects the embed origin on hover/focus and swaps the poster for a live `<iframe>` on click of `[data-embed-play]` (or any `<button>`), saving hundreds of KB on initial load for YouTube, Vimeo, and third-party embeds.\n\n`import \"registry/ui/embed-lite.ts\";`"
+        "value": "`<sc-embed-lite>` — Zero-React, zero-Lit click-to-load media facade. Preconnects the embed origin on hover/focus and swaps the poster for a live `<iframe>` or `<video>` on click of `[data-embed-play]` (or any `<button>`), saving hundreds of KB on initial load for YouTube, Vimeo, MP4/WebM, and embeds. When `mode=\"dialog\"` (or a nested `<dialog>` + `[data-embed-slot]` is present), clicking `[data-embed-play]` opens the native `<dialog>` modal, mounts the media inside `[data-embed-slot]`, and unmounts it + restores focus on close.\n\n`import \"registry/ui/embed-lite.ts\";`"
       }
     },
     {
@@ -15074,6 +15074,13 @@
       }
     },
     {
+      "name": "sc-reveal",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-reveal>` — Zero-React, zero-Lit scroll entrance reveal element. Marks elements revealed (`data-revealed` + `is-inview` class) via a shared `IntersectionObserver`, and immediately reveals everything when `prefers-reduced-motion: reduce` is active or `IntersectionObserver` is unavailable. Also auto-enhances any element marked with `[data-sc-reveal]`, and exports zero-JS CSS utility presets (`nativeRevealClasses`, `nativeSmoothScrollClasses`).\n\n`import \"registry/ui/reveal.ts\";`"
+      }
+    },
+    {
       "name": "sc-scroll-shadow",
       "description": {
         "kind": "markdown",
@@ -15169,6 +15176,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-theme-toggle>` — Zero-React, zero-Lit Light DOM light/dark color-scheme switcher. Toggles `.dark` on `document.documentElement`, persists preference to `localStorage`, syncs `<meta data-shadcn-theme-color data-light=\"...\" data-dark=\"...\">`, updates `[data-theme-icon=\"sun|moon\"]`, and synchronizes multiple toggles on the page.\n\n`import \"registry/ui/theme-toggle.ts\";`"
+      }
+    },
+    {
+      "name": "sc-tilt",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-tilt>` — Zero-React, zero-Lit 3D hover tilt surface. Respects `prefers-reduced-motion: reduce` and fine-pointer hover capability (`(hover: hover) and (pointer: fine)`), caching layout geometry on `pointerenter` and throttling transforms via `requestAnimationFrame`. Also auto-enhances any element marked with `[data-sc-tilt]` so block/CMS wrappers can attach tilt behavior without an extra wrapper tag.\n\n`import \"registry/ui/tilt.ts\";`"
       }
     },
     {

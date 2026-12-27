@@ -724,6 +724,18 @@
       "type": "registry:ui",
       "title": "Typed Text",
       "files": ["registry/ui/typed.ts"]
+    },
+    {
+      "name": "tilt",
+      "type": "registry:ui",
+      "title": "3D Tilt Surface",
+      "files": ["registry/ui/tilt.ts"]
+    },
+    {
+      "name": "reveal",
+      "type": "registry:ui",
+      "title": "Scroll Reveal",
+      "files": ["registry/ui/reveal.ts"]
     }
   ]
 }

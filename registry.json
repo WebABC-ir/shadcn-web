@@ -1407,6 +1407,28 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "tilt",
+      "type": "registry:ui",
+      "title": "3D Tilt Surface",
+      "files": [
+        {
+          "path": "registry/ui/tilt.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "reveal",
+      "type": "registry:ui",
+      "title": "Scroll Reveal",
+      "files": [
+        {
+          "path": "registry/ui/reveal.ts",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

@@ -158,6 +158,7 @@ const NATIVE_SC_TAGS = [
   "sc-quick-view",
   "sc-reading-progress",
   "sc-reorder-list",
+  "sc-reveal",
   "sc-scroll-shadow",
   "sc-scroll-spy",
   "sc-segment-meter",
@@ -172,12 +173,13 @@ const NATIVE_SC_TAGS = [
   "sc-sticky-header",
   "sc-swatches",
   "sc-theme-toggle",
+  "sc-tilt",
   "sc-toc",
   "sc-typed",
 ];
 
 describe("IDE and Custom Elements metadata", () => {
-  test("custom-elements.json covers all 55 backing @ui-sdk/web modules and 51 native sc-* modules", () => {
+  test("custom-elements.json covers all 55 backing @ui-sdk/web modules and 53 native sc-* modules", () => {
     const cemPath = path.join(root, "custom-elements.json");
     expect(fs.existsSync(cemPath)).toBe(true);
 
