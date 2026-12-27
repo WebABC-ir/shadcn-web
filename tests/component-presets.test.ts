@@ -3,15 +3,21 @@ import { accordionClasses } from "../registry/ui/accordion";
 import { alertDialogClasses } from "../registry/ui/alert-dialog";
 import { carouselClasses } from "../registry/ui/carousel";
 import { checkboxClasses } from "../registry/ui/checkbox";
+import { collapsibleClasses } from "../registry/ui/collapsible";
 import { commandClasses } from "../registry/ui/command";
 import { calendarClasses, datePickerClasses } from "../registry/ui/date-picker";
 import { drawerClasses, drawerContentVariants } from "../registry/ui/drawer";
+import { fieldClasses } from "../registry/ui/field";
+import { inputClasses } from "../registry/ui/input";
 import { menuClasses } from "../registry/ui/menu";
 import { navigationMenuClasses } from "../registry/ui/navigation-menu";
+import { progressClasses } from "../registry/ui/progress";
 import { radioClasses } from "../registry/ui/radio";
 import { selectClasses } from "../registry/ui/select";
+import { separatorClasses } from "../registry/ui/separator";
 import { sliderClasses } from "../registry/ui/slider";
 import { switchClasses } from "../registry/ui/switch";
+import { textareaClasses } from "../registry/ui/textarea";
 import { toastClasses, toastVariants } from "../registry/ui/toast";
 import {
   toggleGroupClasses,
@@ -68,5 +74,15 @@ describe("component class presets", () => {
     expect(menuClasses.checkboxItem).toContain("ps-8");
     expect(menuClasses.indicator).toContain("inset-inline-start-2");
     expect(carouselClasses.indicator).toContain("data-[selected]");
+  });
+
+  test("field, input, textarea, collapsible, progress, and separator presets expose logical styling", () => {
+    expect(fieldClasses.root).toContain("text-start");
+    expect(fieldClasses.label).toContain("data-[invalid]:text-destructive");
+    expect(inputClasses.group).toContain("has-[input:focus-visible]");
+    expect(textareaClasses.control).toContain("text-start");
+    expect(collapsibleClasses.panel).toContain("--collapsible-panel-height");
+    expect(progressClasses.indicator).toContain("data-[indeterminate]");
+    expect(separatorClasses.root).toContain("data-[orientation=vertical]");
   });
 });

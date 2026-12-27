@@ -18,7 +18,7 @@ describe("registry manifest and built index", () => {
     }
   });
 
-  test("public/r/index.json contains all 25 items and 21 UI primitives", () => {
+  test("public/r/index.json contains all 31 items and 27 UI primitives", () => {
     const indexPath = path.join(root, "public", "r", "index.json");
     expect(fs.existsSync(indexPath)).toBe(true);
 
@@ -28,7 +28,7 @@ describe("registry manifest and built index", () => {
     };
 
     expect(index.name).toBe("shadcn-web");
-    expect(index.items.length).toBe(25);
+    expect(index.items.length).toBe(31);
 
     const uiNames = index.items
       .filter((item) => item.type === "registry:ui")
@@ -56,6 +56,12 @@ describe("registry manifest and built index", () => {
       "radio",
       "menu",
       "carousel",
+      "field",
+      "input",
+      "textarea",
+      "collapsible",
+      "progress",
+      "separator",
     ]);
   });
 });

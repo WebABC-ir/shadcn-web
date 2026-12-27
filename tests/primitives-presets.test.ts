@@ -3,18 +3,24 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dir, "..");
-const NEWER_PRIMITIVES = [
+const EXTENDED_PRIMITIVES = [
   "tooltip",
   "checkbox",
   "switch",
   "radio",
   "menu",
   "carousel",
+  "field",
+  "input",
+  "textarea",
+  "collapsible",
+  "progress",
+  "separator",
 ] as const;
 
-describe("newer primitive modules and logical styling", () => {
-  test("each newer primitive wires @ui-sdk/web and avoids physical directional classes", () => {
-    for (const name of NEWER_PRIMITIVES) {
+describe("extended primitive modules and logical styling", () => {
+  test("each extended primitive wires @ui-sdk/web and avoids physical directional classes", () => {
+    for (const name of EXTENDED_PRIMITIVES) {
       const source = fs.readFileSync(
         path.join(ROOT, "registry/ui", `${name}.ts`),
         "utf8",
@@ -24,12 +30,12 @@ describe("newer primitive modules and logical styling", () => {
     }
   });
 
-  test("components.css defines selectors for newer primitives", () => {
+  test("components.css defines selectors for extended primitives", () => {
     const css = fs.readFileSync(
       path.join(ROOT, "registry/styles/components.css"),
       "utf8",
     );
-    for (const name of NEWER_PRIMITIVES) {
+    for (const name of EXTENDED_PRIMITIVES) {
       expect(css).toContain(name);
     }
   });

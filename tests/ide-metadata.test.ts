@@ -28,6 +28,12 @@ const BACKING_MODULES = [
   "radio",
   "menu",
   "carousel",
+  "field",
+  "input",
+  "textarea",
+  "collapsible",
+  "progress",
+  "separator",
 ];
 
 const CORE_TAGS = [
@@ -56,10 +62,16 @@ const CORE_TAGS = [
   "ui-radio-group",
   "ui-menu",
   "ui-carousel",
+  "ui-field",
+  "ui-input",
+  "ui-textarea",
+  "ui-collapsible",
+  "ui-progress",
+  "ui-separator",
 ];
 
 describe("IDE and Custom Elements metadata", () => {
-  test("custom-elements.json covers all 23 backing @ui-sdk/web modules", () => {
+  test("custom-elements.json covers all 29 backing @ui-sdk/web modules", () => {
     const cemPath = path.join(root, "custom-elements.json");
     expect(fs.existsSync(cemPath)).toBe(true);
 

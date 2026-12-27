@@ -22,6 +22,12 @@ import "../registry/ui/switch";
 import "../registry/ui/radio";
 import "../registry/ui/menu";
 import "../registry/ui/carousel";
+import "../registry/ui/field";
+import "../registry/ui/input";
+import "../registry/ui/textarea";
+import "../registry/ui/collapsible";
+import "../registry/ui/progress";
+import "../registry/ui/separator";
 
 import { mountAgentBridge } from "../registry/lib/agent";
 
@@ -89,7 +95,7 @@ confirmBtn?.addEventListener("click", async () => {
 document.getElementById("pg-toast-default")?.addEventListener("click", () => {
   toast({
     title: "Registry synced",
-    description: "25 shadcn-web manifests are up to date.",
+    description: "31 shadcn-web manifests are up to date.",
   });
 });
 
@@ -109,7 +115,7 @@ document.getElementById("pg-toast-error")?.addEventListener("click", () => {
 
 document.getElementById("pg-toast-promise")?.addEventListener("click", () => {
   const job = new Promise<string>((resolve) => {
-    setTimeout(() => resolve("Deployed 21 primitives"), 900);
+    setTimeout(() => resolve("Deployed 27 primitives"), 900);
   });
   toast.promise(job, {
     loading: { title: "Publishing registry..." },
@@ -183,3 +189,30 @@ document.getElementById("pg-agent-act")?.addEventListener("click", async () => {
 document.getElementById("pg-agent-tools")?.addEventListener("click", () => {
   renderAgentOutput("agentTools definitions", bridge.definitions);
 });
+
+// 8. Progress controls & textarea character counter
+const progressEl = document.getElementById("pg-progress");
+let progressValue = 60;
+
+document
+  .getElementById("pg-progress-advance")
+  ?.addEventListener("click", () => {
+    progressValue = Math.min(100, progressValue + 20);
+    progressEl?.setAttribute("value", String(progressValue));
+  });
+
+document.getElementById("pg-progress-reset")?.addEventListener("click", () => {
+  progressValue = 20;
+  progressEl?.setAttribute("value", String(progressValue));
+});
+
+const textareaCounter = document.getElementById("pg-textarea-count");
+document
+  .getElementById("pg-textarea")
+  ?.addEventListener("valuechange", (event) => {
+    const value =
+      (event as CustomEvent<{ value?: string }>).detail?.value ?? "";
+    if (textareaCounter) {
+      textareaCounter.textContent = `${value.length} / 160 characters`;
+    }
+  });

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>shadcn-web — Interactive Playground (21 Primitives + WebMCP)</title>
+    <title>shadcn-web — Interactive Playground (27 Primitives + WebMCP)</title>
   </head>
   <body>
     <header
@@ -14,7 +14,7 @@
       >
         <div class="flex items-center gap-2.5">
           <span class="text-base font-semibold tracking-tight">shadcn-web</span>
-          <span class="pg-badge">21 primitives</span>
+          <span class="pg-badge">27 primitives</span>
           <span id="pg-style-badge" class="pg-badge">vega</span>
         </div>
 
@@ -972,11 +972,165 @@
         </div>
       </section>
 
-      <!-- Section 5: Keyboard Navigation Map -->
+      <!-- Section 5: Fields, Text Inputs, Disclosure & Feedback -->
+      <section aria-labelledby="sec-fields" class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-fields" class="text-lg font-semibold">
+            5. Fields, Text Inputs, Disclosure &amp; Feedback
+          </h2>
+          <span class="pg-badge"
+            >Field · Input · Textarea · Collapsible · Progress · Separator</span
+          >
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Field + Input Group with Clear -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Field &amp; Input Group</h3>
+            <ui-field name="registry-domain" class="sc-field">
+              <ui-field-label class="sc-field-label"
+                >Registry Domain</ui-field-label
+              >
+              <ui-input-group class="sc-input-group">
+                <span class="text-xs text-muted-foreground select-none"
+                  >https://</span
+                >
+                <ui-input class="min-w-0 flex-1">
+                  <input
+                    id="pg-domain-input"
+                    type="text"
+                    value="shadcn-web.dev"
+                    placeholder="example.com"
+                    class="sc-input-control"
+                  />
+                </ui-input>
+                <ui-input-clear>
+                  <button
+                    type="button"
+                    class="sc-input-clear"
+                    aria-label="Clear registry domain"
+                  >
+                    ✕
+                  </button>
+                </ui-input-clear>
+              </ui-input-group>
+              <ui-field-description class="sc-field-description">
+                Public origin hosting your
+                <code class="font-mono">/r/*.json</code> manifests.
+              </ui-field-description>
+            </ui-field>
+          </article>
+
+          <!-- Field + Auto-Resize Textarea -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">
+              Field &amp; Auto-Resize Textarea
+            </h3>
+            <ui-field name="release-notes" class="sc-field">
+              <ui-field-label class="sc-field-label"
+                >Release Notes</ui-field-label
+              >
+              <ui-textarea id="pg-textarea" auto-resize class="block w-full">
+                <textarea
+                  maxlength="160"
+                  rows="2"
+                  placeholder="Summarize changes in this patch release..."
+                  class="sc-textarea"
+                >
+Added field, input, textarea, collapsible, progress, and separator.</textarea>
+              </ui-textarea>
+              <ui-field-description
+                id="pg-textarea-count"
+                class="sc-field-description"
+              >
+                67 / 160 characters
+              </ui-field-description>
+            </ui-field>
+          </article>
+
+          <!-- Collapsible -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Collapsible</h3>
+            <ui-collapsible class="sc-collapsible">
+              <ui-collapsible-trigger>
+                <button type="button" class="sc-collapsible-trigger">
+                  <span>Registry Bundle Breakdown</span>
+                  <span aria-hidden="true">▾</span>
+                </button>
+              </ui-collapsible-trigger>
+              <ui-collapsible-panel hidden class="sc-collapsible-panel">
+                <div
+                  class="rounded-md border border-border bg-muted/40 p-3 text-xs text-foreground"
+                >
+                  Static HTML ships 0 KB JS. Interactive primitives load only
+                  their <code class="font-mono">@ui-sdk/web/*</code> entry.
+                </div>
+              </ui-collapsible-panel>
+            </ui-collapsible>
+          </article>
+
+          <!-- Progress & Separator -->
+          <article class="pg-card flex flex-col gap-4">
+            <h3 class="m-0 text-sm font-semibold">Progress &amp; Separator</h3>
+            <ui-progress id="pg-progress" value="60" class="sc-progress">
+              <div class="flex items-center justify-between text-xs">
+                <ui-progress-label class="font-medium text-foreground"
+                  >Registry Migration</ui-progress-label
+                >
+                <ui-progress-value
+                  class="font-mono text-muted-foreground tabular-nums"
+                ></ui-progress-value>
+              </div>
+              <ui-progress-track class="sc-progress-track">
+                <ui-progress-indicator
+                  class="sc-progress-indicator"
+                ></ui-progress-indicator>
+              </ui-progress-track>
+            </ui-progress>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="pg-progress-advance"
+                type="button"
+                class="sc-btn sc-btn--outline sc-btn--sm"
+              >
+                Advance +20%
+              </button>
+              <button
+                id="pg-progress-reset"
+                type="button"
+                class="sc-btn sc-btn--ghost sc-btn--sm"
+              >
+                Reset Progress
+              </button>
+            </div>
+
+            <ui-separator class="sc-separator"></ui-separator>
+
+            <div
+              class="flex flex-wrap items-center gap-3 text-xs text-muted-foreground"
+            >
+              <span>27 UI Primitives</span>
+              <ui-separator
+                orientation="vertical"
+                class="sc-separator h-4"
+              ></ui-separator>
+              <span>8 Shadcn Styles</span>
+              <ui-separator
+                orientation="vertical"
+                class="sc-separator h-4"
+              ></ui-separator>
+              <span>Zero React / Zero Lit</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 6: Keyboard Navigation Map -->
       <section aria-labelledby="sec-keyboard" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-keyboard" class="text-lg font-semibold">
-            5. Keyboard Navigation Map
+            6. Keyboard Navigation Map
           </h2>
           <span class="pg-badge">WAI-ARIA APG · LTR &amp; RTL</span>
         </div>
@@ -1027,7 +1181,7 @@
               </tr>
               <tr>
                 <td class="py-2.5 pe-4 font-medium">
-                  Checkbox, Switch, Accordion, Slider, Date Picker
+                  Checkbox, Switch, Accordion, Collapsible, Slider, Date Picker
                 </td>
                 <td class="py-2.5 pe-4 font-mono">
                   Space / Enter / Arrow keys
@@ -1042,11 +1196,11 @@
         </article>
       </section>
 
-      <!-- Section 6: WebMCP Agent Bridge -->
+      <!-- Section 7: WebMCP Agent Bridge -->
       <section aria-labelledby="sec-agent" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-agent" class="text-lg font-semibold">
-            6. WebMCP Agent Bridge Inspector
+            7. WebMCP Agent Bridge Inspector
           </h2>
           <span class="pg-badge">@ui-sdk/web/agent</span>
         </div>
