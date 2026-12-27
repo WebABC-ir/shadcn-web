@@ -23,7 +23,7 @@ test.describe("autocomplete, date-input, time-input, file-input, listbox, and re
       await expect(astroOption).toBeVisible();
       await astroOption.click();
       await expect(page.locator("#pg-autocomplete-status")).toHaveText(
-        "Matched: astro",
+        "Matched: Astro",
       );
 
       // 2. Date Input: verify segments render and increment via ArrowUp
