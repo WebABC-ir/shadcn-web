@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "variants",
+  "type": "registry:lib",
+  "title": "Pure Variant Builder (CVA Replacement)",
+  "dependencies": ["cn"],
+  "files": [
+    {
+      "path": "registry/lib/variants.ts",
+      "type": "registry:lib",
+      "content": "import { cn } from \"cn\";\n\ntype VariantSchema = Record<string, Record<string, string>>;\n\ntype VariantSelection<T extends VariantSchema> = {\n  [K in keyof T]?: keyof T[K];\n};\n\nexport interface VariantsConfig<T extends VariantSchema> {\n  base?: string;\n  variants: T;\n  defaultVariants?: VariantSelection<T>;\n  compoundVariants?: Array<VariantSelection<T> & { className: string }>;\n}\n\nexport type VariantProps<F> = F extends (\n  props?: infer P & { className?: string },\n) => string\n  ? Omit<NonNullable<P>, \"className\">\n  : never;\n\n/**\n * Pure, zero-dependency replacement for `class-variance-authority` (CVA),\n * backed by `cn` for conflict-free Tailwind CSS class merging.\n */\nexport function createVariants<T extends VariantSchema>(\n  config: VariantsConfig<T>,\n) {\n  return (props?: VariantSelection<T> & { className?: string }): string => {\n    const classes: Array<string | undefined> = [config.base];\n    const resolved: Record<string, string | undefined> = {};\n\n    for (const key of Object.keys(config.variants) as Array<keyof T>) {\n      const value = props?.[key] ?? config.defaultVariants?.[key];\n      resolved[key as string] = value as string | undefined;\n      if (value !== undefined) {\n        classes.push(config.variants[key][value as string]);\n      }\n    }\n\n    if (config.compoundVariants) {\n      for (const compound of config.compoundVariants) {\n        let matches = true;\n        for (const [key, expected] of Object.entries(compound)) {\n          if (key === \"className\") continue;\n          if (resolved[key] !== expected) {\n            matches = false;\n            break;\n          }\n        }\n        if (matches) {\n          classes.push(compound.className);\n        }\n      }\n    }\n\n    classes.push(props?.className);\n    return cn(...classes);\n  };\n}\n"
+    }
+  ]
+}

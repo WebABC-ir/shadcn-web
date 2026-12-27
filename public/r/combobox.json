@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox",
+  "type": "registry:ui",
+  "title": "Combobox",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/combobox.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/combobox\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/combobox` Light DOM parts.\n * Put `hidden` on `<ui-combobox-content>` in initial HTML to prevent FOUC.\n */\nexport const comboboxClasses = {\n  root: \"relative w-full\",\n  input:\n    \"flex h-[var(--control-height)] w-full rounded-[var(--radius-control)] border border-border bg-background px-3 py-1 text-sm text-foreground shadow-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50\",\n  content:\n    \"z-50 mt-1 max-h-60 w-full overflow-auto rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md\",\n  item: \"relative flex cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50\",\n  empty: \"py-6 text-center text-sm text-muted-foreground\",\n} as const;\n"
+    }
+  ]
+}

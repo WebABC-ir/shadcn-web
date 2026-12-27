@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navigation-menu",
+  "type": "registry:ui",
+  "title": "Navigation Menu",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/navigation-menu.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/navigation-menu\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/navigation-menu` Light DOM parts.\n */\nexport const navigationMenuClasses = {\n  root: \"relative z-10 flex max-w-max items-center\",\n  list: \"flex list-none items-center gap-1 p-0 m-0 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch\",\n  item: \"relative\",\n  trigger:\n    \"inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[open]:bg-accent/60 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&>svg]:size-3.5 [&>svg]:transition-transform [&[data-open]>svg]:rotate-180\",\n  viewport:\n    \"[--panel-height:var(--available-height)] relative overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-lg w-[var(--viewport-width)] h-[var(--viewport-height)] transition-[width,height,opacity] duration-200 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-reduce:transition-none\",\n  content:\n    \"absolute top-0 start-0 max-h-[var(--available-height,var(--panel-height))] overflow-y-auto p-3 text-start transition-[opacity,translate] duration-200 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-reduce:transition-none\",\n  link: \"block select-none rounded-md p-2.5 text-start text-sm leading-snug no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring data-[current]:bg-accent/60 data-[current]:font-medium\",\n  linkIcon:\n    \"inline-flex size-4 shrink-0 items-center justify-center data-[mirror]:rtl:-scale-x-100\",\n  indicator:\n    \"pointer-events-none absolute h-0.5 bg-primary opacity-0 transition-all duration-200 data-[visible]:opacity-100\",\n} as const;\n"
+    }
+  ]
+}

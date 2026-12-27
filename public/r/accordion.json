@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "type": "registry:ui",
+  "title": "Accordion",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/accordion.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/accordion\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/accordion` Light DOM parts.\n * Put `hidden` (or `hidden=\"until-found\"` with `hidden-until-found`) on closed\n * `<ui-accordion-panel>` elements in initial HTML to prevent FOUC.\n */\nexport const accordionClasses = {\n  root: \"w-full divide-y divide-border\",\n  item: \"border-b border-border last:border-b-0\",\n  header: \"flex\",\n  trigger:\n    \"flex flex-1 items-center justify-between gap-4 py-4 text-start text-sm font-medium text-foreground transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-foreground [&>svg]:transition-transform [&>svg]:duration-200 [&[data-open]>svg]:rotate-180\",\n  panel:\n    \"h-[var(--accordion-panel-height)] overflow-hidden text-sm text-muted-foreground transition-[height] duration-200 ease-out data-[starting-style]:h-0 data-[ending-style]:h-0 motion-reduce:transition-none\",\n  panelBody: \"pb-4 pt-0 text-start\",\n} as const;\n"
+    }
+  ]
+}

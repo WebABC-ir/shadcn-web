@@ -1,0 +1,123 @@
+{
+  "name": "shadcn-web",
+  "items": [
+    {
+      "name": "tokens",
+      "type": "registry:style",
+      "title": "Design Tokens & 8 Shadcn Structural Styles",
+      "files": [
+        "registry/styles/tokens.css",
+        "registry/styles/presets.css",
+        "registry/styles/theme.css"
+      ]
+    },
+    {
+      "name": "cn",
+      "type": "registry:lib",
+      "title": "cn Utility",
+      "files": ["registry/lib/cn.ts"]
+    },
+    {
+      "name": "variants",
+      "type": "registry:lib",
+      "title": "Pure Variant Builder (CVA Replacement)",
+      "files": ["registry/lib/variants.ts"]
+    },
+    {
+      "name": "agent",
+      "type": "registry:lib",
+      "title": "WebMCP Agent Bridge",
+      "files": ["registry/lib/agent.ts"]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "files": ["registry/ui/button.ts"]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "files": ["registry/ui/dialog.ts"]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "files": ["registry/ui/combobox.ts"]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "files": ["registry/ui/tabs.ts"]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "files": ["registry/ui/popover.ts"]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "files": ["registry/ui/alert-dialog.ts"]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "files": ["registry/ui/drawer.ts"]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "files": ["registry/ui/select.ts"]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "files": ["registry/ui/accordion.ts"]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "files": ["registry/ui/toast.ts"]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle & Toggle Group",
+      "files": ["registry/ui/toggle-group.ts"]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "files": ["registry/ui/navigation-menu.ts"]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker & Calendar",
+      "files": ["registry/ui/date-picker.ts"]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "files": ["registry/ui/slider.ts"]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "files": ["registry/ui/command.ts"]
+    }
+  ]
+}

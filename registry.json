@@ -70,6 +70,85 @@
       "title": "Popover",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
       "files": [{ "path": "registry/ui/popover.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [
+        { "path": "registry/ui/alert-dialog.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core", "cn"],
+      "registryDependencies": ["variants"],
+      "files": [{ "path": "registry/ui/drawer.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/select.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/accordion.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core", "cn"],
+      "registryDependencies": ["variants"],
+      "files": [{ "path": "registry/ui/toast.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle & Toggle Group",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core", "cn"],
+      "registryDependencies": ["variants"],
+      "files": [
+        { "path": "registry/ui/toggle-group.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [
+        { "path": "registry/ui/navigation-menu.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker & Calendar",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/date-picker.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/slider.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/command.ts", "type": "registry:ui" }]
     }
   ]
 }

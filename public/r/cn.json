@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cn",
+  "type": "registry:lib",
+  "title": "cn Utility",
+  "dependencies": ["cn"],
+  "files": [
+    {
+      "path": "registry/lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export { cn } from \"cn\";\n"
+    }
+  ]
+}

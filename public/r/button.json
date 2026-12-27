@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "title": "Button",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core", "cn"],
+  "registryDependencies": ["variants"],
+  "files": [
+    {
+      "path": "registry/ui/button.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/button\";\nimport { createVariants, type VariantProps } from \"../lib/variants\";\n\nexport const buttonVariants = createVariants({\n  base: \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-control)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50\",\n  variants: {\n    variant: {\n      default: \"bg-primary text-primary-foreground hover:bg-primary/90\",\n      secondary: \"bg-secondary text-secondary-foreground hover:bg-secondary/80\",\n      outline:\n        \"border border-border bg-background hover:bg-accent hover:text-accent-foreground\",\n      ghost: \"hover:bg-accent hover:text-accent-foreground\",\n      destructive:\n        \"bg-destructive text-destructive-foreground hover:bg-destructive/90\",\n      link: \"text-primary underline-offset-4 hover:underline\",\n    },\n    size: {\n      default: \"h-[var(--control-height)] px-[var(--control-padding-x)]\",\n      sm: \"h-[var(--control-height-sm)] px-3 text-xs\",\n      lg: \"h-11 px-6 text-base\",\n      icon: \"size-[var(--control-height)]\",\n    },\n  },\n  defaultVariants: {\n    variant: \"default\",\n    size: \"default\",\n  },\n});\n\nexport type ButtonVariantProps = VariantProps<typeof buttonVariants>;\n\nexport function buttonClasses(\n  props?: ButtonVariantProps & { className?: string },\n): string {\n  return buttonVariants(props);\n}\n"
+    }
+  ]
+}

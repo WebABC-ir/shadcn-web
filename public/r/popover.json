@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:ui",
+  "title": "Popover",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/popover.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/popover\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/popover` Light DOM parts.\n * Put `hidden` on `<ui-popover-content>` in initial HTML to prevent FOUC.\n */\nexport const popoverClasses = {\n  content:\n    \"z-50 w-72 rounded-lg border border-border bg-popover p-4 text-start text-popover-foreground shadow-md outline-none data-[starting-style]:opacity-0\",\n  title: \"text-sm font-semibold leading-none\",\n  description: \"mt-1.5 text-sm text-muted-foreground\",\n} as const;\n"
+    }
+  ]
+}

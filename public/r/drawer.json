@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer",
+  "type": "registry:ui",
+  "title": "Drawer",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core", "cn"],
+  "registryDependencies": ["variants"],
+  "files": [
+    {
+      "path": "registry/ui/drawer.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/drawer\";\nexport { createDrawerController } from \"@ui-sdk/web/drawer\";\nimport { createVariants, type VariantProps } from \"../lib/variants\";\n\n/**\n * Tailwind CSS v4 variants for `<ui-drawer-content>`.\n * Leave `translate` and backdrop `opacity` untouched so `@ui-sdk/web/drawer`\n * can drive spring physics and swipe gestures cleanly.\n * Always put `hidden` on `<ui-drawer-backdrop>` and `<ui-drawer-content>` in initial HTML.\n */\nexport const drawerContentVariants = createVariants({\n  base: \"flex flex-col border border-border bg-background p-6 text-start text-foreground shadow-lg outline-none [scale:calc(1-var(--drawer-stack,0)*0.04)]\",\n  variants: {\n    side: {\n      bottom:\n        \"w-full max-h-[calc(100dvh-3rem)] rounded-t-2xl border-b-0 pb-[max(1.5rem,env(safe-area-inset-bottom))]\",\n      top: \"w-full max-h-[calc(100dvh-3rem)] rounded-b-2xl border-t-0\",\n      start: \"h-dvh w-[min(calc(100vw-2rem),24rem)] rounded-e-2xl border-s-0\",\n      end: \"h-dvh w-[min(calc(100vw-2rem),24rem)] rounded-s-2xl border-e-0\",\n    },\n  },\n  defaultVariants: {\n    side: \"bottom\",\n  },\n});\n\nexport type DrawerContentVariants = VariantProps<typeof drawerContentVariants>;\n\nexport const drawerClasses = {\n  backdrop: \"fixed inset-0 bg-black/50 backdrop-blur-xs\",\n  handle:\n    \"mx-auto mb-4 h-1.5 w-12 shrink-0 rounded-full bg-muted transition-colors hover:bg-muted-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n  title: \"text-lg font-semibold leading-none tracking-tight\",\n  description: \"mt-1.5 text-sm text-muted-foreground\",\n  scroll: \"min-h-0 flex-1 overflow-y-auto py-4\",\n  footer: \"mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end\",\n} as const;\n"
+    }
+  ]
+}

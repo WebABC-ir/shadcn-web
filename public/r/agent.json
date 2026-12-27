@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent",
+  "type": "registry:lib",
+  "title": "WebMCP Agent Bridge",
+  "description": "Exposes snapshot, query, and act tools from @ui-sdk/web/agent.",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/lib/agent.ts",
+      "type": "registry:lib",
+      "content": "import { agentTools, createAgent } from \"@ui-sdk/web/agent\";\n\nexport type AgentBridge = ReturnType<typeof mountAgentBridge>;\n\n/**\n * Exposes UI SDK's WebMCP-compatible agent bridge (`snapshot`, `query`, `act`)\n * for every registered `@ui-sdk/web` component on the page.\n */\nexport function mountAgentBridge() {\n  const agent = createAgent();\n  return {\n    agent,\n    tools: {\n      snapshot: () => agent.snapshot(),\n      query: (options: Parameters<typeof agent.query>[0]) =>\n        agent.query(options),\n      act: (request: Parameters<typeof agent.act>[0]) => agent.act(request),\n    },\n    definitions: agentTools,\n  };\n}\n"
+    }
+  ]
+}
