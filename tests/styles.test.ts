@@ -16,6 +16,7 @@ const NON_UI_SDK_MODULES = new Set([
   "card.ts",
   "code-block.ts",
   "code-tabs.ts",
+  "confirm-button.ts",
   "copy-button.ts",
   "countdown.ts",
   "counter.ts",
@@ -24,20 +25,25 @@ const NON_UI_SDK_MODULES = new Set([
   "filter-bar.ts",
   "floating-label.ts",
   "infinite-scroll.ts",
+  "inline-edit.ts",
   "kbd.ts",
   "lightbox.ts",
+  "loading-button.ts",
   "marquee.ts",
   "mini-cart.ts",
+  "new-items-pill.ts",
   "password-strength.ts",
   "pricing-toggle.ts",
   "product-gallery.ts",
   "quick-view.ts",
   "reading-progress.ts",
+  "reorder-list.ts",
   "scroll-spy.ts",
   "show-more.ts",
   "sidebar.ts",
   "skeleton.ts",
   "spinner.ts",
+  "split-button.ts",
   "stepper.ts",
   "steps.ts",
   "sticky-atc.ts",
@@ -93,6 +99,12 @@ describe("RTL logical styles and standalone CSS", () => {
       ".sc-floating-label",
       ".sc-password-strength",
       ".sc-scroll-spy",
+      ".sc-inline-edit",
+      ".sc-confirm-button",
+      ".sc-split-button",
+      ".sc-loading-button",
+      ".sc-new-items-pill",
+      ".sc-reorder-list",
     ]) {
       expect(css).toContain(selector);
     }
@@ -105,7 +117,7 @@ describe("RTL logical styles and standalone CSS", () => {
       .filter((name) => name.endsWith(".ts"))
       .sort();
 
-    expect(files.length).toBe(91);
+    expect(files.length).toBe(97);
 
     for (const file of files) {
       const source = fs.readFileSync(path.join(uiDir, file), "utf8");

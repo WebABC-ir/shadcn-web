@@ -14857,6 +14857,13 @@
       }
     },
     {
+      "name": "sc-confirm-button",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-confirm-button>` — Zero-React Light DOM two-step inline confirmation button. First click arms `data-confirming` with `confirm-label` (auto-resets after `timeout` ms); second click dispatches `confirmed` and resets.\n\n`import \"registry/ui/confirm-button.ts\";`"
+      }
+    },
+    {
       "name": "sc-copy-button",
       "description": {
         "kind": "markdown",
@@ -14906,10 +14913,24 @@
       }
     },
     {
+      "name": "sc-inline-edit",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-inline-edit>` — Zero-React Light DOM click-to-edit inline text control. Switches between `[data-inline-display]` and `[data-inline-editor]` on click, commits on Enter or `[data-inline-save]`, reverts on Escape or `[data-inline-cancel]`, and dispatches `inlinechange`.\n\n`import \"registry/ui/inline-edit.ts\";`"
+      }
+    },
+    {
       "name": "sc-lightbox",
       "description": {
         "kind": "markdown",
         "value": "`<sc-lightbox>` — Zero-React, Top-Layer `<dialog>` Light DOM media/gallery viewer. Triggers on `[data-lightbox-src]` buttons, supports RTL-aware ArrowLeft/ArrowRight navigation, Escape close, and dispatches `indexchange`.\n\n`import \"registry/ui/lightbox.ts\";`"
+      }
+    },
+    {
+      "name": "sc-loading-button",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-loading-button>` — Zero-React Light DOM async loading button wrapper. Manages `loading` attribute/property, `aria-busy`, disables the inner button while active to prevent duplicate submits, and optionally auto-resets via `auto-reset` ms.\n\n`import \"registry/ui/loading-button.ts\";`"
       }
     },
     {
@@ -14924,6 +14945,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-mini-cart>` — Zero-React Light DOM cart state controller. Manages `[data-cart-item]` rows (`data-price`, `data-qty`), increment/decrement/remove buttons, live `[data-cart-count]` & `[data-cart-subtotal]`, and dispatches `cartchange`.\n\n`import \"registry/ui/mini-cart.ts\";`"
+      }
+    },
+    {
+      "name": "sc-new-items-pill",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-new-items-pill>` — Zero-React Light DOM incoming feed/notification pill. Tracks `count` attribute/property, hides when count is 0, updates `[data-pill-label]`, and dispatches `revealitems` (resetting count to 0) when activated.\n\n`import \"registry/ui/new-items-pill.ts\";`"
       }
     },
     {
@@ -14962,6 +14990,13 @@
       }
     },
     {
+      "name": "sc-reorder-list",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-reorder-list>` — Zero-React Light DOM keyboard & button-driven reorderable list. Reorders `[data-reorder-item]` children via `[data-move-up]` / `[data-move-down]` or `Alt+ArrowUp` / `Alt+ArrowDown`, announces changes in `[data-reorder-status]`, and dispatches `reorder`.\n\n`import \"registry/ui/reorder-list.ts\";`"
+      }
+    },
+    {
       "name": "sc-scroll-spy",
       "description": {
         "kind": "markdown",
@@ -14980,6 +15015,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-sidebar>` — Zero-React Light DOM collapsible navigation rail. Toggles `data-collapsed` via `[data-sidebar-toggle]` buttons, persists state when `storage-key` is provided, and dispatches `collapsechange`.\n\n`import \"registry/ui/sidebar.ts\";`"
+      }
+    },
+    {
+      "name": "sc-split-button",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-split-button>` — Zero-React Light DOM primary action + dropdown menu split button. Manages `[data-split-primary]`, `[data-split-toggle]` (`aria-expanded`), `[data-split-menu]`, `[data-split-item]`, Escape/outside-click dismissal, and dispatches `splitaction`.\n\n`import \"registry/ui/split-button.ts\";`"
       }
     },
     {

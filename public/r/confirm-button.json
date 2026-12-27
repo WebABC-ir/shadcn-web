@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confirm-button",
+  "type": "registry:ui",
+  "title": "Confirm Button",
+  "files": [
+    {
+      "path": "registry/ui/confirm-button.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-confirm-button>` — Zero-React Light DOM two-step inline confirmation button.\n * First click arms `data-confirming` with `confirm-label` (auto-resets after `timeout` ms);\n * second click dispatches `confirmed` and resets.\n */\nexport class ScConfirmButtonElement extends HTMLElement {\n  private armed = false;\n  private defaultLabel = \"\";\n  private timer: ReturnType<typeof setTimeout> | null = null;\n\n  connectedCallback() {\n    const btn = this.getButton();\n    if (btn) {\n      this.defaultLabel = btn.textContent?.trim() ?? \"Delete\";\n    }\n    this.addEventListener(\"click\", this.handleClick);\n  }\n\n  disconnectedCallback() {\n    this.clearTimer();\n    this.removeEventListener(\"click\", this.handleClick);\n  }\n\n  private getButton(): HTMLButtonElement | null {\n    return this.querySelector<HTMLButtonElement>(\"button\");\n  }\n\n  private clearTimer() {\n    if (this.timer !== null) {\n      clearTimeout(this.timer);\n      this.timer = null;\n    }\n  }\n\n  reset() {\n    this.clearTimer();\n    this.armed = false;\n    this.removeAttribute(\"data-confirming\");\n    const btn = this.getButton();\n    if (btn) {\n      btn.textContent = this.defaultLabel;\n    }\n  }\n\n  private handleClick = (event: Event) => {\n    const target = event.target;\n    if (!(target instanceof Element) || !target.closest(\"button\")) return;\n\n    const btn = this.getButton();\n    if (!btn) return;\n\n    if (!this.armed) {\n      this.armed = true;\n      this.setAttribute(\"data-confirming\", \"\");\n      btn.textContent =\n        this.getAttribute(\"confirm-label\") ?? \"Click again to confirm\";\n      const timeout = Number(this.getAttribute(\"timeout\") ?? \"3000\");\n      this.clearTimer();\n      this.timer = setTimeout(\n        () => this.reset(),\n        Number.isFinite(timeout) ? timeout : 3000,\n      );\n      return;\n    }\n\n    this.reset();\n    this.dispatchEvent(\n      new CustomEvent(\"confirmed\", {\n        bubbles: true,\n        detail: { value: this.getAttribute(\"value\") ?? \"\" },\n      }),\n    );\n  };\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-confirm-button\")\n) {\n  customElements.define(\"sc-confirm-button\", ScConfirmButtonElement);\n}\n\nexport const confirmButtonClasses = {\n  root: \"inline-flex items-center\",\n} as const;\n"
+    }
+  ]
+}

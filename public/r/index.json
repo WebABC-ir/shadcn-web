@@ -574,6 +574,42 @@
       "type": "registry:ui",
       "title": "Scroll Spy",
       "files": ["registry/ui/scroll-spy.ts"]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline Edit",
+      "files": ["registry/ui/inline-edit.ts"]
+    },
+    {
+      "name": "confirm-button",
+      "type": "registry:ui",
+      "title": "Confirm Button",
+      "files": ["registry/ui/confirm-button.ts"]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split Button",
+      "files": ["registry/ui/split-button.ts"]
+    },
+    {
+      "name": "loading-button",
+      "type": "registry:ui",
+      "title": "Loading Button",
+      "files": ["registry/ui/loading-button.ts"]
+    },
+    {
+      "name": "new-items-pill",
+      "type": "registry:ui",
+      "title": "New Items Pill",
+      "files": ["registry/ui/new-items-pill.ts"]
+    },
+    {
+      "name": "reorder-list",
+      "type": "registry:ui",
+      "title": "Reorder List",
+      "files": ["registry/ui/reorder-list.ts"]
     }
   ]
 }

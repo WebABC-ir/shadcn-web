@@ -80,6 +80,12 @@ import "../registry/ui/code-tabs";
 import "../registry/ui/floating-label";
 import "../registry/ui/password-strength";
 import "../registry/ui/scroll-spy";
+import "../registry/ui/inline-edit";
+import "../registry/ui/confirm-button";
+import "../registry/ui/split-button";
+import "../registry/ui/loading-button";
+import "../registry/ui/new-items-pill";
+import "../registry/ui/reorder-list";
 
 import { mountAgentBridge } from "../registry/lib/agent";
 
@@ -510,5 +516,34 @@ document
     const sku = (event as CustomEvent<{ sku?: string }>).detail?.sku ?? "";
     if (stickyAtcStatus) {
       stickyAtcStatus.textContent = sku ? `Added ${sku}` : "Added to cart";
+    }
+  });
+
+// 15. Micro-UI & Action Controls demos
+const confirmBtnStatus = document.getElementById("pg-confirm-btn-status");
+document.getElementById("pg-confirm-btn")?.addEventListener("confirmed", () => {
+  if (confirmBtnStatus) {
+    confirmBtnStatus.textContent = "Confirmed";
+  }
+});
+
+const splitStatus = document.getElementById("pg-split-status");
+document
+  .getElementById("pg-split-btn")
+  ?.addEventListener("splitaction", (event) => {
+    const action =
+      (event as CustomEvent<{ action?: string }>).detail?.action ?? "";
+    if (splitStatus && action) {
+      splitStatus.textContent = `Action: ${action}`;
+    }
+  });
+
+const pillStatus = document.getElementById("pg-pill-status");
+document
+  .getElementById("pg-new-items-pill")
+  ?.addEventListener("revealitems", (event) => {
+    const count = (event as CustomEvent<{ count?: number }>).detail?.count ?? 0;
+    if (pillStatus) {
+      pillStatus.textContent = `Revealed ${count} updates`;
     }
   });

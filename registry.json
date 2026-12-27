@@ -691,6 +691,52 @@
       "type": "registry:ui",
       "title": "Scroll Spy",
       "files": [{ "path": "registry/ui/scroll-spy.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline Edit",
+      "files": [{ "path": "registry/ui/inline-edit.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "confirm-button",
+      "type": "registry:ui",
+      "title": "Confirm Button",
+      "files": [
+        { "path": "registry/ui/confirm-button.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split Button",
+      "files": [
+        { "path": "registry/ui/split-button.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "loading-button",
+      "type": "registry:ui",
+      "title": "Loading Button",
+      "files": [
+        { "path": "registry/ui/loading-button.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "new-items-pill",
+      "type": "registry:ui",
+      "title": "New Items Pill",
+      "files": [
+        { "path": "registry/ui/new-items-pill.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "reorder-list",
+      "type": "registry:ui",
+      "title": "Reorder List",
+      "files": [
+        { "path": "registry/ui/reorder-list.ts", "type": "registry:ui" }
+      ]
     }
   ]
 }

@@ -32487,6 +32487,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/confirm-button.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScConfirmButtonElement",
+          "description": "`<sc-confirm-button>` — Zero-React Light DOM two-step inline confirmation button. First click arms `data-confirming` with `confirm-label` (auto-resets after `timeout` ms); second click dispatches `confirmed` and resets.",
+          "tagName": "sc-confirm-button",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-confirm-button",
+          "declaration": {
+            "name": "ScConfirmButtonElement",
+            "module": "registry/ui/confirm-button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/copy-button.ts",
       "declarations": [
         {
@@ -32669,6 +32695,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/inline-edit.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScInlineEditElement",
+          "description": "`<sc-inline-edit>` — Zero-React Light DOM click-to-edit inline text control. Switches between `[data-inline-display]` and `[data-inline-editor]` on click, commits on Enter or `[data-inline-save]`, reverts on Escape or `[data-inline-cancel]`, and dispatches `inlinechange`.",
+          "tagName": "sc-inline-edit",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-inline-edit",
+          "declaration": {
+            "name": "ScInlineEditElement",
+            "module": "registry/ui/inline-edit.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/lightbox.ts",
       "declarations": [
         {
@@ -32689,6 +32741,32 @@
           "declaration": {
             "name": "ScLightboxElement",
             "module": "registry/ui/lightbox.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/loading-button.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScLoadingButtonElement",
+          "description": "`<sc-loading-button>` — Zero-React Light DOM async loading button wrapper. Manages `loading` attribute/property, `aria-busy`, disables the inner button while active to prevent duplicate submits, and optionally auto-resets via `auto-reset` ms.",
+          "tagName": "sc-loading-button",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-loading-button",
+          "declaration": {
+            "name": "ScLoadingButtonElement",
+            "module": "registry/ui/loading-button.ts"
           }
         }
       ]
@@ -32741,6 +32819,32 @@
           "declaration": {
             "name": "ScMiniCartElement",
             "module": "registry/ui/mini-cart.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/new-items-pill.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScNewItemsPillElement",
+          "description": "`<sc-new-items-pill>` — Zero-React Light DOM incoming feed/notification pill. Tracks `count` attribute/property, hides when count is 0, updates `[data-pill-label]`, and dispatches `revealitems` (resetting count to 0) when activated.",
+          "tagName": "sc-new-items-pill",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-new-items-pill",
+          "declaration": {
+            "name": "ScNewItemsPillElement",
+            "module": "registry/ui/new-items-pill.ts"
           }
         }
       ]
@@ -32877,6 +32981,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/reorder-list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScReorderListElement",
+          "description": "`<sc-reorder-list>` — Zero-React Light DOM keyboard & button-driven reorderable list. Reorders `[data-reorder-item]` children via `[data-move-up]` / `[data-move-down]` or `Alt+ArrowUp` / `Alt+ArrowDown`, announces changes in `[data-reorder-status]`, and dispatches `reorder`.",
+          "tagName": "sc-reorder-list",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-reorder-list",
+          "declaration": {
+            "name": "ScReorderListElement",
+            "module": "registry/ui/reorder-list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/scroll-spy.ts",
       "declarations": [
         {
@@ -32949,6 +33079,32 @@
           "declaration": {
             "name": "ScSidebarElement",
             "module": "registry/ui/sidebar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/split-button.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScSplitButtonElement",
+          "description": "`<sc-split-button>` — Zero-React Light DOM primary action + dropdown menu split button. Manages `[data-split-primary]`, `[data-split-toggle]` (`aria-expanded`), `[data-split-menu]`, `[data-split-item]`, Escape/outside-click dismissal, and dispatches `splitaction`.",
+          "tagName": "sc-split-button",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-split-button",
+          "declaration": {
+            "name": "ScSplitButtonElement",
+            "module": "registry/ui/split-button.ts"
           }
         }
       ]

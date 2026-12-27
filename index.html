@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>shadcn-web — Interactive Playground (91 Components + WebMCP)</title>
+    <title>shadcn-web — Interactive Playground (97 Components + WebMCP)</title>
   </head>
   <body>
     <header
@@ -14,7 +14,7 @@
       >
         <div class="flex items-center gap-2.5">
           <span class="text-base font-semibold tracking-tight">shadcn-web</span>
-          <span class="pg-badge">91 components</span>
+          <span class="pg-badge">97 components</span>
           <span id="pg-style-badge" class="pg-badge">vega</span>
         </div>
 
@@ -2733,11 +2733,11 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
               <sc-counter
                 id="pg-counter"
                 from="0"
-                to="91"
+                to="97"
                 duration="0"
                 suffix="+"
                 class="sc-counter text-lg"
-                >91+</sc-counter
+                >97+</sc-counter
               >
             </div>
           </article>
@@ -3477,11 +3477,265 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </div>
       </section>
 
-      <!-- Section 15: Keyboard Navigation Map -->
+      <!-- Section 15: Action Controls & Micro-UI -->
+      <section
+        id="pg-micro-ui"
+        aria-labelledby="sec-micro-ui"
+        class="flex flex-col gap-4"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-micro-ui" class="text-lg font-semibold">
+            15. Action Controls &amp; Micro-UI
+          </h2>
+          <span class="pg-badge"
+            >InlineEdit · ConfirmButton · SplitButton · LoadingButton ·
+            NewItemsPill · ReorderList</span
+          >
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Inline Edit -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Inline Edit</h3>
+            <sc-inline-edit
+              id="pg-inline-edit"
+              value="Q4 Launch Plan"
+              class="sc-inline-edit"
+            >
+              <button
+                type="button"
+                data-inline-display
+                class="sc-inline-edit-display"
+                aria-label="Edit title"
+              >
+                Q4 Launch Plan
+              </button>
+              <div data-inline-editor hidden class="sc-inline-edit-editor">
+                <input
+                  type="text"
+                  data-inline-input
+                  aria-label="Title"
+                  class="sc-input-control h-8"
+                />
+                <button
+                  type="button"
+                  data-inline-save
+                  class="sc-btn sc-btn--sm"
+                >
+                  Save
+                </button>
+                <button
+                  type="button"
+                  data-inline-cancel
+                  class="sc-btn sc-btn--outline sc-btn--sm"
+                >
+                  Cancel
+                </button>
+              </div>
+            </sc-inline-edit>
+          </article>
+
+          <!-- Confirm Button & Loading Button -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">
+                Confirm Button &amp; Loading Button
+              </h3>
+              <span
+                id="pg-confirm-btn-status"
+                class="text-xs text-muted-foreground"
+              ></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <sc-confirm-button
+                id="pg-confirm-btn"
+                confirm-label="Confirm delete?"
+                class="sc-confirm-button"
+              >
+                <button
+                  type="button"
+                  class="sc-btn sc-btn--destructive sc-btn--sm"
+                >
+                  Delete cache
+                </button>
+              </sc-confirm-button>
+
+              <sc-loading-button
+                id="pg-loading-btn"
+                loading-label="Deploying…"
+                auto-reset="200"
+                class="sc-loading-button"
+              >
+                <button type="button" class="sc-btn sc-btn--outline sc-btn--sm">
+                  Deploy
+                </button>
+              </sc-loading-button>
+            </div>
+          </article>
+
+          <!-- Split Button & New Items Pill -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">
+                Split Button &amp; New Items Pill
+              </h3>
+              <span id="pg-split-status" class="text-xs text-muted-foreground"
+                >Ready</span
+              >
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <sc-split-button id="pg-split-btn" class="sc-split-button">
+                <button
+                  type="button"
+                  data-split-primary="Publish"
+                  class="sc-btn sc-btn--sm sc-split-button-primary"
+                >
+                  Publish
+                </button>
+                <button
+                  type="button"
+                  data-split-toggle
+                  aria-label="More publish options"
+                  class="sc-btn sc-btn--sm sc-split-button-toggle"
+                >
+                  ▾
+                </button>
+                <div
+                  data-split-menu
+                  role="menu"
+                  hidden
+                  class="sc-split-button-menu"
+                >
+                  <button
+                    type="button"
+                    role="menuitem"
+                    data-split-item="Save Draft"
+                    class="sc-split-button-item"
+                  >
+                    Save Draft
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    data-split-item="Schedule"
+                    class="sc-split-button-item"
+                  >
+                    Schedule
+                  </button>
+                </div>
+              </sc-split-button>
+
+              <sc-new-items-pill
+                id="pg-new-items-pill"
+                count="3"
+                class="sc-new-items-pill"
+              >
+                <button type="button" class="sc-new-items-pill-btn">
+                  <span aria-hidden="true">↑</span>
+                  <span data-pill-label>3 new items</span>
+                </button>
+              </sc-new-items-pill>
+              <span
+                id="pg-pill-status"
+                class="text-xs text-muted-foreground"
+              ></span>
+            </div>
+          </article>
+
+          <!-- Reorder List -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Reorder List</h3>
+            <sc-reorder-list id="pg-reorder-list" class="sc-reorder-list">
+              <div
+                data-reorder-item="tokens"
+                data-reorder-label="Design Tokens"
+                class="sc-reorder-item"
+              >
+                <span class="font-medium">Design Tokens</span>
+                <div class="flex items-center gap-1">
+                  <button
+                    type="button"
+                    data-move-up
+                    class="sc-btn sc-btn--outline sc-btn--sm"
+                    aria-label="Move Design Tokens up"
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    data-move-down
+                    class="sc-btn sc-btn--outline sc-btn--sm"
+                    aria-label="Move Design Tokens down"
+                  >
+                    ↓
+                  </button>
+                </div>
+              </div>
+              <div
+                data-reorder-item="primitives"
+                data-reorder-label="UI Primitives"
+                class="sc-reorder-item"
+              >
+                <span class="font-medium">UI Primitives</span>
+                <div class="flex items-center gap-1">
+                  <button
+                    type="button"
+                    data-move-up
+                    class="sc-btn sc-btn--outline sc-btn--sm"
+                    aria-label="Move UI Primitives up"
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    data-move-down
+                    class="sc-btn sc-btn--outline sc-btn--sm"
+                    aria-label="Move UI Primitives down"
+                  >
+                    ↓
+                  </button>
+                </div>
+              </div>
+              <div
+                data-reorder-item="widgets"
+                data-reorder-label="Light DOM Widgets"
+                class="sc-reorder-item"
+              >
+                <span class="font-medium">Light DOM Widgets</span>
+                <div class="flex items-center gap-1">
+                  <button
+                    type="button"
+                    data-move-up
+                    class="sc-btn sc-btn--outline sc-btn--sm"
+                    aria-label="Move Light DOM Widgets up"
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    data-move-down
+                    class="sc-btn sc-btn--outline sc-btn--sm"
+                    aria-label="Move Light DOM Widgets down"
+                  >
+                    ↓
+                  </button>
+                </div>
+              </div>
+              <span
+                data-reorder-status
+                aria-live="polite"
+                class="sr-only"
+              ></span>
+            </sc-reorder-list>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 16: Keyboard Navigation Map -->
       <section aria-labelledby="sec-keyboard" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-keyboard" class="text-lg font-semibold">
-            15. Keyboard Navigation Map
+            16. Keyboard Navigation Map
           </h2>
           <span class="pg-badge">WAI-ARIA APG · LTR &amp; RTL</span>
         </div>
@@ -3548,11 +3802,11 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </article>
       </section>
 
-      <!-- Section 16: WebMCP Agent Bridge -->
+      <!-- Section 17: WebMCP Agent Bridge -->
       <section aria-labelledby="sec-agent" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-agent" class="text-lg font-semibold">
-            16. WebMCP Agent Bridge Inspector
+            17. WebMCP Agent Bridge Inspector
           </h2>
           <span class="pg-badge">@ui-sdk/web/agent</span>
         </div>
