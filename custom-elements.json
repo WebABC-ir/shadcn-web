@@ -32591,6 +32591,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/content-slider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScContentSliderElement",
+          "description": "`<sc-content-slider>` — Zero-React Light DOM multi-slide content carousel. Supports `slides-per-view` (`data-spv`), `loop` (`data-loop`), `autoplay` ms (`data-autoplay`) with `prefers-reduced-motion` guard, hover/focus/visibility/ IntersectionObserver pause, auto-generated dots (`[data-slider-dots]`), live counter (`[data-slider-counter]`), pointer swipe, and RTL-aware keyboard nav.",
+          "tagName": "sc-content-slider",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-content-slider",
+          "declaration": {
+            "name": "ScContentSliderElement",
+            "module": "registry/ui/content-slider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/content-toggle.ts",
       "declarations": [
         {
@@ -32721,6 +32747,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/date-popover.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScDatePopoverElement",
+          "description": "`<sc-date-popover>` — Zero-React Light DOM single-date or date-range popover picker. Syncs selected ISO date (`YYYY-MM-DD` or `YYYY-MM-DD to YYYY-MM-DD`) to `[data-dp-input]` and localized label to `[data-dp-display]`. Supports `mode=\"single\"|\"range\"`, `min`, `max`, `week-start`, `placeholder`, `locale`, Today/Clear actions, Escape/outside-click close with focus restoration, and `datechange` + `shadcn:date-change` events.",
+          "tagName": "sc-date-popover",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-date-popover",
+          "declaration": {
+            "name": "ScDatePopoverElement",
+            "module": "registry/ui/date-popover.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/embed-lite.ts",
       "declarations": [
         {
@@ -32741,6 +32793,32 @@
           "declaration": {
             "name": "ScEmbedLiteElement",
             "module": "registry/ui/embed-lite.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/event-calendar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScEventCalendarElement",
+          "description": "`<sc-event-calendar>` — Zero-React Light DOM interactive monthly calendar with events. Supports SSR-hydrated initial month grid, prev/next month navigation (`[data-cal-prev]`, `[data-cal-next]`), day selection with `aria-pressed`, event markers & list display (`[data-cal-events]`), and `dateselect` CustomEvent.",
+          "tagName": "sc-event-calendar",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-event-calendar",
+          "declaration": {
+            "name": "ScEventCalendarElement",
+            "module": "registry/ui/event-calendar.ts"
           }
         }
       ]
@@ -33220,7 +33298,7 @@
         {
           "kind": "class",
           "name": "ScProductGalleryElement",
-          "description": "`<sc-product-gallery>` — Zero-React Light DOM product image gallery. Switches `[data-gallery-stage]` image from `[data-gallery-thumb]` buttons with `aria-pressed`, RTL-aware arrow keys, and dispatches `slidechange`.",
+          "description": "`<sc-product-gallery>` — Zero-React Light DOM product image gallery. Switches `[data-gallery-stage]` image (src, srcset, alt) from `[data-gallery-thumb]` buttons with `aria-pressed`, `aria-current`, `data-active`, `is-active`, optional hover zoom (`[data-gallery-zoom-toggle]` + `[data-gallery-stage-wrap]`), optional native `<dialog data-gallery-lightbox>` with prev/next/counter/close, RTL-aware arrow keys, and `slidechange` event.",
           "tagName": "sc-product-gallery",
           "customElement": true,
           "superclass": {
@@ -33636,7 +33714,7 @@
         {
           "kind": "class",
           "name": "ScStickyAtcElement",
-          "description": "`<sc-sticky-atc>` — Zero-React Light DOM sticky Add-to-Cart bar. Observes a `target` selector (primary Add-to-Cart button) and reveals when it scrolls out of view (unless `always-visible` is set). Dispatches `addtocart`.",
+          "description": "`<sc-sticky-atc>` — Zero-React Light DOM sticky Add-to-Cart bar. Observes a `target` selector (e.g. `form.cart` or primary Add-to-Cart button) and reveals when scrolled out of view (or scrolled past when `mode=\"scrolled-past\"`). Syncs `data-visible`, `is-visible` class, `aria-hidden`, and `inert`. When `[data-atc-action]` is clicked, dispatches `addtocart` and—if `auto-submit` is set—clicks the target form's submit button or scrolls to it for variation selection.",
           "tagName": "sc-sticky-atc",
           "customElement": true,
           "superclass": {

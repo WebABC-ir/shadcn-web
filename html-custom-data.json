@@ -14885,6 +14885,13 @@
       }
     },
     {
+      "name": "sc-content-slider",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-content-slider>` — Zero-React Light DOM multi-slide content carousel. Supports `slides-per-view` (`data-spv`), `loop` (`data-loop`), `autoplay` ms (`data-autoplay`) with `prefers-reduced-motion` guard, hover/focus/visibility/ IntersectionObserver pause, auto-generated dots (`[data-slider-dots]`), live counter (`[data-slider-counter]`), pointer swipe, and RTL-aware keyboard nav.\n\n`import \"registry/ui/content-slider.ts\";`"
+      }
+    },
+    {
       "name": "sc-content-toggle",
       "description": {
         "kind": "markdown",
@@ -14920,10 +14927,24 @@
       }
     },
     {
+      "name": "sc-date-popover",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-date-popover>` — Zero-React Light DOM single-date or date-range popover picker. Syncs selected ISO date (`YYYY-MM-DD` or `YYYY-MM-DD to YYYY-MM-DD`) to `[data-dp-input]` and localized label to `[data-dp-display]`. Supports `mode=\"single\"|\"range\"`, `min`, `max`, `week-start`, `placeholder`, `locale`, Today/Clear actions, Escape/outside-click close with focus restoration, and `datechange` + `shadcn:date-change` events.\n\n`import \"registry/ui/date-popover.ts\";`"
+      }
+    },
+    {
       "name": "sc-embed-lite",
       "description": {
         "kind": "markdown",
         "value": "`<sc-embed-lite>` — Zero-React, zero-Lit click-to-load media facade. Preconnects the embed origin on hover/focus and swaps the poster for a live `<iframe>` or `<video>` on click of `[data-embed-play]` (or any `<button>`), saving hundreds of KB on initial load for YouTube, Vimeo, MP4/WebM, and embeds. When `mode=\"dialog\"` (or a nested `<dialog>` + `[data-embed-slot]` is present), clicking `[data-embed-play]` opens the native `<dialog>` modal, mounts the media inside `[data-embed-slot]`, and unmounts it + restores focus on close.\n\n`import \"registry/ui/embed-lite.ts\";`"
+      }
+    },
+    {
+      "name": "sc-event-calendar",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-event-calendar>` — Zero-React Light DOM interactive monthly calendar with events. Supports SSR-hydrated initial month grid, prev/next month navigation (`[data-cal-prev]`, `[data-cal-next]`), day selection with `aria-pressed`, event markers & list display (`[data-cal-events]`), and `dateselect` CustomEvent.\n\n`import \"registry/ui/event-calendar.ts\";`"
       }
     },
     {
@@ -15056,7 +15077,7 @@
       "name": "sc-product-gallery",
       "description": {
         "kind": "markdown",
-        "value": "`<sc-product-gallery>` — Zero-React Light DOM product image gallery. Switches `[data-gallery-stage]` image from `[data-gallery-thumb]` buttons with `aria-pressed`, RTL-aware arrow keys, and dispatches `slidechange`.\n\n`import \"registry/ui/product-gallery.ts\";`"
+        "value": "`<sc-product-gallery>` — Zero-React Light DOM product image gallery. Switches `[data-gallery-stage]` image (src, srcset, alt) from `[data-gallery-thumb]` buttons with `aria-pressed`, `aria-current`, `data-active`, `is-active`, optional hover zoom (`[data-gallery-zoom-toggle]` + `[data-gallery-stage-wrap]`), optional native `<dialog data-gallery-lightbox>` with prev/next/counter/close, RTL-aware arrow keys, and `slidechange` event.\n\n`import \"registry/ui/product-gallery.ts\";`"
       }
     },
     {
@@ -15168,7 +15189,7 @@
       "name": "sc-sticky-atc",
       "description": {
         "kind": "markdown",
-        "value": "`<sc-sticky-atc>` — Zero-React Light DOM sticky Add-to-Cart bar. Observes a `target` selector (primary Add-to-Cart button) and reveals when it scrolls out of view (unless `always-visible` is set). Dispatches `addtocart`.\n\n`import \"registry/ui/sticky-atc.ts\";`"
+        "value": "`<sc-sticky-atc>` — Zero-React Light DOM sticky Add-to-Cart bar. Observes a `target` selector (e.g. `form.cart` or primary Add-to-Cart button) and reveals when scrolled out of view (or scrolled past when `mode=\"scrolled-past\"`). Syncs `data-visible`, `is-visible` class, `aria-hidden`, and `inert`. When `[data-atc-action]` is clicked, dispatches `addtocart` and—if `auto-submit` is set—clicks the target form's submit button or scrolls to it for variation selection.\n\n`import \"registry/ui/sticky-atc.ts\";`"
       }
     },
     {

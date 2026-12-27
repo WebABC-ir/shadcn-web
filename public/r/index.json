@@ -754,6 +754,24 @@
       "type": "registry:ui",
       "title": "Toast Trigger",
       "files": ["registry/ui/toast-trigger.ts"]
+    },
+    {
+      "name": "content-slider",
+      "type": "registry:ui",
+      "title": "Content Slider",
+      "files": ["registry/ui/content-slider.ts"]
+    },
+    {
+      "name": "event-calendar",
+      "type": "registry:ui",
+      "title": "Event Calendar",
+      "files": ["registry/ui/event-calendar.ts"]
+    },
+    {
+      "name": "date-popover",
+      "type": "registry:ui",
+      "title": "Date Popover",
+      "files": ["registry/ui/date-popover.ts"]
     }
   ]
 }

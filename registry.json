@@ -1462,6 +1462,39 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "content-slider",
+      "type": "registry:ui",
+      "title": "Content Slider",
+      "files": [
+        {
+          "path": "registry/ui/content-slider.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar",
+      "type": "registry:ui",
+      "title": "Event Calendar",
+      "files": [
+        {
+          "path": "registry/ui/event-calendar.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-popover",
+      "type": "registry:ui",
+      "title": "Date Popover",
+      "files": [
+        {
+          "path": "registry/ui/date-popover.ts",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
