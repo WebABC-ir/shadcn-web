@@ -69,15 +69,10 @@ test.describe("interactive Light DOM widgets E2E and WCAG AA", () => {
         .analyze();
       expect(lightScan.violations).toEqual([]);
 
-      // Switch to Dark mode, settle computed styles, and re-audit
+      // Switch to Dark mode, let 150ms button background transition settle, and re-audit
       await page.locator("#pg-theme-toggle").click();
       await expect(page.locator("html")).toHaveClass(/dark/);
-      await page.evaluate(
-        () =>
-          new Promise<void>((resolve) =>
-            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-          ),
-      );
+      await page.waitForTimeout(220);
       const darkScan = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();

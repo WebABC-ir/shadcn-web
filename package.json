@@ -1,6 +1,6 @@
 {
   "name": "shadcn-web",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "description": "Zero-account, MIT open-source shadcn-compatible Web Components registry built on @ui-sdk/web, Tailwind CSS v4, and the 8 official shadcn structural styles (zero React, zero Lit).",
   "license": "MIT",
   "type": "module",
