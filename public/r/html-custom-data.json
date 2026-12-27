@@ -480,6 +480,679 @@
       ]
     },
     {
+      "name": "ui-autocomplete",
+      "description": {
+        "kind": "markdown",
+        "value": "Suggest text while someone types, without limiting what they can enter.\n\nUse the following composition to build a `ui-autocomplete`:\n\n```text\nui-autocomplete\n├── ui-autocomplete-label\n├── ui-autocomplete-input\n│   └── input\n└── ui-autocomplete-content\n    ├── ui-autocomplete-empty\n    └── ui-autocomplete-list\n        ├── ui-autocomplete-item\n        └── ui-autocomplete-item\n```\n\nName the input, then put suggestions in a list inside the popup. `ui-autocomplete-input` wraps a native input. Each suggestion needs a unique value.\n\nParts: `<ui-autocomplete-label>`, `<ui-autocomplete-input>`, `<ui-autocomplete-trigger>`, `<ui-autocomplete-clear>`, `<ui-autocomplete-content>`, `<ui-autocomplete-list>`, `<ui-autocomplete-item>`, `<ui-autocomplete-item-text>`, `<ui-autocomplete-item-icon>`, `<ui-autocomplete-group>`, `<ui-autocomplete-group-label>`, `<ui-autocomplete-separator>`, `<ui-autocomplete-empty>`, `<ui-autocomplete-status>`, `<ui-autocomplete-arrow>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`."
+      },
+      "attributes": [
+        {
+          "name": "container",
+          "description": {
+            "kind": "markdown",
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+          }
+        },
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The text. Pass it to control it.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-value",
+          "description": {
+            "kind": "markdown",
+            "value": "The text at first, when uncontrolled. A form reset returns to it.\n\n`string`"
+          }
+        },
+        {
+          "name": "open",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the suggestions are open. Pass it to control them.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "default-open",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the suggestions start open, when uncontrolled.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "filter",
+          "description": {
+            "kind": "markdown",
+            "value": "How typing narrows the suggestions: `\"contains\"`, `\"startsWith\"`, `\"fuzzy\"`, a function of the item and the text, or `false` to keep every one, for results a server already filtered.\n\n`false | \"startsWith\" | \"contains\" | \"fuzzy\"`"
+          }
+        },
+        {
+          "name": "inline-complete",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether typing completes the text with the first suggestion that starts with it, with the rest selected after the caret: ArrowRight or End accepts it, Backspace and Escape take it back out, and arrow keys fill in the suggestion they highlight.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "auto-highlight",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the first suggestion is highlighted while typing, so Enter chooses it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "open-on-focus",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the suggestions open when the field gets focus, like recent searches, even before anything is typed.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "submit-on-select",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether choosing a suggestion submits, like a search box: `submit` runs, then the form submits.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "status",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether results are loading or failed, for the empty and status parts. Sets `aria-busy` on the list while loading.\n\n`\"error\" | \"idle\" | \"loading\"`"
+          },
+          "values": [
+            {
+              "name": "error"
+            },
+            {
+              "name": "idle"
+            },
+            {
+              "name": "loading"
+            }
+          ]
+        },
+        {
+          "name": "loop",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether arrow keys wrap from the last suggestion to the first.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "modal",
+          "description": {
+            "kind": "markdown",
+            "value": "`false`: the page stays usable while the suggestions are open. `\"pointer\"`: an outside press only closes them. `true`: also locks scroll and makes the rest of the page inert.\n\n`boolean | \"pointer\"`"
+          }
+        },
+        {
+          "name": "presentation",
+          "description": {
+            "kind": "markdown",
+            "value": "How the suggestions present. `\"sheet\"` slides them up from the bottom of the screen with the field in its header, where they can be swiped away, and `\"auto\"` does that on small touch screens. A tap that opens a sheet leaves the keyboard closed until the field in the header is tapped. Decided each time they open; the server renders `\"popover\"` for `\"auto\"`.\n\n`\"popover\" | \"sheet\" | \"auto\"`"
+          },
+          "values": [
+            {
+              "name": "popover"
+            },
+            {
+              "name": "sheet"
+            },
+            {
+              "name": "auto"
+            }
+          ]
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Disables the field like a native input: it can't be focused or changed, and its text isn't submitted.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "read-only",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps the field focusable and its text submitted, but stops changes.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "required",
+          "description": {
+            "kind": "markdown",
+            "value": "Blocks form submission while the field is empty, with the browser's own message.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "name",
+          "description": {
+            "kind": "markdown",
+            "value": "The name the text submits under.\n\n`string`"
+          }
+        },
+        {
+          "name": "form",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of a form to belong to, when the field isn't inside that form.\n\n`string`"
+          }
+        },
+        {
+          "name": "dismissible",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether Escape, an outside press, focus or the window leaving, Android's back gesture and a sheet's swipe can close it. Triggers, Close parts and the controller always can. Pass `false` while it holds unsaved work, and ask in `dismissattempt`.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-autocomplete-label",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-disabled` (Present when the field is disabled, by its own prop, a field or a `<fieldset>`), `data-readonly` (Present when the field is read-only), `data-required` (Present when the field is required)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-autocomplete-input",
+      "description": {
+        "kind": "markdown",
+        "value": "Wrappers, so the field stays a real input and the buttons real buttons.\n\nPart of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-closed` (Present while the suggestions are closed, including while they animate out), `data-open` (Present while the suggestions are open), `data-disabled` (Present when the field is disabled, by its own prop, a field or a `<fieldset>`), `data-readonly` (Present when the field is read-only), `data-required` (Present when the field is required)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-autocomplete-trigger",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-closed` (Present while the suggestions are closed, including while they animate out), `data-open` (Present while the suggestions are open), `data-disabled` (Present when the field is disabled, by its own prop, a field or a `<fieldset>`), `data-readonly` (Present when the field is read-only), `data-required` (Present when the field is required)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-autocomplete-clear",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-disabled` (Present when the field is disabled or read-only)."
+      },
+      "attributes": [
+        {
+          "name": "keep-mounted",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the clear button stays in the page while the field is empty.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-autocomplete-content",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-closed` (Present while the suggestions are closed, including while they animate out), `data-presentation` (How the suggestions present this time they're open), `data-open` (Present while the suggestions are open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the list animates out. Style the state you animate to), `data-side` (Where the suggestions ended up, after flipping away from edges), `data-align` (How the suggestions line up with the field), `data-modality` (Whether the keyboard or a pointer moves the highlight. Style a focus ring for the keyboard only), `data-has-icons` (Present while any suggestion inside holds an icon part, so items without one can line up)."
+      },
+      "attributes": [
+        {
+          "name": "side",
+          "description": {
+            "kind": "markdown",
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the field the suggestions open on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+          },
+          "values": [
+            {
+              "name": "top"
+            },
+            {
+              "name": "bottom"
+            },
+            {
+              "name": "left"
+            },
+            {
+              "name": "right"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
+        },
+        {
+          "name": "align",
+          "description": {
+            "kind": "markdown",
+            "value": "How the popup lines up with the anchor along that side. `start` and `end` follow the reading direction. How the suggestions line up with the field along that side.\n\n`\"center\" | \"start\" | \"end\"`"
+          },
+          "values": [
+            {
+              "name": "center"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
+        },
+        {
+          "name": "side-offset",
+          "description": {
+            "kind": "markdown",
+            "value": "Gap between the anchor and the popup, in pixels. Gap between the field and the suggestions, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "align-offset",
+          "description": {
+            "kind": "markdown",
+            "value": "Shift along the anchor, in pixels. Shift along the field, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "collision-padding",
+          "description": {
+            "kind": "markdown",
+            "value": "Space to keep from the viewport edges, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "arrow-padding",
+          "description": {
+            "kind": "markdown",
+            "value": "Space to keep between the arrow and the popup's corners, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "container",
+          "description": {
+            "kind": "markdown",
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+          }
+        },
+        {
+          "name": "anchor",
+          "description": {
+            "kind": "markdown",
+            "value": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.\n\n`string`"
+          }
+        },
+        {
+          "name": "keep-mounted",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the suggestions stay in the page, hidden, while closed.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-autocomplete-list",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-autocomplete-item",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-disabled` (Present when the suggestion can't be chosen. Arrow keys skip it), `data-highlighted` (Present on the highlighted suggestion, which Enter fills in. Focus stays in the field), `data-has-icon` (Present on a suggestion while it holds an icon part)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "Identifies the suggestion. Choosing it fills the field with its `label`, or with this when there's none.\n\n`string`"
+          }
+        },
+        {
+          "name": "label",
+          "description": {
+            "kind": "markdown",
+            "value": "The text the field gets and filtering matches, when the content isn't plain text. Not the accessible name: use `aria-label` for that.\n\n`string`"
+          }
+        },
+        {
+          "name": "keywords",
+          "description": {
+            "kind": "markdown",
+            "value": "More words filtering matches. In the attribute, separate values with commas.\n\n`string`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps the suggestion from being chosen. Sets `data-disabled` and `aria-disabled`.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "index",
+          "description": {
+            "kind": "markdown",
+            "value": "The suggestion's position among all visible ones, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`.\n\n`number`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-autocomplete-item-text",
+      "description": {
+        "kind": "markdown",
+        "value": "Its text, with what the field's text matched in <mark>. It holds text only.\n\nPart of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-matched` (Present on a suggestion's text while the field's text matched part of it, which is marked)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-autocomplete-item-icon",
+      "description": {
+        "kind": "markdown",
+        "value": "An icon inside a suggestion. Screen readers and filtering skip it.\n\nPart of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-mirror` (Present on an icon that flips in right-to-left text, with `mirror`)."
+      },
+      "attributes": [
+        {
+          "name": "mirror",
+          "description": {
+            "kind": "markdown",
+            "value": "Flips the icon horizontally in right-to-left text, for icons that point a way, like arrows and chevrons. Icons that picture a thing, like a clock or a check, stay as they are.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-autocomplete-group",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-autocomplete-group-label",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-autocomplete-separator",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-autocomplete-empty",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-loading` (Present while results load, with `status=\"loading\"`), `data-empty` (Present while no suggestion matches)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-autocomplete-status",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-loading` (Present while results load, with `status=\"loading\"`)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-autocomplete-arrow",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-closed` (Present while the suggestions are closed, including while they animate out), `data-open` (Present while the suggestions are open), `data-side` (Where the suggestions ended up, after flipping away from edges), `data-align` (How the suggestions line up with the field), `data-arrow-clamped` (Present on the arrow when it stops short of the middle of the field, held back by `arrowPadding`)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
       "name": "ui-avatar",
       "description": {
         "kind": "markdown",
@@ -2976,6 +3649,147 @@
       ]
     },
     {
+      "name": "ui-date-input",
+      "description": {
+        "kind": "markdown",
+        "value": "Type a date one part at a time, in the order your user's language writes it.\n\nUse the following composition to build a `ui-date-input`:\n\n```text\nui-date-input\n├── ui-date-input-segment\n│   └── input\n└── ui-date-input-segment\n```\n\n`<ui-date-input>` renders a group with one `<ui-date-input-segment>` for each part of the date: month, day and year in English, day, month and year in German. Each segment you type in holds an `<input>`. The slashes or dots between them are segments too, as plain text. The input renders its segments for you; give it a `<template>` only to change them, as in [Custom Rendering](#custom-rendering).\n\nParts: `<ui-date-input-segment>`.\n\nDefined by `import \"@ui-sdk/web/date-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-invalid` (Present while the date is before `min`, after `max` or unavailable), `data-empty` (Present while every segment is empty)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The value: an ISO date like `\"2026-11-02\"`, with a time granularity a date and time like `\"2026-11-02T14:30\"`, or `null`. Pass it to control the input.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-value",
+          "description": {
+            "kind": "markdown",
+            "value": "The value it starts with, when uncontrolled, and goes back to when its form resets.\n\n`string`"
+          }
+        },
+        {
+          "name": "granularity",
+          "description": {
+            "kind": "markdown",
+            "value": "The smallest unit it shows. `\"day\"` shows a date, and `\"hour\"`, `\"minute\"` or `\"second\"` add the time down to it.\n\n`\"day\" | \"hour\" | \"minute\" | \"second\"`"
+          },
+          "values": [
+            {
+              "name": "day"
+            },
+            {
+              "name": "hour"
+            },
+            {
+              "name": "minute"
+            },
+            {
+              "name": "second"
+            }
+          ]
+        },
+        {
+          "name": "hour-cycle",
+          "description": {
+            "kind": "markdown",
+            "value": "A 12 or 24 hour clock for the time. Defaults to the locale's.\n\n`number`"
+          }
+        },
+        {
+          "name": "min",
+          "description": {
+            "kind": "markdown",
+            "value": "The earliest value, as an ISO date or date and time. A value before it is invalid.\n\n`string`"
+          }
+        },
+        {
+          "name": "max",
+          "description": {
+            "kind": "markdown",
+            "value": "The latest value. A date alone takes any time that day. A value after it is invalid.\n\n`string`"
+          }
+        },
+        {
+          "name": "unavailable",
+          "description": {
+            "kind": "markdown",
+            "value": "Dates that can't be chosen, as in Calendar: ISO dates, `{ from, to }` ranges, weekdays or a function. A value on one is invalid. In the attribute, separate values with commas.\n\n`string`"
+          }
+        },
+        {
+          "name": "locale",
+          "description": {
+            "kind": "markdown",
+            "value": "The language whose order, separators and clock it shows. Defaults to the page's.\n\n`string`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether it can't be used.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "read-only",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the value can be seen but not changed.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "required",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether a value must be entered before its form submits.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "name",
+          "description": {
+            "kind": "markdown",
+            "value": "The name the value submits under.\n\n`string`"
+          }
+        },
+        {
+          "name": "form",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the form it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-date-input-segment",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-date-input>`.\n\nDefined by `import \"@ui-sdk/web/date-input\"`.\n\nStyling hooks: `data-type` (The segment's unit, or `literal` for the text between segments), `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-invalid` (Present while the date is before `min`, after `max` or unavailable), `data-empty` (Present while the segment is empty. It shows its placeholder)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-date-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
       "name": "ui-date-picker",
       "description": {
         "kind": "markdown",
@@ -4481,6 +5295,230 @@
       ]
     },
     {
+      "name": "ui-file-input",
+      "description": {
+        "kind": "markdown",
+        "value": "Choose, drop, or paste files, validate them, and submit them with a form.\n\nUse the following composition to build a `ui-file-input`:\n\n```text\nui-file-input\n├── ui-file-input-trigger\n│   └── button\n├── ui-file-input-dropzone\n└── ui-file-input-list\n    └── template\n        └── ui-file-input-item\n            └── ui-file-input-item-remove\n                └── button\n```\n\nThe trigger wraps a native button that opens the system file picker. The drop zone takes files that are dropped on it or pasted while focus is inside it; keep a trigger beside it for people using a keyboard. The list copies the item in its `<template>` once for each file, and an item's `file` property holds its file; elements in the item with `data-file=\"name\"`, `\"size\"`, `\"type\"` or `\"path\"` show that about the file. A remove button wraps a native button that removes its item's file.\n\nParts: `<ui-file-input-trigger>`, `<ui-file-input-dropzone>`, `<ui-file-input-list>`, `<ui-file-input-item>`, `<ui-file-input-item-remove>`.\n\nDefined by `import \"@ui-sdk/web/file-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-required` (Present when a file is required), `data-dragging` (Present while files are dragged over one of its drop zones)."
+      },
+      "attributes": [
+        {
+          "name": "accept",
+          "description": {
+            "kind": "markdown",
+            "value": "The files to accept, like the `accept` attribute: MIME types (`\"image/png\"`), wildcards (`\"image/*\"`) and extensions (`\".pdf\"`), in a comma-separated string or an array. Without it, any file.\n\n`string`"
+          }
+        },
+        {
+          "name": "max-files",
+          "description": {
+            "kind": "markdown",
+            "value": "The most files accepted at a time. The first ones that pass the other checks are accepted, and the rest are rejected.\n\n`number`"
+          }
+        },
+        {
+          "name": "max-size",
+          "description": {
+            "kind": "markdown",
+            "value": "The largest size accepted, in bytes.\n\n`number`"
+          }
+        },
+        {
+          "name": "min-size",
+          "description": {
+            "kind": "markdown",
+            "value": "The smallest size accepted, in bytes.\n\n`number`"
+          }
+        },
+        {
+          "name": "multiple",
+          "description": {
+            "kind": "markdown",
+            "value": "Holds more than one file. New files join the ones it has, up to `maxFiles` in all. Without it, a new file replaces the one it has.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "directory",
+          "description": {
+            "kind": "markdown",
+            "value": "Picks a whole folder, with every file inside it. Turns on `multiple`.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "capture",
+          "description": {
+            "kind": "markdown",
+            "value": "Opens the camera on phones instead of the files: `\"user\"` for the front camera, `\"environment\"` for the back one, or `true` for the default one.\n\n`boolean | \"user\" | \"environment\"`"
+          }
+        },
+        {
+          "name": "name",
+          "description": {
+            "kind": "markdown",
+            "value": "The name the files submit under. Without one, nothing is submitted.\n\n`string`"
+          }
+        },
+        {
+          "name": "form",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of a form to belong to, when it isn't inside that form.\n\n`string`"
+          }
+        },
+        {
+          "name": "required",
+          "description": {
+            "kind": "markdown",
+            "value": "Blocks form submission until it holds a file, with the browser's own message.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Disables it like a native control: the trigger can't be focused or used, drops and pastes are ignored, and nothing is submitted.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-file-input-trigger",
+      "description": {
+        "kind": "markdown",
+        "value": "Wraps your own <button>, so it keeps its native behavior.\n\nPart of `<ui-file-input>`.\n\nDefined by `import \"@ui-sdk/web/file-input\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-file-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-file-input-dropzone",
+      "description": {
+        "kind": "markdown",
+        "value": "`paste-target` is \"document\" or a CSS selector.\n\nPart of `<ui-file-input>`.\n\nDefined by `import \"@ui-sdk/web/file-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-dragging` (Present while files are dragged over the zone, or the window with `target=\"document\"`), `data-drag-accept` (Present while dragged files look acceptable, from their types and count), `data-drag-reject` (Present while a dragged file has a type `accept` rules out, or there are too many)."
+      },
+      "attributes": [
+        {
+          "name": "target",
+          "description": {
+            "kind": "markdown",
+            "value": "Where it takes drops. `\"document\"` takes files dropped anywhere on the page, and the zone shows `data-dragging` while files are over the window, so it can be a full-page overlay.\n\n`\"document\" | \"element\"`"
+          },
+          "values": [
+            {
+              "name": "document"
+            },
+            {
+              "name": "element"
+            }
+          ]
+        },
+        {
+          "name": "paste-target",
+          "description": {
+            "kind": "markdown",
+            "value": "Somewhere else to take pasted files from, on top of pastes while focus is inside the zone: `\"document\"`, an element, a CSS selector, or a function that returns an element, like a prompt's text area. Text pastes are left alone.\n\n`string`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-file-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-file-input-list",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-file-input>`.\n\nDefined by `import \"@ui-sdk/web/file-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-required` (Present when a file is required)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-file-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-file-input-item",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-file-input>`.\n\nDefined by `import \"@ui-sdk/web/file-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-file-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-file-input-item-remove",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-file-input>`.\n\nDefined by `import \"@ui-sdk/web/file-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-file-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
       "name": "ui-hover-card",
       "description": {
         "kind": "markdown",
@@ -4816,6 +5854,334 @@
             "kind": "markdown",
             "value": "The id of the <ui-input-group> it belongs to, when it isn't inside it.\n\n`string`"
           }
+        }
+      ]
+    },
+    {
+      "name": "ui-listbox",
+      "description": {
+        "kind": "markdown",
+        "value": "Choose one or several options from an always-visible list.\n\nUse the following composition to build a `ui-listbox`:\n\n```text\nui-listbox\n├── ui-listbox-item\n│   └── ui-listbox-item-indicator\n└── ui-listbox-item\n    └── ui-listbox-item-indicator\n```\n\nGive the list an accessible name and each option a unique value. `ui-listbox-item-indicator` shows its content when that option is selected.\n\nYou can also name the list with a Field label or `aria-labelledby`. Keep buttons, search fields, and empty messages outside the list: its contents should be options, groups, and separators.\n\nParts: `<ui-listbox-item>`, `<ui-listbox-item-indicator>`, `<ui-listbox-item-icon>`, `<ui-listbox-group>`, `<ui-listbox-group-label>`, `<ui-listbox-separator>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`.\n\nStyling hooks: `data-orientation` (Which arrow keys move between items), `data-disabled` (Present when the listbox is disabled, by its own prop, a Field or a `<fieldset>`), `data-readonly` (Present when the listbox is read-only), `data-required` (Present when the listbox is required), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The selected value, or values with `multiple`. Pass it to control the listbox.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-value",
+          "description": {
+            "kind": "markdown",
+            "value": "The value or values selected at first, when uncontrolled. A form reset returns to it.\n\n`string`"
+          }
+        },
+        {
+          "name": "multiple",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether several items can be selected.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "activation",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the selection follows focus. `\"automatic\"`: arrow keys, Home, End and typing select the option they move to, and with `multiple` a press replaces the selection while Ctrl or ⌘ adds to it, like a native multiple select. `\"manual\"`: keys only move focus, and Space, Enter or a press selects, or toggles with `multiple`.\n\n`\"automatic\" | \"manual\"`"
+          },
+          "values": [
+            {
+              "name": "automatic"
+            },
+            {
+              "name": "manual"
+            }
+          ]
+        },
+        {
+          "name": "deselectable",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether pressing the selected item of a single listbox unselects it, so nothing is selected.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "orientation",
+          "description": {
+            "kind": "markdown",
+            "value": "Which arrow keys move between items. Horizontal lists use Left and Right, swapped in right-to-left text.\n\n`\"horizontal\" | \"vertical\"`"
+          },
+          "values": [
+            {
+              "name": "horizontal"
+            },
+            {
+              "name": "vertical"
+            }
+          ]
+        },
+        {
+          "name": "loop",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether arrow keys wrap from the last item to the first. Shift with an arrow never wraps.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "virtual-focus",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps focus on the list itself, which points at the highlighted option with `aria-activedescendant`, instead of moving focus onto the options.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "keep-in-view",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the list scrolls the option keys move to into view, and the selected option when it first shows. Turn it off when something else scrolls the list, like `bindScrollPicker`.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Disables the listbox like a native control: its items can't be focused or chosen, and the value isn't submitted.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "read-only",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps the listbox focusable and its value submitted, but stops changes.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "required",
+          "description": {
+            "kind": "markdown",
+            "value": "Blocks form submission until a value is selected, with the browser's own message.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "name",
+          "description": {
+            "kind": "markdown",
+            "value": "The name the value submits under. Without one, the listbox submits nothing.\n\n`string`"
+          }
+        },
+        {
+          "name": "form",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of a form to belong to, when the listbox isn't inside that form.\n\n`string`"
+          }
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-listbox-item",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-listbox>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`.\n\nStyling hooks: `data-selected` (Present on selected items, and on the check inside them), `data-disabled` (Present when the item can't be chosen. It can still be focused), `data-highlighted` (Present on the item that has focus), `data-has-icon` (Present on an item while it holds an icon part)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "What the value becomes when the item is chosen. A string, or any value with `itemToValue`.\n\n`string`"
+          }
+        },
+        {
+          "name": "label",
+          "description": {
+            "kind": "markdown",
+            "value": "The text typing finds, when the content isn't plain text. Not the accessible name: use `aria-label` for that.\n\n`string`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps the item from being chosen. Arrow keys, typing and ranges skip it. Sets `data-disabled` and `aria-disabled`.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "index",
+          "description": {
+            "kind": "markdown",
+            "value": "The item's position among all items, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`.\n\n`number`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-listbox> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-listbox-item-indicator",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-listbox>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`.\n\nStyling hooks: `data-selected` (Present on selected items, and on the check inside them)."
+      },
+      "attributes": [
+        {
+          "name": "keep-mounted",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the indicator stays in the page while its item isn't selected, so it can be styled or animated in both states.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-listbox> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-listbox-item-icon",
+      "description": {
+        "kind": "markdown",
+        "value": "An icon inside an item. Screen readers and typeahead skip it.\n\nPart of `<ui-listbox>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`.\n\nStyling hooks: `data-mirror` (Present on an icon that flips in right-to-left text, with `mirror`)."
+      },
+      "attributes": [
+        {
+          "name": "mirror",
+          "description": {
+            "kind": "markdown",
+            "value": "Flips the icon horizontally in right-to-left text, for icons that point a way, like arrows and chevrons. Icons that picture a thing, like a clock or a check, stay as they are.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-listbox> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-listbox-group",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-listbox>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-listbox> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-listbox-group-label",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-listbox>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-listbox> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-listbox-separator",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-listbox>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-listbox> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
         }
       ]
     },
@@ -8302,6 +9668,180 @@
       ]
     },
     {
+      "name": "ui-resizable",
+      "description": {
+        "kind": "markdown",
+        "value": "Resize, collapse, and save panel layouts with pointer and keyboard controls.\n\nUse the following composition to build a `ui-resizable`:\n\n```text\nui-resizable\n├── ui-resizable-panel\n├── ui-resizable-handle\n└── ui-resizable-panel\n```\n\nPut a handle between the panels you want to resize, and name it with `aria-label`, like \"Resize files\". The group lays its panels out in a row, so give it a size, and each panel's size is a percentage of the space the panels share. A group can sit inside a panel, like an editor above a terminal.\n\nParts: `<ui-resizable-panel>`, `<ui-resizable-handle>`.\n\nDefined by `import \"@ui-sdk/web/resizable\"`.\n\nStyling hooks: `data-orientation` (The group's direction, on every part. A handle's own `aria-orientation` is the other one, since it runs across the group), `data-disabled` (Present when the group, or this handle, is disabled), `data-dragging` (Present while a handle of the group is being dragged)."
+      },
+      "attributes": [
+        {
+          "name": "layout",
+          "description": {
+            "kind": "markdown",
+            "value": "Each panel's size in percent, in panel order, like `[25, 75]`. Pass it to control the group.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-layout",
+          "description": {
+            "kind": "markdown",
+            "value": "The layout at first, when uncontrolled. Panels' own `defaultSize` is what a server renders, so prefer that with server rendering.\n\n`string`"
+          }
+        },
+        {
+          "name": "orientation",
+          "description": {
+            "kind": "markdown",
+            "value": "The direction panels are laid out in. Horizontal panels sit side by side, vertical ones stack.\n\n`\"horizontal\" | \"vertical\"`"
+          },
+          "values": [
+            {
+              "name": "horizontal"
+            },
+            {
+              "name": "vertical"
+            }
+          ]
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Stops every handle: no drags, no keys, and handles leave the tab order.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "step",
+          "description": {
+            "kind": "markdown",
+            "value": "How far an arrow key moves a handle, in percent.\n\n`number`"
+          }
+        },
+        {
+          "name": "large-step",
+          "description": {
+            "kind": "markdown",
+            "value": "How far Shift with an arrow key moves a handle, in percent.\n\n`number`"
+          }
+        },
+        {
+          "name": "auto-save-id",
+          "description": {
+            "kind": "markdown",
+            "value": "Saves the layout when an interaction completes and restores it on the next visit, under this key. Give panels an `id` so it survives changes elsewhere on the page.\n\n`string`"
+          }
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-resizable-panel",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-resizable>`.\n\nDefined by `import \"@ui-sdk/web/resizable\"`.\n\nStyling hooks: `data-orientation` (The group's direction, on every part. A handle's own `aria-orientation` is the other one, since it runs across the group), `data-collapsed` (Present while a collapsible panel is collapsed)."
+      },
+      "attributes": [
+        {
+          "name": "id",
+          "description": {
+            "kind": "markdown",
+            "value": "Identifies the panel for the controller, `aria-controls` and saved layouts. It's the element's id. Generated when left out.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-size",
+          "description": {
+            "kind": "markdown",
+            "value": "Where the panel starts, in percent or with a unit, like `30` or `\"240px\"`. Without one, panels share what's left evenly. A server renders this size.\n\n`number | `${number}px` | `${number}rem` | `${number}%``"
+          }
+        },
+        {
+          "name": "min-size",
+          "description": {
+            "kind": "markdown",
+            "value": "The smallest the panel gets while open.\n\n`number | `${number}px` | `${number}rem` | `${number}%``"
+          }
+        },
+        {
+          "name": "max-size",
+          "description": {
+            "kind": "markdown",
+            "value": "The largest the panel gets.\n\n`number | `${number}px` | `${number}rem` | `${number}%``"
+          }
+        },
+        {
+          "name": "collapsible",
+          "description": {
+            "kind": "markdown",
+            "value": "Lets the panel collapse below its minimum to `collapsedSize`: by dragging past half the way there, with Enter or a double-click on its handle, or through the controller.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "collapsed-size",
+          "description": {
+            "kind": "markdown",
+            "value": "The size a collapsible panel collapses to. At 0, its content leaves the tab order and the accessibility tree.\n\n`number | `${number}px` | `${number}rem` | `${number}%``"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-resizable> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-resizable-handle",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-resizable>`.\n\nDefined by `import \"@ui-sdk/web/resizable\"`.\n\nStyling hooks: `data-orientation` (The group's direction, on every part. A handle's own `aria-orientation` is the other one, since it runs across the group), `data-disabled` (Present when the group, or this handle, is disabled), `data-dragging` (Present while this handle is being dragged), `data-hovering` (Present while the pointer is over the handle or within its hit area, which reaches past the handle itself)."
+      },
+      "attributes": [
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Stops this handle: no drags and no keys, and it leaves the tab order.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-resizable> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
       "name": "ui-scroll-area",
       "description": {
         "kind": "markdown",
@@ -10115,6 +11655,140 @@
             "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
           },
           "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-time-input",
+      "description": {
+        "kind": "markdown",
+        "value": "Type a time one part at a time, on the clock your user's language uses.\n\nUse the following composition to build a `ui-time-input`:\n\n```text\nui-time-input\n├── ui-time-input-segment\n│   └── input\n└── ui-time-input-segment\n```\n\n`<ui-time-input>` renders a group with one `<ui-time-input-segment>` for each part of the time, and the text between them.\n\nParts: `<ui-time-input-segment>`.\n\nDefined by `import \"@ui-sdk/web/time-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-invalid` (Present while the time is before `min` or after `max`), `data-empty` (Present while every segment is empty)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The value: an ISO date like `\"2026-11-02\"`, with a time granularity a date and time like `\"2026-11-02T14:30\"`, or `null`. Pass it to control the input.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-value",
+          "description": {
+            "kind": "markdown",
+            "value": "The value it starts with, when uncontrolled, and goes back to when its form resets.\n\n`string`"
+          }
+        },
+        {
+          "name": "granularity",
+          "description": {
+            "kind": "markdown",
+            "value": "The smallest unit it shows. `\"day\"` shows a date, and `\"hour\"`, `\"minute\"` or `\"second\"` add the time down to it.\n\n`\"day\" | \"hour\" | \"minute\" | \"second\"`"
+          },
+          "values": [
+            {
+              "name": "day"
+            },
+            {
+              "name": "hour"
+            },
+            {
+              "name": "minute"
+            },
+            {
+              "name": "second"
+            }
+          ]
+        },
+        {
+          "name": "hour-cycle",
+          "description": {
+            "kind": "markdown",
+            "value": "A 12 or 24 hour clock for the time. Defaults to the locale's.\n\n`number`"
+          }
+        },
+        {
+          "name": "min",
+          "description": {
+            "kind": "markdown",
+            "value": "The earliest value, as an ISO date or date and time. A value before it is invalid.\n\n`string`"
+          }
+        },
+        {
+          "name": "max",
+          "description": {
+            "kind": "markdown",
+            "value": "The latest value. A date alone takes any time that day. A value after it is invalid.\n\n`string`"
+          }
+        },
+        {
+          "name": "locale",
+          "description": {
+            "kind": "markdown",
+            "value": "The language whose order, separators and clock it shows. Defaults to the page's.\n\n`string`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether it can't be used.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "read-only",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the value can be seen but not changed.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "required",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether a value must be entered before its form submits.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "name",
+          "description": {
+            "kind": "markdown",
+            "value": "The name the value submits under.\n\n`string`"
+          }
+        },
+        {
+          "name": "form",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the form it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-time-input-segment",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-time-input>`.\n\nDefined by `import \"@ui-sdk/web/time-input\"`.\n\nStyling hooks: `data-type` (The segment's unit, or `literal` for the text between segments), `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-invalid` (Present while the time is before `min` or after `max`), `data-empty` (Present while the segment is empty. It shows its placeholder)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-time-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
         }
       ]
     },

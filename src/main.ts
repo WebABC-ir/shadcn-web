@@ -40,6 +40,12 @@ import "../registry/ui/password-input";
 import "../registry/ui/rating";
 import "../registry/ui/segmented-control";
 import "../registry/ui/menubar";
+import "../registry/ui/autocomplete";
+import "../registry/ui/date-input";
+import "../registry/ui/time-input";
+import "../registry/ui/file-input";
+import "../registry/ui/listbox";
+import "../registry/ui/resizable";
 
 import { mountAgentBridge } from "../registry/lib/agent";
 
@@ -107,7 +113,7 @@ confirmBtn?.addEventListener("click", async () => {
 document.getElementById("pg-toast-default")?.addEventListener("click", () => {
   toast({
     title: "Registry synced",
-    description: "43 shadcn-web manifests are up to date.",
+    description: "49 shadcn-web manifests are up to date.",
   });
 });
 
@@ -127,7 +133,7 @@ document.getElementById("pg-toast-error")?.addEventListener("click", () => {
 
 document.getElementById("pg-toast-promise")?.addEventListener("click", () => {
   const job = new Promise<string>((resolve) => {
-    setTimeout(() => resolve("Deployed 39 primitives"), 900);
+    setTimeout(() => resolve("Deployed 45 primitives"), 900);
   });
   toast.promise(job, {
     loading: { title: "Publishing registry..." },
@@ -280,3 +286,62 @@ document.querySelectorAll("[data-pg-menubar-action]").forEach((item) => {
     }
   });
 });
+
+// 11. Autocomplete, date/time inputs, listbox & resizable readouts
+const autocompleteStatus = document.getElementById("pg-autocomplete-status");
+document
+  .getElementById("pg-autocomplete")
+  ?.addEventListener("valuechange", (event) => {
+    const value = (event as CustomEvent<{ value?: string }>).detail?.value;
+    if (autocompleteStatus) {
+      autocompleteStatus.textContent = value ? `Matched: ${value}` : "";
+    }
+  });
+
+const datetimeStatus = document.getElementById("pg-datetime-status");
+let currentDate = "2026-11-02";
+let currentTime = "09:30";
+
+function syncDatetimeStatus() {
+  if (datetimeStatus) {
+    datetimeStatus.textContent = `${currentDate} · ${currentTime}`;
+  }
+}
+
+document
+  .getElementById("pg-date-input")
+  ?.addEventListener("valuechange", (event) => {
+    const value = (event as CustomEvent<{ value?: string | null }>).detail
+      ?.value;
+    currentDate = value ?? "unset";
+    syncDatetimeStatus();
+  });
+
+document
+  .getElementById("pg-time-input")
+  ?.addEventListener("valuechange", (event) => {
+    const value = (event as CustomEvent<{ value?: string | null }>).detail
+      ?.value;
+    currentTime = value ?? "unset";
+    syncDatetimeStatus();
+  });
+
+const listboxStatus = document.getElementById("pg-listbox-status");
+document
+  .getElementById("pg-listbox")
+  ?.addEventListener("valuechange", (event) => {
+    const value = (event as CustomEvent<{ value?: string }>).detail?.value;
+    if (listboxStatus && value) {
+      listboxStatus.textContent = `Selected: ${value}`;
+    }
+  });
+
+const resizableStatus = document.getElementById("pg-resizable-status");
+document
+  .getElementById("pg-resizable")
+  ?.addEventListener("layoutchange", (event) => {
+    const layout = (event as CustomEvent<{ layout?: number[] }>).detail?.layout;
+    if (resizableStatus && Array.isArray(layout) && layout.length >= 2) {
+      resizableStatus.textContent = `Layout: ${Math.round(layout[0])}% / ${Math.round(layout[1])}%`;
+    }
+  });

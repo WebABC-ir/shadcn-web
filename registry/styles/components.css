@@ -1405,4 +1405,193 @@
     background-color: var(--accent);
     color: var(--accent-foreground);
   }
+
+  /* Autocomplete */
+  .sc-autocomplete-input {
+    display: flex;
+    width: 100%;
+    height: var(--control-height);
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    text-align: start;
+  }
+  .sc-autocomplete-input:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+  }
+  .sc-autocomplete-content {
+    margin-block-start: 0.25rem;
+    max-height: 15rem;
+    overflow: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    padding: 0.25rem;
+    box-shadow: var(--popover-shadow);
+    text-align: start;
+  }
+  .sc-autocomplete-item {
+    display: flex;
+    align-items: center;
+    padding-block: 0.375rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    text-align: start;
+    cursor: pointer;
+    user-select: none;
+  }
+  .sc-autocomplete-item[data-highlighted],
+  .sc-autocomplete-item:hover {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /* Date Input & Time Input */
+  .sc-date-input,
+  .sc-time-input {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    height: var(--control-height);
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    box-shadow: var(--surface-shadow);
+  }
+  .sc-date-input:focus-within,
+  .sc-time-input:focus-within {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+  }
+  .sc-date-input-segment,
+  .sc-time-input-segment {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5ch;
+    padding-inline: 0.125rem;
+    border-radius: var(--radius-sm);
+    outline: none;
+  }
+  .sc-date-input-segment:focus,
+  .sc-time-input-segment:focus {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* File Input */
+  .sc-file-input {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: start;
+  }
+  .sc-file-input-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+    border: 1px dashed var(--border);
+    background-color: var(--background);
+    text-align: center;
+  }
+  .sc-file-input-dropzone[data-dragging] {
+    border-color: var(--primary);
+    background-color: var(--accent);
+  }
+  .sc-file-input-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.5rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    font-size: 0.875rem;
+  }
+
+  /* Listbox */
+  .sc-listbox {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    box-shadow: var(--surface-shadow);
+    text-align: start;
+  }
+  .sc-listbox-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block: 0.375rem;
+    padding-inline: 0.625rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    text-align: start;
+    cursor: pointer;
+    user-select: none;
+  }
+  .sc-listbox-item[data-highlighted],
+  .sc-listbox-item:hover {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .sc-listbox-item[data-selected] {
+    font-weight: 500;
+  }
+
+  /* Resizable */
+  .sc-resizable {
+    display: flex;
+    width: 100%;
+    height: 9rem;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background-color: var(--background);
+  }
+  .sc-resizable-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 1rem;
+    overflow: hidden;
+    text-align: start;
+  }
+  .sc-resizable-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 0.5rem;
+    flex-shrink: 0;
+    background-color: var(--border);
+    cursor: col-resize;
+  }
+  .sc-resizable-handle:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
 }

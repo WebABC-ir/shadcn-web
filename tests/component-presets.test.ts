@@ -1,16 +1,20 @@
 import { describe, expect, test } from "bun:test";
 import { accordionClasses } from "../registry/ui/accordion";
 import { alertDialogClasses } from "../registry/ui/alert-dialog";
+import { autocompleteClasses } from "../registry/ui/autocomplete";
 import { avatarClasses } from "../registry/ui/avatar";
 import { carouselClasses } from "../registry/ui/carousel";
 import { checkboxClasses } from "../registry/ui/checkbox";
 import { collapsibleClasses } from "../registry/ui/collapsible";
 import { commandClasses } from "../registry/ui/command";
+import { dateInputClasses } from "../registry/ui/date-input";
 import { calendarClasses, datePickerClasses } from "../registry/ui/date-picker";
 import { drawerClasses, drawerContentVariants } from "../registry/ui/drawer";
 import { fieldClasses } from "../registry/ui/field";
+import { fileInputClasses } from "../registry/ui/file-input";
 import { hoverCardClasses } from "../registry/ui/hover-card";
 import { inputClasses } from "../registry/ui/input";
+import { listboxClasses } from "../registry/ui/listbox";
 import { menuClasses } from "../registry/ui/menu";
 import { menubarClasses } from "../registry/ui/menubar";
 import { meterClasses } from "../registry/ui/meter";
@@ -22,6 +26,7 @@ import { passwordInputClasses } from "../registry/ui/password-input";
 import { progressClasses } from "../registry/ui/progress";
 import { radioClasses } from "../registry/ui/radio";
 import { ratingClasses } from "../registry/ui/rating";
+import { resizableClasses } from "../registry/ui/resizable";
 import { scrollAreaClasses } from "../registry/ui/scroll-area";
 import { segmentedControlClasses } from "../registry/ui/segmented-control";
 import { selectClasses } from "../registry/ui/select";
@@ -29,6 +34,7 @@ import { separatorClasses } from "../registry/ui/separator";
 import { sliderClasses } from "../registry/ui/slider";
 import { switchClasses } from "../registry/ui/switch";
 import { textareaClasses } from "../registry/ui/textarea";
+import { timeInputClasses } from "../registry/ui/time-input";
 import { toastClasses, toastVariants } from "../registry/ui/toast";
 import {
   toggleGroupClasses,
@@ -116,5 +122,14 @@ describe("component class presets", () => {
       "--segmented-control-indicator-width",
     );
     expect(menubarClasses.content).toContain("text-start");
+  });
+
+  test("autocomplete, date-input, time-input, file-input, listbox, and resizable presets expose logical styling", () => {
+    expect(autocompleteClasses.input).toContain("text-start");
+    expect(dateInputClasses.root).toContain("tabular-nums");
+    expect(timeInputClasses.root).toContain("tabular-nums");
+    expect(fileInputClasses.root).toContain("text-start");
+    expect(listboxClasses.indicator).toContain("ms-auto");
+    expect(resizableClasses.panel).toContain("text-start");
   });
 });

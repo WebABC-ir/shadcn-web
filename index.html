@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>shadcn-web — Interactive Playground (39 Primitives + WebMCP)</title>
+    <title>shadcn-web — Interactive Playground (45 Primitives + WebMCP)</title>
   </head>
   <body>
     <header
@@ -14,7 +14,7 @@
       >
         <div class="flex items-center gap-2.5">
           <span class="text-base font-semibold tracking-tight">shadcn-web</span>
-          <span class="pg-badge">39 primitives</span>
+          <span class="pg-badge">45 primitives</span>
           <span id="pg-style-badge" class="pg-badge">vega</span>
         </div>
 
@@ -1110,7 +1110,7 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
             <div
               class="flex flex-wrap items-center gap-3 text-xs text-muted-foreground"
             >
-              <span>39 UI Primitives</span>
+              <span>45 UI Primitives</span>
               <ui-separator
                 orientation="vertical"
                 class="sc-separator h-4"
@@ -1571,11 +1571,242 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </div>
       </section>
 
-      <!-- Section 8: Keyboard Navigation Map -->
+      <!-- Section 8: Autocomplete, Date/Time, File Input, Listbox & Resizable -->
+      <section aria-labelledby="sec-pickers" class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-pickers" class="text-lg font-semibold">
+            8. Autocomplete, Date/Time, File Input, Listbox &amp; Resizable
+          </h2>
+          <span class="pg-badge"
+            >Autocomplete · DateInput · TimeInput · FileInput · Listbox ·
+            Resizable</span
+          >
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Autocomplete -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">Autocomplete</h3>
+              <span
+                id="pg-autocomplete-status"
+                class="text-xs text-muted-foreground"
+              ></span>
+            </div>
+            <ui-autocomplete
+              id="pg-autocomplete"
+              class="flex flex-col gap-1.5 text-start"
+            >
+              <ui-autocomplete-label class="sc-field-label"
+                >Target Framework</ui-autocomplete-label
+              >
+              <ui-autocomplete-input>
+                <input
+                  type="text"
+                  class="sc-autocomplete-input"
+                  placeholder="Search framework..."
+                />
+              </ui-autocomplete-input>
+              <ui-autocomplete-content hidden class="sc-autocomplete-content">
+                <ui-autocomplete-empty
+                  class="px-2 py-2 text-center text-xs text-muted-foreground"
+                  >No frameworks found.</ui-autocomplete-empty
+                >
+                <ui-autocomplete-list>
+                  <ui-autocomplete-item
+                    value="astro"
+                    class="sc-autocomplete-item"
+                    >Astro</ui-autocomplete-item
+                  >
+                  <ui-autocomplete-item
+                    value="sveltekit"
+                    class="sc-autocomplete-item"
+                    >SvelteKit</ui-autocomplete-item
+                  >
+                  <ui-autocomplete-item
+                    value="wordpress"
+                    class="sc-autocomplete-item"
+                    >WordPress</ui-autocomplete-item
+                  >
+                  <ui-autocomplete-item
+                    value="laravel"
+                    class="sc-autocomplete-item"
+                    >Laravel</ui-autocomplete-item
+                  >
+                </ui-autocomplete-list>
+              </ui-autocomplete-content>
+            </ui-autocomplete>
+          </article>
+
+          <!-- Date Input & Time Input -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">
+                Date Input &amp; Time Input
+              </h3>
+              <span
+                id="pg-datetime-status"
+                class="font-mono text-xs text-muted-foreground tabular-nums"
+                >2026-11-02 · 09:30</span
+              >
+            </div>
+            <div class="flex flex-wrap items-end gap-4">
+              <ui-field name="release-date" class="sc-field">
+                <ui-field-label class="sc-field-label"
+                  >Release Date</ui-field-label
+                >
+                <ui-date-input
+                  id="pg-date-input"
+                  default-value="2026-11-02"
+                  class="sc-date-input"
+                ></ui-date-input>
+              </ui-field>
+
+              <ui-field name="deploy-time" class="sc-field">
+                <ui-field-label class="sc-field-label"
+                  >Deploy Time</ui-field-label
+                >
+                <ui-time-input
+                  id="pg-time-input"
+                  default-value="09:30"
+                  hour-cycle="24"
+                  class="sc-time-input"
+                ></ui-time-input>
+              </ui-field>
+            </div>
+          </article>
+
+          <!-- File Input -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">File Input</h3>
+            <ui-file-input id="pg-file-input" multiple class="sc-file-input">
+              <ui-file-input-dropzone class="sc-file-input-dropzone">
+                <p class="m-0 text-xs text-muted-foreground">
+                  Drop manifests here or browse local files
+                </p>
+                <ui-file-input-trigger>
+                  <button
+                    type="button"
+                    class="sc-btn sc-btn--outline sc-btn--sm"
+                  >
+                    Browse Files
+                  </button>
+                </ui-file-input-trigger>
+              </ui-file-input-dropzone>
+              <ui-file-input-list
+                aria-label="Selected files"
+                class="flex flex-col gap-1.5"
+              >
+                <template>
+                  <ui-file-input-item class="sc-file-input-item">
+                    <div class="flex min-w-0 items-center gap-2">
+                      <span
+                        data-file="name"
+                        class="truncate font-medium"
+                      ></span>
+                      <span
+                        data-file="size"
+                        class="font-mono text-xs text-muted-foreground"
+                      ></span>
+                    </div>
+                    <ui-file-input-item-remove>
+                      <button
+                        type="button"
+                        class="sc-btn sc-btn--ghost sc-btn--sm"
+                        aria-label="Remove file"
+                      >
+                        ✕
+                      </button>
+                    </ui-file-input-item-remove>
+                  </ui-file-input-item>
+                </template>
+              </ui-file-input-list>
+            </ui-file-input>
+          </article>
+
+          <!-- Listbox -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">Listbox</h3>
+              <span id="pg-listbox-status" class="text-xs text-muted-foreground"
+                >Selected: vega</span
+              >
+            </div>
+            <ui-listbox
+              id="pg-listbox"
+              aria-label="Default registry style"
+              default-value="vega"
+              class="sc-listbox"
+            >
+              <ui-listbox-item value="vega" class="sc-listbox-item">
+                <span>Vega (Classic)</span>
+                <ui-listbox-item-indicator class="text-xs text-primary"
+                  >✓</ui-listbox-item-indicator
+                >
+              </ui-listbox-item>
+              <ui-listbox-item value="nova" class="sc-listbox-item">
+                <span>Nova (Compact)</span>
+                <ui-listbox-item-indicator class="text-xs text-primary"
+                  >✓</ui-listbox-item-indicator
+                >
+              </ui-listbox-item>
+              <ui-listbox-item value="sera" class="sc-listbox-item">
+                <span>Sera (Editorial)</span>
+                <ui-listbox-item-indicator class="text-xs text-primary"
+                  >✓</ui-listbox-item-indicator
+                >
+              </ui-listbox-item>
+            </ui-listbox>
+          </article>
+
+          <!-- Resizable -->
+          <article class="pg-card flex flex-col gap-3 md:col-span-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">Resizable Panels</h3>
+              <span
+                id="pg-resizable-status"
+                class="font-mono text-xs text-muted-foreground tabular-nums"
+                >Layout: 35% / 65%</span
+              >
+            </div>
+            <ui-resizable
+              id="pg-resizable"
+              default-layout="35,65"
+              class="sc-resizable"
+            >
+              <ui-resizable-panel
+                default-size="35"
+                min-size="20"
+                class="sc-resizable-panel bg-muted/30"
+              >
+                <strong class="text-xs font-semibold">Sidebar</strong>
+                <span class="text-xs text-muted-foreground">Registry tree</span>
+              </ui-resizable-panel>
+              <ui-resizable-handle
+                step="5"
+                aria-label="Resize workspace panels"
+                class="sc-resizable-handle"
+              ></ui-resizable-handle>
+              <ui-resizable-panel
+                default-size="65"
+                min-size="20"
+                class="sc-resizable-panel"
+              >
+                <strong class="text-xs font-semibold">Preview</strong>
+                <span class="text-xs text-muted-foreground"
+                  >Drag or use arrow keys to resize</span
+                >
+              </ui-resizable-panel>
+            </ui-resizable>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 9: Keyboard Navigation Map -->
       <section aria-labelledby="sec-keyboard" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-keyboard" class="text-lg font-semibold">
-            8. Keyboard Navigation Map
+            9. Keyboard Navigation Map
           </h2>
           <span class="pg-badge">WAI-ARIA APG · LTR &amp; RTL</span>
         </div>
@@ -1642,11 +1873,11 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </article>
       </section>
 
-      <!-- Section 9: WebMCP Agent Bridge -->
+      <!-- Section 10: WebMCP Agent Bridge -->
       <section aria-labelledby="sec-agent" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-agent" class="text-lg font-semibold">
-            9. WebMCP Agent Bridge Inspector
+            10. WebMCP Agent Bridge Inspector
           </h2>
           <span class="pg-badge">@ui-sdk/web/agent</span>
         </div>

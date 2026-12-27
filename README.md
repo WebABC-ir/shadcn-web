@@ -3,7 +3,7 @@
 Open-source (MIT), zero-account `shadcn`-compatible Web Components registry built directly on **Vercel UI SDK (`@ui-sdk/web` + `@ui-sdk/core`)**, **Tailwind CSS v4**, and the **8 official shadcn structural styles** (`Vega`, `Nova`, `Maia`, `Lyra`, `Mira`, `Luma`, `Sera`, `Rhea`).
 
 - **Zero React & Zero Lit runtime** — native Light DOM custom elements that progressively enhance server-rendered HTML (`render.php`, WordPress, HTMX, FastAPI/Rails/Laravel, plain HTML) and work natively in React 19, Vue, and Svelte.
-- **39 interactive primitives** — `button`, `dialog`, `combobox`, `tabs`, `popover`, `alert-dialog`, `drawer`, `select`, `accordion`, `toast`, `toggle-group`, `navigation-menu`, `date-picker`, `slider`, `command`, `tooltip`, `checkbox`, `switch`, `radio`, `menu`, `carousel`, `field`, `input`, `textarea`, `collapsible`, `progress`, `separator`, `avatar`, `hover-card`, `pagination`, `meter`, `scroll-area`, `toolbar`, `number-input`, `otp-input`, `password-input`, `rating`, `segmented-control`, and `menubar`.
+- **45 interactive primitives** — `button`, `dialog`, `combobox`, `tabs`, `popover`, `alert-dialog`, `drawer`, `select`, `accordion`, `toast`, `toggle-group`, `navigation-menu`, `date-picker`, `slider`, `command`, `tooltip`, `checkbox`, `switch`, `radio`, `menu`, `carousel`, `field`, `input`, `textarea`, `collapsible`, `progress`, `separator`, `avatar`, `hover-card`, `pagination`, `meter`, `scroll-area`, `toolbar`, `number-input`, `otp-input`, `password-input`, `rating`, `segmented-control`, `menubar`, `autocomplete`, `date-input`, `time-input`, `file-input`, `listbox`, and `resizable`.
 - **Dual CSS modes** — Tailwind CSS v4 (`@layer ui-sdk; @import "tailwindcss"; @import "@ui-sdk/core/web.css";`) or zero-dependency standalone CSS (`dist/css/shadcn-web.min.css`).
 - **8 official `[data-shadcn-style]` themes & RTL-first** — pure CSS logical properties throughout, zero `rtl.css`, verified with `axe-core` WCAG 2.0/2.1 AA in LTR, RTL, and Dark mode.
 - **Agent-operable (WebMCP)** — built-in `@ui-sdk/web/agent` bridge (`snapshot`, `query`, `act`).
@@ -14,12 +14,12 @@ Open-source (MIT), zero-account `shadcn`-compatible Web Components registry buil
 ```bash
 bun install
 bun run build          # Builds public/r/*.json, custom-elements.json, html-custom-data.json, and dist/css/
-bun run dev            # Starts the interactive Vite playground (all 39 registry primitives + WebMCP + 8 styles + LTR/RTL)
+bun run dev            # Starts the interactive Vite playground (all 45 registry primitives + WebMCP + 8 styles + LTR/RTL)
 ```
 
 ## Registry Installation (`shadcn` CLI)
 
-Every item in `registry.json` compiles to a standard `shadcn` registry manifest under `public/r/<name>.json` (43 total: 39 UI primitives + `tokens`, `cn`, `variants`, `agent`):
+Every item in `registry.json` compiles to a standard `shadcn` registry manifest under `public/r/<name>.json` (49 total: 45 UI primitives + `tokens`, `cn`, `variants`, `agent`):
 
 ```bash
 npx shadcn@latest add https://<your-host>/r/tokens.json
@@ -38,7 +38,7 @@ npx shadcn@latest add https://<your-host>/r/dialog.json
 | `bun run lint`                      | Run `bun lint --no-script`                                                                                  |
 | `bun run fmt` / `bun run fmt:check` | Format / verify formatting with `bun fmt`                                                                   |
 | `bun test`                          | Run unit tests (`tests/`)                                                                                   |
-| `bun run test:smoke`                | Clean-room zero-React Web Components build smoke test across all 43 `public/r/*.json` manifests             |
+| `bun run test:smoke`                | Clean-room zero-React Web Components build smoke test across all 49 `public/r/*.json` manifests             |
 | `bun run test:e2e`                  | Run Playwright + `@axe-core/playwright` E2E & WCAG AA suite (LTR, RTL, Dark)                                |
 
 ## Examples

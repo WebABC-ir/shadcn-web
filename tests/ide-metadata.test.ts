@@ -46,6 +46,12 @@ const BACKING_MODULES = [
   "rating",
   "segmented-control",
   "menubar",
+  "autocomplete",
+  "date-input",
+  "time-input",
+  "file-input",
+  "listbox",
+  "resizable",
 ];
 
 const CORE_TAGS = [
@@ -92,10 +98,16 @@ const CORE_TAGS = [
   "ui-rating",
   "ui-segmented-control",
   "ui-menubar",
+  "ui-autocomplete",
+  "ui-date-input",
+  "ui-time-input",
+  "ui-file-input",
+  "ui-listbox",
+  "ui-resizable",
 ];
 
 describe("IDE and Custom Elements metadata", () => {
-  test("custom-elements.json covers all 41 backing @ui-sdk/web modules", () => {
+  test("custom-elements.json covers all 47 backing @ui-sdk/web modules", () => {
     const cemPath = path.join(root, "custom-elements.json");
     expect(fs.existsSync(cemPath)).toBe(true);
 

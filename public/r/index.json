@@ -262,6 +262,42 @@
       "type": "registry:ui",
       "title": "Menubar",
       "files": ["registry/ui/menubar.ts"]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "files": ["registry/ui/autocomplete.ts"]
+    },
+    {
+      "name": "date-input",
+      "type": "registry:ui",
+      "title": "Date Input",
+      "files": ["registry/ui/date-input.ts"]
+    },
+    {
+      "name": "time-input",
+      "type": "registry:ui",
+      "title": "Time Input",
+      "files": ["registry/ui/time-input.ts"]
+    },
+    {
+      "name": "file-input",
+      "type": "registry:ui",
+      "title": "File Input",
+      "files": ["registry/ui/file-input.ts"]
+    },
+    {
+      "name": "listbox",
+      "type": "registry:ui",
+      "title": "Listbox",
+      "files": ["registry/ui/listbox.ts"]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "files": ["registry/ui/resizable.ts"]
     }
   ]
 }

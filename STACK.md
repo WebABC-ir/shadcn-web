@@ -71,9 +71,9 @@ shadcn-web/
 ├── STACK.md
 ├── AGENTS.md
 ├── registry.json
-├── custom-elements.json           # Generated Custom Elements Manifest (41 modules)
+├── custom-elements.json           # Generated Custom Elements Manifest (47 modules)
 ├── html-custom-data.json          # Generated VS Code HTML IntelliSense
-├── index.html                     # Interactive Vite playground (all 39 primitives + keyboard map + WebMCP)
+├── index.html                     # Interactive Vite playground (all 45 primitives + keyboard map + WebMCP)
 ├── src/
 │   ├── main.ts                    # Playground entry & interactive wiring
 │   └── playground.css             # Tailwind v4 cascade + playground styles
@@ -87,8 +87,8 @@ shadcn-web/
 │   │   ├── tokens.css             # Standalone zero-dep CSS tokens
 │   │   ├── presets.css            # 8 official [data-shadcn-style] themes (vega..rhea)
 │   │   └── components.css         # Standalone RTL-first component styles
-│   └── ui/                        # 39 Lit-free, React-free @ui-sdk/web primitives
-├── public/r/                      # Built shadcn CLI registry JSON manifests (43 items)
+│   └── ui/                        # 45 Lit-free, React-free @ui-sdk/web primitives
+├── public/r/                      # Built shadcn CLI registry JSON manifests (49 items)
 ├── scripts/
 │   ├── build-registry.mjs         # Emits public/r/*.json + custom-elements.json + html-custom-data.json
 │   └── build-css.mjs              # Zero-dep standalone CSS minifier (WP/HTML mode)

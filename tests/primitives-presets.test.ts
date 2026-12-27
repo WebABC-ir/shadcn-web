@@ -28,6 +28,12 @@ const EXTENDED_PRIMITIVES = [
   "rating",
   "segmented-control",
   "menubar",
+  "autocomplete",
+  "date-input",
+  "time-input",
+  "file-input",
+  "listbox",
+  "resizable",
 ] as const;
 
 describe("extended primitive modules and logical styling", () => {

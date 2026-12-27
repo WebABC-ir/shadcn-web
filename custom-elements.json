@@ -1091,6 +1091,1352 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/autocomplete.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiAutocompleteElement",
+          "tagName": "ui-autocomplete",
+          "customElement": true,
+          "description": "Suggest text while someone types, without limiting what they can enter.\n\nUse the following composition to build a `ui-autocomplete`:\n\n```text\nui-autocomplete\n├── ui-autocomplete-label\n├── ui-autocomplete-input\n│   └── input\n└── ui-autocomplete-content\n    ├── ui-autocomplete-empty\n    └── ui-autocomplete-list\n        ├── ui-autocomplete-item\n        └── ui-autocomplete-item\n```\n\nName the input, then put suggestions in a list inside the popup. `ui-autocomplete-input` wraps a native input. Each suggestion needs a unique value.\n\nParts: `<ui-autocomplete-label>`, `<ui-autocomplete-input>`, `<ui-autocomplete-trigger>`, `<ui-autocomplete-clear>`, `<ui-autocomplete-content>`, `<ui-autocomplete-list>`, `<ui-autocomplete-item>`, `<ui-autocomplete-item-text>`, `<ui-autocomplete-item-icon>`, `<ui-autocomplete-group>`, `<ui-autocomplete-group-label>`, `<ui-autocomplete-separator>`, `<ui-autocomplete-empty>`, `<ui-autocomplete-status>`, `<ui-autocomplete-arrow>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "container",
+              "type": {
+                "text": "string"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "fieldName": "container"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text. Pass it to control it.",
+              "fieldName": "value"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text at first, when uncontrolled. A form reset returns to it.",
+              "fieldName": "defaultValue"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the suggestions are open. Pass it to control them.",
+              "fieldName": "open"
+            },
+            {
+              "name": "default-open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the suggestions start open, when uncontrolled.",
+              "default": "false",
+              "fieldName": "defaultOpen"
+            },
+            {
+              "name": "filter",
+              "type": {
+                "text": "false | \"startsWith\" | \"contains\" | \"fuzzy\""
+              },
+              "description": "How typing narrows the suggestions: `\"contains\"`, `\"startsWith\"`, `\"fuzzy\"`, a function of the item and the text, or `false` to keep every one, for results a server already filtered.",
+              "default": "\"contains\"",
+              "fieldName": "filter"
+            },
+            {
+              "name": "inline-complete",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether typing completes the text with the first suggestion that starts with it, with the rest selected after the caret: ArrowRight or End accepts it, Backspace and Escape take it back out, and arrow keys fill in the suggestion they highlight.",
+              "default": "false",
+              "fieldName": "inlineComplete"
+            },
+            {
+              "name": "auto-highlight",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the first suggestion is highlighted while typing, so Enter chooses it.",
+              "default": "false",
+              "fieldName": "autoHighlight"
+            },
+            {
+              "name": "open-on-focus",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the suggestions open when the field gets focus, like recent searches, even before anything is typed.",
+              "default": "false",
+              "fieldName": "openOnFocus"
+            },
+            {
+              "name": "submit-on-select",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether choosing a suggestion submits, like a search box: `submit` runs, then the form submits.",
+              "default": "false",
+              "fieldName": "submitOnSelect"
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "\"error\" | \"idle\" | \"loading\""
+              },
+              "description": "Whether results are loading or failed, for the empty and status parts. Sets `aria-busy` on the list while loading.",
+              "default": "\"idle\"",
+              "fieldName": "status"
+            },
+            {
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last suggestion to the first.",
+              "default": "true",
+              "fieldName": "loop"
+            },
+            {
+              "name": "modal",
+              "type": {
+                "text": "boolean | \"pointer\""
+              },
+              "description": "`false`: the page stays usable while the suggestions are open. `\"pointer\"`: an outside press only closes them. `true`: also locks scroll and makes the rest of the page inert.",
+              "default": "false, or true while it presents as a sheet",
+              "fieldName": "modal"
+            },
+            {
+              "name": "presentation",
+              "type": {
+                "text": "\"popover\" | \"sheet\" | \"auto\""
+              },
+              "description": "How the suggestions present. `\"sheet\"` slides them up from the bottom of the screen with the field in its header, where they can be swiped away, and `\"auto\"` does that on small touch screens. A tap that opens a sheet leaves the keyboard closed until the field in the header is tapped. Decided each time they open; the server renders `\"popover\"` for `\"auto\"`.",
+              "default": "\"popover\"",
+              "fieldName": "presentation"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the field like a native input: it can't be focused or changed, and its text isn't submitted.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "read-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the field focusable and its text submitted, but stops changes.",
+              "fieldName": "readOnly"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission while the field is empty, with the browser's own message.",
+              "fieldName": "required"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the text submits under.",
+              "fieldName": "name"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of a form to belong to, when the field isn't inside that form.",
+              "fieldName": "form"
+            },
+            {
+              "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether Escape, an outside press, focus or the window leaving, Android's back gesture and a sheet's swipe can close it. Triggers, Close parts and the controller always can. Pass `false` while it holds unsaved work, and ask in `dismissattempt`.",
+              "default": "true",
+              "fieldName": "dismissible"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the suggestions are open. Pass it to control them."
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "ListData<string>"
+              },
+              "description": "The suggestions as data. Renders the list for you."
+            },
+            {
+              "kind": "field",
+              "name": "emptyItems",
+              "type": {
+                "text": "ListData<string>"
+              },
+              "description": "Suggestions shown instead of `items` while the field is empty, like recent searches, with `openOnFocus`. Groups work, like `{ type: \"group\", label: \"Recent\", items }`. Needs `items`."
+            },
+            {
+              "kind": "field",
+              "name": "announcement",
+              "type": {
+                "text": "(change: ListAnnouncement) => string | null | undefined"
+              },
+              "description": "What screen readers hear after typing pauses, when no `AutocompleteStatus` is rendered. Return null for nothing.",
+              "default": "\"3 results\", \"No results\" or \"Loading\""
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ isOpen: () => boolean; setOpen: (open: boolean, options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean; open: (options?: (AutocompleteChangeOptions<AutocompleteOpenChangeReason> & { signal?: AbortSignal | undefined; }) | undefined) => Promise<PopupResult<AutocompleteOpenChangeReason, never>>; close: (options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean; toggle: (options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean; getValue: () => string; setValue: (value: string, options?: AutocompleteChangeOptions<AutocompleteValueChangeReason> | undefined) => boolean; clear: (options?: AutocompleteChangeOptions<AutocompleteValueChangeReason> | undefined) => boolean; getHighlighted: () => string | null; highlight: (value: string | null) => boolean; focus: () => void; }"
+              },
+              "description": "Opens, closes, reads and sets the autocomplete from anywhere. Create one with `createAutocompleteController()`."
+            },
+            {
+              "kind": "field",
+              "name": "filter",
+              "type": {
+                "text": "false | \"startsWith\" | \"contains\" | \"fuzzy\" | (item: ListItem<string>, query: string) => number | boolean"
+              },
+              "description": "How typing narrows the suggestions: `\"contains\"`, `\"startsWith\"`, `\"fuzzy\"`, a function of the item and the text, or `false` to keep every one, for results a server already filtered.",
+              "default": "\"contains\""
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "type": {
+                "text": "Element | DocumentFragment | null"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text at first, when uncontrolled. A form reset returns to it."
+            },
+            {
+              "kind": "field",
+              "name": "defaultOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the suggestions start open, when uncontrolled.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "inlineComplete",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether typing completes the text with the first suggestion that starts with it, with the rest selected after the caret: ArrowRight or End accepts it, Backspace and Escape take it back out, and arrow keys fill in the suggestion they highlight.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "autoHighlight",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the first suggestion is highlighted while typing, so Enter chooses it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "openOnFocus",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the suggestions open when the field gets focus, like recent searches, even before anything is typed.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "submitOnSelect",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether choosing a suggestion submits, like a search box: `submit` runs, then the form submits.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "type": {
+                "text": "\"error\" | \"idle\" | \"loading\""
+              },
+              "description": "Whether results are loading or failed, for the empty and status parts. Sets `aria-busy` on the list while loading.",
+              "default": "\"idle\""
+            },
+            {
+              "kind": "field",
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last suggestion to the first.",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "modal",
+              "type": {
+                "text": "boolean | \"pointer\""
+              },
+              "description": "`false`: the page stays usable while the suggestions are open. `\"pointer\"`: an outside press only closes them. `true`: also locks scroll and makes the rest of the page inert.",
+              "default": "false, or true while it presents as a sheet"
+            },
+            {
+              "kind": "field",
+              "name": "presentation",
+              "type": {
+                "text": "\"popover\" | \"sheet\" | \"auto\""
+              },
+              "description": "How the suggestions present. `\"sheet\"` slides them up from the bottom of the screen with the field in its header, where they can be swiped away, and `\"auto\"` does that on small touch screens. A tap that opens a sheet leaves the keyboard closed until the field in the header is tapped. Decided each time they open; the server renders `\"popover\"` for `\"auto\"`.",
+              "default": "\"popover\""
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the field like a native input: it can't be focused or changed, and its text isn't submitted.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the field focusable and its text submitted, but stops changes.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission while the field is empty, with the browser's own message.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the text submits under."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of a form to belong to, when the field isn't inside that form."
+            },
+            {
+              "kind": "field",
+              "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether Escape, an outside press, focus or the window leaving, Android's back gesture and a sheet's swipe can close it. Triggers, Close parts and the controller always can. Pass `false` while it holds unsaved work, and ask in `dismissattempt`.",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ isOpen: () => boolean; setOpen: (open: boolean, options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean; open: (options?: (AutocompleteChangeOptions<AutocompleteOpenChangeReason> & { signal?: AbortSignal | undefined; }) | undefined) => Promise<PopupResult<AutocompleteOpenChangeReason, never>>; close: (options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean; toggle: (options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean; getValue: () => string; setValue: (value: string, options?: AutocompleteChangeOptions<AutocompleteValueChangeReason> | undefined) => boolean; clear: (options?: AutocompleteChangeOptions<AutocompleteValueChangeReason> | undefined) => boolean; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `isOpen()`: Whether the suggestions are open. `setOpen()`: Opens or closes the suggestions. Returns false when the change was canceled or it was already open or closed. `open()`: Opens the suggestions, and resolves once they close, with why and how. Resolves exactly once and never rejects: on the next close, when `signal` aborts, or with reason `\"unmount\"`. `close()`: Closes the suggestions. Returns false when the close was canceled or it was already closed. `toggle()`: Opens the suggestions when they're closed, and closes them when they're open. Returns false when the change was canceled. `getValue()`: The text. `setValue()`: Changes the text, which filters the suggestions. Returns false when the change was canceled or nothing changed. `clear()`: Empties the field. Returns false when the change was canceled or nothing changed. `focus()`: Moves focus to the field."
+            }
+          ],
+          "events": [
+            {
+              "name": "valuechange",
+              "type": {
+                "text": "UiDetailedChangeEvent<string, AutocompleteValueChangeDetails>"
+              },
+              "description": "Runs when the text wants to change: typing, choosing a suggestion, a Clear part, a form reset or a controller. `event.preventDefault()` keeps it as it was."
+            },
+            {
+              "name": "openchange",
+              "type": {
+                "text": "UiChangeEvent<boolean, Reason>"
+              },
+              "description": "Runs when the suggestions want to open or close. `event.detail.reason` says why, and `event.preventDefault()` stops it."
+            },
+            {
+              "name": "openchangecomplete",
+              "type": {
+                "text": "UiOpenChangeCompleteEvent"
+              },
+              "description": "Runs once the suggestions have finished opening or closing, after any animation."
+            },
+            {
+              "name": "submit",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "Runs with the text when Enter is pressed with no suggestion highlighted, or after choosing one with `submitOnSelect`. The surrounding form submits next, unless the event's `preventDefault()` is called."
+            },
+            {
+              "name": "highlight",
+              "type": {
+                "text": "UiHighlightEvent"
+              },
+              "description": "Runs when the highlight moves, with the suggestion's index among the visible ones, so a virtualized list can scroll to it."
+            },
+            {
+              "name": "loadmore",
+              "type": {
+                "text": "UiLoadMoreEvent"
+              },
+              "description": "Runs when the highlight or scrolling reaches the last suggestion, so the next page can load, like `createAsyncOptions`'s `loadMore`. Not again for the same suggestions, unless the last load failed."
+            },
+            {
+              "name": "dismissattempt",
+              "type": {
+                "text": "UiDismissAttemptEvent<AutocompleteDismissReason>"
+              },
+              "description": "Runs when `dismissible` refused a dismissal made on purpose: Escape, an outside press, back or a swipe. Focus or the window leaving is refused without it. Ask \"Discard changes?\" here."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--keyboard-inset",
+              "description": "While it presents as a sheet: how many pixels of the page the on-screen keyboard covers, 0 without one."
+            },
+            {
+              "name": "--visual-viewport-width",
+              "description": "While it presents as a sheet: the width of the part of the page you can see."
+            },
+            {
+              "name": "--visual-viewport-height",
+              "description": "While it presents as a sheet: the height of the part of the page you can see, above the keyboard."
+            },
+            {
+              "name": "--visual-viewport-top",
+              "description": "While it presents as a sheet: how far the part of the page you can see is scrolled from the top of the layout, as when the keyboard pushes it up."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiAutocompleteLabelElement",
+          "tagName": "ui-autocomplete-label",
+          "customElement": true,
+          "description": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-disabled` (Present when the field is disabled, by its own prop, a field or a `<fieldset>`), `data-readonly` (Present when the field is read-only), `data-required` (Present when the field is required).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiAutocompleteInputElement",
+          "tagName": "ui-autocomplete-input",
+          "customElement": true,
+          "description": "Wrappers, so the field stays a real input and the buttons real buttons.\n\nPart of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-closed` (Present while the suggestions are closed, including while they animate out), `data-open` (Present while the suggestions are open), `data-disabled` (Present when the field is disabled, by its own prop, a field or a `<fieldset>`), `data-readonly` (Present when the field is read-only), `data-required` (Present when the field is required).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiAutocompleteTriggerElement",
+          "tagName": "ui-autocomplete-trigger",
+          "customElement": true,
+          "description": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-closed` (Present while the suggestions are closed, including while they animate out), `data-open` (Present while the suggestions are open), `data-disabled` (Present when the field is disabled, by its own prop, a field or a `<fieldset>`), `data-readonly` (Present when the field is read-only), `data-required` (Present when the field is required).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiAutocompleteClearElement",
+          "tagName": "ui-autocomplete-clear",
+          "customElement": true,
+          "description": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-disabled` (Present when the field is disabled or read-only).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "keep-mounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the clear button stays in the page while the field is empty.",
+              "default": "false",
+              "fieldName": "keepMounted"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "keepMounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the clear button stays in the page while the field is empty.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiAutocompleteContentElement",
+          "tagName": "ui-autocomplete-content",
+          "customElement": true,
+          "description": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-closed` (Present while the suggestions are closed, including while they animate out), `data-presentation` (How the suggestions present this time they're open), `data-open` (Present while the suggestions are open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the list animates out. Style the state you animate to), `data-side` (Where the suggestions ended up, after flipping away from edges), `data-align` (How the suggestions line up with the field), `data-modality` (Whether the keyboard or a pointer moves the highlight. Style a focus ring for the keyboard only), `data-has-icons` (Present while any suggestion inside holds an icon part, so items without one can line up).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "side",
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+              },
+              "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the field the suggestions open on.",
+              "default": "\"bottom\"",
+              "fieldName": "side"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "\"center\" | \"start\" | \"end\""
+              },
+              "description": "How the popup lines up with the anchor along that side. `start` and `end` follow the reading direction. How the suggestions line up with the field along that side.",
+              "default": "\"start\"",
+              "fieldName": "align"
+            },
+            {
+              "name": "side-offset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Gap between the anchor and the popup, in pixels. Gap between the field and the suggestions, in pixels.",
+              "default": "4",
+              "fieldName": "sideOffset"
+            },
+            {
+              "name": "align-offset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shift along the anchor, in pixels. Shift along the field, in pixels.",
+              "default": "0",
+              "fieldName": "alignOffset"
+            },
+            {
+              "name": "collision-padding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep from the viewport edges, in pixels.",
+              "default": "8",
+              "fieldName": "collisionPadding"
+            },
+            {
+              "name": "arrow-padding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep between the arrow and the popup's corners, in pixels.",
+              "default": "6",
+              "fieldName": "arrowPadding"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "string"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.",
+              "fieldName": "container"
+            },
+            {
+              "name": "anchor",
+              "type": {
+                "text": "string"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.",
+              "fieldName": "anchor"
+            },
+            {
+              "name": "keep-mounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the suggestions stay in the page, hidden, while closed.",
+              "default": "false",
+              "fieldName": "keepMounted"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "side",
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\""
+              },
+              "description": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the field the suggestions open on.",
+              "default": "\"bottom\""
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "type": {
+                "text": "\"center\" | \"start\" | \"end\""
+              },
+              "description": "How the popup lines up with the anchor along that side. `start` and `end` follow the reading direction. How the suggestions line up with the field along that side.",
+              "default": "\"start\""
+            },
+            {
+              "kind": "field",
+              "name": "sideOffset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Gap between the anchor and the popup, in pixels. Gap between the field and the suggestions, in pixels.",
+              "default": "4"
+            },
+            {
+              "kind": "field",
+              "name": "alignOffset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shift along the anchor, in pixels. Shift along the field, in pixels.",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "collisionPadding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep from the viewport edges, in pixels.",
+              "default": "8"
+            },
+            {
+              "kind": "field",
+              "name": "arrowPadding",
+              "type": {
+                "text": "number"
+              },
+              "description": "Space to keep between the arrow and the popup's corners, in pixels.",
+              "default": "6"
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "type": {
+                "text": "Element | DocumentFragment | null"
+              },
+              "description": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent."
+            },
+            {
+              "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "string | HTMLElement | { getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; } | { x: number; y: number; } | null"
+              },
+              "description": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open."
+            },
+            {
+              "kind": "field",
+              "name": "keepMounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the suggestions stay in the page, hidden, while closed.",
+              "default": "false"
+            }
+          ],
+          "events": [],
+          "cssProperties": [
+            {
+              "name": "--anchor-width",
+              "description": "Width of the anchor, usually the trigger. Use it to match widths."
+            },
+            {
+              "name": "--anchor-height",
+              "description": "Height of the anchor."
+            },
+            {
+              "name": "--available-width",
+              "description": "Space beside the popup, up to the viewport edge. Not inherited either."
+            },
+            {
+              "name": "--available-height",
+              "description": "Space between the anchor and the viewport edge. Use it for max-height. Not inherited, so a child that needs it copies it on the popup, like `[--list-height:var(--available-height)]`, and reads `max-h-(--list-height)`. The first popup registers both names for the whole page with `CSS.registerProperty`, so they don't inherit anywhere. A page that needs them to inherit calls it first, with `inherits: true`. An `@property` rule can't, since a registration in script wins."
+            },
+            {
+              "name": "--transform-origin",
+              "description": "The point on the anchor the popup opens from. Use it to scale from the right place."
+            },
+            {
+              "name": "--arrow-offset",
+              "description": "Where the anchor's center falls along the popup's edge, kept `arrowPadding` from the corners. Position a ::before arrow with it."
+            },
+            {
+              "name": "--drawer-progress",
+              "description": "While it presents as a sheet: how far open the sheet is, from 0 closed to 1 at its largest snap point. Never past 1."
+            },
+            {
+              "name": "--drawer-dim",
+              "description": "While it presents as a sheet: how dim the page behind is, from 0 to 1. The backdrop's opacity follows it."
+            },
+            {
+              "name": "--drawer-expand",
+              "description": "While it presents as a sheet: 0 at the second-largest snap point and below, 1 at the largest. With one snap point, the whole travel."
+            },
+            {
+              "name": "--drawer-stack",
+              "description": "While it presents as a sheet: how many sheets opened from inside this one are open above it, rising smoothly as each one opens. Push it back with it."
+            },
+            {
+              "name": "--sheet-backdrop",
+              "description": "Set it yourself: the color the page dims to while it presents as a sheet. Black at 0.2 by default."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiAutocompleteListElement",
+          "tagName": "ui-autocomplete-list",
+          "customElement": true,
+          "description": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiAutocompleteItemElement",
+          "tagName": "ui-autocomplete-item",
+          "customElement": true,
+          "description": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-disabled` (Present when the suggestion can't be chosen. Arrow keys skip it), `data-highlighted` (Present on the highlighted suggestion, which Enter fills in. Focus stays in the field), `data-has-icon` (Present on a suggestion while it holds an icon part).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifies the suggestion. Choosing it fills the field with its `label`, or with this when there's none.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text the field gets and filtering matches, when the content isn't plain text. Not the accessible name: use `aria-label` for that.",
+              "fieldName": "label"
+            },
+            {
+              "name": "keywords",
+              "type": {
+                "text": "string"
+              },
+              "description": "More words filtering matches. In the attribute, separate values with commas.",
+              "fieldName": "keywords"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the suggestion from being chosen. Sets `data-disabled` and `aria-disabled`.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "index",
+              "type": {
+                "text": "number"
+              },
+              "description": "The suggestion's position among all visible ones, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`.",
+              "fieldName": "index"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifies the suggestion. Choosing it fills the field with its `label`, or with this when there's none."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text the field gets and filtering matches, when the content isn't plain text. Not the accessible name: use `aria-label` for that."
+            },
+            {
+              "kind": "field",
+              "name": "keywords",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "More words filtering matches."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the suggestion from being chosen. Sets `data-disabled` and `aria-disabled`.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "index",
+              "type": {
+                "text": "number"
+              },
+              "description": "The suggestion's position among all visible ones, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`."
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiAutocompleteItemTextElement",
+          "tagName": "ui-autocomplete-item-text",
+          "customElement": true,
+          "description": "Its text, with what the field's text matched in <mark>. It holds text only.\n\nPart of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-matched` (Present on a suggestion's text while the field's text matched part of it, which is marked).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiAutocompleteItemIconElement",
+          "tagName": "ui-autocomplete-item-icon",
+          "customElement": true,
+          "description": "An icon inside a suggestion. Screen readers and filtering skip it.\n\nPart of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-mirror` (Present on an icon that flips in right-to-left text, with `mirror`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "mirror",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Flips the icon horizontally in right-to-left text, for icons that point a way, like arrows and chevrons. Icons that picture a thing, like a clock or a check, stay as they are.",
+              "default": "false",
+              "fieldName": "mirror"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "mirror",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Flips the icon horizontally in right-to-left text, for icons that point a way, like arrows and chevrons. Icons that picture a thing, like a clock or a check, stay as they are.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiAutocompleteGroupElement",
+          "tagName": "ui-autocomplete-group",
+          "customElement": true,
+          "description": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiAutocompleteGroupLabelElement",
+          "tagName": "ui-autocomplete-group-label",
+          "customElement": true,
+          "description": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiAutocompleteSeparatorElement",
+          "tagName": "ui-autocomplete-separator",
+          "customElement": true,
+          "description": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiAutocompleteEmptyElement",
+          "tagName": "ui-autocomplete-empty",
+          "customElement": true,
+          "description": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-loading` (Present while results load, with `status=\"loading\"`), `data-empty` (Present while no suggestion matches).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiAutocompleteStatusElement",
+          "tagName": "ui-autocomplete-status",
+          "customElement": true,
+          "description": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-loading` (Present while results load, with `status=\"loading\"`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiAutocompleteArrowElement",
+          "tagName": "ui-autocomplete-arrow",
+          "customElement": true,
+          "description": "Part of `<ui-autocomplete>`.\n\nDefined by `import \"@ui-sdk/web/autocomplete\"`.\n\nStyling hooks: `data-closed` (Present while the suggestions are closed, including while they animate out), `data-open` (Present while the suggestions are open), `data-side` (Where the suggestions ended up, after flipping away from edges), `data-align` (How the suggestions line up with the field), `data-arrow-clamped` (Present on the arrow when it stops short of the middle of the field, held back by `arrowPadding`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-autocomplete> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-autocomplete",
+          "declaration": {
+            "name": "UiAutocompleteElement",
+            "module": "dist/entries/autocomplete.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-autocomplete-label",
+          "declaration": {
+            "name": "UiAutocompleteLabelElement",
+            "module": "dist/entries/autocomplete.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-autocomplete-input",
+          "declaration": {
+            "name": "UiAutocompleteInputElement",
+            "module": "dist/entries/autocomplete.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-autocomplete-trigger",
+          "declaration": {
+            "name": "UiAutocompleteTriggerElement",
+            "module": "dist/entries/autocomplete.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-autocomplete-clear",
+          "declaration": {
+            "name": "UiAutocompleteClearElement",
+            "module": "dist/entries/autocomplete.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-autocomplete-content",
+          "declaration": {
+            "name": "UiAutocompleteContentElement",
+            "module": "dist/entries/autocomplete.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-autocomplete-list",
+          "declaration": {
+            "name": "UiAutocompleteListElement",
+            "module": "dist/entries/autocomplete.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-autocomplete-item",
+          "declaration": {
+            "name": "UiAutocompleteItemElement",
+            "module": "dist/entries/autocomplete.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-autocomplete-item-text",
+          "declaration": {
+            "name": "UiAutocompleteItemTextElement",
+            "module": "dist/entries/autocomplete.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-autocomplete-item-icon",
+          "declaration": {
+            "name": "UiAutocompleteItemIconElement",
+            "module": "dist/entries/autocomplete.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-autocomplete-group",
+          "declaration": {
+            "name": "UiAutocompleteGroupElement",
+            "module": "dist/entries/autocomplete.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-autocomplete-group-label",
+          "declaration": {
+            "name": "UiAutocompleteGroupLabelElement",
+            "module": "dist/entries/autocomplete.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-autocomplete-separator",
+          "declaration": {
+            "name": "UiAutocompleteSeparatorElement",
+            "module": "dist/entries/autocomplete.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-autocomplete-empty",
+          "declaration": {
+            "name": "UiAutocompleteEmptyElement",
+            "module": "dist/entries/autocomplete.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-autocomplete-status",
+          "declaration": {
+            "name": "UiAutocompleteStatusElement",
+            "module": "dist/entries/autocomplete.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-autocomplete-arrow",
+          "declaration": {
+            "name": "UiAutocompleteArrowElement",
+            "module": "dist/entries/autocomplete.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/avatar.js",
       "declarations": [
         {
@@ -6417,6 +7763,405 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/date-input.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiDateInputElement",
+          "tagName": "ui-date-input",
+          "customElement": true,
+          "description": "Type a date one part at a time, in the order your user's language writes it.\n\nUse the following composition to build a `ui-date-input`:\n\n```text\nui-date-input\n├── ui-date-input-segment\n│   └── input\n└── ui-date-input-segment\n```\n\n`<ui-date-input>` renders a group with one `<ui-date-input-segment>` for each part of the date: month, day and year in English, day, month and year in German. Each segment you type in holds an `<input>`. The slashes or dots between them are segments too, as plain text. The input renders its segments for you; give it a `<template>` only to change them, as in [Custom Rendering](#custom-rendering).\n\nParts: `<ui-date-input-segment>`.\n\nDefined by `import \"@ui-sdk/web/date-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-invalid` (Present while the date is before `min`, after `max` or unavailable), `data-empty` (Present while every segment is empty).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value: an ISO date like `\"2026-11-02\"`, with a time granularity a date and time like `\"2026-11-02T14:30\"`, or `null`. Pass it to control the input.",
+              "fieldName": "value"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value it starts with, when uncontrolled, and goes back to when its form resets.",
+              "fieldName": "defaultValue"
+            },
+            {
+              "name": "granularity",
+              "type": {
+                "text": "\"day\" | \"hour\" | \"minute\" | \"second\""
+              },
+              "description": "The smallest unit it shows. `\"day\"` shows a date, and `\"hour\"`, `\"minute\"` or `\"second\"` add the time down to it.",
+              "default": "\"day\"",
+              "fieldName": "granularity"
+            },
+            {
+              "name": "hour-cycle",
+              "type": {
+                "text": "number"
+              },
+              "description": "A 12 or 24 hour clock for the time. Defaults to the locale's.",
+              "fieldName": "hourCycle"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "The earliest value, as an ISO date or date and time. A value before it is invalid.",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "The latest value. A date alone takes any time that day. A value after it is invalid.",
+              "fieldName": "max"
+            },
+            {
+              "name": "unavailable",
+              "type": {
+                "text": "string"
+              },
+              "description": "Dates that can't be chosen, as in Calendar: ISO dates, `{ from, to }` ranges, weekdays or a function. A value on one is invalid. In the attribute, separate values with commas.",
+              "fieldName": "unavailable"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "The language whose order, separators and clock it shows. Defaults to the page's.",
+              "fieldName": "locale"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it can't be used.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "read-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the value can be seen but not changed.",
+              "fieldName": "readOnly"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a value must be entered before its form submits.",
+              "fieldName": "required"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the value submits under.",
+              "fieldName": "name"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the form it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The value: an ISO date like `\"2026-11-02\"`, with a time granularity a date and time like `\"2026-11-02T14:30\"`, or `null`. Pass it to control the input."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ getValue: () => string | null; setValue: (value: string | null, options?: DateInputChangeOptions | undefined) => boolean; clear: (options?: DateInputChangeOptions | undefined) => boolean; focus: (segment?: string | undefined) => void; }"
+              },
+              "description": "Drives it from anywhere. Create one with `createDateInputController()`."
+            },
+            {
+              "kind": "field",
+              "name": "unavailable",
+              "type": {
+                "text": "string | { from: string; to: string; } | { weekday: readonly number[]; } | { before: string; } | { after: string; } | (date: string) => boolean | readonly DateMatcher[]"
+              },
+              "description": "Dates that can't be chosen, as any matcher, like `{ weekday: [0, 6] }`. The attribute takes a list of dates."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form it belongs to, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "description": "The labels that name it, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the value submits under."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "Whether its value is valid, and why not, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message the browser shows while its value isn't valid, else an empty string.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether its value is checked when its form submits: false while it's disabled or read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The value it starts with, when uncontrolled, and goes back to when its form resets."
+            },
+            {
+              "kind": "field",
+              "name": "granularity",
+              "type": {
+                "text": "\"day\" | \"hour\" | \"minute\" | \"second\""
+              },
+              "description": "The smallest unit it shows. `\"day\"` shows a date, and `\"hour\"`, `\"minute\"` or `\"second\"` add the time down to it.",
+              "default": "\"day\""
+            },
+            {
+              "kind": "field",
+              "name": "hourCycle",
+              "type": {
+                "text": "12 | 24"
+              },
+              "description": "A 12 or 24 hour clock for the time. Defaults to the locale's."
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "The earliest value, as an ISO date or date and time. A value before it is invalid."
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "The latest value. A date alone takes any time that day. A value after it is invalid."
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "The language whose order, separators and clock it shows. Defaults to the page's."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it can't be used.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the value can be seen but not changed.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a value must be entered before its form submits.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getValue: () => string | null; setValue: (value: string | null, options?: DateInputChangeOptions | undefined) => boolean; clear: (options?: DateInputChangeOptions | undefined) => boolean; focus: (segment?: string | undefined) => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getValue()`: The value, or `null` while empty or partly filled. `setValue()`: Sets the value. Returns false when it isn't a value the input can show, or when canceled. `clear()`: Empties every segment. `focus()`: Focuses a segment, like `\"month\"`, or the first one."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it and shows the browser's message.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Makes its value invalid with this message, or valid again with an empty string.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "valuechange",
+              "type": {
+                "text": "UiChangeEvent<string | null, DateInputValueChangeReason>"
+              },
+              "description": "Runs when the value wants to change: once every segment holds something, and again with `null` when one is emptied. `event.preventDefault()` keeps the value."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiDateInputSegmentElement",
+          "tagName": "ui-date-input-segment",
+          "customElement": true,
+          "description": "Part of `<ui-date-input>`.\n\nDefined by `import \"@ui-sdk/web/date-input\"`.\n\nStyling hooks: `data-type` (The segment's unit, or `literal` for the text between segments), `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-invalid` (Present while the date is before `min`, after `max` or unavailable), `data-empty` (Present while the segment is empty. It shows its placeholder).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-date-input> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "segment",
+              "type": {
+                "text": "DateInputSegmentData"
+              },
+              "description": "The segment it shows, from the root's `segments`."
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-date-input",
+          "declaration": {
+            "name": "UiDateInputElement",
+            "module": "dist/entries/date-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-date-input-segment",
+          "declaration": {
+            "name": "UiDateInputSegmentElement",
+            "module": "dist/entries/date-input.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/date-picker.js",
       "declarations": [
         {
@@ -9786,6 +11531,584 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/file-input.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiFileInputElement",
+          "tagName": "ui-file-input",
+          "customElement": true,
+          "description": "Choose, drop, or paste files, validate them, and submit them with a form.\n\nUse the following composition to build a `ui-file-input`:\n\n```text\nui-file-input\n├── ui-file-input-trigger\n│   └── button\n├── ui-file-input-dropzone\n└── ui-file-input-list\n    └── template\n        └── ui-file-input-item\n            └── ui-file-input-item-remove\n                └── button\n```\n\nThe trigger wraps a native button that opens the system file picker. The drop zone takes files that are dropped on it or pasted while focus is inside it; keep a trigger beside it for people using a keyboard. The list copies the item in its `<template>` once for each file, and an item's `file` property holds its file; elements in the item with `data-file=\"name\"`, `\"size\"`, `\"type\"` or `\"path\"` show that about the file. A remove button wraps a native button that removes its item's file.\n\nParts: `<ui-file-input-trigger>`, `<ui-file-input-dropzone>`, `<ui-file-input-list>`, `<ui-file-input-item>`, `<ui-file-input-item-remove>`.\n\nDefined by `import \"@ui-sdk/web/file-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-required` (Present when a file is required), `data-dragging` (Present while files are dragged over one of its drop zones).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "accept",
+              "type": {
+                "text": "string"
+              },
+              "description": "The files to accept, like the `accept` attribute: MIME types (`\"image/png\"`), wildcards (`\"image/*\"`) and extensions (`\".pdf\"`), in a comma-separated string or an array. Without it, any file.",
+              "fieldName": "accept"
+            },
+            {
+              "name": "max-files",
+              "type": {
+                "text": "number"
+              },
+              "description": "The most files accepted at a time. The first ones that pass the other checks are accepted, and the rest are rejected.",
+              "fieldName": "maxFiles"
+            },
+            {
+              "name": "max-size",
+              "type": {
+                "text": "number"
+              },
+              "description": "The largest size accepted, in bytes.",
+              "fieldName": "maxSize"
+            },
+            {
+              "name": "min-size",
+              "type": {
+                "text": "number"
+              },
+              "description": "The smallest size accepted, in bytes.",
+              "fieldName": "minSize"
+            },
+            {
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Holds more than one file. New files join the ones it has, up to `maxFiles` in all. Without it, a new file replaces the one it has.",
+              "default": "false",
+              "fieldName": "multiple"
+            },
+            {
+              "name": "directory",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Picks a whole folder, with every file inside it. Turns on `multiple`.",
+              "fieldName": "directory"
+            },
+            {
+              "name": "capture",
+              "type": {
+                "text": "boolean | \"user\" | \"environment\""
+              },
+              "description": "Opens the camera on phones instead of the files: `\"user\"` for the front camera, `\"environment\"` for the back one, or `true` for the default one.",
+              "fieldName": "capture"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the files submit under. Without one, nothing is submitted.",
+              "fieldName": "name"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of a form to belong to, when it isn't inside that form."
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission until it holds a file, with the browser's own message.",
+              "fieldName": "required"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables it like a native control: the trigger can't be focused or used, drops and pastes are ignored, and nothing is submitted.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "readonly File[]"
+              },
+              "description": "The files, to control the file input."
+            },
+            {
+              "kind": "field",
+              "name": "validate",
+              "type": {
+                "text": "(file: File, batch: { accepted: readonly File[]; }) => string | void | null | undefined"
+              },
+              "description": "A check of your own. Return a reason to reject the file."
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "File[]"
+              },
+              "description": "The files at first, which a form reset returns to. Set it before the element connects."
+            },
+            {
+              "kind": "field",
+              "name": "announcement",
+              "type": {
+                "text": "(change: FileInputChange) => string | null | undefined"
+              },
+              "description": "What screen readers hear after a change. Return null for nothing."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ getValue: () => readonly File[]; setValue: (files: readonly File[], options?: FileInputChangeOptions | undefined) => boolean; addFiles: (files: FileList | readonly File[], options?: FileInputChangeOptions | undefined) => boolean; removeFile: (file: File, options?: FileInputChangeOptions | undefined) => boolean; clear: (options?: FileInputChangeOptions | undefined) => boolean; open: () => boolean; focus: () => void; isDragging: () => boolean; }"
+              },
+              "description": "Adds and removes files from anywhere. Create one with `createFileInputController()`."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form it belongs to, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "description": "The labels that name it, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the files submit under. Without one, nothing is submitted."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "Whether its value is valid, and why not, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message the browser shows while its value isn't valid, else an empty string.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether its value is checked when its form submits: false while it's disabled or read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "accept",
+              "type": {
+                "text": "string | readonly string[]"
+              },
+              "description": "The files to accept, like the `accept` attribute: MIME types (`\"image/png\"`), wildcards (`\"image/*\"`) and extensions (`\".pdf\"`), in a comma-separated string or an array. Without it, any file."
+            },
+            {
+              "kind": "field",
+              "name": "maxFiles",
+              "type": {
+                "text": "number"
+              },
+              "description": "The most files accepted at a time. The first ones that pass the other checks are accepted, and the rest are rejected."
+            },
+            {
+              "kind": "field",
+              "name": "maxSize",
+              "type": {
+                "text": "number"
+              },
+              "description": "The largest size accepted, in bytes."
+            },
+            {
+              "kind": "field",
+              "name": "minSize",
+              "type": {
+                "text": "number"
+              },
+              "description": "The smallest size accepted, in bytes."
+            },
+            {
+              "kind": "field",
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Holds more than one file. New files join the ones it has, up to `maxFiles` in all. Without it, a new file replaces the one it has.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "directory",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Picks a whole folder, with every file inside it. Turns on `multiple`.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "capture",
+              "type": {
+                "text": "boolean | \"user\" | \"environment\""
+              },
+              "description": "Opens the camera on phones instead of the files: `\"user\"` for the front camera, `\"environment\"` for the back one, or `true` for the default one."
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission until it holds a file, with the browser's own message.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables it like a native control: the trigger can't be focused or used, drops and pastes are ignored, and nothing is submitted.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getValue: () => readonly File[]; setValue: (files: readonly File[], options?: FileInputChangeOptions | undefined) => boolean; addFiles: (files: FileList | readonly File[], options?: FileInputChangeOptions | undefined) => boolean; removeFile: (file: File, options?: FileInputChangeOptions | undefined) => boolean; clear: (options?: FileInputChangeOptions | undefined) => boolean; open: () => boolean; focus: () => void; isDragging: () => boolean }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getValue()`: The files it holds. `setValue()`: Replaces the files, without checking them. Returns false when canceled. `addFiles()`: Runs files through the checks and adds the accepted ones, like a drop. Returns false when disabled or canceled. `removeFile()`: Removes one file. Returns false when it isn't there, or the change is canceled. `clear()`: Removes every file. `open()`: Opens the file picker. Browsers only allow it during a user action, like a click. Returns false when disabled. `focus()`: Moves focus to the trigger. `isDragging()`: Whether files are being dragged over a drop zone."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it and shows the browser's message.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Makes its value invalid with this message, or valid again with an empty string.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "valuechange",
+              "type": {
+                "text": "UiDetailedChangeEvent<File[], FileInputValueChangeDetails>"
+              },
+              "description": "Runs when files are added or removed, with what changed in the details. `event.preventDefault()` stops it."
+            },
+            {
+              "name": "reject",
+              "type": {
+                "text": "UiDetailedChangeEvent< FileRejection[], CommitDetails<FileInputValueChangeReason> >"
+              },
+              "description": "Runs when files fail the checks, after `valuechange`, with every reason each failed, even when none were accepted."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiFileInputTriggerElement",
+          "tagName": "ui-file-input-trigger",
+          "customElement": true,
+          "description": "Wraps your own <button>, so it keeps its native behavior.\n\nPart of `<ui-file-input>`.\n\nDefined by `import \"@ui-sdk/web/file-input\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-file-input> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiFileInputDropzoneElement",
+          "tagName": "ui-file-input-dropzone",
+          "customElement": true,
+          "description": "`paste-target` is \"document\" or a CSS selector.\n\nPart of `<ui-file-input>`.\n\nDefined by `import \"@ui-sdk/web/file-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-dragging` (Present while files are dragged over the zone, or the window with `target=\"document\"`), `data-drag-accept` (Present while dragged files look acceptable, from their types and count), `data-drag-reject` (Present while a dragged file has a type `accept` rules out, or there are too many).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "target",
+              "type": {
+                "text": "\"document\" | \"element\""
+              },
+              "description": "Where it takes drops. `\"document\"` takes files dropped anywhere on the page, and the zone shows `data-dragging` while files are over the window, so it can be a full-page overlay.",
+              "default": "\"element\"",
+              "fieldName": "target"
+            },
+            {
+              "name": "paste-target",
+              "type": {
+                "text": "string"
+              },
+              "description": "Somewhere else to take pasted files from, on top of pastes while focus is inside the zone: `\"document\"`, an element, a CSS selector, or a function that returns an element, like a prompt's text area. Text pastes are left alone.",
+              "fieldName": "pasteTarget"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-file-input> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "target",
+              "type": {
+                "text": "\"document\" | \"element\""
+              },
+              "description": "Where it takes drops. `\"document\"` takes files dropped anywhere on the page, and the zone shows `data-dragging` while files are over the window, so it can be a full-page overlay.",
+              "default": "\"element\""
+            },
+            {
+              "kind": "field",
+              "name": "pasteTarget",
+              "type": {
+                "text": "string | Element | () => Element | null | undefined | null"
+              },
+              "description": "Somewhere else to take pasted files from, on top of pastes while focus is inside the zone: `\"document\"`, an element, a CSS selector, or a function that returns an element, like a prompt's text area. Text pastes are left alone."
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiFileInputListElement",
+          "tagName": "ui-file-input-list",
+          "customElement": true,
+          "description": "Part of `<ui-file-input>`.\n\nDefined by `import \"@ui-sdk/web/file-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-required` (Present when a file is required).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-file-input> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiFileInputItemElement",
+          "tagName": "ui-file-input-item",
+          "customElement": true,
+          "description": "Part of `<ui-file-input>`.\n\nDefined by `import \"@ui-sdk/web/file-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-file-input> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "file",
+              "type": {
+                "text": "File"
+              },
+              "description": "The file this item shows. The list passes it to the items it renders."
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiFileInputItemRemoveElement",
+          "tagName": "ui-file-input-item-remove",
+          "customElement": true,
+          "description": "Part of `<ui-file-input>`.\n\nDefined by `import \"@ui-sdk/web/file-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-file-input> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-file-input",
+          "declaration": {
+            "name": "UiFileInputElement",
+            "module": "dist/entries/file-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-file-input-trigger",
+          "declaration": {
+            "name": "UiFileInputTriggerElement",
+            "module": "dist/entries/file-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-file-input-dropzone",
+          "declaration": {
+            "name": "UiFileInputDropzoneElement",
+            "module": "dist/entries/file-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-file-input-list",
+          "declaration": {
+            "name": "UiFileInputListElement",
+            "module": "dist/entries/file-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-file-input-item",
+          "declaration": {
+            "name": "UiFileInputItemElement",
+            "module": "dist/entries/file-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-file-input-item-remove",
+          "declaration": {
+            "name": "UiFileInputItemRemoveElement",
+            "module": "dist/entries/file-input.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/hover-card.js",
       "declarations": [
         {
@@ -10446,6 +12769,746 @@
           "declaration": {
             "name": "UiInputClearElement",
             "module": "dist/entries/input.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/entries/listbox.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiListboxElement",
+          "tagName": "ui-listbox",
+          "customElement": true,
+          "description": "Choose one or several options from an always-visible list.\n\nUse the following composition to build a `ui-listbox`:\n\n```text\nui-listbox\n├── ui-listbox-item\n│   └── ui-listbox-item-indicator\n└── ui-listbox-item\n    └── ui-listbox-item-indicator\n```\n\nGive the list an accessible name and each option a unique value. `ui-listbox-item-indicator` shows its content when that option is selected.\n\nYou can also name the list with a Field label or `aria-labelledby`. Keep buttons, search fields, and empty messages outside the list: its contents should be options, groups, and separators.\n\nParts: `<ui-listbox-item>`, `<ui-listbox-item-indicator>`, `<ui-listbox-item-icon>`, `<ui-listbox-group>`, `<ui-listbox-group-label>`, `<ui-listbox-separator>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`.\n\nStyling hooks: `data-orientation` (Which arrow keys move between items), `data-disabled` (Present when the listbox is disabled, by its own prop, a Field or a `<fieldset>`), `data-readonly` (Present when the listbox is read-only), `data-required` (Present when the listbox is required), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The selected value, or values with `multiple`. Pass it to control the listbox.",
+              "fieldName": "value"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value or values selected at first, when uncontrolled. A form reset returns to it.",
+              "fieldName": "defaultValue"
+            },
+            {
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether several items can be selected.",
+              "default": "false",
+              "fieldName": "multiple"
+            },
+            {
+              "name": "activation",
+              "type": {
+                "text": "\"automatic\" | \"manual\""
+              },
+              "description": "Whether the selection follows focus. `\"automatic\"`: arrow keys, Home, End and typing select the option they move to, and with `multiple` a press replaces the selection while Ctrl or ⌘ adds to it, like a native multiple select. `\"manual\"`: keys only move focus, and Space, Enter or a press selects, or toggles with `multiple`.",
+              "default": "\"automatic\", or \"manual\" with `multiple",
+              "fieldName": "activation"
+            },
+            {
+              "name": "deselectable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether pressing the selected item of a single listbox unselects it, so nothing is selected.",
+              "default": "false",
+              "fieldName": "deselectable"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "Which arrow keys move between items. Horizontal lists use Left and Right, swapped in right-to-left text.",
+              "default": "\"vertical\"",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last item to the first. Shift with an arrow never wraps.",
+              "default": "true",
+              "fieldName": "loop"
+            },
+            {
+              "name": "virtual-focus",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps focus on the list itself, which points at the highlighted option with `aria-activedescendant`, instead of moving focus onto the options.",
+              "default": "false",
+              "fieldName": "virtualFocus"
+            },
+            {
+              "name": "keep-in-view",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the list scrolls the option keys move to into view, and the selected option when it first shows. Turn it off when something else scrolls the list, like `bindScrollPicker`.",
+              "default": "true",
+              "fieldName": "keepInView"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the listbox like a native control: its items can't be focused or chosen, and the value isn't submitted.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "read-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the listbox focusable and its value submitted, but stops changes.",
+              "fieldName": "readOnly"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission until a value is selected, with the browser's own message.",
+              "fieldName": "required"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the value submits under. Without one, the listbox submits nothing.",
+              "fieldName": "name"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of a form to belong to, when the listbox isn't inside that form."
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "The selected value. A string names an item by its key, comma-separated with `multiple`."
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "ListData<unknown>"
+              },
+              "description": "The items as data. Renders them for you."
+            },
+            {
+              "kind": "field",
+              "name": "itemToValue",
+              "type": {
+                "text": "(value: any) => string"
+              },
+              "description": "The string an item's value submits as and is identified by, for object values. Strings pass through, and objects use their `value` or `id`."
+            },
+            {
+              "kind": "field",
+              "name": "isItemEqualToValue",
+              "type": {
+                "text": "(itemValue: any, value: any) => boolean"
+              },
+              "description": "Whether an item's value is the selected value, for object values that aren't the same object."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "ListboxController<any, any>"
+              },
+              "description": "Reads and sets the listbox from anywhere. Create one with `createListboxController()`."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form it belongs to, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "description": "The labels that name it, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the value submits under. Without one, the listbox submits nothing."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "Whether its value is valid, and why not, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message the browser shows while its value isn't valid, else an empty string.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether its value is checked when its form submits: false while it's disabled or read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "any"
+              },
+              "description": "The value or values selected at first, when uncontrolled. A form reset returns to it."
+            },
+            {
+              "kind": "field",
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether several items can be selected.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "activation",
+              "type": {
+                "text": "\"automatic\" | \"manual\""
+              },
+              "description": "Whether the selection follows focus. `\"automatic\"`: arrow keys, Home, End and typing select the option they move to, and with `multiple` a press replaces the selection while Ctrl or ⌘ adds to it, like a native multiple select. `\"manual\"`: keys only move focus, and Space, Enter or a press selects, or toggles with `multiple`.",
+              "default": "\"automatic\", or \"manual\" with `multiple"
+            },
+            {
+              "kind": "field",
+              "name": "deselectable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether pressing the selected item of a single listbox unselects it, so nothing is selected.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "Which arrow keys move between items. Horizontal lists use Left and Right, swapped in right-to-left text.",
+              "default": "\"vertical\""
+            },
+            {
+              "kind": "field",
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether arrow keys wrap from the last item to the first. Shift with an arrow never wraps.",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "virtualFocus",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps focus on the list itself, which points at the highlighted option with `aria-activedescendant`, instead of moving focus onto the options.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "keepInView",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the list scrolls the option keys move to into view, and the selected option when it first shows. Turn it off when something else scrolls the list, like `bindScrollPicker`.",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the listbox like a native control: its items can't be focused or chosen, and the value isn't submitted.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the listbox focusable and its value submitted, but stops changes.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks form submission until a value is selected, with the browser's own message.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getValue: () => unknown; setValue: (value: unknown, options?: ListboxChangeOptions | undefined) => boolean; clear: (options?: ListboxChangeOptions | undefined) => boolean; selectAll: (options?: ListboxChangeOptions | undefined) => boolean; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getValue()`: The selected value. `setValue()`: Selects a value, as a user would. A disabled or read-only listbox ignores it. Returns false when the change was canceled or nothing changed. `clear()`: Selects nothing: `null`, or an empty list with `multiple`. Returns false when the change was canceled or nothing changed. `selectAll()`: Selects every enabled item, with `multiple`. Returns false when the change was canceled or nothing changed. `focus()`: Moves focus into the list, onto the option that holds its tab stop."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it and shows the browser's message.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Makes its value invalid with this message, or valid again with an empty string.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "highlight",
+              "type": {
+                "text": "UiHighlightEvent"
+              },
+              "description": "Runs when focus moves to another item, with its index among the items, so a virtualized list can scroll to it."
+            },
+            {
+              "name": "valuechange",
+              "type": {
+                "text": "UiChangeEvent<unknown, ListboxValueChangeReason>"
+              },
+              "description": "Runs when a user, a form reset or a controller wants to change the value. `event.detail.reason` says why, and `event.preventDefault()` stops it."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiListboxItemElement",
+          "tagName": "ui-listbox-item",
+          "customElement": true,
+          "description": "Part of `<ui-listbox>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`.\n\nStyling hooks: `data-selected` (Present on selected items, and on the check inside them), `data-disabled` (Present when the item can't be chosen. It can still be focused), `data-highlighted` (Present on the item that has focus), `data-has-icon` (Present on an item while it holds an icon part).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the value becomes when the item is chosen. A string, or any value with `itemToValue`.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text typing finds, when the content isn't plain text. Not the accessible name: use `aria-label` for that.",
+              "fieldName": "label"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the item from being chosen. Arrow keys, typing and ranges skip it. Sets `data-disabled` and `aria-disabled`.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "index",
+              "type": {
+                "text": "number"
+              },
+              "description": "The item's position among all items, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`.",
+              "fieldName": "index"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-listbox> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "What the value becomes when the item is chosen. A string, or any value with `itemToValue`."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text typing finds, when the content isn't plain text. Not the accessible name: use `aria-label` for that."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the item from being chosen. Arrow keys, typing and ranges skip it. Sets `data-disabled` and `aria-disabled`.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "index",
+              "type": {
+                "text": "number"
+              },
+              "description": "The item's position among all items, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`."
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiListboxItemIndicatorElement",
+          "tagName": "ui-listbox-item-indicator",
+          "customElement": true,
+          "description": "Part of `<ui-listbox>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`.\n\nStyling hooks: `data-selected` (Present on selected items, and on the check inside them).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "keep-mounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the indicator stays in the page while its item isn't selected, so it can be styled or animated in both states.",
+              "default": "false",
+              "fieldName": "keepMounted"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-listbox> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "keepMounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the indicator stays in the page while its item isn't selected, so it can be styled or animated in both states.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiListboxItemIconElement",
+          "tagName": "ui-listbox-item-icon",
+          "customElement": true,
+          "description": "An icon inside an item. Screen readers and typeahead skip it.\n\nPart of `<ui-listbox>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`.\n\nStyling hooks: `data-mirror` (Present on an icon that flips in right-to-left text, with `mirror`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "mirror",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Flips the icon horizontally in right-to-left text, for icons that point a way, like arrows and chevrons. Icons that picture a thing, like a clock or a check, stay as they are.",
+              "default": "false",
+              "fieldName": "mirror"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-listbox> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "mirror",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Flips the icon horizontally in right-to-left text, for icons that point a way, like arrows and chevrons. Icons that picture a thing, like a clock or a check, stay as they are.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiListboxGroupElement",
+          "tagName": "ui-listbox-group",
+          "customElement": true,
+          "description": "Part of `<ui-listbox>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-listbox> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiListboxGroupLabelElement",
+          "tagName": "ui-listbox-group-label",
+          "customElement": true,
+          "description": "Part of `<ui-listbox>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-listbox> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiListboxSeparatorElement",
+          "tagName": "ui-listbox-separator",
+          "customElement": true,
+          "description": "Part of `<ui-listbox>`.\n\nDefined by `import \"@ui-sdk/web/listbox\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-listbox> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-listbox",
+          "declaration": {
+            "name": "UiListboxElement",
+            "module": "dist/entries/listbox.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-listbox-item",
+          "declaration": {
+            "name": "UiListboxItemElement",
+            "module": "dist/entries/listbox.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-listbox-item-indicator",
+          "declaration": {
+            "name": "UiListboxItemIndicatorElement",
+            "module": "dist/entries/listbox.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-listbox-item-icon",
+          "declaration": {
+            "name": "UiListboxItemIconElement",
+            "module": "dist/entries/listbox.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-listbox-group",
+          "declaration": {
+            "name": "UiListboxGroupElement",
+            "module": "dist/entries/listbox.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-listbox-group-label",
+          "declaration": {
+            "name": "UiListboxGroupLabelElement",
+            "module": "dist/entries/listbox.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-listbox-separator",
+          "declaration": {
+            "name": "UiListboxSeparatorElement",
+            "module": "dist/entries/listbox.js"
           }
         }
       ]
@@ -17847,6 +20910,412 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/resizable.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiResizableElement",
+          "tagName": "ui-resizable",
+          "customElement": true,
+          "description": "Resize, collapse, and save panel layouts with pointer and keyboard controls.\n\nUse the following composition to build a `ui-resizable`:\n\n```text\nui-resizable\n├── ui-resizable-panel\n├── ui-resizable-handle\n└── ui-resizable-panel\n```\n\nPut a handle between the panels you want to resize, and name it with `aria-label`, like \"Resize files\". The group lays its panels out in a row, so give it a size, and each panel's size is a percentage of the space the panels share. A group can sit inside a panel, like an editor above a terminal.\n\nParts: `<ui-resizable-panel>`, `<ui-resizable-handle>`.\n\nDefined by `import \"@ui-sdk/web/resizable\"`.\n\nStyling hooks: `data-orientation` (The group's direction, on every part. A handle's own `aria-orientation` is the other one, since it runs across the group), `data-disabled` (Present when the group, or this handle, is disabled), `data-dragging` (Present while a handle of the group is being dragged).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "layout",
+              "type": {
+                "text": "string"
+              },
+              "description": "Each panel's size in percent, in panel order, like `[25, 75]`. Pass it to control the group.",
+              "fieldName": "layout"
+            },
+            {
+              "name": "default-layout",
+              "type": {
+                "text": "string"
+              },
+              "description": "The layout at first, when uncontrolled. Panels' own `defaultSize` is what a server renders, so prefer that with server rendering.",
+              "fieldName": "defaultLayout"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "The direction panels are laid out in. Horizontal panels sit side by side, vertical ones stack.",
+              "default": "\"horizontal\"",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops every handle: no drags, no keys, and handles leave the tab order.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "How far an arrow key moves a handle, in percent.",
+              "default": "1",
+              "fieldName": "step"
+            },
+            {
+              "name": "large-step",
+              "type": {
+                "text": "number"
+              },
+              "description": "How far Shift with an arrow key moves a handle, in percent.",
+              "default": "10",
+              "fieldName": "largeStep"
+            },
+            {
+              "name": "auto-save-id",
+              "type": {
+                "text": "string"
+              },
+              "description": "Saves the layout when an interaction completes and restores it on the next visit, under this key. Give panels an `id` so it survives changes elsewhere on the page.",
+              "fieldName": "autoSaveId"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "layout",
+              "type": {
+                "text": "number[]"
+              },
+              "description": "Each panel's size in percent, in panel order, like `[25, 75]`. Pass it to control the group."
+            },
+            {
+              "kind": "field",
+              "name": "storage",
+              "type": {
+                "text": "ResizableStorage"
+              },
+              "description": "Where `auto-save-id` saves, instead of `localStorage`."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ getLayout: () => number[]; setLayout: (layout: number[], options?: ResizableChangeOptions | undefined) => boolean; collapse: (panel: string | number, options?: ResizableChangeOptions | undefined) => boolean; expand: (panel: string | number, options?: ResizableChangeOptions | undefined) => boolean; resize: (panel: string | number, size: ResizableSize, options?: ResizableChangeOptions | undefined) => boolean; isCollapsed: (panel: string | number) => boolean; }"
+              },
+              "description": "Resizes the group from anywhere. Create one with `createResizableController()`."
+            },
+            {
+              "kind": "field",
+              "name": "defaultLayout",
+              "type": {
+                "text": "number[]"
+              },
+              "description": "The layout at first, when uncontrolled. Panels' own `defaultSize` is what a server renders, so prefer that with server rendering."
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "The direction panels are laid out in. Horizontal panels sit side by side, vertical ones stack.",
+              "default": "\"horizontal\""
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops every handle: no drags, no keys, and handles leave the tab order.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "How far an arrow key moves a handle, in percent.",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "largeStep",
+              "type": {
+                "text": "number"
+              },
+              "description": "How far Shift with an arrow key moves a handle, in percent.",
+              "default": "10"
+            },
+            {
+              "kind": "field",
+              "name": "autoSaveId",
+              "type": {
+                "text": "string"
+              },
+              "description": "Saves the layout when an interaction completes and restores it on the next visit, under this key. Give panels an `id` so it survives changes elsewhere on the page."
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getLayout: () => number[]; setLayout: (layout: number[], options?: ResizableChangeOptions | undefined) => boolean; collapse: (panel: string | number, options?: ResizableChangeOptions | undefined) => boolean; expand: (panel: string | number, options?: ResizableChangeOptions | undefined) => boolean; resize: (panel: string | number, size: ResizableSize, options?: ResizableChangeOptions | undefined) => boolean; isCollapsed: (panel: string | number) => boolean }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getLayout()`: Each panel's size in percent, in order. `setLayout()`: Sets every panel's size at once, in percent. It's fitted to the panels' bounds and adds up to 100. Returns whether anything changed. `collapse()`: Collapses a collapsible panel, by its id or its index. Returns whether it collapsed. `expand()`: Expands a collapsed panel to the size it had before it collapsed, or its minimum. Returns whether it expanded. `resize()`: Resizes one panel, by its id or its index, like `resize(\"sidebar\", \"240px\")`. Its neighbours give or take the difference. `isCollapsed()`: Whether a panel is collapsed."
+            }
+          ],
+          "events": [
+            {
+              "name": "layoutchange",
+              "type": {
+                "text": "UiChangeEvent<number[], ResizableLayoutChangeReason>"
+              },
+              "description": "Runs while the layout changes: on every frame of a drag and every key. `event.preventDefault()` keeps the layout."
+            },
+            {
+              "name": "layoutcommit",
+              "type": {
+                "text": "UiDetailedChangeEvent< number[], CommitDetails<ResizableLayoutChangeReason> >"
+              },
+              "description": "Runs once an interaction that changed the layout ends: the pointer lifts, the key comes up, or a panel collapses. For saving."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiResizablePanelElement",
+          "tagName": "ui-resizable-panel",
+          "customElement": true,
+          "description": "Part of `<ui-resizable>`.\n\nDefined by `import \"@ui-sdk/web/resizable\"`.\n\nStyling hooks: `data-orientation` (The group's direction, on every part. A handle's own `aria-orientation` is the other one, since it runs across the group), `data-collapsed` (Present while a collapsible panel is collapsed).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "id",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifies the panel for the controller, `aria-controls` and saved layouts. It's the element's id. Generated when left out.",
+              "fieldName": "id"
+            },
+            {
+              "name": "default-size",
+              "type": {
+                "text": "number | `${number}px` | `${number}rem` | `${number}%`"
+              },
+              "description": "Where the panel starts, in percent or with a unit, like `30` or `\"240px\"`. Without one, panels share what's left evenly. A server renders this size.",
+              "fieldName": "defaultSize"
+            },
+            {
+              "name": "min-size",
+              "type": {
+                "text": "number | `${number}px` | `${number}rem` | `${number}%`"
+              },
+              "description": "The smallest the panel gets while open.",
+              "default": "0",
+              "fieldName": "minSize"
+            },
+            {
+              "name": "max-size",
+              "type": {
+                "text": "number | `${number}px` | `${number}rem` | `${number}%`"
+              },
+              "description": "The largest the panel gets.",
+              "default": "100",
+              "fieldName": "maxSize"
+            },
+            {
+              "name": "collapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets the panel collapse below its minimum to `collapsedSize`: by dragging past half the way there, with Enter or a double-click on its handle, or through the controller.",
+              "fieldName": "collapsible"
+            },
+            {
+              "name": "collapsed-size",
+              "type": {
+                "text": "number | `${number}px` | `${number}rem` | `${number}%`"
+              },
+              "description": "The size a collapsible panel collapses to. At 0, its content leaves the tab order and the accessibility tree.",
+              "default": "0",
+              "fieldName": "collapsedSize"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-resizable> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "id",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifies the panel for the controller, `aria-controls` and saved layouts. It's the element's id. Generated when left out."
+            },
+            {
+              "kind": "field",
+              "name": "defaultSize",
+              "type": {
+                "text": "number | `${number}px` | `${number}rem` | `${number}%`"
+              },
+              "description": "Where the panel starts, in percent or with a unit, like `30` or `\"240px\"`. Without one, panels share what's left evenly. A server renders this size."
+            },
+            {
+              "kind": "field",
+              "name": "minSize",
+              "type": {
+                "text": "number | `${number}px` | `${number}rem` | `${number}%`"
+              },
+              "description": "The smallest the panel gets while open.",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "maxSize",
+              "type": {
+                "text": "number | `${number}px` | `${number}rem` | `${number}%`"
+              },
+              "description": "The largest the panel gets.",
+              "default": "100"
+            },
+            {
+              "kind": "field",
+              "name": "collapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets the panel collapse below its minimum to `collapsedSize`: by dragging past half the way there, with Enter or a double-click on its handle, or through the controller.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "collapsedSize",
+              "type": {
+                "text": "number | `${number}px` | `${number}rem` | `${number}%`"
+              },
+              "description": "The size a collapsible panel collapses to. At 0, its content leaves the tab order and the accessibility tree.",
+              "default": "0"
+            }
+          ],
+          "events": [],
+          "cssProperties": [
+            {
+              "name": "--resizable-panel-size",
+              "description": "The panel's share of the group, as a percentage. Written on every frame of a drag, without a render."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiResizableHandleElement",
+          "tagName": "ui-resizable-handle",
+          "customElement": true,
+          "description": "Part of `<ui-resizable>`.\n\nDefined by `import \"@ui-sdk/web/resizable\"`.\n\nStyling hooks: `data-orientation` (The group's direction, on every part. A handle's own `aria-orientation` is the other one, since it runs across the group), `data-disabled` (Present when the group, or this handle, is disabled), `data-dragging` (Present while this handle is being dragged), `data-hovering` (Present while the pointer is over the handle or within its hit area, which reaches past the handle itself).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops this handle: no drags and no keys, and it leaves the tab order.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-resizable> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops this handle: no drags and no keys, and it leaves the tab order.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-resizable",
+          "declaration": {
+            "name": "UiResizableElement",
+            "module": "dist/entries/resizable.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-resizable-panel",
+          "declaration": {
+            "name": "UiResizablePanelElement",
+            "module": "dist/entries/resizable.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-resizable-handle",
+          "declaration": {
+            "name": "UiResizableHandleElement",
+            "module": "dist/entries/resizable.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/scroll-area.js",
       "declarations": [
         {
@@ -22128,6 +25597,389 @@
           "declaration": {
             "name": "UiTextareaElement",
             "module": "dist/entries/textarea.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/entries/time-input.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiTimeInputElement",
+          "tagName": "ui-time-input",
+          "customElement": true,
+          "description": "Type a time one part at a time, on the clock your user's language uses.\n\nUse the following composition to build a `ui-time-input`:\n\n```text\nui-time-input\n├── ui-time-input-segment\n│   └── input\n└── ui-time-input-segment\n```\n\n`<ui-time-input>` renders a group with one `<ui-time-input-segment>` for each part of the time, and the text between them.\n\nParts: `<ui-time-input-segment>`.\n\nDefined by `import \"@ui-sdk/web/time-input\"`.\n\nStyling hooks: `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-invalid` (Present while the time is before `min` or after `max`), `data-empty` (Present while every segment is empty).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value: an ISO date like `\"2026-11-02\"`, with a time granularity a date and time like `\"2026-11-02T14:30\"`, or `null`. Pass it to control the input.",
+              "fieldName": "value"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value it starts with, when uncontrolled, and goes back to when its form resets.",
+              "fieldName": "defaultValue"
+            },
+            {
+              "name": "granularity",
+              "type": {
+                "text": "\"day\" | \"hour\" | \"minute\" | \"second\""
+              },
+              "description": "The smallest unit it shows. `\"day\"` shows a date, and `\"hour\"`, `\"minute\"` or `\"second\"` add the time down to it.",
+              "default": "\"day\"",
+              "fieldName": "granularity"
+            },
+            {
+              "name": "hour-cycle",
+              "type": {
+                "text": "number"
+              },
+              "description": "A 12 or 24 hour clock for the time. Defaults to the locale's.",
+              "fieldName": "hourCycle"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "The earliest value, as an ISO date or date and time. A value before it is invalid.",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "The latest value. A date alone takes any time that day. A value after it is invalid.",
+              "fieldName": "max"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "The language whose order, separators and clock it shows. Defaults to the page's.",
+              "fieldName": "locale"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it can't be used.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "read-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the value can be seen but not changed.",
+              "fieldName": "readOnly"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a value must be entered before its form submits.",
+              "fieldName": "required"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the value submits under.",
+              "fieldName": "name"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the form it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The value: an ISO date like `\"2026-11-02\"`, with a time granularity a date and time like `\"2026-11-02T14:30\"`, or `null`. Pass it to control the input."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ getValue: () => string | null; setValue: (value: string | null, options?: DateInputChangeOptions | undefined) => boolean; clear: (options?: DateInputChangeOptions | undefined) => boolean; focus: (segment?: string | undefined) => void; }"
+              },
+              "description": "Drives it from anywhere. Create one with `createDateInputController()`."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form it belongs to, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "description": "The labels that name it, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the value submits under."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "Whether its value is valid, and why not, like a native input's.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message the browser shows while its value isn't valid, else an empty string.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether its value is checked when its form submits: false while it's disabled or read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The value it starts with, when uncontrolled, and goes back to when its form resets."
+            },
+            {
+              "kind": "field",
+              "name": "granularity",
+              "type": {
+                "text": "\"day\" | \"hour\" | \"minute\" | \"second\""
+              },
+              "description": "The smallest unit it shows. `\"day\"` shows a date, and `\"hour\"`, `\"minute\"` or `\"second\"` add the time down to it.",
+              "default": "\"day\""
+            },
+            {
+              "kind": "field",
+              "name": "hourCycle",
+              "type": {
+                "text": "12 | 24"
+              },
+              "description": "A 12 or 24 hour clock for the time. Defaults to the locale's."
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "The earliest value, as an ISO date or date and time. A value before it is invalid."
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "The latest value. A date alone takes any time that day. A value after it is invalid."
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "The language whose order, separators and clock it shows. Defaults to the page's."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it can't be used.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the value can be seen but not changed.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a value must be entered before its form submits.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getValue: () => string | null; setValue: (value: string | null, options?: DateInputChangeOptions | undefined) => boolean; clear: (options?: DateInputChangeOptions | undefined) => boolean; focus: (segment?: string | undefined) => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getValue()`: The value, or `null` while empty or partly filled. `setValue()`: Sets the value. Returns false when it isn't a time, or when canceled. `clear()`: Empties every segment. `focus()`: Focuses a segment, like `\"minute\"`, or the first one."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Whether its value is valid. When it isn't, fires `invalid` on it and shows the browser's message.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Makes its value invalid with this message, or valid again with an empty string.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "valuechange",
+              "type": {
+                "text": "UiChangeEvent<string | null, TimeInputValueChangeReason>"
+              },
+              "description": "Runs when the value wants to change: once every segment holds something, and again with `null` when one is emptied. `event.preventDefault()` keeps the value."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiTimeInputSegmentElement",
+          "tagName": "ui-time-input-segment",
+          "customElement": true,
+          "description": "Part of `<ui-time-input>`.\n\nDefined by `import \"@ui-sdk/web/time-input\"`.\n\nStyling hooks: `data-type` (The segment's unit, or `literal` for the text between segments), `data-disabled` (Present when disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when read-only), `data-required` (Present when required), `data-invalid` (Present while the time is before `min` or after `max`), `data-empty` (Present while the segment is empty. It shows its placeholder).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-time-input> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "segment",
+              "type": {
+                "text": "DateInputSegmentData"
+              },
+              "description": "The segment it shows, from the root's `segments`."
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-time-input",
+          "declaration": {
+            "name": "UiTimeInputElement",
+            "module": "dist/entries/time-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-time-input-segment",
+          "declaration": {
+            "name": "UiTimeInputSegmentElement",
+            "module": "dist/entries/time-input.js"
           }
         }
       ]

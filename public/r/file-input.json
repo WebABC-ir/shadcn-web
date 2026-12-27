@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-input",
+  "type": "registry:ui",
+  "title": "File Input",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/file-input.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/file-input\";\n\nexport {\n  createFileInputController,\n  formatFileSize,\n  relativePath,\n} from \"@ui-sdk/web/file-input\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/file-input` Light DOM parts.\n */\nexport const fileInputClasses = {\n  root: \"flex flex-col gap-3 text-start\",\n  dropzone:\n    \"flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-background p-5 text-center transition-colors data-[dragging]:border-primary data-[drag-accept]:bg-accent/50 data-[drag-reject]:border-destructive\",\n  trigger:\n    \"inline-flex h-8 items-center justify-center rounded-md border border-border bg-background px-3 text-xs font-medium text-foreground shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring\",\n  list: \"flex flex-col gap-1.5\",\n  item: \"flex items-center justify-between gap-3 rounded-md border border-border bg-card px-3 py-2 text-start text-sm text-card-foreground\",\n  itemMeta: \"flex min-w-0 items-center gap-2 truncate\",\n  itemSize: \"font-mono text-xs tabular-nums text-muted-foreground\",\n  itemRemove:\n    \"inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring\",\n} as const;\n"
+    }
+  ]
+}
