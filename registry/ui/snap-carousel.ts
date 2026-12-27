@@ -118,16 +118,36 @@ export class ScSnapCarouselElement extends HTMLElement {
     }
   }
 
+  private scrollTrackByStep(dir: -1 | 1) {
+    const track = this.track;
+    if (!track || typeof track.scrollBy !== "function") return;
+    const isRtl = getComputedStyle(track).direction === "rtl";
+    const reduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const step =
+      Math.max(240, track.clientWidth * 0.75) * dir * (isRtl ? -1 : 1);
+    track.scrollBy({ left: step, behavior: reduced ? "auto" : "smooth" });
+  }
+
   private handleClick = (event: Event) => {
     const target = event.target as HTMLElement | null;
     if (!target) return;
 
     if (target.closest("[data-snap-prev]")) {
-      this.goTo(this.activeIndex - 1);
+      if (this.slides.length === 0) {
+        this.scrollTrackByStep(-1);
+      } else {
+        this.goTo(this.activeIndex - 1);
+      }
       return;
     }
     if (target.closest("[data-snap-next]")) {
-      this.goTo(this.activeIndex + 1);
+      if (this.slides.length === 0) {
+        this.scrollTrackByStep(1);
+      } else {
+        this.goTo(this.activeIndex + 1);
+      }
       return;
     }
     const dot = target.closest<HTMLButtonElement>("[data-snap-dot]");

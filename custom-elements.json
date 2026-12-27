@@ -33324,7 +33324,7 @@
         {
           "kind": "class",
           "name": "ScSidebarElement",
-          "description": "`<sc-sidebar>` — Zero-React Light DOM collapsible navigation rail. Toggles `data-collapsed` via `[data-sidebar-toggle]` buttons, persists state when `storage-key` is provided, and dispatches `collapsechange`.",
+          "description": "`<sc-sidebar>` — Zero-React Light DOM collapsible navigation rail. Toggles `data-collapsed` via `[data-sidebar-toggle]` buttons, persists state when `storage-key` is provided, supports mobile drawer toggle via `[data-sidebar-mobile-open]` / `[data-sidebar-mobile-close]` (`data-mobile-open` + Escape close), and dispatches `collapsechange` / `mobileopenchange`.",
           "tagName": "sc-sidebar",
           "customElement": true,
           "superclass": {

@@ -1,7 +1,9 @@
 /**
  * `<sc-sidebar>` — Zero-React Light DOM collapsible navigation rail.
  * Toggles `data-collapsed` via `[data-sidebar-toggle]` buttons, persists state
- * when `storage-key` is provided, and dispatches `collapsechange`.
+ * when `storage-key` is provided, supports mobile drawer toggle via
+ * `[data-sidebar-mobile-open]` / `[data-sidebar-mobile-close]` (`data-mobile-open`
+ * + Escape close), and dispatches `collapsechange` / `mobileopenchange`.
  */
 export class ScSidebarElement extends HTMLElement {
   connectedCallback() {
@@ -17,10 +19,12 @@ export class ScSidebarElement extends HTMLElement {
     }
     this.sync();
     this.addEventListener("click", this.handleClick);
+    document.addEventListener("keydown", this.handleKeydown);
   }
 
   disconnectedCallback() {
     this.removeEventListener("click", this.handleClick);
+    document.removeEventListener("keydown", this.handleKeydown);
   }
 
   get collapsed(): boolean {
@@ -30,6 +34,25 @@ export class ScSidebarElement extends HTMLElement {
   set collapsed(value: boolean) {
     this.toggleAttribute("collapsed", value);
     this.sync();
+  }
+
+  get mobileOpen(): boolean {
+    return this.hasAttribute("data-mobile-open");
+  }
+
+  set mobileOpen(value: boolean) {
+    this.toggleAttribute("data-mobile-open", value);
+    this.querySelectorAll<HTMLElement>("[data-sidebar-mobile-open]").forEach(
+      (btn) => {
+        btn.setAttribute("aria-expanded", String(value));
+      },
+    );
+    this.dispatchEvent(
+      new CustomEvent("mobileopenchange", {
+        bubbles: true,
+        detail: { open: value },
+      }),
+    );
   }
 
   private sync() {
@@ -52,19 +75,33 @@ export class ScSidebarElement extends HTMLElement {
 
   private handleClick = (event: Event) => {
     const target = event.target;
-    if (
-      !(target instanceof Element) ||
-      !target.closest("[data-sidebar-toggle]")
-    ) {
+    if (!(target instanceof Element)) return;
+
+    if (target.closest("[data-sidebar-toggle]")) {
+      this.collapsed = !this.collapsed;
+      this.dispatchEvent(
+        new CustomEvent("collapsechange", {
+          bubbles: true,
+          detail: { collapsed: this.collapsed },
+        }),
+      );
       return;
     }
-    this.collapsed = !this.collapsed;
-    this.dispatchEvent(
-      new CustomEvent("collapsechange", {
-        bubbles: true,
-        detail: { collapsed: this.collapsed },
-      }),
-    );
+
+    if (target.closest("[data-sidebar-mobile-open]")) {
+      this.mobileOpen = true;
+      return;
+    }
+
+    if (target.closest("[data-sidebar-mobile-close]")) {
+      this.mobileOpen = false;
+    }
+  };
+
+  private handleKeydown = (event: KeyboardEvent) => {
+    if (event.key === "Escape" && this.mobileOpen) {
+      this.mobileOpen = false;
+    }
   };
 }
 
