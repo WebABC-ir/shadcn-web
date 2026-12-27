@@ -1,7 +1,7 @@
 /* Tailwind CSS v4 + @ui-sdk/web Cascade Entry */
-@import "@ui-sdk/core/layer.css";
+@layer ui-sdk;
 @import "tailwindcss";
-@import "@ui-sdk/core/web.css" layer(components);
+@import "@ui-sdk/core/web.css";
 @import "./tokens.css";
 @import "./presets.css";
 

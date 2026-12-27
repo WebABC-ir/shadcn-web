@@ -10,5 +10,11 @@
     "types": ["bun"],
     "lib": ["ES2022", "DOM", "DOM.Iterable"]
   },
-  "include": ["registry/**/*.ts", "scripts/**/*.mjs", "tests/**/*.ts"]
+  "include": [
+    "registry/**/*.ts",
+    "scripts/**/*.mjs",
+    "src/**/*.ts",
+    "tests/**/*.ts",
+    "vite.config.ts"
+  ]
 }

@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-shadcn-style="vega">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>shadcn-web — Interactive Playground (15 Primitives + WebMCP)</title>
+  </head>
+  <body>
+    <header
+      class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm"
+    >
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3"
+      >
+        <div class="flex items-center gap-2.5">
+          <span class="text-base font-semibold tracking-tight">shadcn-web</span>
+          <span class="pg-badge">15 primitives</span>
+          <span id="pg-style-badge" class="pg-badge">vega</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label
+            class="inline-flex items-center gap-2 text-xs text-muted-foreground"
+          >
+            <span>Style</span>
+            <select
+              id="pg-style-select"
+              aria-label="Shadcn structural style"
+              class="h-8 rounded-md border border-border bg-background px-2 text-xs font-medium text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <option value="vega">Vega (Classic)</option>
+              <option value="nova">Nova (Compact)</option>
+              <option value="maia">Maia (Soft Pill)</option>
+              <option value="lyra">Lyra (Sharp Boxy)</option>
+              <option value="mira">Mira (Ultra-Dense)</option>
+              <option value="luma">Luma (Elevated)</option>
+              <option value="sera">Sera (Editorial Serif)</option>
+              <option value="rhea">Rhea (Tactile)</option>
+            </select>
+          </label>
+
+          <button
+            id="pg-dir-toggle"
+            type="button"
+            class="sc-btn sc-btn--outline sc-btn--sm"
+          >
+            Dir: LTR
+          </button>
+
+          <button
+            id="pg-theme-toggle"
+            type="button"
+            class="sc-btn sc-btn--outline sc-btn--sm"
+          >
+            Theme: Light
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-8">
+      <section class="flex flex-col gap-2 text-start">
+        <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">
+          Zero-React, Zero-Lit Web Components Playground
+        </h1>
+        <p class="max-w-3xl text-sm text-muted-foreground">
+          Built on <code class="font-mono">@ui-sdk/web</code> Light DOM custom
+          elements, Tailwind CSS v4, pure CSS Logical Properties for native
+          LTR/RTL, all 8 official shadcn structural styles, and WebMCP agent
+          operability.
+        </p>
+      </section>
+
+      <!-- Section 1: Overlays & Feedback -->
+      <section aria-labelledby="sec-overlays" class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-overlays" class="text-lg font-semibold">
+            1. Overlays, Actions &amp; Feedback
+          </h2>
+          <span class="pg-badge"
+            >Button · Dialog · AlertDialog · Drawer · Popover · Toast</span
+          >
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Button -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Button</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <ui-button>
+                <button type="button" class="sc-btn">Primary</button>
+              </ui-button>
+              <ui-button>
+                <button type="button" class="sc-btn sc-btn--outline">
+                  Outline
+                </button>
+              </ui-button>
+              <ui-button>
+                <button type="button" class="sc-btn sc-btn--ghost">
+                  Ghost
+                </button>
+              </ui-button>
+              <ui-button>
+                <button type="button" class="sc-btn sc-btn--destructive">
+                  Destructive
+                </button>
+              </ui-button>
+              <ui-button>
+                <button type="button" class="sc-btn sc-btn--sm">Small</button>
+              </ui-button>
+            </div>
+          </article>
+
+          <!-- Dialog + Popover -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Dialog &amp; Popover</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <ui-dialog>
+                <ui-dialog-trigger>
+                  <button type="button" class="sc-btn sc-btn--outline">
+                    Open Dialog
+                  </button>
+                </ui-dialog-trigger>
+                <ui-dialog-backdrop
+                  hidden
+                  class="sc-dialog-backdrop"
+                ></ui-dialog-backdrop>
+                <ui-dialog-content hidden class="sc-dialog-content">
+                  <ui-dialog-title class="sc-dialog-title"
+                    >Edit Workspace</ui-dialog-title
+                  >
+                  <ui-dialog-description class="sc-dialog-description">
+                    Rendered in the native browser Top Layer with automatic
+                    focus trapping and Escape handling.
+                  </ui-dialog-description>
+                  <div class="sc-dialog-footer">
+                    <ui-dialog-close>
+                      <button type="button" class="sc-btn sc-btn--outline">
+                        Cancel
+                      </button>
+                    </ui-dialog-close>
+                    <ui-dialog-close>
+                      <button type="button" class="sc-btn">Save</button>
+                    </ui-dialog-close>
+                  </div>
+                </ui-dialog-content>
+              </ui-dialog>
+
+              <ui-popover>
+                <ui-popover-trigger>
+                  <button type="button" class="sc-btn sc-btn--ghost">
+                    Open Popover
+                  </button>
+                </ui-popover-trigger>
+                <ui-popover-content hidden class="sc-popover-content">
+                  <strong class="text-sm font-semibold"
+                    >RTL-Aware Popover</strong
+                  >
+                  <p class="mt-1.5 text-xs text-muted-foreground">
+                    Switch between LTR and RTL in the header—alignment and
+                    logical margins flip automatically.
+                  </p>
+                </ui-popover-content>
+              </ui-popover>
+            </div>
+          </article>
+
+          <!-- Alert Dialog -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">
+              Alert Dialog (Declarative + confirm())
+            </h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <ui-alert-dialog>
+                <ui-alert-dialog-trigger>
+                  <button type="button" class="sc-btn sc-btn--destructive">
+                    Revoke Token
+                  </button>
+                </ui-alert-dialog-trigger>
+                <ui-alert-dialog-backdrop
+                  hidden
+                  class="sc-alert-dialog-backdrop"
+                ></ui-alert-dialog-backdrop>
+                <ui-alert-dialog-content hidden class="sc-alert-dialog-content">
+                  <ui-alert-dialog-title class="sc-dialog-title">
+                    Revoke API token?
+                  </ui-alert-dialog-title>
+                  <ui-alert-dialog-description class="sc-dialog-description">
+                    Alert dialogs require an explicit choice and cannot be
+                    dismissed by clicking the backdrop.
+                  </ui-alert-dialog-description>
+                  <div class="sc-dialog-footer">
+                    <ui-alert-dialog-cancel>
+                      <button type="button" class="sc-btn sc-btn--outline">
+                        Keep Token
+                      </button>
+                    </ui-alert-dialog-cancel>
+                    <ui-alert-dialog-action>
+                      <button type="button" class="sc-btn sc-btn--destructive">
+                        Revoke
+                      </button>
+                    </ui-alert-dialog-action>
+                  </div>
+                </ui-alert-dialog-content>
+              </ui-alert-dialog>
+
+              <button
+                id="pg-confirm-trigger"
+                type="button"
+                class="sc-btn sc-btn--outline"
+              >
+                Run confirm()
+              </button>
+              <span
+                id="pg-confirm-result"
+                class="text-xs text-muted-foreground"
+              ></span>
+            </div>
+          </article>
+
+          <!-- Drawer -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">
+              Drawer (Bottom Swipe + End Sheet)
+            </h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <ui-drawer side="bottom">
+                <ui-drawer-trigger>
+                  <button type="button" class="sc-btn sc-btn--outline">
+                    Bottom Drawer
+                  </button>
+                </ui-drawer-trigger>
+                <ui-drawer-backdrop
+                  hidden
+                  class="sc-drawer-backdrop"
+                ></ui-drawer-backdrop>
+                <ui-drawer-content
+                  hidden
+                  class="sc-drawer-content"
+                  data-side="bottom"
+                >
+                  <ui-drawer-handle>
+                    <button
+                      type="button"
+                      class="sc-drawer-handle"
+                      aria-label="Drag handle"
+                    ></button>
+                  </ui-drawer-handle>
+                  <ui-drawer-title class="sc-dialog-title"
+                    >Bottom Sheet Drawer</ui-drawer-title
+                  >
+                  <ui-drawer-description class="sc-dialog-description">
+                    Drag down on the handle or press Escape to dismiss with
+                    spring physics.
+                  </ui-drawer-description>
+                  <div class="sc-dialog-footer">
+                    <ui-drawer-close>
+                      <button type="button" class="sc-btn">Done</button>
+                    </ui-drawer-close>
+                  </div>
+                </ui-drawer-content>
+              </ui-drawer>
+
+              <ui-drawer side="end">
+                <ui-drawer-trigger>
+                  <button type="button" class="sc-btn sc-btn--outline">
+                    End Sheet
+                  </button>
+                </ui-drawer-trigger>
+                <ui-drawer-backdrop
+                  hidden
+                  class="sc-drawer-backdrop"
+                ></ui-drawer-backdrop>
+                <ui-drawer-content
+                  hidden
+                  class="flex h-dvh w-[min(calc(100vw-2rem),22rem)] flex-col border border-border bg-background p-6 text-start text-foreground shadow-lg"
+                >
+                  <ui-drawer-title class="sc-dialog-title"
+                    >Logical End Drawer</ui-drawer-title
+                  >
+                  <ui-drawer-description class="sc-dialog-description">
+                    Opens from the right in LTR and automatically flips to the
+                    left in RTL.
+                  </ui-drawer-description>
+                  <div class="sc-dialog-footer">
+                    <ui-drawer-close>
+                      <button type="button" class="sc-btn sc-btn--outline">
+                        Close
+                      </button>
+                    </ui-drawer-close>
+                  </div>
+                </ui-drawer-content>
+              </ui-drawer>
+            </div>
+          </article>
+
+          <!-- Toast -->
+          <article class="pg-card flex flex-col gap-3 md:col-span-2">
+            <h3 class="m-0 text-sm font-semibold">Toast Stack</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="pg-toast-default"
+                type="button"
+                class="sc-btn sc-btn--outline sc-btn--sm"
+              >
+                Default Toast
+              </button>
+              <button
+                id="pg-toast-success"
+                type="button"
+                class="sc-btn sc-btn--sm"
+              >
+                Success Toast
+              </button>
+              <button
+                id="pg-toast-error"
+                type="button"
+                class="sc-btn sc-btn--destructive sc-btn--sm"
+              >
+                Error Toast
+              </button>
+              <button
+                id="pg-toast-promise"
+                type="button"
+                class="sc-btn sc-btn--ghost sc-btn--sm"
+              >
+                Promise Toast
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 2: Forms & Inputs -->
+      <section aria-labelledby="sec-forms" class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-forms" class="text-lg font-semibold">
+            2. Forms, Pickers &amp; Controls
+          </h2>
+          <span class="pg-badge"
+            >Combobox · Select · DatePicker · Slider · ToggleGroup</span
+          >
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Combobox -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Combobox (Bilingual)</h3>
+            <ui-combobox>
+              <ui-combobox-input>
+                <input
+                  type="text"
+                  class="sc-combobox-input"
+                  placeholder="Search city..."
+                  aria-label="Search city"
+                />
+              </ui-combobox-input>
+              <ui-combobox-content hidden class="sc-combobox-content">
+                <ui-combobox-item value="tehran" class="sc-combobox-item"
+                  >Tehran / تهران</ui-combobox-item
+                >
+                <ui-combobox-item value="isfahan" class="sc-combobox-item"
+                  >Isfahan / اصفهان</ui-combobox-item
+                >
+                <ui-combobox-item value="shiraz" class="sc-combobox-item"
+                  >Shiraz / شیراز</ui-combobox-item
+                >
+                <ui-combobox-item value="new-york" class="sc-combobox-item"
+                  >New York</ui-combobox-item
+                >
+                <ui-combobox-item value="tokyo" class="sc-combobox-item"
+                  >Tokyo / 東京</ui-combobox-item
+                >
+              </ui-combobox-content>
+            </ui-combobox>
+          </article>
+
+          <!-- Select -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Select (Grouped)</h3>
+            <ui-select default-value="bun">
+              <ui-select-trigger>
+                <button type="button" class="sc-select-trigger">
+                  <ui-select-value
+                    placeholder="Choose runtime..."
+                  ></ui-select-value>
+                  <span aria-hidden="true">▾</span>
+                </button>
+              </ui-select-trigger>
+              <ui-select-content hidden class="sc-select-content">
+                <ui-select-list>
+                  <ui-select-group>
+                    <ui-select-group-label
+                      class="px-2 py-1 text-xs font-medium text-muted-foreground"
+                      >JavaScript Runtimes</ui-select-group-label
+                    >
+                    <ui-select-item value="bun" class="sc-select-item">
+                      Bun 1.5
+                      <ui-select-item-indicator class="sc-select-item-indicator"
+                        >✓</ui-select-item-indicator
+                      >
+                    </ui-select-item>
+                    <ui-select-item value="node" class="sc-select-item">
+                      Node.js 24
+                      <ui-select-item-indicator class="sc-select-item-indicator"
+                        >✓</ui-select-item-indicator
+                      >
+                    </ui-select-item>
+                    <ui-select-item value="deno" class="sc-select-item">
+                      Deno 2
+                      <ui-select-item-indicator class="sc-select-item-indicator"
+                        >✓</ui-select-item-indicator
+                      >
+                    </ui-select-item>
+                  </ui-select-group>
+                </ui-select-list>
+              </ui-select-content>
+            </ui-select>
+          </article>
+
+          <!-- Date Picker & Calendar -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">
+              Date Picker &amp; Calendar
+            </h3>
+            <ui-date-picker class="inline-flex flex-col gap-1.5">
+              <div class="flex items-center gap-2">
+                <ui-date-picker-input>
+                  <input
+                    type="text"
+                    class="sc-combobox-input"
+                    placeholder="YYYY-MM-DD"
+                    aria-label="Select date"
+                  />
+                </ui-date-picker-input>
+                <ui-date-picker-trigger>
+                  <button
+                    type="button"
+                    class="sc-btn sc-btn--outline sc-btn--sm"
+                    aria-label="Toggle calendar"
+                  >
+                    Calendar
+                  </button>
+                </ui-date-picker-trigger>
+              </div>
+              <ui-date-picker-content hidden class="sc-date-picker-content">
+                <div class="mb-2 flex items-center justify-between gap-2">
+                  <ui-calendar-previous>
+                    <button
+                      type="button"
+                      class="sc-btn sc-btn--ghost sc-btn--sm"
+                      aria-label="Previous month"
+                    >
+                      ‹
+                    </button>
+                  </ui-calendar-previous>
+                  <ui-calendar-heading
+                    class="text-sm font-medium"
+                  ></ui-calendar-heading>
+                  <ui-calendar-next>
+                    <button
+                      type="button"
+                      class="sc-btn sc-btn--ghost sc-btn--sm"
+                      aria-label="Next month"
+                    >
+                      ›
+                    </button>
+                  </ui-calendar-next>
+                </div>
+                <ui-calendar-grid>
+                  <ui-calendar-weekdays class="sc-calendar-weekdays">
+                    <template>
+                      <ui-calendar-weekday
+                        class="flex size-8 items-center justify-center text-xs text-muted-foreground"
+                      ></ui-calendar-weekday>
+                    </template>
+                  </ui-calendar-weekdays>
+                  <ui-calendar-weeks class="sc-calendar-weeks">
+                    <template>
+                      <ui-calendar-day
+                        class="sc-calendar-day"
+                      ></ui-calendar-day>
+                    </template>
+                  </ui-calendar-weeks>
+                </ui-calendar-grid>
+              </ui-date-picker-content>
+            </ui-date-picker>
+          </article>
+
+          <!-- Slider (Single + Range) -->
+          <article class="pg-card flex flex-col gap-4">
+            <h3 class="m-0 text-sm font-semibold">
+              Slider (Single &amp; Range)
+            </h3>
+
+            <ui-slider default-value="65" min="0" max="100" step="1">
+              <div class="mb-1.5 flex items-center justify-between text-xs">
+                <span class="text-muted-foreground">Volume</span>
+                <ui-slider-value
+                  class="font-mono tabular-nums"
+                ></ui-slider-value>
+              </div>
+              <ui-slider-control class="sc-slider-control">
+                <ui-slider-track class="sc-slider-track">
+                  <ui-slider-indicator
+                    class="sc-slider-indicator"
+                  ></ui-slider-indicator>
+                </ui-slider-track>
+                <ui-slider-thumb
+                  class="sc-slider-thumb"
+                  aria-label="Volume"
+                ></ui-slider-thumb>
+              </ui-slider-control>
+            </ui-slider>
+
+            <ui-slider default-value="25/75" min="0" max="100" step="5">
+              <div class="mb-1.5 flex items-center justify-between text-xs">
+                <span class="text-muted-foreground">Price Range</span>
+                <ui-slider-value
+                  class="font-mono tabular-nums"
+                ></ui-slider-value>
+              </div>
+              <ui-slider-control class="sc-slider-control">
+                <ui-slider-track class="sc-slider-track">
+                  <ui-slider-indicator
+                    class="sc-slider-indicator"
+                  ></ui-slider-indicator>
+                </ui-slider-track>
+                <ui-slider-thumb
+                  class="sc-slider-thumb"
+                  aria-label="Minimum price"
+                ></ui-slider-thumb>
+                <ui-slider-thumb
+                  class="sc-slider-thumb"
+                  aria-label="Maximum price"
+                ></ui-slider-thumb>
+              </ui-slider-control>
+            </ui-slider>
+          </article>
+
+          <!-- Toggle & Toggle Group -->
+          <article class="pg-card flex flex-col gap-3 md:col-span-2">
+            <h3 class="m-0 text-sm font-semibold">Toggle &amp; Toggle Group</h3>
+            <div class="flex flex-wrap items-center gap-4">
+              <ui-toggle default-pressed>
+                <button type="button" class="sc-toggle border border-border">
+                  Bold
+                </button>
+              </ui-toggle>
+
+              <ui-toggle-group
+                type="single"
+                default-value="start"
+                class="sc-toggle-group rounded-md border border-border p-1"
+              >
+                <ui-toggle value="start">
+                  <button type="button" class="sc-toggle">Start</button>
+                </ui-toggle>
+                <ui-toggle value="center">
+                  <button type="button" class="sc-toggle">Center</button>
+                </ui-toggle>
+                <ui-toggle value="end">
+                  <button type="button" class="sc-toggle">End</button>
+                </ui-toggle>
+              </ui-toggle-group>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 3: Navigation, Disclosure & Command -->
+      <section aria-labelledby="sec-nav" class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-nav" class="text-lg font-semibold">
+            3. Navigation, Disclosure &amp; Command
+          </h2>
+          <span class="pg-badge"
+            >Tabs · Accordion · NavigationMenu · Command</span
+          >
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Tabs -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Tabs</h3>
+            <ui-tabs default-value="overview">
+              <ui-tabs-list class="sc-tabs-list">
+                <ui-tabs-trigger value="overview" class="sc-tabs-trigger"
+                  >Overview</ui-tabs-trigger
+                >
+                <ui-tabs-trigger value="rtl" class="sc-tabs-trigger"
+                  >RTL</ui-tabs-trigger
+                >
+                <ui-tabs-trigger value="webmcp" class="sc-tabs-trigger"
+                  >WebMCP</ui-tabs-trigger
+                >
+              </ui-tabs-list>
+              <ui-tabs-panel value="overview" class="sc-tabs-panel">
+                Server-rendered HTML upgrades progressively with keyboard roving
+                focus and full ARIA roles.
+              </ui-tabs-panel>
+              <ui-tabs-panel value="rtl" hidden class="sc-tabs-panel">
+                ArrowLeft and ArrowRight automatically reverse in
+                <code class="font-mono">dir="rtl"</code>.
+              </ui-tabs-panel>
+              <ui-tabs-panel value="webmcp" hidden class="sc-tabs-panel">
+                Try clicking "Act: Click WebMCP Tab" in the Agent Bridge panel
+                below to drive this tab programmatically!
+              </ui-tabs-panel>
+            </ui-tabs>
+          </article>
+
+          <!-- Accordion -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Accordion</h3>
+            <ui-accordion default-value="item-1">
+              <ui-accordion-item value="item-1" class="sc-accordion-item">
+                <ui-accordion-header>
+                  <ui-accordion-trigger>
+                    <button type="button" class="sc-accordion-trigger">
+                      <span>Why Light DOM instead of Shadow DOM?</span>
+                      <span aria-hidden="true">▾</span>
+                    </button>
+                  </ui-accordion-trigger>
+                </ui-accordion-header>
+                <ui-accordion-panel class="sc-accordion-panel">
+                  <div class="pb-4">
+                    Global Tailwind CSS v4 utilities, native form submission,
+                    and server-rendered WordPress/PHP HTML work without
+                    duplicating styles into shadow roots.
+                  </div>
+                </ui-accordion-panel>
+              </ui-accordion-item>
+
+              <ui-accordion-item value="item-2" class="sc-accordion-item">
+                <ui-accordion-header>
+                  <ui-accordion-trigger>
+                    <button type="button" class="sc-accordion-trigger">
+                      <span>Does it require React or Lit?</span>
+                      <span aria-hidden="true">▾</span>
+                    </button>
+                  </ui-accordion-trigger>
+                </ui-accordion-header>
+                <ui-accordion-panel hidden class="sc-accordion-panel">
+                  <div class="pb-4">
+                    No. Zero React runtime and zero Lit overhead—only on-demand
+                    <code class="font-mono">@ui-sdk/web/*</code>
+                    primitives.
+                  </div>
+                </ui-accordion-panel>
+              </ui-accordion-item>
+
+              <ui-accordion-item value="item-3" class="sc-accordion-item">
+                <ui-accordion-header>
+                  <ui-accordion-trigger>
+                    <button type="button" class="sc-accordion-trigger">
+                      <span>How do the 8 structural styles work?</span>
+                      <span aria-hidden="true">▾</span>
+                    </button>
+                  </ui-accordion-trigger>
+                </ui-accordion-header>
+                <ui-accordion-panel hidden class="sc-accordion-panel">
+                  <div class="pb-4">
+                    Set <code class="font-mono">data-shadcn-style</code> on
+                    <code class="font-mono">&lt;html&gt;</code> or any container
+                    to switch radius, control heights, shadows, and heading
+                    typography instantly.
+                  </div>
+                </ui-accordion-panel>
+              </ui-accordion-item>
+            </ui-accordion>
+          </article>
+
+          <!-- Navigation Menu -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Navigation Menu</h3>
+            <ui-navigation-menu class="relative z-10">
+              <ui-navigation-menu-list class="sc-nav-list">
+                <ui-navigation-menu-item value="primitives">
+                  <ui-navigation-menu-trigger>
+                    <button type="button" class="sc-nav-trigger">
+                      Primitives ▾
+                    </button>
+                  </ui-navigation-menu-trigger>
+                  <ui-navigation-menu-content hidden class="w-64 p-3">
+                    <div class="flex flex-col gap-1">
+                      <ui-navigation-menu-link>
+                        <a
+                          href="#sec-overlays"
+                          class="block rounded-md p-2 text-sm hover:bg-accent"
+                        >
+                          <div class="font-medium">Overlays</div>
+                          <div class="text-xs text-muted-foreground">
+                            Dialog, AlertDialog, Drawer, Popover
+                          </div>
+                        </a>
+                      </ui-navigation-menu-link>
+                      <ui-navigation-menu-link>
+                        <a
+                          href="#sec-forms"
+                          class="block rounded-md p-2 text-sm hover:bg-accent"
+                        >
+                          <div class="font-medium">Forms</div>
+                          <div class="text-xs text-muted-foreground">
+                            Combobox, Select, DatePicker, Slider
+                          </div>
+                        </a>
+                      </ui-navigation-menu-link>
+                    </div>
+                  </ui-navigation-menu-content>
+                </ui-navigation-menu-item>
+
+                <ui-navigation-menu-item value="agent">
+                  <ui-navigation-menu-trigger>
+                    <button type="button" class="sc-nav-trigger">
+                      WebMCP ▾
+                    </button>
+                  </ui-navigation-menu-trigger>
+                  <ui-navigation-menu-content hidden class="w-60 p-3">
+                    <ui-navigation-menu-link>
+                      <a
+                        href="#sec-agent"
+                        class="block rounded-md p-2 text-sm hover:bg-accent"
+                      >
+                        <div class="font-medium">Agent Inspector</div>
+                        <div class="text-xs text-muted-foreground">
+                          Test snapshot(), query(), and act()
+                        </div>
+                      </a>
+                    </ui-navigation-menu-link>
+                  </ui-navigation-menu-content>
+                </ui-navigation-menu-item>
+              </ui-navigation-menu-list>
+
+              <ui-navigation-menu-viewport
+                hidden
+                side-offset="8"
+                class="sc-nav-viewport"
+              ></ui-navigation-menu-viewport>
+            </ui-navigation-menu>
+          </article>
+
+          <!-- Command -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">Command Palette</h3>
+              <span
+                id="pg-command-output"
+                class="text-xs text-muted-foreground"
+              ></span>
+            </div>
+            <ui-command id="pg-command" class="sc-command">
+              <ui-command-input>
+                <input
+                  type="text"
+                  class="sc-command-input"
+                  placeholder="Type a command or search..."
+                  aria-label="Search commands"
+                />
+              </ui-command-input>
+              <ui-command-list class="sc-command-list">
+                <ui-command-empty
+                  hidden
+                  class="py-4 text-center text-xs text-muted-foreground"
+                >
+                  No matching commands.
+                </ui-command-empty>
+                <ui-command-group>
+                  <ui-command-group-label
+                    class="px-2 py-1 text-xs font-medium text-muted-foreground"
+                    >Actions</ui-command-group-label
+                  >
+                  <ui-command-item value="toggle-rtl" class="sc-command-item">
+                    <span>Switch LTR / RTL</span>
+                    <span
+                      class="ms-auto font-mono text-xs text-muted-foreground"
+                      >⌘R</span
+                    >
+                  </ui-command-item>
+                  <ui-command-item value="toggle-dark" class="sc-command-item">
+                    <span>Toggle Dark Theme</span>
+                    <span
+                      class="ms-auto font-mono text-xs text-muted-foreground"
+                      >⌘D</span
+                    >
+                  </ui-command-item>
+                  <ui-command-item value="run-snapshot" class="sc-command-item">
+                    <span>Capture WebMCP Snapshot</span>
+                    <span
+                      class="ms-auto font-mono text-xs text-muted-foreground"
+                      >⌘S</span
+                    >
+                  </ui-command-item>
+                </ui-command-group>
+              </ui-command-list>
+            </ui-command>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 4: WebMCP Agent Bridge -->
+      <section aria-labelledby="sec-agent" class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-agent" class="text-lg font-semibold">
+            4. WebMCP Agent Bridge Inspector
+          </h2>
+          <span class="pg-badge">@ui-sdk/web/agent</span>
+        </div>
+
+        <article class="pg-card flex flex-col gap-3">
+          <p class="m-0 text-xs text-muted-foreground">
+            Powered by <code class="font-mono">mountAgentBridge()</code> in
+            <code class="font-mono">registry/lib/agent.ts</code> (also exposed
+            on <code class="font-mono">window.__shadcnWebAgent</code>).
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="pg-agent-snapshot"
+              type="button"
+              class="sc-btn sc-btn--sm"
+            >
+              Run snapshot()
+            </button>
+            <button
+              id="pg-agent-query"
+              type="button"
+              class="sc-btn sc-btn--outline sc-btn--sm"
+            >
+              Query Tabs
+            </button>
+            <button
+              id="pg-agent-act"
+              type="button"
+              class="sc-btn sc-btn--outline sc-btn--sm"
+            >
+              Act: Click WebMCP Tab
+            </button>
+            <button
+              id="pg-agent-tools"
+              type="button"
+              class="sc-btn sc-btn--ghost sc-btn--sm"
+            >
+              Inspect Tool Definitions
+            </button>
+          </div>
+          <pre id="pg-agent-output" class="pg-pre">
+// Click a button above to inspect live WebMCP output</pre>
+        </article>
+      </section>
+    </main>
+
+    <!-- Toast Region (Light DOM template rendered by @ui-sdk/web/toast) -->
+    <ui-toast-region
+      side="bottom"
+      align="end"
+      class="sc-toast-region"
+      aria-label="Notifications"
+    >
+      <template>
+        <ui-toast class="sc-toast">
+          <div class="flex-1 text-start">
+            <ui-toast-title class="text-sm font-semibold"></ui-toast-title>
+            <ui-toast-description
+              class="mt-1 text-xs text-muted-foreground"
+            ></ui-toast-description>
+          </div>
+          <ui-toast-close>
+            <button
+              type="button"
+              class="sc-btn sc-btn--ghost sc-btn--sm"
+              aria-label="Close notification"
+            >
+              ✕
+            </button>
+          </ui-toast-close>
+        </ui-toast>
+      </template>
+    </ui-toast-region>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

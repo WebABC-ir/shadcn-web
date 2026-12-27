@@ -1,0 +1,181 @@
+import "./playground.css";
+
+// Phase 1 primitives
+import "../registry/ui/button";
+import "../registry/ui/dialog";
+import "../registry/ui/combobox";
+import "../registry/ui/tabs";
+import "../registry/ui/popover";
+
+// Phase 2 primitives
+import { confirm } from "../registry/ui/alert-dialog";
+import "../registry/ui/drawer";
+import "../registry/ui/select";
+import "../registry/ui/accordion";
+import { toast } from "../registry/ui/toast";
+import "../registry/ui/toggle-group";
+import "../registry/ui/navigation-menu";
+import "../registry/ui/date-picker";
+import "../registry/ui/slider";
+import "../registry/ui/command";
+
+import { mountAgentBridge } from "../registry/lib/agent";
+
+// Mount WebMCP agent bridge and expose on window for browser automation & DevTools
+const bridge = mountAgentBridge();
+(
+  window as unknown as {
+    __shadcnWebAgent?: typeof bridge;
+  }
+).__shadcnWebAgent = bridge;
+
+const html = document.documentElement;
+
+// 1. Structural style switcher (8 official shadcn styles)
+const styleSelect = document.getElementById(
+  "pg-style-select",
+) as HTMLSelectElement | null;
+const styleBadge = document.getElementById("pg-style-badge");
+
+function applyStyle(styleName: string) {
+  html.dataset.shadcnStyle = styleName;
+  if (styleBadge) {
+    styleBadge.textContent = styleName;
+  }
+}
+
+styleSelect?.addEventListener("change", () => {
+  applyStyle(styleSelect.value);
+});
+
+// 2. Direction switcher (LTR / RTL)
+const dirToggle = document.getElementById("pg-dir-toggle");
+dirToggle?.addEventListener("click", () => {
+  const nextDir = html.dir === "rtl" ? "ltr" : "rtl";
+  html.dir = nextDir;
+  dirToggle.textContent = `Dir: ${nextDir.toUpperCase()}`;
+});
+
+// 3. Color theme toggle (Light / Dark)
+const themeToggle = document.getElementById("pg-theme-toggle");
+themeToggle?.addEventListener("click", () => {
+  const isDark = html.classList.toggle("dark");
+  themeToggle.textContent = isDark ? "Theme: Dark" : "Theme: Light";
+});
+
+// 4. Programmatic Alert Dialog confirm() demo
+const confirmBtn = document.getElementById("pg-confirm-trigger");
+const confirmResult = document.getElementById("pg-confirm-result");
+confirmBtn?.addEventListener("click", async () => {
+  const accepted = await confirm({
+    title: "Delete deployment?",
+    description:
+      "This action removes the preview build immediately and cannot be undone.",
+    confirmLabel: "Delete",
+    cancelLabel: "Cancel",
+  });
+  if (confirmResult) {
+    confirmResult.textContent = accepted
+      ? "Last confirm(): confirmed"
+      : "Last confirm(): cancelled";
+  }
+});
+
+// 5. Toast triggers
+document.getElementById("pg-toast-default")?.addEventListener("click", () => {
+  toast({
+    title: "Registry synced",
+    description: "19 shadcn-web manifests are up to date.",
+  });
+});
+
+document.getElementById("pg-toast-success")?.addEventListener("click", () => {
+  toast.success({
+    title: "Build succeeded",
+    description: "dist/css/shadcn-web.min.css compiled in 18ms.",
+  });
+});
+
+document.getElementById("pg-toast-error")?.addEventListener("click", () => {
+  toast.error({
+    title: "Request failed",
+    description: "Upstream registry returned HTTP 503.",
+  });
+});
+
+document.getElementById("pg-toast-promise")?.addEventListener("click", () => {
+  const job = new Promise<string>((resolve) => {
+    setTimeout(() => resolve("Deployed 15 primitives"), 900);
+  });
+  toast.promise(job, {
+    loading: { title: "Publishing registry..." },
+    success: (message) => ({
+      title: "Published",
+      description: message,
+    }),
+    error: { title: "Publish failed" },
+  });
+});
+
+// 6. Command selection log + wired actions
+const commandOutput = document.getElementById("pg-command-output");
+document.getElementById("pg-command")?.addEventListener("select", (event) => {
+  const detail = (event as CustomEvent<{ value?: string }>).detail;
+  const value = detail?.value;
+  if (!value) return;
+  if (commandOutput) {
+    commandOutput.textContent = `Selected command: ${value}`;
+  }
+  if (value === "toggle-rtl") {
+    dirToggle?.click();
+  } else if (value === "toggle-dark") {
+    themeToggle?.click();
+  } else if (value === "run-snapshot") {
+    document.getElementById("pg-agent-snapshot")?.click();
+  }
+});
+
+// 7. WebMCP Agent Bridge interactive inspector
+const agentOutput = document.getElementById("pg-agent-output");
+
+function renderAgentOutput(label: string, payload: unknown) {
+  if (!agentOutput) return;
+  const text =
+    typeof payload === "string" ? payload : JSON.stringify(payload, null, 2);
+  agentOutput.textContent = `// ${label}\n${text}`;
+}
+
+document.getElementById("pg-agent-snapshot")?.addEventListener("click", () => {
+  const result = bridge.tools.snapshot();
+  renderAgentOutput("snapshot()", result);
+});
+
+document
+  .getElementById("pg-agent-query")
+  ?.addEventListener("click", async () => {
+    const result = await bridge.tools.query({ kind: "tabs" });
+    renderAgentOutput('query({ kind: "tabs" })', result);
+  });
+
+document.getElementById("pg-agent-act")?.addEventListener("click", async () => {
+  const found = await bridge.tools.query({ kind: "tabs" });
+  const targetRef = Array.isArray(found) ? found[0]?.ref : undefined;
+  if (!targetRef) {
+    renderAgentOutput("act()", {
+      error: "Could not locate tabs component in snapshot.",
+      found,
+    });
+    return;
+  }
+  const result = await bridge.tools.act({
+    steps: [{ ref: targetRef, action: "setValue", args: ["webmcp"] }],
+  });
+  renderAgentOutput(
+    `act({ steps: [{ ref: "${targetRef}", action: "setValue", args: ["webmcp"] }] })`,
+    result,
+  );
+});
+
+document.getElementById("pg-agent-tools")?.addEventListener("click", () => {
+  renderAgentOutput("agentTools definitions", bridge.definitions);
+});
