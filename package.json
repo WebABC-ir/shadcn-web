@@ -1,6 +1,6 @@
 {
   "name": "shadcn-web",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "description": "Zero-React, zero-Lit shadcn/ui Web Components registry: 111 Light DOM components built on @ui-sdk/web, Tailwind CSS v4, 8 official shadcn styles, RTL-first, WCAG AA, and WebMCP.",
   "repository": {
     "type": "git",
@@ -29,7 +29,7 @@
   "scripts": {
     "dev": "vite",
     "preview": "vite preview",
-    "build:registry": "bun scripts/build-registry.mjs",
+    "build:registry": "bun scripts/build-registry.mjs && bun fmt --no-script public/r custom-elements.json html-custom-data.json",
     "build:css": "bun scripts/build-css.mjs",
     "build:playground": "vite build",
     "build": "bun run build:registry && bun run build:css",
