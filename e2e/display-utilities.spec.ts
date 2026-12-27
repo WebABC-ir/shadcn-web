@@ -29,14 +29,15 @@ test.describe("avatar, hover-card, pagination, meter, scroll-area, and toolbar E
       await page.keyboard.press("Escape");
 
       // Pagination (Next button & page state)
-      const nextPageBtn = page.getByRole("button", { name: "Next page" });
+      const pagination = page.locator("#pg-pagination");
+      const nextPageBtn = pagination.getByRole("button", { name: "Next page" });
       await expect(nextPageBtn).toBeVisible();
       await nextPageBtn.click();
       await expect(page.locator("#pg-pagination-status")).toHaveText(
         "Page 2 of 5",
       );
       await expect(
-        page.getByRole("button", { name: "2", exact: true }),
+        pagination.getByRole("button", { name: "2", exact: true }),
       ).toHaveAttribute("aria-current", "page");
 
       // Meter role and value
