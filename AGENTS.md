@@ -37,8 +37,11 @@ This repository lives inside `/Users/alib/Studio/dev` alongside `wp-content/them
 - Keep WordPress-specific integration strictly inside `examples/wordpress-block/`—never leak WordPress globals (`wp.*`) or PHP assumptions into `registry/`.
 - Ensure `examples/wordpress-block/` demonstrates progressive enhancement (`render.php` + `hidden` overlays + conditional per-block module enqueueing + `0 KB` JS on static blocks).
 
-## 5. Git & Hygiene
+## 5. Git, Versioning & Hygiene
 
-- Keep commits small, scoped, and conventional (`feat(ui): ...`, `fix(registry): ...`, `docs: ...`).
+- **SemVer Version Bumping**: Always bump `package.json` version meaningfully—never stay stuck on `0.1.xxx`:
+  - **Minor (`X.Y.0`)** for new phases, primitives, or backward-compatible features (e.g., `0.1.0` -> `0.2.0` -> `0.3.0`).
+  - **Patch (`X.Y.Z`)** for bug fixes, accessibility fixes, docs, or tooling tweaks.
+- Keep commits small, scoped, and conventional (`feat(ui): ...`, `fix(registry): ...`, `ci(pages): ...`, `docs: ...`).
 - Never commit `node_modules/`, `.env`, or build artifacts outside tracked registry outputs.
 - Pin `@ui-sdk/web` and `@ui-sdk/core` to matching versions during UI SDK beta.
