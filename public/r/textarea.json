@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/textarea.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/textarea\";\n\nexport { createInputController } from \"@ui-sdk/web/textarea\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/textarea` Light DOM parts.\n */\nexport const textareaClasses = {\n  root: \"block w-full\",\n  control:\n    \"flex min-h-20 max-h-60 w-full rounded-md border border-input bg-background px-3 py-2 text-start text-sm text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-destructive\",\n} as const;\n"
+    }
+  ]
+}

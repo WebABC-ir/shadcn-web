@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input & Input Group",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/input.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/input\";\n\nexport { createInputController } from \"@ui-sdk/web/input\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/input` Light DOM parts.\n */\nexport const inputClasses = {\n  group:\n    \"flex h-10 w-full items-center gap-1.5 rounded-md border border-input bg-background px-3 text-sm text-foreground shadow-xs transition-colors has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-1 has-[input:focus-visible]:outline-ring data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[invalid]:border-destructive\",\n  root: \"flex-1 min-w-0\",\n  control:\n    \"flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-start text-sm text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-destructive\",\n  groupControl:\n    \"w-full min-w-0 border-0 bg-transparent py-1.5 text-start text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed\",\n  addon: \"shrink-0 text-xs text-muted-foreground select-none\",\n  clear:\n    \"inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring\",\n} as const;\n"
+    }
+  ]
+}

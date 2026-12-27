@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "type": "registry:ui",
+  "title": "Field & Field Set",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/field.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/field\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/field` Light DOM parts.\n */\nexport const fieldClasses = {\n  set: \"contents\",\n  fieldset: \"flex flex-col gap-4 border-0 p-0 m-0\",\n  legend:\n    \"text-sm font-semibold text-foreground data-[disabled]:opacity-50 text-start\",\n  group: \"flex flex-col gap-4\",\n  root: \"flex flex-col gap-1.5 text-start\",\n  label:\n    \"text-sm font-medium leading-none text-foreground data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[invalid]:text-destructive\",\n  description:\n    \"text-xs text-muted-foreground data-[disabled]:opacity-50 text-start\",\n  error: \"text-xs font-medium text-destructive text-start\",\n} as const;\n"
+    }
+  ]
+}

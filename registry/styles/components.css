@@ -798,4 +798,189 @@
     width: 1.25rem;
     background-color: var(--primary);
   }
+
+  /* Field */
+  .sc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    text-align: start;
+  }
+  .sc-field-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--foreground);
+  }
+  .sc-field-label[data-invalid] {
+    color: var(--destructive);
+  }
+  .sc-field-label[data-disabled] {
+    opacity: 0.5;
+  }
+  .sc-field-description {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    text-align: start;
+  }
+  .sc-field-error {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--destructive);
+    text-align: start;
+  }
+
+  /* Input & Input Group */
+  .sc-input-group {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    width: 100%;
+    height: var(--control-height);
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    color: var(--foreground);
+    box-shadow: var(--surface-shadow);
+  }
+  .sc-input-group:has(input:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+  }
+  .sc-input-control {
+    width: 100%;
+    min-width: 0;
+    height: var(--control-height);
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    text-align: start;
+  }
+  .sc-input-group .sc-input-control {
+    height: auto;
+    padding-inline: 0;
+    border: 0;
+    background: transparent;
+    outline: none;
+  }
+  .sc-input-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--muted-foreground);
+    cursor: pointer;
+  }
+  .sc-input-clear:hover {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /* Textarea */
+  .sc-textarea {
+    display: block;
+    width: 100%;
+    min-height: 5rem;
+    max-height: 15rem;
+    padding-block: 0.5rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    text-align: start;
+  }
+  .sc-textarea:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+  }
+
+  /* Collapsible */
+  .sc-collapsible {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: start;
+  }
+  .sc-collapsible-trigger {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.5rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: start;
+    cursor: pointer;
+  }
+  .sc-collapsible-trigger:hover {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .sc-collapsible-panel {
+    height: var(--collapsible-panel-height);
+    overflow: hidden;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    transition: height 200ms ease-out;
+  }
+  .sc-collapsible-panel[data-starting-style],
+  .sc-collapsible-panel[data-ending-style] {
+    height: 0;
+  }
+
+  /* Progress */
+  .sc-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    width: 100%;
+    text-align: start;
+  }
+  .sc-progress-track {
+    position: relative;
+    height: 0.5rem;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 9999px;
+    background-color: var(--secondary);
+  }
+  .sc-progress-indicator {
+    height: 100%;
+    border-radius: 9999px;
+    background-color: var(--primary);
+    transition: width 200ms ease-out;
+  }
+
+  /* Separator */
+  .sc-separator {
+    display: block;
+    flex-shrink: 0;
+    background-color: var(--border);
+  }
+  .sc-separator[data-orientation="horizontal"] {
+    height: 1px;
+    width: 100%;
+  }
+  .sc-separator[data-orientation="vertical"] {
+    width: 1px;
+    align-self: stretch;
+  }
 }

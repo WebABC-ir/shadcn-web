@@ -3302,6 +3302,249 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/collapsible.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiCollapsibleElement",
+          "tagName": "ui-collapsible",
+          "customElement": true,
+          "description": "Show and hide a panel, preserve its contents, and animate its height.\n\nUse the following composition to build a `ui-collapsible`:\n\n```text\nui-collapsible\n├── ui-collapsible-trigger\n│   └── button\n└── ui-collapsible-panel\n```\n\nThe trigger wraps your own native button, and the root and panel are block elements. Put other content around them, like a heading or a summary that always shows.\n\nParts: `<ui-collapsible-trigger>`, `<ui-collapsible-panel>`.\n\nDefined by `import \"@ui-sdk/web/collapsible\"`.\n\nStyling hooks: `data-open` (Present while the panel is open), `data-closed` (Present while the panel is closed, including while it animates out), `data-disabled` (Present when the collapsible can't open or close).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is open. Pass it to control the collapsible.",
+              "fieldName": "open"
+            },
+            {
+              "name": "default-open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is open at first, when uncontrolled.",
+              "default": "false",
+              "fieldName": "defaultOpen"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the trigger from opening or closing the panel. The trigger stays focusable.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is open. Pass it to control the collapsible."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ isOpen: () => boolean; setOpen: (open: boolean, options?: CollapsibleChangeOptions | undefined) => boolean; open: (options?: CollapsibleChangeOptions | undefined) => boolean; close: (options?: CollapsibleChangeOptions | undefined) => boolean; toggle: (options?: CollapsibleChangeOptions | undefined) => boolean; focus: () => void; }"
+              },
+              "description": "Opens and closes the panel from anywhere. Create one with `createCollapsibleController()`."
+            },
+            {
+              "kind": "field",
+              "name": "defaultOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is open at first, when uncontrolled.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the trigger from opening or closing the panel. The trigger stays focusable.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ isOpen: () => boolean; setOpen: (open: boolean, options?: CollapsibleChangeOptions | undefined) => boolean; open: (options?: CollapsibleChangeOptions | undefined) => boolean; close: (options?: CollapsibleChangeOptions | undefined) => boolean; toggle: (options?: CollapsibleChangeOptions | undefined) => boolean; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `isOpen()`: Whether the panel is open. `setOpen()`: Opens or closes the panel. Returns false when the change was canceled or not possible. `open()`: Opens the panel. `close()`: Closes the panel. `toggle()`: Opens the panel when it's closed, and closes it when it's open. `focus()`: Moves focus to the trigger."
+            }
+          ],
+          "events": [
+            {
+              "name": "openchange",
+              "type": {
+                "text": "UiChangeEvent<boolean, Reason>"
+              },
+              "description": "Runs when the panel wants to open or close. `event.detail.reason` says why, and `event.preventDefault()` stops it."
+            },
+            {
+              "name": "openchangecomplete",
+              "type": {
+                "text": "UiOpenChangeCompleteEvent"
+              },
+              "description": "Runs once the panel has finished opening or closing, after any animation."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiCollapsibleTriggerElement",
+          "tagName": "ui-collapsible-trigger",
+          "customElement": true,
+          "description": "A wrapper, so the trigger stays a real button with its built-in behavior.\n\nPart of `<ui-collapsible>`.\n\nDefined by `import \"@ui-sdk/web/collapsible\"`.\n\nStyling hooks: `data-open` (Present while the panel is open), `data-closed` (Present while the panel is closed, including while it animates out), `data-disabled` (Present when the collapsible can't open or close).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-collapsible> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiCollapsiblePanelElement",
+          "tagName": "ui-collapsible-panel",
+          "customElement": true,
+          "description": "Part of `<ui-collapsible>`.\n\nDefined by `import \"@ui-sdk/web/collapsible\"`.\n\nStyling hooks: `data-open` (Present while the panel is open), `data-closed` (Present while the panel is closed, including while it animates out), `data-disabled` (Present when the collapsible can't open or close), `data-starting-style` (Present for the panel's first frame. Style the state you animate from), `data-ending-style` (Present while the panel animates closed. Style the state you animate to).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "keep-mounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel stays in the page, hidden, while closed.",
+              "default": "false",
+              "fieldName": "keepMounted"
+            },
+            {
+              "name": "hidden-until-found",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the closed panel in the page as `hidden=\"until-found\"`, so the browser's find in page can match its text and open it.",
+              "default": "false",
+              "fieldName": "hiddenUntilFound"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-collapsible> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "keepMounted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel stays in the page, hidden, while closed.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hiddenUntilFound",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the closed panel in the page as `hidden=\"until-found\"`, so the browser's find in page can match its text and open it.",
+              "default": "false"
+            }
+          ],
+          "events": [],
+          "cssProperties": [
+            {
+              "name": "--collapsible-panel-height",
+              "description": "The panel's content height in pixels while it animates, auto once open and 0px while closed."
+            },
+            {
+              "name": "--collapsible-panel-width",
+              "description": "The panel's content width, the same way. For panels that open sideways."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-collapsible",
+          "declaration": {
+            "name": "UiCollapsibleElement",
+            "module": "dist/entries/collapsible.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-collapsible-trigger",
+          "declaration": {
+            "name": "UiCollapsibleTriggerElement",
+            "module": "dist/entries/collapsible.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-collapsible-panel",
+          "declaration": {
+            "name": "UiCollapsiblePanelElement",
+            "module": "dist/entries/collapsible.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/combobox.js",
       "declarations": [
         {
@@ -9077,6 +9320,542 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/field.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiFieldElement",
+          "tagName": "ui-field",
+          "customElement": true,
+          "description": "Connect a form control to its label, description, and validation errors.\n\nUse the following composition to build a `ui-field`:\n\n```text\nui-field\n├── ui-field-label\n├── ui-input\n├── ui-field-description\n└── ui-field-error\n```\n\nParts: `<ui-field-label>`, `<ui-field-description>`, `<ui-field-error>`.\n\nDefined by `import \"@ui-sdk/web/field\"`.\n\nStyling hooks: `data-disabled` (Present when the field is disabled), `data-invalid` (Present while the field shows as invalid: with `invalid`, or once a submit finds the control invalid).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the control submits under, when the control doesn't set its own.",
+              "fieldName": "name"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control, and marks every part.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the field shows as invalid, when your code decides, like a form library or an error from the server. `true` shows its errors now, `false` shows none whatever the browser thinks. Leave it out to show the browser's own validation once a submit finds the field invalid.",
+              "fieldName": "invalid"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "`true` shows the field invalid, `false` shows no errors whatever the browser thinks, and `undefined` hands it back to the browser's own validation. It reflects the `invalid` attribute: `\"\"`, `\"false\"` or none."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the control submits under, when the control doesn't set its own."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control, and marks every part.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiFieldLabelElement",
+          "tagName": "ui-field-label",
+          "customElement": true,
+          "description": "Outside any field, a label is plain. With as-child on a native <label>, it labels the control inside it, like a card around a whole field.\n\nPart of `<ui-field>`.\n\nDefined by `import \"@ui-sdk/web/field\"`.\n\nStyling hooks: `data-disabled` (Present when the field is disabled), `data-invalid` (Present while the field shows as invalid: with `invalid`, or once a submit finds the control invalid).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-field> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiFieldDescriptionElement",
+          "tagName": "ui-field-description",
+          "customElement": true,
+          "description": "Describes the nearest field, or the whole field set when no field is closer.\n\nPart of `<ui-field>` or `<ui-field-set>`.\n\nDefined by `import \"@ui-sdk/web/field\"`.\n\nStyling hooks: `data-disabled` (Present when the field is disabled), `data-invalid` (Present while the field shows as invalid: with `invalid`, or once a submit finds the control invalid).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-field> or <ui-field-set> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiFieldErrorElement",
+          "tagName": "ui-field-error",
+          "customElement": true,
+          "description": "Part of `<ui-field>`.\n\nDefined by `import \"@ui-sdk/web/field\"`.\n\nStyling hooks: `data-disabled` (Present when the field is disabled), `data-invalid` (Present while the field shows as invalid: with `invalid`, or once a submit finds the control invalid).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "match",
+              "type": {
+                "text": "boolean | \"valueMissing\" | \"rangeUnderflow\" | \"rangeOverflow\" | \"badInput\" | \"customError\" | \"typeMismatch\" | \"patternMismatch\" | \"tooLong\" | \"tooShort\" | \"stepMismatch\""
+              },
+              "description": "When this error shows. `true` shows it always and `false` never. A validity flag, like `\"valueMissing\"`, shows it only for that problem of the browser's own validation. Without it, any problem shows it.",
+              "fieldName": "match"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-field> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "match",
+              "type": {
+                "text": "boolean | \"valueMissing\" | \"rangeUnderflow\" | \"rangeOverflow\" | \"badInput\" | \"customError\" | \"typeMismatch\" | \"patternMismatch\" | \"tooLong\" | \"tooShort\" | \"stepMismatch\""
+              },
+              "description": "When this error shows. `true` shows it always and `false` never. A validity flag, like `\"valueMissing\"`, shows it only for that problem of the browser's own validation. Without it, any problem shows it."
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiFieldSetElement",
+          "tagName": "ui-field-set",
+          "customElement": true,
+          "description": "Wraps a native <fieldset> and its <legend>, so `disabled` disables every control inside it the way the browser does.\n\nParts: `<ui-field-description>`, `<ui-field-legend>`.\n\nDefined by `import \"@ui-sdk/web/field\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every control inside it, except those in its legend, and leaves them out of the form.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every control inside it, except those in its legend, and leaves them out of the form.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiFieldLegendElement",
+          "tagName": "ui-field-legend",
+          "customElement": true,
+          "description": "Part of `<ui-field-set>`.\n\nDefined by `import \"@ui-sdk/web/field\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-field-set> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiFieldGroupElement",
+          "tagName": "ui-field-group",
+          "customElement": true,
+          "description": "<ui-field> ties the control inside it to its label and messages. The control can be any form control: a native input, or <ui-checkbox> and the others.\n\nDefined by `import \"@ui-sdk/web/field\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-field",
+          "declaration": {
+            "name": "UiFieldElement",
+            "module": "dist/entries/field.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-field-label",
+          "declaration": {
+            "name": "UiFieldLabelElement",
+            "module": "dist/entries/field.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-field-description",
+          "declaration": {
+            "name": "UiFieldDescriptionElement",
+            "module": "dist/entries/field.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-field-error",
+          "declaration": {
+            "name": "UiFieldErrorElement",
+            "module": "dist/entries/field.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-field-set",
+          "declaration": {
+            "name": "UiFieldSetElement",
+            "module": "dist/entries/field.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-field-legend",
+          "declaration": {
+            "name": "UiFieldLegendElement",
+            "module": "dist/entries/field.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-field-group",
+          "declaration": {
+            "name": "UiFieldGroupElement",
+            "module": "dist/entries/field.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/entries/input.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiInputElement",
+          "tagName": "ui-input",
+          "customElement": true,
+          "description": "Enter text, add a clear button, and connect the value to your form or state.\n\nUse the following composition to build a `ui-input` or a `ui-input-group`:\n\n```text\nui-input\n└── input\n\nui-input-group\n├── ui-input\n│   └── input\n└── ui-input-clear\n    └── button\n```\n\n`<ui-input>` wraps your own `<input>`, so put its type, placeholder, autocomplete and other native attributes on the input. `<ui-input-group>` holds text or buttons around it, and `<ui-input-clear>` wraps a button that empties it.\n\nDefined by `import \"@ui-sdk/web/input\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value, for a controlled field.",
+              "fieldName": "value"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value it starts with. A form reset returns here.",
+              "fieldName": "defaultValue"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value, for a controlled field."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ getValue: () => string; setValue: (value: string, options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean; clear: (options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean; focus: () => void; }"
+              },
+              "description": "Reads and writes the field from anywhere. Create one with `createInputController()`."
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value it starts with. A form reset returns here."
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getValue: () => string; setValue: (value: string, options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean; clear: (options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getValue()`: The current value. `setValue()`: Sets the value as if the user typed it, so `input` fires. Returns false when the change was canceled or nothing changed. `clear()`: Empties the field, as if the user deleted the text, so `input` fires. Returns false when the change was canceled or nothing changed. `focus()`: Moves focus to the field."
+            }
+          ],
+          "events": [
+            {
+              "name": "valuechange",
+              "type": {
+                "text": "UiChangeEvent<string, InputValueChangeReason>"
+              },
+              "description": "Called when the user changes the value: typing (`\"input-change\"`), a Clear part (`\"clear-press\"`), a form reset (`\"reset\"`) or a controller (`\"imperative\"`). `event.preventDefault()` keeps the value as it was."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiInputGroupElement",
+          "tagName": "ui-input-group",
+          "customElement": true,
+          "description": "<ui-input-group> holds a field with icons, text and buttons around it. Presses on its text and icons focus the field. <ui-input-clear> wraps a button that empties the field, shown while there's text to clear.\n\nParts: `<ui-input-clear>`.\n\nDefined by `import \"@ui-sdk/web/input\"`.\n\nStyling hooks: `data-filled` (Present while the field in the group holds any text), `data-disabled` (Present while the field in the group is disabled, by itself or a `<fieldset>`), `data-readonly` (Present while the field in the group is read-only).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiInputClearElement",
+          "tagName": "ui-input-clear",
+          "customElement": true,
+          "description": "Part of `<ui-input-group>`.\n\nDefined by `import \"@ui-sdk/web/input\"`.\n\nStyling hooks: `data-filled` (Present while the field in the group holds any text), `data-disabled` (Present while the field in the group is disabled, by itself or a `<fieldset>`), `data-readonly` (Present while the field in the group is read-only).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-input-group> it belongs to, when it isn't inside it."
+            }
+          ],
+          "members": [],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-input",
+          "declaration": {
+            "name": "UiInputElement",
+            "module": "dist/entries/input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-textarea",
+          "declaration": {
+            "name": "UiTextareaElement",
+            "module": "dist/entries/textarea.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-input-group",
+          "declaration": {
+            "name": "UiInputGroupElement",
+            "module": "dist/entries/input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-input-clear",
+          "declaration": {
+            "name": "UiInputClearElement",
+            "module": "dist/entries/input.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/menu.js",
       "declarations": [
         {
@@ -12952,6 +13731,291 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/progress.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiProgressElement",
+          "tagName": "ui-progress",
+          "customElement": true,
+          "description": "Show a task’s progress, or an indeterminate state while its progress is unknown.\n\nUse the following composition to build a `ui-progress`:\n\n```text\nui-progress\n├── ui-progress-label\n├── ui-progress-value\n└── ui-progress-track\n    └── ui-progress-indicator\n```\n\n- `ui-progress` holds the value and range.\n- `ui-progress-label` gives it a visible name. You can use `aria-label` on the root instead.\n- `ui-progress-value` displays the formatted value.\n- `ui-progress-track` gives the bar its size, and `ui-progress-indicator` fills it.\n\nThe value is already part of the root's accessible description. The visible value is hidden from screen readers to avoid reading it twice.\n\nParts: `<ui-progress-track>`, `<ui-progress-indicator>`, `<ui-progress-label>`, `<ui-progress-value>`.\n\nDefined by `import \"@ui-sdk/web/progress\"`.\n\nStyling hooks: `data-indeterminate` (Present while the value is null: the task is under way, but how far is unknown), `data-progressing` (Present while the value is below `max`), `data-complete` (Present once the value reaches `max`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "description": "The lowest value.",
+              "default": "0",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "The highest value.",
+              "default": "100",
+              "fieldName": "max"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "The locale the value is formatted in. Defaults to the page's `lang`, or the browser's language without one, once the page is interactive. Server markup uses English until then, so it never disagrees with the client.",
+              "fieldName": "locale"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "How far the task has come, between `min` and `max`. Null means it's under way but how far is unknown, and the bar is indeterminate.",
+              "default": "null",
+              "fieldName": "value"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "format",
+              "type": {
+                "text": "NumberFormatOptions | (value: number) => string"
+              },
+              "description": "How the value reads, for screen readers and the Value part: `Intl.NumberFormat` options, or a function of the value. A percent style shows where the value sits between `min` and `max`; any other style shows the value itself, like `{ style: \"unit\", unit: \"gigabyte\" }`.",
+              "default": "{ style: \"percent\" }"
+            },
+            {
+              "kind": "field",
+              "name": "getValueLabel",
+              "type": {
+                "text": "(value: number | null, details: GaugeLabelDetails<number | null>) => string"
+              },
+              "description": "The text screen readers announce for the value, when the formatted value says too little, like \"3 of 12 files\". It receives the value, null while a progress bar is indeterminate, and details: the `formatted` value, its `percent`, `min` and `max`."
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "description": "The lowest value.",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "The highest value.",
+              "default": "100"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "The locale the value is formatted in. Defaults to the page's `lang`, or the browser's language without one, once the page is interactive. Server markup uses English until then, so it never disagrees with the client."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "number | null"
+              },
+              "description": "How far the task has come, between `min` and `max`. Null means it's under way but how far is unknown, and the bar is indeterminate.",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            }
+          ],
+          "events": [],
+          "cssProperties": [
+            {
+              "name": "--progress-value",
+              "description": "Where the value sits between `min` and `max`, as a percentage, like 40%. Unset while indeterminate."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "UiProgressTrackElement",
+          "tagName": "ui-progress-track",
+          "customElement": true,
+          "description": "Part of `<ui-progress>`.\n\nDefined by `import \"@ui-sdk/web/progress\"`.\n\nStyling hooks: `data-indeterminate` (Present while the value is null: the task is under way, but how far is unknown), `data-progressing` (Present while the value is below `max`), `data-complete` (Present once the value reaches `max`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-progress> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiProgressIndicatorElement",
+          "tagName": "ui-progress-indicator",
+          "customElement": true,
+          "description": "Part of `<ui-progress>`.\n\nDefined by `import \"@ui-sdk/web/progress\"`.\n\nStyling hooks: `data-indeterminate` (Present while the value is null: the task is under way, but how far is unknown), `data-progressing` (Present while the value is below `max`), `data-complete` (Present once the value reaches `max`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-progress> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiProgressLabelElement",
+          "tagName": "ui-progress-label",
+          "customElement": true,
+          "description": "Part of `<ui-progress>`.\n\nDefined by `import \"@ui-sdk/web/progress\"`.\n\nStyling hooks: `data-indeterminate` (Present while the value is null: the task is under way, but how far is unknown), `data-progressing` (Present while the value is below `max`), `data-complete` (Present once the value reaches `max`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-progress> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        },
+        {
+          "kind": "class",
+          "name": "UiProgressValueElement",
+          "tagName": "ui-progress-value",
+          "customElement": true,
+          "description": "Part of `<ui-progress>`.\n\nDefined by `import \"@ui-sdk/web/progress\"`.\n\nStyling hooks: `data-indeterminate` (Present while the value is null: the task is under way, but how far is unknown), `data-progressing` (Present while the value is below `max`), `data-complete` (Present once the value reaches `max`).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ui-progress> it belongs to, when it isn't inside it."
+            },
+            {
+              "name": "as-child",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Binds its first child instead of itself, like a link, and takes no box of its own."
+            }
+          ],
+          "members": [],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-progress",
+          "declaration": {
+            "name": "UiProgressElement",
+            "module": "dist/entries/progress.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-progress-track",
+          "declaration": {
+            "name": "UiProgressTrackElement",
+            "module": "dist/entries/progress.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-progress-indicator",
+          "declaration": {
+            "name": "UiProgressIndicatorElement",
+            "module": "dist/entries/progress.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-progress-label",
+          "declaration": {
+            "name": "UiProgressLabelElement",
+            "module": "dist/entries/progress.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-progress-value",
+          "declaration": {
+            "name": "UiProgressValueElement",
+            "module": "dist/entries/progress.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/radio.js",
       "declarations": [
         {
@@ -15143,6 +16207,90 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/entries/separator.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiSeparatorElement",
+          "tagName": "ui-separator",
+          "customElement": true,
+          "description": "Divide groups of content with a horizontal or vertical line.\n\nDefined by `import \"@ui-sdk/web/separator\"`.\n\nStyling hooks: `data-orientation` (Which way the line runs).",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "Which way the line runs. A vertical separator divides items in a row.",
+              "default": "\"horizontal\"",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology with `role=\"none\"`, for a line that's only visual. Leave it off when the separator divides content a screen reader should hear as separate, like groups of menu items.",
+              "default": "false",
+              "fieldName": "decorative"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "Which way the line runs. A vertical separator divides items in a row.",
+              "default": "\"horizontal\""
+            },
+            {
+              "kind": "field",
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology with `role=\"none\"`, for a line that's only visual. Leave it off when the separator divides content a screen reader should hear as separate, like groups of menu items.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-separator",
+          "declaration": {
+            "name": "UiSeparatorElement",
+            "module": "dist/entries/separator.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/entries/slider.js",
       "declarations": [
         {
@@ -16584,6 +17732,152 @@
           "declaration": {
             "name": "UiTabsPanelElement",
             "module": "dist/entries/tabs.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/entries/textarea.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UiTextareaElement",
+          "tagName": "ui-textarea",
+          "customElement": true,
+          "description": "<ui-input> and <ui-textarea> wrap a native field. They mark it `data-filled` and fire `valuechange` with a reason. Put them in a <ui-field> to wire the field to its label and messages.\n\nDefined by `import \"@ui-sdk/web/textarea\"`.",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value, for a controlled field.",
+              "fieldName": "value"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value it starts with. A form reset returns here.",
+              "fieldName": "defaultValue"
+            },
+            {
+              "name": "auto-resize",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Grows and shrinks with the text. Bound it with CSS `min-height` and `max-height`; past the maximum, it scrolls.",
+              "default": "false",
+              "fieldName": "autoResize"
+            },
+            {
+              "name": "submit-shortcut",
+              "type": {
+                "text": "\"enter\" | \"mod+enter\""
+              },
+              "description": "Which keys submit: `\"enter\"`, with Shift+Enter for a new line, or `\"mod+enter\"`, with Enter for a new line. Without it, Enter always starts a new line.",
+              "fieldName": "submitShortcut"
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "fieldName": "debug"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value, for a controlled field."
+            },
+            {
+              "kind": "field",
+              "name": "controller",
+              "type": {
+                "text": "{ getValue: () => string; setValue: (value: string, options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean; clear: (options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean; focus: () => void; }"
+              },
+              "description": "Reads and writes the field from anywhere. Create one with `createInputController()`."
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value it starts with. A form reset returns here."
+            },
+            {
+              "kind": "field",
+              "name": "autoResize",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Grows and shrinks with the text. Bound it with CSS `min-height` and `max-height`; past the maximum, it scrolls.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "submitShortcut",
+              "type": {
+                "text": "\"enter\" | \"mod+enter\""
+              },
+              "description": "Which keys submit: `\"enter\"`, with Shift+Enter for a new line, or `\"mod+enter\"`, with Enter for a new line. Without it, Enter always starts a new line."
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Logs every change to the console, with its reason and what caused it.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "type": {
+                "text": "{ getValue: () => string; setValue: (value: string, options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean; clear: (options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean; focus: () => void }"
+              },
+              "description": "The controller's methods, undefined until the element connects. `getValue()`: The current value. `setValue()`: Sets the value as if the user typed it, so `input` fires. Returns false when the change was canceled or nothing changed. `clear()`: Empties the field, as if the user deleted the text, so `input` fires. Returns false when the change was canceled or nothing changed. `focus()`: Moves focus to the field."
+            }
+          ],
+          "events": [
+            {
+              "name": "valuechange",
+              "type": {
+                "text": "UiChangeEvent<string, InputValueChangeReason>"
+              },
+              "description": "Called when the user changes the value: typing (`\"input-change\"`), a Clear part (`\"clear-press\"`), a form reset (`\"reset\"`) or a controller (`\"imperative\"`). `event.preventDefault()` keeps the value as it was."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-input",
+          "declaration": {
+            "name": "UiInputElement",
+            "module": "dist/entries/input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-textarea",
+          "declaration": {
+            "name": "UiTextareaElement",
+            "module": "dist/entries/textarea.js"
           }
         }
       ]

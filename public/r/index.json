@@ -154,6 +154,42 @@
       "type": "registry:ui",
       "title": "Carousel",
       "files": ["registry/ui/carousel.ts"]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field & Field Set",
+      "files": ["registry/ui/field.ts"]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input & Input Group",
+      "files": ["registry/ui/input.ts"]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "files": ["registry/ui/textarea.ts"]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "files": ["registry/ui/collapsible.ts"]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "files": ["registry/ui/progress.ts"]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "files": ["registry/ui/separator.ts"]
     }
   ]
 }
