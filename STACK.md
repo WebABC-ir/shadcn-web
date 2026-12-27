@@ -63,7 +63,7 @@ WordPress blocks in `shadcn-wp-theme` and `shadcn-blocks` consume `shadcn-web` w
 2. Only blocks present on the page conditionally enqueue their `@ui-sdk/web/<component>` ESM module (`strategy: defer`, `in_footer: true`) and per-component CSS.
 3. Custom tags (if a prefix like `sc-*` is desired) can be registered with `createParts(primitive, ...)` from `@ui-sdk/web` + `@ui-sdk/core/*`.
 
-## 5. Planned Repository Layout
+## 5. Repository Layout
 
 ```text
 shadcn-web/
@@ -71,29 +71,33 @@ shadcn-web/
 ├── STACK.md
 ├── AGENTS.md
 ├── registry.json
+├── custom-elements.json           # Generated Custom Elements Manifest (23 modules)
+├── html-custom-data.json          # Generated VS Code HTML IntelliSense (188 tags)
+├── index.html                     # Interactive Vite playground (all 21 primitives + keyboard map + WebMCP)
+├── src/
+│   ├── main.ts                    # Playground entry & interactive wiring
+│   └── playground.css             # Tailwind v4 cascade + playground styles
 ├── registry/
 │   ├── lib/
-│   │   ├── cn.ts                  # Optional clsx + tailwind-merge
+│   │   ├── cn.ts                  # cn utility wrapper ("cn" package)
+│   │   ├── variants.ts            # Pure zero-dep createVariants() helper
 │   │   └── agent.ts               # @ui-sdk/web/agent + WebMCP bridge
 │   ├── styles/
 │   │   ├── theme.css              # Tailwind v4 + @layer ui-sdk + @ui-sdk/core/web.css + tokens
 │   │   ├── tokens.css             # Standalone zero-dep CSS tokens
-│   │   └── presets/               # vega, nova, maia, lyra, mira, luma, sera, rhea
-│   └── ui/
-│       ├── button.ts              # Phase 1
-│       ├── dialog.ts              # Phase 1
-│       ├── combobox.ts            # Phase 1
-│       ├── tabs.ts                # Phase 1
-│       └── popover.ts             # Phase 1
-├── public/r/                      # Built shadcn CLI registry JSON files
+│   │   ├── presets.css            # 8 official [data-shadcn-style] themes (vega..rhea)
+│   │   └── components.css         # Standalone RTL-first component styles
+│   └── ui/                        # 21 Lit-free, React-free @ui-sdk/web primitives
+├── public/r/                      # Built shadcn CLI registry JSON manifests (25 items)
 ├── scripts/
-│   ├── build-registry.ts          # Emits public/r/*.json + custom-elements.json + html-custom-data.json
+│   ├── build-registry.mjs         # Emits public/r/*.json + custom-elements.json + html-custom-data.json
 │   └── build-css.mjs              # Zero-dep standalone CSS minifier (WP/HTML mode)
-├── examples/
-│   ├── html-cdn/                  # Zero-build plain HTML / HTMX / FastAPI example
-│   ├── wordpress-block/           # render.php progressive-enhancement example
-│   └── react-19/                  # React 19 native custom-element consumption
-└── apps/docs/                     # Vite docs + LTR/RTL + 8-style switcher + WebMCP demo
+├── tests/                         # Bun unit tests (inventory, presets, styles, variants, IDE metadata)
+├── e2e/                           # Playwright + @axe-core/playwright E2E & WCAG AA specs
+└── examples/
+    ├── html-cdn/                  # Zero-build plain HTML / HTMX / FastAPI example
+    ├── wordpress-block/           # render.php progressive-enhancement example
+    └── react-19/                  # React 19 native custom-element consumption
 ```
 
 ## 6. Editor & Agent Tooling

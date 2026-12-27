@@ -37,12 +37,18 @@ This repository lives inside `/Users/alib/Studio/dev` alongside `wp-content/them
 - Keep WordPress-specific integration strictly inside `examples/wordpress-block/`—never leak WordPress globals (`wp.*`) or PHP assumptions into `registry/`.
 - Ensure `examples/wordpress-block/` demonstrates progressive enhancement (`render.php` + `hidden` overlays + conditional per-block module enqueueing + `0 KB` JS on static blocks).
 
-## 5. Git, Versioning & Naming
+## 5. Versioning & Naming Rules
 
-- **SemVer Versioning**:
-  - **Patch (`0.1.0` → `0.1.1`)** for routine changes: bug fixes, docs, tooling, tests, or incremental component additions.
-  - **Minor (`0.1.0` → `0.2.0`)** only for major milestones, broad architectural additions, or substantial feature sets.
-- **Descriptive Naming**: Never use milestone labels like `phase`, `wave`, `step`, or `batch` in commit messages, filenames, or test descriptions. Name files, tests, and commits strictly after what they contain or do (for example, `tests/component-presets.test.ts`, `tests/styles.test.ts`, `tests/registry.test.ts`).
+- **Patch-first default (`0.1.x`)**: Routine fixes, docs, tooling, CI updates, metadata syncs, and incremental primitive additions MUST bump **patch** (`0.1.0` -> `0.1.1`).
+- **Minor bump gate (`0.2.0+`)**: Only bump **minor** when explicitly approved for a major architectural or registry milestone (for example, breaking schema changes or a full public release line). Never jump minor versions for routine feature batches.
+- **Banned milestone tokens**: Do NOT use `phase`, `wave`, `step`, or `batch` in filenames, test suites, exports, commit subjects, or PR titles.
+- **Descriptive naming**: Name test files and `describe()` blocks after the module or invariant under test (for example, `tests/primitives-inventory.test.ts`, `tests/component-presets.test.ts`).
 - Keep commits small, scoped, and conventional (`feat(ui): ...`, `fix(registry): ...`, `test(unit): ...`, `ci(pages): ...`, `docs: ...`).
 - Never commit `node_modules/`, `.env`, or build artifacts outside tracked registry outputs.
 - Pin `@ui-sdk/web` and `@ui-sdk/core` to matching versions during UI SDK beta.
+
+### Pre-Release Checklist (Patch or Minor)
+
+1. Confirm `registry.json`, `public/r/*.json`, `custom-elements.json`, and `html-custom-data.json` are regenerated from source.
+2. Confirm no `registry/ui/*.ts` file imports React or Lit, and no `registry/styles/components.css` rule uses physical `left`/`right` spacing tokens.
+3. Pass `bun check --no-script`, `bun lint --no-script`, `bun fmt --no-script --check`, `bun test`, and `bun run test:e2e`.

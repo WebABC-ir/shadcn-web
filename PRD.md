@@ -45,13 +45,13 @@ It delivers copy-and-own, accessible, RTL-first, agent-operable UI components wi
 2. **Design System & Microfrontend Teams** sharing one component set across React 19, Vue, Svelte, and plain HTML.
 3. **AI-Agent-First Builders** shipping WebMCP-ready interfaces backed by `@ui-sdk/web`.
 
-## 7. Scope & Milestones
+## 7. Scope & Delivery Status
 
-Priorities are aligned directly with the interactive primitives currently hand-rolled in `shadcn-blocks/assets/js/`:
+Priorities are aligned directly with the interactive primitives previously hand-rolled in `shadcn-blocks/assets/js/`:
 
-### Phase 1 — Foundation & 5-Component Vertical Slice (MVP)
+### Foundation & Core Vertical Slice (Shipped)
 
-- Core files: `theme.css` (Tailwind v4 cascade + shadcn tokens), `styles/*.css` (8 `[data-shadcn-style]` structural variations), `cn.ts`, `agent.ts` (WebMCP bridge), and zero-dep standalone CSS build script.
+- Core files: `theme.css` (Tailwind v4 cascade + shadcn tokens), `presets.css` (8 `[data-shadcn-style]` structural variations), `cn.ts`, `variants.ts`, `agent.ts` (WebMCP bridge), and zero-dep standalone CSS build script (`scripts/build-css.mjs`).
 - Components:
   1. `Button` (`@ui-sdk/web/button`)
   2. `Dialog` (`@ui-sdk/web/dialog`)
@@ -61,19 +61,23 @@ Priorities are aligned directly with the interactive primitives currently hand-r
 - Registry build outputting `public/r/*.json` (`shadcn` CLI format), `custom-elements.json`, and VS Code `html-custom-data.json`.
 - Working examples: `examples/html-cdn/`, `examples/wordpress-block/`, `examples/react-19/`.
 
-### Phase 2 — Core Interactive Suite (10 Additional Primitives)
+### Core Interactive Suite — 10 Primitives (Shipped)
 
-Add: `AlertDialog`, `Drawer`, `Select`, `Accordion`, `Toast`, `ToggleGroup`, `NavigationMenu`, `DatePicker` / `Calendar`, `Slider` (`range-slider`), and `Command` (`command-search`).
+- `AlertDialog`, `Drawer`, `Select`, `Accordion`, `Toast`, `ToggleGroup`, `NavigationMenu`, `DatePicker` / `Calendar`, `Slider` (`range-slider`), and `Command` (`command-search`).
 
-### Phase 3 — Docs, Automated Verification & Public Release
+### Form Controls, Menus, Tooltips & Carousel — 6 Primitives (Shipped)
 
-- Interactive Vite docs site with live **LTR / RTL toggle**, **8-style switcher (`Vega`–`Rhea`)**, dark mode toggle, keyboard map, and WebMCP agent playground.
-- Automated Playwright + `@axe-core/playwright` keyboard and WCAG AA checks in both `dir="ltr"` and `dir="rtl"`.
-- Public GitHub release (MIT) with hosted `public/r/*.json` registry endpoints.
+- `Tooltip`, `Checkbox`, `Switch`, `Radio` (`ui-radio-group` / `ui-radio`), `Menu` (`ui-menu`), and `Carousel` (`ui-carousel`), bringing the registry to **21 UI primitives** (25 total registry items including `tokens`, `cn`, `variants`, and `agent`).
+
+### Docs Playground, Automated Verification & Public Release
+
+- [x] Interactive Vite playground (`index.html` + `src/main.ts`) with live **LTR / RTL toggle**, **8-style switcher (`Vega`–`Rhea`)**, dark mode toggle, **keyboard navigation map**, all 21 interactive primitives, and WebMCP agent inspector.
+- [x] Automated Playwright + `@axe-core/playwright` keyboard and WCAG 2.0/2.1 AA checks in both `dir="ltr"` and `dir="rtl"` (Light & Dark), plus Bun unit tests covering all 21 primitives, presets, RTL logical CSS, and IDE metadata.
+- [ ] Clean-room `npx shadcn@latest add` smoke test into a blank Vite + Tailwind v4 project and hosted GitHub Pages public release (`public/r/*.json`).
 
 ## 8. Success Criteria
 
 - `npx shadcn@latest add` installs cleanly into a blank Vite + Tailwind v4 project with zero manual fixes.
 - Static HTML and WordPress pages without interactive components ship `0 KB` of JS; interactive pages load only the modules used on that page.
-- All Phase 1 & Phase 2 components work identically across all 8 `[data-shadcn-style]` styles and pass Playwright keyboard + `axe-core` WCAG AA checks in both `dir="ltr"` and `dir="rtl"`.
+- All 21 UI primitives work identically across all 8 `[data-shadcn-style]` styles and pass Playwright keyboard + `axe-core` WCAG AA checks in both `dir="ltr"` and `dir="rtl"`.
 - Every interactive component is discoverable and operable via `@ui-sdk/web/agent` (`snapshot`, `query`, `act`).
