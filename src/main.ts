@@ -1,13 +1,11 @@
 import "./playground.css";
 
-// Phase 1 primitives
+// Core overlay, form, navigation, and disclosure primitives
 import "../registry/ui/button";
 import "../registry/ui/dialog";
 import "../registry/ui/combobox";
 import "../registry/ui/tabs";
 import "../registry/ui/popover";
-
-// Phase 2 primitives
 import { confirm } from "../registry/ui/alert-dialog";
 import "../registry/ui/drawer";
 import "../registry/ui/select";
@@ -18,6 +16,12 @@ import "../registry/ui/navigation-menu";
 import "../registry/ui/date-picker";
 import "../registry/ui/slider";
 import "../registry/ui/command";
+import "../registry/ui/tooltip";
+import "../registry/ui/checkbox";
+import "../registry/ui/switch";
+import "../registry/ui/radio";
+import "../registry/ui/menu";
+import "../registry/ui/carousel";
 
 import { mountAgentBridge } from "../registry/lib/agent";
 
@@ -85,7 +89,7 @@ confirmBtn?.addEventListener("click", async () => {
 document.getElementById("pg-toast-default")?.addEventListener("click", () => {
   toast({
     title: "Registry synced",
-    description: "19 shadcn-web manifests are up to date.",
+    description: "25 shadcn-web manifests are up to date.",
   });
 });
 
@@ -105,7 +109,7 @@ document.getElementById("pg-toast-error")?.addEventListener("click", () => {
 
 document.getElementById("pg-toast-promise")?.addEventListener("click", () => {
   const job = new Promise<string>((resolve) => {
-    setTimeout(() => resolve("Deployed 15 primitives"), 900);
+    setTimeout(() => resolve("Deployed 21 primitives"), 900);
   });
   toast.promise(job, {
     loading: { title: "Publishing registry..." },

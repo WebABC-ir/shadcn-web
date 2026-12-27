@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>shadcn-web — Interactive Playground (15 Primitives + WebMCP)</title>
+    <title>shadcn-web — Interactive Playground (21 Primitives + WebMCP)</title>
   </head>
   <body>
     <header
@@ -14,7 +14,7 @@
       >
         <div class="flex items-center gap-2.5">
           <span class="text-base font-semibold tracking-tight">shadcn-web</span>
-          <span class="pg-badge">15 primitives</span>
+          <span class="pg-badge">21 primitives</span>
           <span id="pg-style-badge" class="pg-badge">vega</span>
         </div>
 
@@ -808,11 +808,245 @@
         </div>
       </section>
 
-      <!-- Section 4: WebMCP Agent Bridge -->
+      <!-- Section 4: Form Controls, Tooltip, Menu & Carousel -->
+      <section aria-labelledby="sec-controls" class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-controls" class="text-lg font-semibold">
+            4. Form Controls, Tooltip, Menu &amp; Carousel
+          </h2>
+          <span class="pg-badge"
+            >Checkbox · Switch · Radio · Tooltip · Menu · Carousel</span
+          >
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Checkbox & Switch -->
+          <article class="pg-card flex flex-col gap-4">
+            <h3 class="m-0 text-sm font-semibold">Checkbox &amp; Switch</h3>
+            <div class="flex flex-col gap-3">
+              <label
+                class="inline-flex cursor-pointer items-center gap-2.5 text-sm"
+              >
+                <ui-checkbox class="sc-checkbox">
+                  <ui-checkbox-indicator aria-hidden="true"
+                    >✓</ui-checkbox-indicator
+                  >
+                </ui-checkbox>
+                <span>Enable release notifications</span>
+              </label>
+              <label
+                class="inline-flex cursor-pointer items-center gap-2.5 text-sm"
+              >
+                <ui-switch class="sc-switch">
+                  <ui-switch-thumb class="sc-switch-thumb"></ui-switch-thumb>
+                </ui-switch>
+                <span>Auto-sync registry</span>
+              </label>
+            </div>
+          </article>
+
+          <!-- Radio Group -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Radio Group</h3>
+            <ui-radio-group
+              default-value="patch"
+              aria-label="Release cadence"
+              class="sc-radio-group"
+            >
+              <label
+                class="inline-flex cursor-pointer items-center gap-2.5 text-sm"
+              >
+                <ui-radio value="patch" class="sc-radio">
+                  <ui-radio-indicator
+                    class="sc-radio-indicator"
+                  ></ui-radio-indicator>
+                </ui-radio>
+                <span>Patch releases</span>
+              </label>
+              <label
+                class="inline-flex cursor-pointer items-center gap-2.5 text-sm"
+              >
+                <ui-radio value="minor" class="sc-radio">
+                  <ui-radio-indicator
+                    class="sc-radio-indicator"
+                  ></ui-radio-indicator>
+                </ui-radio>
+                <span>Minor releases</span>
+              </label>
+            </ui-radio-group>
+          </article>
+
+          <!-- Tooltip & Menu -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Tooltip &amp; Menu</h3>
+            <div class="flex flex-wrap items-center gap-3">
+              <ui-tooltip delay="0">
+                <ui-tooltip-trigger>
+                  <button
+                    type="button"
+                    class="sc-btn sc-btn--outline sc-btn--sm"
+                  >
+                    Tooltip Info
+                  </button>
+                </ui-tooltip-trigger>
+                <ui-tooltip-content hidden class="sc-tooltip-content">
+                  Keyboard shortcut hint
+                  <ui-tooltip-shortcut class="sc-tooltip-shortcut"
+                    >⌘I</ui-tooltip-shortcut
+                  >
+                </ui-tooltip-content>
+              </ui-tooltip>
+
+              <ui-menu>
+                <ui-menu-trigger>
+                  <button
+                    type="button"
+                    class="sc-btn sc-btn--outline sc-btn--sm"
+                  >
+                    Actions Menu
+                  </button>
+                </ui-menu-trigger>
+                <ui-menu-content hidden class="sc-menu-content">
+                  <ui-menu-item value="copy" class="sc-menu-item">
+                    Copy registry URL
+                  </ui-menu-item>
+                  <ui-menu-item value="inspect" class="sc-menu-item">
+                    Inspect metadata
+                  </ui-menu-item>
+                </ui-menu-content>
+              </ui-menu>
+            </div>
+          </article>
+
+          <!-- Carousel -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Carousel</h3>
+            <ui-carousel aria-label="Featured primitives" class="sc-carousel">
+              <div class="flex items-center gap-2">
+                <ui-carousel-previous>
+                  <button
+                    type="button"
+                    class="sc-carousel-control"
+                    aria-label="Previous slide"
+                  >
+                    ‹
+                  </button>
+                </ui-carousel-previous>
+                <ui-carousel-viewport class="sc-carousel-viewport flex-1">
+                  <ui-carousel-content class="sc-carousel-content">
+                    <ui-carousel-item class="sc-carousel-item">
+                      <div
+                        class="rounded-md border border-border bg-muted/40 p-4 text-sm"
+                      >
+                        Slide 1: Native Light DOM
+                      </div>
+                    </ui-carousel-item>
+                    <ui-carousel-item class="sc-carousel-item">
+                      <div
+                        class="rounded-md border border-border bg-muted/40 p-4 text-sm"
+                      >
+                        Slide 2: Logical RTL Styling
+                      </div>
+                    </ui-carousel-item>
+                    <ui-carousel-item class="sc-carousel-item">
+                      <div
+                        class="rounded-md border border-border bg-muted/40 p-4 text-sm"
+                      >
+                        Slide 3: WebMCP Agent Ready
+                      </div>
+                    </ui-carousel-item>
+                  </ui-carousel-content>
+                </ui-carousel-viewport>
+                <ui-carousel-next>
+                  <button
+                    type="button"
+                    class="sc-carousel-control"
+                    aria-label="Next slide"
+                  >
+                    ›
+                  </button>
+                </ui-carousel-next>
+              </div>
+            </ui-carousel>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 5: Keyboard Navigation Map -->
+      <section aria-labelledby="sec-keyboard" class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-keyboard" class="text-lg font-semibold">
+            5. Keyboard Navigation Map
+          </h2>
+          <span class="pg-badge">WAI-ARIA APG · LTR &amp; RTL</span>
+        </div>
+
+        <article class="pg-card overflow-x-auto">
+          <table class="w-full border-collapse text-start text-sm">
+            <thead>
+              <tr class="border-b border-border text-xs text-muted-foreground">
+                <th scope="col" class="py-2 pe-4 font-medium">Primitives</th>
+                <th scope="col" class="py-2 pe-4 font-medium">Keys</th>
+                <th scope="col" class="py-2 font-medium">Behavior</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border text-xs">
+              <tr>
+                <td class="py-2.5 pe-4 font-medium">
+                  Dialog, Alert Dialog, Drawer, Popover, Tooltip
+                </td>
+                <td class="py-2.5 pe-4 font-mono">Tab / Esc</td>
+                <td class="py-2.5 text-muted-foreground">
+                  Traps focus in modal layers and dismisses overlays on Escape
+                  (Alert Dialog requires explicit action).
+                </td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pe-4 font-medium">
+                  Tabs, Radio Group, Toggle Group, Carousel
+                </td>
+                <td class="py-2.5 pe-4 font-mono">
+                  ArrowLeft / ArrowRight / Home / End
+                </td>
+                <td class="py-2.5 text-muted-foreground">
+                  Roving focus across items; horizontal arrows automatically
+                  reverse in <code class="font-mono">dir="rtl"</code>.
+                </td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pe-4 font-medium">
+                  Menu, Select, Combobox, Command, Navigation Menu
+                </td>
+                <td class="py-2.5 pe-4 font-mono">
+                  ArrowUp / ArrowDown / Enter / Typeahead
+                </td>
+                <td class="py-2.5 text-muted-foreground">
+                  Moves highlight, filters or matches by prefix, activates items
+                  on Enter, and closes on Escape.
+                </td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pe-4 font-medium">
+                  Checkbox, Switch, Accordion, Slider, Date Picker
+                </td>
+                <td class="py-2.5 pe-4 font-mono">
+                  Space / Enter / Arrow keys
+                </td>
+                <td class="py-2.5 text-muted-foreground">
+                  Toggles checked or expanded state, steps slider values, and
+                  navigates calendar day grids.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+
+      <!-- Section 6: WebMCP Agent Bridge -->
       <section aria-labelledby="sec-agent" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-agent" class="text-lg font-semibold">
-            4. WebMCP Agent Bridge Inspector
+            6. WebMCP Agent Bridge Inspector
           </h2>
           <span class="pg-badge">@ui-sdk/web/agent</span>
         </div>
