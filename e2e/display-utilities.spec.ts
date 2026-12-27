@@ -3,8 +3,8 @@ import { expect, test } from "@playwright/test";
 
 test.describe("avatar, hover-card, pagination, meter, scroll-area, and toolbar E2E and WCAG AA", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/");
     await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
   });
 
   for (const dir of ["ltr", "rtl"] as const) {
@@ -17,7 +17,7 @@ test.describe("avatar, hover-card, pagination, meter, scroll-area, and toolbar E
       }, dir);
 
       // Avatar fallback
-      await expect(page.getByText("SW", { exact: true })).toBeVisible();
+      await expect(page.getByText("SW", { exact: true }).first()).toBeVisible();
 
       // Hover Card (hover + Escape)
       const hoverTrigger = page.getByRole("link", { name: "@shadcn-web" });
@@ -62,9 +62,13 @@ test.describe("avatar, hover-card, pagination, meter, scroll-area, and toolbar E
         .analyze();
       expect(lightScan.violations).toEqual([]);
 
-      await page.evaluate(() => {
-        document.documentElement.classList.add("dark");
-      });
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve) => {
+            document.documentElement.classList.add("dark");
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+          }),
+      );
 
       const darkScan = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
