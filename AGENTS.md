@@ -1,40 +1,42 @@
-# AGENTS.md — `shadcn-lit`
+# AGENTS.md — `shadcn-web`
 
 Instructions for AI coding agents working in this repository.
 
 ## 1. Required Reading Before Editing
 
-1. Read `PRD.md` and `STACK.md` to respect project scope and non-goals.
+1. Read `PRD.md` and `STACK.md` to respect project scope, non-goals, and the Lit-free architecture.
 2. Before writing or modifying any `@ui-sdk/web` or `@ui-sdk/core` component:
    - Read `node_modules/@ui-sdk/web/docs/llms.txt` (once dependencies are installed).
-   - When composing custom behaviors, inspect `node_modules/@ui-sdk/web/docs/core.md` and `rendering.md`.
+   - When composing custom behaviors with `definePrimitive` / `createParts`, read `node_modules/@ui-sdk/web/docs/core.md` and `rendering.md`.
    - Follow the `ui-sdk` skill if installed (`npx skills@latest add vercel-labs/ui --skill ui-sdk`).
 
 ## 2. Hard Architectural Rules
 
-- **Zero React in Registry Components**: Never import `react`, `react-dom`, or `@ui-sdk/react` inside `registry/`. React is only allowed inside `examples/react-19/` to demonstrate host consumption.
-- **Light DOM Only**: All Lit components in `registry/ui/` must extend `LightElement` (`createRenderRoot() { return this; }`). Do not introduce Shadow DOM unless an explicitly scoped opt-in task requests it.
-- **UI SDK for All Interactive Behavior**: Never hand-roll focus traps, Escape dismissal, roving tabindex, typeahead, or popup positioning. Always back interactive primitives with `@ui-sdk/web/*` or `@ui-sdk/core/*`.
-- **Tailwind CSS v4 Cascade Order**: Keep `@import "@ui-sdk/core/layer.css";` before `@import "tailwindcss";` and `@import "@ui-sdk/core/web.css" layer(components);` after it.
-- **RTL-First Styling**: Use CSS logical Tailwind utilities (`ps-`, `pe-`, `ms-`, `me-`, `start-`, `end-`, `text-start`, `rtl:...`) instead of physical `left`/`right` utilities.
-- **Anti-FOUC**: Always place the `hidden` attribute on initial overlay/backdrop elements (`ui-dialog-content`, `ui-dialog-backdrop`, `ui-combobox-content`, etc.).
+- **Zero React and Zero Lit in `registry/`**: Never import `react`, `react-dom`, `@ui-sdk/react`, `lit`, or `jquery` inside `registry/`. React is only allowed inside `examples/react-19/` to demonstrate host consumption.
+- **Native Light DOM Progressive Enhancement**: Components must enhance server-rendered `<ui-*>` HTML in place via `@ui-sdk/web/*`. Never introduce Shadow DOM or client-side template wrappers that overwrite server-rendered child DOM.
+- **UI SDK for All Interactive Behavior**: Never hand-roll focus traps, Escape dismissal, roving tabindex, typeahead, or popup positioning. Back all interactive primitives with `@ui-sdk/web/*` or `@ui-sdk/core/*`.
+- **Dual CSS & 8-Style Compatibility**:
+  - In Tailwind v4 mode, preserve `@import "@ui-sdk/core/layer.css";` before `@import "tailwindcss";` and `@import "@ui-sdk/core/web.css" layer(components);` after it.
+  - Preserve compatibility with all 8 `[data-shadcn-style]` structural styles (`vega`, `nova`, `maia`, `lyra`, `mira`, `luma`, `sera`, `rhea`) and standalone zero-dep CSS builds.
+- **RTL-First Styling**: Use CSS logical properties (`ps-`, `pe-`, `ms-`, `me-`, `start-`, `end-`, `text-start`, `margin-inline-*`, `padding-inline-*`) instead of physical `left`/`right` properties. Never add a separate `rtl.css`.
+- **Anti-FOUC**: Always place the `hidden` attribute on initial overlay/backdrop elements (`ui-dialog-content`, `ui-dialog-backdrop`, `ui-combobox-content`, `ui-popover-content`, `ui-drawer-content`).
 - **Accessible Names for WebMCP**: Every interactive element must expose a clear accessible name (visible text or `aria-label`) so `@ui-sdk/web/agent` (`snapshot`, `query`, `act`) can discover and operate it reliably.
 
 ## 3. Registry & Manifest Discipline
 
 Whenever you add, rename, or change dependencies of a file in `registry/`:
 1. Update `registry.json` with accurate `dependencies`, `registryDependencies`, and `files` paths.
-2. Re-run the registry build script (`bun run build:registry`) so `public/r/*.json`, `custom-elements.json`, and `html-custom-data.json` stay in sync.
-3. Verify each component works in both `dir="ltr"` and `dir="rtl"` and passes keyboard + `axe-core` accessibility checks.
+2. Re-run the registry and CSS build scripts (`bun run build:registry` and `bun run build:css`) so `public/r/*.json`, `custom-elements.json`, `html-custom-data.json`, and standalone CSS stay in sync.
+3. Verify each component works in both `dir="ltr"` and `dir="rtl"` and passes keyboard + `axe-core` WCAG AA checks.
 
-## 4. WordPress Integration Context
+## 4. WordPress Workspace Context
 
-This repository lives inside a local WordPress Studio workspace (`/Users/alib/Studio/dev`) so `examples/wordpress-block/` can be tested directly against WordPress without React:
-- Keep WordPress integration strictly inside `examples/wordpress-block/`—never leak WordPress-specific globals (`wp.*`) into `registry/`.
-- Ensure WordPress block markup renders valid semantic HTML before JS loads (progressive enhancement + `hidden` on overlays).
+This repository lives inside `/Users/alib/Studio/dev` alongside `wp-content/themes/shadcn-wp-theme` and `wp-content/plugins/shadcn-blocks`:
+- Keep WordPress-specific integration strictly inside `examples/wordpress-block/`—never leak WordPress globals (`wp.*`) or PHP assumptions into `registry/`.
+- Ensure `examples/wordpress-block/` demonstrates progressive enhancement (`render.php` + `hidden` overlays + conditional per-block module enqueueing + `0 KB` JS on static blocks).
 
 ## 5. Git & Hygiene
 
 - Keep commits small, scoped, and conventional (`feat(ui): ...`, `fix(registry): ...`, `docs: ...`).
-- Never commit `node_modules/`, `.env`, or build artifacts outside `public/r/` (if tracked).
-- Pin `@ui-sdk/web` and `@ui-sdk/core` to matching versions when upgrading during UI SDK beta.
+- Never commit `node_modules/`, `.env`, or build artifacts outside tracked registry outputs.
+- Pin `@ui-sdk/web` and `@ui-sdk/core` to matching versions during UI SDK beta.

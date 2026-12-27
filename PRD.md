@@ -1,61 +1,75 @@
-# Product Requirements Document (PRD) — `shadcn-lit`
+# Product Requirements Document (PRD) — `shadcn-web`
 
 ## 1. Vision & Positioning
 
-`shadcn-lit` is a **100% open-source (MIT), zero-account `shadcn`-compatible Web Components registry** built on **Lit**, **Vercel UI SDK (`@ui-sdk/web` + `@ui-sdk/core`)**, and **Tailwind CSS v4**.
+`shadcn-web` is a **100% open-source (MIT), zero-account `shadcn`-compatible Web Components registry** built directly on **Vercel UI SDK (`@ui-sdk/web` + `@ui-sdk/core`)**, **Tailwind CSS v4**, and the **8 official shadcn structural styles** (`Vega`, `Nova`, `Maia`, `Lyra`, `Mira`, `Luma`, `Sera`, `Rhea`).
 
-It brings copy-and-own, accessible, RTL-first, agent-operable UI components to projects that do not want a React runtime—especially **WordPress, Laravel, Rails, Django, FastAPI/HTMX, plain HTML, microfrontends, and embeddable SaaS widgets**—while still working natively inside React 19, Vue, and Svelte.
+It delivers copy-and-own, accessible, RTL-first, agent-operable UI components with **zero React runtime** and **zero Lit/template-wrapper overhead**—designed to progressively enhance server-rendered HTML in **WordPress (`render.php`), Laravel, Rails, Django, FastAPI/HTMX, and plain HTML**, while also working natively inside React 19, Vue, and Svelte.
 
 ## 2. Problem Statement
 
-- Official `shadcn/ui` targets React.
-- Commercial registries offering `@ui-sdk/web` Web Components require accounts, tokens, or paid plans for full CLI/MCP workflows.
-- Traditional Web Component libraries rely on Shadow DOM, which breaks global Tailwind CSS v4 utility classes, native `<form>` participation, and cross-element ARIA relationships.
-- AI coding agents struggle when hand-rolling keyboard navigation, focus traps, roving tabindex, and popup positioning from scratch.
+- Official `shadcn/ui` targets React, and commercial Web Component registries require accounts, tokens, or paid plans.
+- Server-rendered platforms like WordPress (`shadcn-wp-theme` + `shadcn-blocks`) currently maintain dozens of hand-rolled vanilla JS interaction files (`combobox.js`, `tabs.js`, `popover.js`, `drawer.js`, `date-picker.js`, `command-search.js`, etc.) that duplicate keyboard navigation, focus trapping, Escape stacks, popover positioning, and ARIA logic.
+- Traditional Shadow DOM Web Component libraries break global Tailwind CSS v4 utility classes, native `<form>` submission, and cross-element ARIA—and Light DOM template wrappers (like Lit) clobber server-rendered inner HTML because Light DOM has no native `<slot>`.
+- Public frontend UI in server-rendered apps lacks WebMCP / structured AI-agent operability.
 
-## 3. Goals
+## 3. Core Design Decision: No Lit (For Now)
 
-1. **Copy-and-Own via Standard `shadcn` CLI**: Anyone can install components with `npx shadcn@latest add <registry-url>/<component>.json` with zero account, zero login, and zero runtime lock-in.
-2. **Zero-React Runtime**: Every component runs natively in the browser using Lit (`LightElement`), `@ui-sdk/web`, and `@ui-sdk/core`.
-3. **Tailwind CSS v4 & shadcn Token Parity**: Uses standard shadcn CSS variables (`--background`, `--foreground`, `--primary`, `--muted`, `--destructive`, `--border`, `--ring`, `--radius`) and Tailwind v4 `@theme inline` so existing shadcn themes transfer directly.
-4. **RTL-First**: All layouts and animations use CSS logical properties (`ps-`, `pe-`, `ms-`, `me-`, `start-`, `end-`, `text-start`) and work seamlessly under `dir="rtl"` (including Persian/Arabic).
-5. **Agent-Operable by Default (WebMCP)**: Exposes `@ui-sdk/web/agent` (`snapshot`, `query`, `act`) so browser agents and in-app AI assistants can inspect and operate components deterministically.
-6. **Multi-Environment Drop-In**: Works identically in WordPress blocks/themes, plain HTML/HTMX/FastAPI templates, Vite apps, and React 19.
+`shadcn-web` **excludes Lit** by design:
+- `@ui-sdk/web` already registers native **Light DOM** custom elements (`<ui-dialog>`, `<ui-combobox>`, `<ui-tabs>`, etc.) directly via `customElements.define`.
+- Server-rendered HTML (such as WordPress `render.php`, Blade, Jinja, ERB, or HTMX partials) upgrades progressively in place without child DOM clobbering and without an extra runtime.
+- Lit (or `lit-html`) may be evaluated later **only** as an optional companion package for complex client-rendered data widgets (e.g., virtualized data grids or client-side builders).
 
-## 4. Non-Goals
+## 4. Goals
+
+1. **Copy-and-Own via Standard `shadcn` CLI**: Install components via `npx shadcn@latest add <registry-url>/<component>.json` with zero account, zero login, and zero lock-in.
+2. **Zero React & Zero Lit Runtime**: Static markup ships `0 KB` of JS; interactive components load only their `@ui-sdk/web/*` entry on demand.
+3. **8 Official Shadcn Structural Styles (`[data-shadcn-style]`)**: First-class support for `Vega`, `Nova`, `Maia`, `Lyra`, `Mira`, `Luma`, `Sera`, and `Rhea`—globally or per-component—using pure CSS Logical Properties (zero `rtl.css`).
+4. **Dual Styling Modes**:
+   - **Tailwind CSS v4** (`@import "@ui-sdk/core/layer.css"; @import "tailwindcss"; ...`) for modern web apps.
+   - **Zero-dependency standalone CSS** (`tokens.css` + per-component stylesheets) for WordPress/PHP/HTML sites without a Tailwind build step.
+5. **RTL-First**: Logical CSS properties (`ps-`, `pe-`, `ms-`, `me-`, `start-`, `end-`, `text-start`, `margin-inline-*`, `padding-inline-*`) throughout, verified under `dir="rtl"`.
+6. **Agent-Operable Frontend (WebMCP)**: Built-in `@ui-sdk/web/agent` (`snapshot`, `query`, `act`) so browser agents and in-app assistants can read and drive components deterministically.
+7. **Shared Engine for WordPress**: Directly replaces hand-rolled interactive JS modules across `shadcn-wp-theme` and `shadcn-blocks` while preserving WordPress's `0 KB` static-page budget and conditional per-block asset loading.
+
+## 5. Non-Goals
 
 - **Not a full-stack app meta-framework**: No custom router, SSR server framework, or state-management runtime competing with Next.js, SvelteKit, or Astro.
-- **Not a closed npm component library**: Components are distributed as editable source files in the user's repo, not opaque black-box bundles.
-- **Not Shadow DOM by default**: Light DOM is the primary architecture so Tailwind v4, CSS variables, and native HTML forms work without hacks. (Shadow DOM may be offered later only as an opt-in embed target.)
+- **Not Shadow DOM by default**: Light DOM is mandatory so Tailwind v4, shadcn tokens, native `<form>`, and server-rendered PHP/HTML markup work seamlessly.
+- **Not WordPress-coupled**: WordPress integration lives strictly in `examples/wordpress-block/` and docs; the core registry stays 100% platform-agnostic.
 
-## 5. Target Users
+## 6. Target Users
 
-1. **Server-Rendered & WordPress Developers**: Teams building modern UI in WordPress blocks, PHP, Python/FastAPI, Ruby, or Go/HTMX who want shadcn aesthetics and accessibility without React.
-2. **Design System & Microfrontend Teams**: Teams sharing one component set across React 19, Vue, Svelte, and legacy HTML pages.
-3. **AI-Agent-First Builders**: Developers using coding agents (and WebMCP) who want deterministic, accessible primitives backed by `@ui-sdk/web`.
+1. **WordPress & Server-Rendered Teams** (PHP, FastAPI/HTMX, Laravel, Rails, Django, Go) wanting accessible shadcn UI with zero React runtime.
+2. **Design System & Microfrontend Teams** sharing one component set across React 19, Vue, Svelte, and plain HTML.
+3. **AI-Agent-First Builders** shipping WebMCP-ready interfaces backed by `@ui-sdk/web`.
 
-## 6. Scope & Milestones
+## 7. Scope & Milestones
 
-### Phase 1 — Foundation & 3-Component Vertical Slice (MVP)
-- Core utilities: `cn.ts`, `light-element.ts`, `agent.ts`, `theme.css`.
+Priorities are aligned directly with the interactive primitives currently hand-rolled in `shadcn-blocks/assets/js/`:
+
+### Phase 1 — Foundation & 5-Component Vertical Slice (MVP)
+- Core files: `theme.css` (Tailwind v4 cascade + shadcn tokens), `styles/*.css` (8 `[data-shadcn-style]` structural variations), `cn.ts`, `agent.ts` (WebMCP bridge), and zero-dep standalone CSS build script.
 - Components:
-  1. `Button` (`<sc-button>` wrapping `@ui-sdk/web/button`)
-  2. `Dialog` (`@ui-sdk/web/dialog` + Tailwind v4 presets)
-  3. `Combobox` (`<sc-combobox>` wrapping `@ui-sdk/web/combobox`)
-- Build script generating `public/r/*.json` (`shadcn` registry format), `custom-elements.json`, and VS Code `html-custom-data.json`.
+  1. `Button` (`@ui-sdk/web/button`)
+  2. `Dialog` (`@ui-sdk/web/dialog`)
+  3. `Combobox` (`@ui-sdk/web/combobox`)
+  4. `Tabs` (`@ui-sdk/web/tabs`)
+  5. `Popover` (`@ui-sdk/web/popover`)
+- Registry build outputting `public/r/*.json` (`shadcn` CLI format), `custom-elements.json`, and VS Code `html-custom-data.json`.
 - Working examples: `examples/html-cdn/`, `examples/wordpress-block/`, `examples/react-19/`.
 
-### Phase 2 — Core 12 Primitives
-Add: `AlertDialog`, `Select`, `Tabs`, `Popover`, `DropdownMenu`, `Toast`, `Switch`, `Checkbox`, `Accordion`.
+### Phase 2 — Core Interactive Suite (10 Additional Primitives)
+Add: `AlertDialog`, `Drawer`, `Select`, `Accordion`, `Toast`, `ToggleGroup`, `NavigationMenu`, `DatePicker` / `Calendar`, `Slider` (`range-slider`), and `Command` (`command-search`).
 
-### Phase 3 — Docs, Testing & Release
-- Interactive Vite docs site with live **LTR / RTL toggle**, dark mode toggle, keyboard map, and WebMCP agent demo.
-- Automated Playwright + `@axe-core/playwright` accessibility & keyboard tests in both LTR and RTL modes.
-- Public GitHub release, MIT license, and hosted registry JSON endpoints.
+### Phase 3 — Docs, Automated Verification & Public Release
+- Interactive Vite docs site with live **LTR / RTL toggle**, **8-style switcher (`Vega`–`Rhea`)**, dark mode toggle, keyboard map, and WebMCP agent playground.
+- Automated Playwright + `@axe-core/playwright` keyboard and WCAG AA checks in both `dir="ltr"` and `dir="rtl"`.
+- Public GitHub release (MIT) with hosted `public/r/*.json` registry endpoints.
 
-## 7. Success Criteria
+## 8. Success Criteria
 
 - `npx shadcn@latest add` installs cleanly into a blank Vite + Tailwind v4 project with zero manual fixes.
-- Zero React bytes in production bundles for HTML and WordPress examples.
-- All Phase 1 & Phase 2 components pass Playwright keyboard navigation and `axe-core` WCAG AA checks in both `dir="ltr"` and `dir="rtl"`.
+- Static HTML and WordPress pages without interactive components ship `0 KB` of JS; interactive pages load only the modules used on that page.
+- All Phase 1 & Phase 2 components work identically across all 8 `[data-shadcn-style]` styles and pass Playwright keyboard + `axe-core` WCAG AA checks in both `dir="ltr"` and `dir="rtl"`.
 - Every interactive component is discoverable and operable via `@ui-sdk/web/agent` (`snapshot`, `query`, `act`).
