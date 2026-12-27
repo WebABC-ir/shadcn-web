@@ -610,6 +610,54 @@
       "type": "registry:ui",
       "title": "Reorder List",
       "files": ["registry/ui/reorder-list.ts"]
+    },
+    {
+      "name": "blur-up-image",
+      "type": "registry:ui",
+      "title": "Blur-Up Image",
+      "files": ["registry/ui/blur-up-image.ts"]
+    },
+    {
+      "name": "hold-to-confirm",
+      "type": "registry:ui",
+      "title": "Hold to Confirm",
+      "files": ["registry/ui/hold-to-confirm.ts"]
+    },
+    {
+      "name": "expanding-search",
+      "type": "registry:ui",
+      "title": "Expanding Search",
+      "files": ["registry/ui/expanding-search.ts"]
+    },
+    {
+      "name": "hide-on-scroll",
+      "type": "registry:ui",
+      "title": "Hide on Scroll",
+      "files": ["registry/ui/hide-on-scroll.ts"]
+    },
+    {
+      "name": "spark-bars",
+      "type": "registry:ui",
+      "title": "Spark Bars",
+      "files": ["registry/ui/spark-bars.ts"]
+    },
+    {
+      "name": "segment-meter",
+      "type": "registry:ui",
+      "title": "Segment Meter",
+      "files": ["registry/ui/segment-meter.ts"]
+    },
+    {
+      "name": "live-activity",
+      "type": "registry:ui",
+      "title": "Live Activity",
+      "files": ["registry/ui/live-activity.ts"]
+    },
+    {
+      "name": "icon-morph",
+      "type": "registry:ui",
+      "title": "Icon Morph",
+      "files": ["registry/ui/icon-morph.ts"]
     }
   ]
 }

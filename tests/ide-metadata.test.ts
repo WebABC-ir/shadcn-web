@@ -126,17 +126,23 @@ const NATIVE_SC_TAGS = [
   "sc-announcement-bar",
   "sc-back-to-top",
   "sc-before-after",
+  "sc-blur-up-image",
   "sc-code-tabs",
   "sc-confirm-button",
   "sc-copy-button",
   "sc-countdown",
   "sc-counter",
   "sc-data-table",
+  "sc-expanding-search",
   "sc-filter-bar",
   "sc-floating-label",
+  "sc-hide-on-scroll",
+  "sc-hold-to-confirm",
+  "sc-icon-morph",
   "sc-infinite-scroll",
   "sc-inline-edit",
   "sc-lightbox",
+  "sc-live-activity",
   "sc-loading-button",
   "sc-marquee",
   "sc-mini-cart",
@@ -148,8 +154,10 @@ const NATIVE_SC_TAGS = [
   "sc-reading-progress",
   "sc-reorder-list",
   "sc-scroll-spy",
+  "sc-segment-meter",
   "sc-show-more",
   "sc-sidebar",
+  "sc-spark-bars",
   "sc-split-button",
   "sc-stepper",
   "sc-sticky-atc",
@@ -158,7 +166,7 @@ const NATIVE_SC_TAGS = [
 ];
 
 describe("IDE and Custom Elements metadata", () => {
-  test("custom-elements.json covers all 55 backing @ui-sdk/web modules and 32 native sc-* modules", () => {
+  test("custom-elements.json covers all 55 backing @ui-sdk/web modules and 40 native sc-* modules", () => {
     const cemPath = path.join(root, "custom-elements.json");
     expect(fs.existsSync(cemPath)).toBe(true);
 

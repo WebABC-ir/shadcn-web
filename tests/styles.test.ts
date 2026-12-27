@@ -11,6 +11,7 @@ const NON_UI_SDK_MODULES = new Set([
   "badge.ts",
   "before-after.ts",
   "blockquote.ts",
+  "blur-up-image.ts",
   "breadcrumbs.ts",
   "button-group.ts",
   "card.ts",
@@ -22,12 +23,17 @@ const NON_UI_SDK_MODULES = new Set([
   "counter.ts",
   "data-table.ts",
   "empty-state.ts",
+  "expanding-search.ts",
   "filter-bar.ts",
   "floating-label.ts",
+  "hide-on-scroll.ts",
+  "hold-to-confirm.ts",
+  "icon-morph.ts",
   "infinite-scroll.ts",
   "inline-edit.ts",
   "kbd.ts",
   "lightbox.ts",
+  "live-activity.ts",
   "loading-button.ts",
   "marquee.ts",
   "mini-cart.ts",
@@ -39,9 +45,11 @@ const NON_UI_SDK_MODULES = new Set([
   "reading-progress.ts",
   "reorder-list.ts",
   "scroll-spy.ts",
+  "segment-meter.ts",
   "show-more.ts",
   "sidebar.ts",
   "skeleton.ts",
+  "spark-bars.ts",
   "spinner.ts",
   "split-button.ts",
   "stepper.ts",
@@ -105,6 +113,14 @@ describe("RTL logical styles and standalone CSS", () => {
       ".sc-loading-button",
       ".sc-new-items-pill",
       ".sc-reorder-list",
+      ".sc-blur-up-image",
+      ".sc-hold-to-confirm",
+      ".sc-expanding-search",
+      ".sc-hide-on-scroll",
+      ".sc-spark-bars",
+      ".sc-segment-meter",
+      ".sc-live-activity",
+      ".sc-icon-morph",
     ]) {
       expect(css).toContain(selector);
     }
@@ -117,7 +133,7 @@ describe("RTL logical styles and standalone CSS", () => {
       .filter((name) => name.endsWith(".ts"))
       .sort();
 
-    expect(files.length).toBe(97);
+    expect(files.length).toBe(105);
 
     for (const file of files) {
       const source = fs.readFileSync(path.join(uiDir, file), "utf8");

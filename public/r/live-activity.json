@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "live-activity",
+  "type": "registry:ui",
+  "title": "Live Activity",
+  "files": [
+    {
+      "path": "registry/ui/live-activity.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-live-activity>` — Zero-React Light DOM compact live status / background job pill.\n * Toggles `[data-activity-panel]` via `[data-activity-toggle]`, exposes `aria-expanded`,\n * preserves `aria-live=\"polite\"` on `[data-activity-status]`, and dispatches `activitytoggle`.\n */\nexport class ScLiveActivityElement extends HTMLElement {\n  static observedAttributes = [\"open\", \"status\"];\n\n  get open(): boolean {\n    return this.hasAttribute(\"open\");\n  }\n\n  set open(value: boolean) {\n    this.toggleAttribute(\"open\", value);\n  }\n\n  connectedCallback() {\n    const statusEl = this.querySelector<HTMLElement>(\"[data-activity-status]\");\n    if (statusEl && !statusEl.hasAttribute(\"aria-live\")) {\n      statusEl.setAttribute(\"aria-live\", \"polite\");\n    }\n    this.sync();\n    this.addEventListener(\"click\", this.handleClick);\n  }\n\n  disconnectedCallback() {\n    this.removeEventListener(\"click\", this.handleClick);\n  }\n\n  attributeChangedCallback() {\n    this.sync();\n  }\n\n  private sync() {\n    const isOpen = this.open;\n    const toggle = this.querySelector<HTMLButtonElement>(\n      \"[data-activity-toggle]\",\n    );\n    const panel = this.querySelector<HTMLElement>(\"[data-activity-panel]\");\n\n    if (toggle) {\n      toggle.setAttribute(\"aria-expanded\", String(isOpen));\n    }\n    if (panel) {\n      panel.hidden = !isOpen;\n    }\n  }\n\n  private handleClick = (event: Event) => {\n    const target = event.target;\n    if (!(target instanceof Element)) return;\n    if (!target.closest(\"[data-activity-toggle]\")) return;\n\n    this.open = !this.open;\n    this.dispatchEvent(\n      new CustomEvent(\"activitytoggle\", {\n        bubbles: true,\n        detail: { open: this.open },\n      }),\n    );\n  };\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-live-activity\")\n) {\n  customElements.define(\"sc-live-activity\", ScLiveActivityElement);\n}\n\nexport const liveActivityClasses = {\n  root: \"inline-flex flex-col gap-2 text-start\",\n  toggle:\n    \"inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground shadow-xs\",\n  panel:\n    \"rounded-[var(--radius)] border border-border bg-card p-3 text-xs text-muted-foreground shadow-xs\",\n} as const;\n"
+    }
+  ]
+}

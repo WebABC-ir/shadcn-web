@@ -119,6 +119,17 @@ const MICRO_UI_KIT = [
   "reorder-list",
 ] as const;
 
+const MOTION_FEEDBACK_KIT = [
+  "blur-up-image",
+  "hold-to-confirm",
+  "expanding-search",
+  "hide-on-scroll",
+  "spark-bars",
+  "segment-meter",
+  "live-activity",
+  "icon-morph",
+] as const;
+
 const ALL_COMPONENTS = [
   ...UI_SDK_PRIMITIVES,
   ...ZERO_JS_FOUNDATIONS,
@@ -126,10 +137,11 @@ const ALL_COMPONENTS = [
   ...COMMERCE_KIT,
   ...WORKFLOW_UX_KIT,
   ...MICRO_UI_KIT,
+  ...MOTION_FEEDBACK_KIT,
 ] as const;
 
-describe("97-component registry inventory (53 @ui-sdk/web + 12 foundations + 14 native widgets + 6 commerce kit + 6 workflow/form UX + 6 micro-UI)", () => {
-  test("registry.json declares all 97 ui components without duplicates", () => {
+describe("105-component registry inventory (53 @ui-sdk/web + 12 foundations + 14 native widgets + 6 commerce kit + 6 workflow/form UX + 6 micro-UI + 8 motion/feedback)", () => {
+  test("registry.json declares all 105 ui components without duplicates", () => {
     const manifest = JSON.parse(
       fs.readFileSync(path.join(ROOT, "registry.json"), "utf8"),
     ) as { items: Array<{ name: string; type: string }> };
@@ -139,7 +151,7 @@ describe("97-component registry inventory (53 @ui-sdk/web + 12 foundations + 14 
       .map((item) => item.name);
 
     expect(new Set(uiItems).size).toBe(uiItems.length);
-    expect(uiItems.length).toBe(97);
+    expect(uiItems.length).toBe(105);
 
     for (const name of ALL_COMPONENTS) {
       expect(uiItems).toContain(name);

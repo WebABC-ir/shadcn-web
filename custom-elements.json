@@ -32461,6 +32461,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/blur-up-image.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScBlurUpImageElement",
+          "description": "`<sc-blur-up-image>` — Zero-React Light DOM progressive blur-up image wrapper. Adds `data-loaded` once the inner `<img>` finishes decoding (or immediately if already cached) and dispatches `imageloaded`.",
+          "tagName": "sc-blur-up-image",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-blur-up-image",
+          "declaration": {
+            "name": "ScBlurUpImageElement",
+            "module": "registry/ui/blur-up-image.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/code-tabs.ts",
       "declarations": [
         {
@@ -32617,6 +32643,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/expanding-search.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScExpandingSearchElement",
+          "description": "`<sc-expanding-search>` — Zero-React Light DOM expandable search control. Expands `[data-search-panel]` when `[data-search-toggle]` is clicked, focuses `[data-search-input]`, collapses on Escape, clears via `[data-search-clear]`, and dispatches `searchchange` and `searchsubmit`.",
+          "tagName": "sc-expanding-search",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-expanding-search",
+          "declaration": {
+            "name": "ScExpandingSearchElement",
+            "module": "registry/ui/expanding-search.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/filter-bar.ts",
       "declarations": [
         {
@@ -32663,6 +32715,84 @@
           "declaration": {
             "name": "ScFloatingLabelElement",
             "module": "registry/ui/floating-label.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/hide-on-scroll.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScHideOnScrollElement",
+          "description": "`<sc-hide-on-scroll>` — Zero-React Light DOM smart sticky header wrapper. Sets `data-hidden` when scrolling down past `threshold` px (unless focus is inside), and reveals immediately on scroll up. Supports an optional `target` scroll container selector.",
+          "tagName": "sc-hide-on-scroll",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-hide-on-scroll",
+          "declaration": {
+            "name": "ScHideOnScrollElement",
+            "module": "registry/ui/hide-on-scroll.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/hold-to-confirm.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScHoldToConfirmElement",
+          "description": "`<sc-hold-to-confirm>` — Zero-React Light DOM press-and-hold destructive confirmation. Tracks pointer or keyboard (`Space`/`Enter`) hold for `duration` ms, updates `--sc-hold-progress` (0..1), cancels safely on release/leave, and dispatches `holdconfirmed`.",
+          "tagName": "sc-hold-to-confirm",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-hold-to-confirm",
+          "declaration": {
+            "name": "ScHoldToConfirmElement",
+            "module": "registry/ui/hold-to-confirm.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/icon-morph.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScIconMorphElement",
+          "description": "`<sc-icon-morph>` — Zero-React Light DOM two-state icon transition toggle. Toggles `pressed` attribute and `aria-pressed` on the inner `<button>`, crossfading `[data-icon-off]` and `[data-icon-on]` with reduced-motion support, and dispatches `morphchange`.",
+          "tagName": "sc-icon-morph",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-icon-morph",
+          "declaration": {
+            "name": "ScIconMorphElement",
+            "module": "registry/ui/icon-morph.ts"
           }
         }
       ]
@@ -32741,6 +32871,32 @@
           "declaration": {
             "name": "ScLightboxElement",
             "module": "registry/ui/lightbox.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/live-activity.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScLiveActivityElement",
+          "description": "`<sc-live-activity>` — Zero-React Light DOM compact live status / background job pill. Toggles `[data-activity-panel]` via `[data-activity-toggle]`, exposes `aria-expanded`, preserves `aria-live=\"polite\"` on `[data-activity-status]`, and dispatches `activitytoggle`.",
+          "tagName": "sc-live-activity",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-live-activity",
+          "declaration": {
+            "name": "ScLiveActivityElement",
+            "module": "registry/ui/live-activity.ts"
           }
         }
       ]
@@ -33033,6 +33189,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/segment-meter.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScSegmentMeterElement",
+          "description": "`<sc-segment-meter>` — Zero-React Light DOM discrete multi-segment meter. Exposes `role=\"meter\"` with ARIA value attributes, renders `segments` discrete cells, and sets `data-tone=\"default\" | \"warning\" | \"danger\"` by threshold.",
+          "tagName": "sc-segment-meter",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-segment-meter",
+          "declaration": {
+            "name": "ScSegmentMeterElement",
+            "module": "registry/ui/segment-meter.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/show-more.ts",
       "declarations": [
         {
@@ -33079,6 +33261,32 @@
           "declaration": {
             "name": "ScSidebarElement",
             "module": "registry/ui/sidebar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/spark-bars.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScSparkBarsElement",
+          "description": "`<sc-spark-bars>` — Zero-React Light DOM CSS micro bar-chart for KPI cards. Parses comma-separated numbers from `values`, renders normalized bars using `--sc-bar-height`, and maintains an accessible `role=\"img\"` summary.",
+          "tagName": "sc-spark-bars",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-spark-bars",
+          "declaration": {
+            "name": "ScSparkBarsElement",
+            "module": "registry/ui/spark-bars.ts"
           }
         }
       ]

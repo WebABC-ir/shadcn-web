@@ -14850,6 +14850,13 @@
       }
     },
     {
+      "name": "sc-blur-up-image",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-blur-up-image>` — Zero-React Light DOM progressive blur-up image wrapper. Adds `data-loaded` once the inner `<img>` finishes decoding (or immediately if already cached) and dispatches `imageloaded`.\n\n`import \"registry/ui/blur-up-image.ts\";`"
+      }
+    },
+    {
       "name": "sc-code-tabs",
       "description": {
         "kind": "markdown",
@@ -14892,6 +14899,13 @@
       }
     },
     {
+      "name": "sc-expanding-search",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-expanding-search>` — Zero-React Light DOM expandable search control. Expands `[data-search-panel]` when `[data-search-toggle]` is clicked, focuses `[data-search-input]`, collapses on Escape, clears via `[data-search-clear]`, and dispatches `searchchange` and `searchsubmit`.\n\n`import \"registry/ui/expanding-search.ts\";`"
+      }
+    },
+    {
       "name": "sc-filter-bar",
       "description": {
         "kind": "markdown",
@@ -14903,6 +14917,27 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-floating-label>` — Zero-React Light DOM progressive-enhancement floating label field. Tracks `data-filled` and `data-focused` on its native Light DOM `<input>`, `<textarea>`, or `<select>` while preserving native `<label for>` accessibility.\n\n`import \"registry/ui/floating-label.ts\";`"
+      }
+    },
+    {
+      "name": "sc-hide-on-scroll",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-hide-on-scroll>` — Zero-React Light DOM smart sticky header wrapper. Sets `data-hidden` when scrolling down past `threshold` px (unless focus is inside), and reveals immediately on scroll up. Supports an optional `target` scroll container selector.\n\n`import \"registry/ui/hide-on-scroll.ts\";`"
+      }
+    },
+    {
+      "name": "sc-hold-to-confirm",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-hold-to-confirm>` — Zero-React Light DOM press-and-hold destructive confirmation. Tracks pointer or keyboard (`Space`/`Enter`) hold for `duration` ms, updates `--sc-hold-progress` (0..1), cancels safely on release/leave, and dispatches `holdconfirmed`.\n\n`import \"registry/ui/hold-to-confirm.ts\";`"
+      }
+    },
+    {
+      "name": "sc-icon-morph",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-icon-morph>` — Zero-React Light DOM two-state icon transition toggle. Toggles `pressed` attribute and `aria-pressed` on the inner `<button>`, crossfading `[data-icon-off]` and `[data-icon-on]` with reduced-motion support, and dispatches `morphchange`.\n\n`import \"registry/ui/icon-morph.ts\";`"
       }
     },
     {
@@ -14924,6 +14959,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-lightbox>` — Zero-React, Top-Layer `<dialog>` Light DOM media/gallery viewer. Triggers on `[data-lightbox-src]` buttons, supports RTL-aware ArrowLeft/ArrowRight navigation, Escape close, and dispatches `indexchange`.\n\n`import \"registry/ui/lightbox.ts\";`"
+      }
+    },
+    {
+      "name": "sc-live-activity",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-live-activity>` — Zero-React Light DOM compact live status / background job pill. Toggles `[data-activity-panel]` via `[data-activity-toggle]`, exposes `aria-expanded`, preserves `aria-live=\"polite\"` on `[data-activity-status]`, and dispatches `activitytoggle`.\n\n`import \"registry/ui/live-activity.ts\";`"
       }
     },
     {
@@ -15004,6 +15046,13 @@
       }
     },
     {
+      "name": "sc-segment-meter",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-segment-meter>` — Zero-React Light DOM discrete multi-segment meter. Exposes `role=\"meter\"` with ARIA value attributes, renders `segments` discrete cells, and sets `data-tone=\"default\" | \"warning\" | \"danger\"` by threshold.\n\n`import \"registry/ui/segment-meter.ts\";`"
+      }
+    },
+    {
       "name": "sc-show-more",
       "description": {
         "kind": "markdown",
@@ -15015,6 +15064,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-sidebar>` — Zero-React Light DOM collapsible navigation rail. Toggles `data-collapsed` via `[data-sidebar-toggle]` buttons, persists state when `storage-key` is provided, and dispatches `collapsechange`.\n\n`import \"registry/ui/sidebar.ts\";`"
+      }
+    },
+    {
+      "name": "sc-spark-bars",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-spark-bars>` — Zero-React Light DOM CSS micro bar-chart for KPI cards. Parses comma-separated numbers from `values`, renders normalized bars using `--sc-bar-height`, and maintains an accessible `role=\"img\"` summary.\n\n`import \"registry/ui/spark-bars.ts\";`"
       }
     },
     {

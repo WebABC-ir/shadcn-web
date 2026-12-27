@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>shadcn-web — Interactive Playground (97 Components + WebMCP)</title>
+    <title>shadcn-web — Interactive Playground (105 Components + WebMCP)</title>
   </head>
   <body>
     <header
@@ -14,7 +14,7 @@
       >
         <div class="flex items-center gap-2.5">
           <span class="text-base font-semibold tracking-tight">shadcn-web</span>
-          <span class="pg-badge">97 components</span>
+          <span class="pg-badge">105 components</span>
           <span id="pg-style-badge" class="pg-badge">vega</span>
         </div>
 
@@ -2733,11 +2733,11 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
               <sc-counter
                 id="pg-counter"
                 from="0"
-                to="97"
+                to="105"
                 duration="0"
                 suffix="+"
                 class="sc-counter text-lg"
-                >97+</sc-counter
+                >105+</sc-counter
               >
             </div>
           </article>
@@ -3731,11 +3731,206 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </div>
       </section>
 
-      <!-- Section 16: Keyboard Navigation Map -->
+      <!-- Section 16: Motion, Feedback & Data Micro-Primitives -->
+      <section
+        id="pg-motion-primitives"
+        aria-labelledby="sec-motion-primitives"
+        class="flex flex-col gap-4"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-motion-primitives" class="text-lg font-semibold">
+            16. Motion, Feedback &amp; Data Micro-Primitives
+          </h2>
+          <span class="pg-badge"
+            >BlurUpImage · HoldToConfirm · ExpandingSearch · HideOnScroll ·
+            SparkBars · SegmentMeter · LiveActivity · IconMorph</span
+          >
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Blur-Up Image -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Blur-Up Image</h3>
+            <sc-blur-up-image
+              id="pg-blur-up-image"
+              class="sc-blur-up-image h-32"
+            >
+              <img
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='240'%3E%3Crect width='640' height='240' fill='%231e293b'/%3E%3Ctext x='50%25' y='50%25' fill='%23f8fafc' font-family='sans-serif' font-size='24' text-anchor='middle' dominant-baseline='middle'%3EProgressive Media%3C/text%3E%3C/svg%3E"
+                alt="Progressive blur-up preview"
+              />
+            </sc-blur-up-image>
+          </article>
+
+          <!-- Hold to Confirm & Icon Morph -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">
+                Hold to Confirm &amp; Icon Morph
+              </h3>
+              <span id="pg-hold-status" class="text-xs text-muted-foreground"
+                >Hold 150ms</span
+              >
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <sc-hold-to-confirm
+                id="pg-hold-confirm"
+                duration="150"
+                class="sc-hold-to-confirm"
+              >
+                <button type="button" class="sc-hold-to-confirm-btn">
+                  Hold to purge
+                </button>
+              </sc-hold-to-confirm>
+
+              <sc-icon-morph id="pg-icon-morph" class="sc-icon-morph">
+                <button
+                  type="button"
+                  class="sc-icon-morph-btn"
+                  aria-label="Toggle playback"
+                >
+                  <span data-icon-off aria-hidden="true">▶</span>
+                  <span data-icon-on aria-hidden="true">❚❚</span>
+                </button>
+              </sc-icon-morph>
+              <span
+                id="pg-icon-morph-status"
+                class="text-xs text-muted-foreground"
+                >Idle</span
+              >
+            </div>
+          </article>
+
+          <!-- Expanding Search & Live Activity -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">
+                Expanding Search &amp; Live Activity
+              </h3>
+              <span
+                id="pg-expanding-search-status"
+                class="text-xs text-muted-foreground"
+              ></span>
+            </div>
+            <div class="flex flex-wrap items-start gap-3">
+              <sc-expanding-search
+                id="pg-expanding-search"
+                class="sc-expanding-search"
+              >
+                <button
+                  type="button"
+                  data-search-toggle
+                  class="sc-btn sc-btn--outline sc-btn--sm"
+                >
+                  Search
+                </button>
+                <div data-search-panel hidden class="sc-expanding-search-panel">
+                  <input
+                    type="search"
+                    data-search-input
+                    aria-label="Search registry"
+                    placeholder="Filter components..."
+                    class="sc-input-control h-8 w-40"
+                  />
+                  <button
+                    type="button"
+                    data-search-clear
+                    class="sc-btn sc-btn--ghost sc-btn--sm"
+                    aria-label="Clear search"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </sc-expanding-search>
+
+              <sc-live-activity
+                id="pg-live-activity"
+                status="active"
+                class="sc-live-activity"
+              >
+                <button
+                  type="button"
+                  data-activity-toggle
+                  class="sc-live-activity-toggle"
+                >
+                  <span class="sc-live-activity-dot" aria-hidden="true"></span>
+                  <span data-activity-status>Syncing 3 manifests</span>
+                </button>
+                <div data-activity-panel hidden class="sc-live-activity-panel">
+                  Building custom-elements.json and minified logical CSS.
+                </div>
+              </sc-live-activity>
+            </div>
+          </article>
+
+          <!-- Spark Bars & Segment Meter -->
+          <article class="pg-card flex flex-col gap-4">
+            <h3 class="m-0 text-sm font-semibold">
+              Spark Bars &amp; Segment Meter
+            </h3>
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-xs text-muted-foreground"
+                >Weekly installs (7d)</span
+              >
+              <sc-spark-bars
+                id="pg-spark-bars"
+                values="24,42,36,68,54,82,95"
+                aria-label="Weekly installs trend peaking at 95"
+                class="sc-spark-bars"
+              ></sc-spark-bars>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-muted-foreground">Quota usage</span>
+                <span class="font-mono tabular-nums">80 / 100</span>
+              </div>
+              <sc-segment-meter
+                id="pg-segment-meter"
+                value="80"
+                max="100"
+                segments="10"
+                aria-label="Quota usage"
+                class="sc-segment-meter"
+              ></sc-segment-meter>
+            </div>
+          </article>
+
+          <!-- Hide on Scroll -->
+          <article class="pg-card flex flex-col gap-3 md:col-span-2">
+            <h3 class="m-0 text-sm font-semibold">Hide on Scroll</h3>
+            <div
+              id="pg-hide-scroll-box"
+              class="h-28 overflow-y-auto rounded-md border border-border bg-muted/20"
+            >
+              <sc-hide-on-scroll
+                id="pg-hide-on-scroll"
+                target="#pg-hide-scroll-box"
+                threshold="16"
+                class="sc-hide-on-scroll border-b border-border bg-card px-3 py-2 text-xs font-medium"
+              >
+                Smart Sticky Bar — hides when scrolling down, reveals on scroll
+                up
+              </sc-hide-on-scroll>
+              <div
+                class="flex flex-col gap-3 p-3 text-xs text-muted-foreground"
+              >
+                <p class="m-0">Scroll row 1 — Logical sticky header demo.</p>
+                <p class="m-0">Scroll row 2 — Keeps focus-within visible.</p>
+                <p class="m-0">
+                  Scroll row 3 — Respects prefers-reduced-motion.
+                </p>
+                <p class="m-0">Scroll row 4 — Zero external dependencies.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 17: Keyboard Navigation Map -->
       <section aria-labelledby="sec-keyboard" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-keyboard" class="text-lg font-semibold">
-            16. Keyboard Navigation Map
+            17. Keyboard Navigation Map
           </h2>
           <span class="pg-badge">WAI-ARIA APG · LTR &amp; RTL</span>
         </div>
@@ -3802,11 +3997,11 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </article>
       </section>
 
-      <!-- Section 17: WebMCP Agent Bridge -->
+      <!-- Section 18: WebMCP Agent Bridge -->
       <section aria-labelledby="sec-agent" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-agent" class="text-lg font-semibold">
-            17. WebMCP Agent Bridge Inspector
+            18. WebMCP Agent Bridge Inspector
           </h2>
           <span class="pg-badge">@ui-sdk/web/agent</span>
         </div>

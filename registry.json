@@ -737,6 +737,66 @@
       "files": [
         { "path": "registry/ui/reorder-list.ts", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "blur-up-image",
+      "type": "registry:ui",
+      "title": "Blur-Up Image",
+      "files": [
+        { "path": "registry/ui/blur-up-image.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "hold-to-confirm",
+      "type": "registry:ui",
+      "title": "Hold to Confirm",
+      "files": [
+        { "path": "registry/ui/hold-to-confirm.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "expanding-search",
+      "type": "registry:ui",
+      "title": "Expanding Search",
+      "files": [
+        { "path": "registry/ui/expanding-search.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "hide-on-scroll",
+      "type": "registry:ui",
+      "title": "Hide on Scroll",
+      "files": [
+        { "path": "registry/ui/hide-on-scroll.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "spark-bars",
+      "type": "registry:ui",
+      "title": "Spark Bars",
+      "files": [{ "path": "registry/ui/spark-bars.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "segment-meter",
+      "type": "registry:ui",
+      "title": "Segment Meter",
+      "files": [
+        { "path": "registry/ui/segment-meter.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "live-activity",
+      "type": "registry:ui",
+      "title": "Live Activity",
+      "files": [
+        { "path": "registry/ui/live-activity.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "icon-morph",
+      "type": "registry:ui",
+      "title": "Icon Morph",
+      "files": [{ "path": "registry/ui/icon-morph.ts", "type": "registry:ui" }]
     }
   ]
 }

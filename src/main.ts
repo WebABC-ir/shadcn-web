@@ -86,6 +86,14 @@ import "../registry/ui/split-button";
 import "../registry/ui/loading-button";
 import "../registry/ui/new-items-pill";
 import "../registry/ui/reorder-list";
+import "../registry/ui/blur-up-image";
+import "../registry/ui/hold-to-confirm";
+import "../registry/ui/expanding-search";
+import "../registry/ui/hide-on-scroll";
+import "../registry/ui/spark-bars";
+import "../registry/ui/segment-meter";
+import "../registry/ui/live-activity";
+import "../registry/ui/icon-morph";
 
 import { mountAgentBridge } from "../registry/lib/agent";
 
@@ -545,5 +553,40 @@ document
     const count = (event as CustomEvent<{ count?: number }>).detail?.count ?? 0;
     if (pillStatus) {
       pillStatus.textContent = `Revealed ${count} updates`;
+    }
+  });
+
+// 16. Motion, Feedback & Data Micro-Primitives demos
+const holdStatus = document.getElementById("pg-hold-status");
+document
+  .getElementById("pg-hold-confirm")
+  ?.addEventListener("holdconfirmed", () => {
+    if (holdStatus) {
+      holdStatus.textContent = "Purge confirmed";
+    }
+  });
+
+const expandingSearchStatus = document.getElementById(
+  "pg-expanding-search-status",
+);
+document
+  .getElementById("pg-expanding-search")
+  ?.addEventListener("searchchange", (event) => {
+    const value =
+      (event as CustomEvent<{ value?: string }>).detail?.value ?? "";
+    if (expandingSearchStatus) {
+      expandingSearchStatus.textContent = value ? `Query: ${value}` : "";
+    }
+  });
+
+const iconMorphStatus = document.getElementById("pg-icon-morph-status");
+document
+  .getElementById("pg-icon-morph")
+  ?.addEventListener("morphchange", (event) => {
+    const pressed = Boolean(
+      (event as CustomEvent<{ pressed?: boolean }>).detail?.pressed,
+    );
+    if (iconMorphStatus) {
+      iconMorphStatus.textContent = pressed ? "Active" : "Idle";
     }
   });

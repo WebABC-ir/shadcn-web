@@ -18,7 +18,7 @@ describe("registry manifest and built index", () => {
     }
   });
 
-  test("public/r/index.json contains all 101 items and 97 UI components", () => {
+  test("public/r/index.json contains all 109 items and 105 UI components", () => {
     const indexPath = path.join(root, "public", "r", "index.json");
     expect(fs.existsSync(indexPath)).toBe(true);
 
@@ -28,7 +28,7 @@ describe("registry manifest and built index", () => {
     };
 
     expect(index.name).toBe("shadcn-web");
-    expect(index.items.length).toBe(101);
+    expect(index.items.length).toBe(109);
 
     const uiNames = index.items
       .filter((item) => item.type === "registry:ui")
@@ -132,6 +132,14 @@ describe("registry manifest and built index", () => {
       "loading-button",
       "new-items-pill",
       "reorder-list",
+      "blur-up-image",
+      "hold-to-confirm",
+      "expanding-search",
+      "hide-on-scroll",
+      "spark-bars",
+      "segment-meter",
+      "live-activity",
+      "icon-morph",
     ]);
   });
 });
