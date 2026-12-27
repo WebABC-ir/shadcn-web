@@ -27,7 +27,7 @@ It delivers copy-and-own, accessible, RTL-first, agent-operable UI components wi
 2. **Zero React & Zero Lit Runtime**: Static markup ships `0 KB` of JS; interactive components load only their `@ui-sdk/web/*` entry on demand.
 3. **8 Official Shadcn Structural Styles (`[data-shadcn-style]`)**: First-class support for `Vega`, `Nova`, `Maia`, `Lyra`, `Mira`, `Luma`, `Sera`, and `Rhea`—globally or per-component—using pure CSS Logical Properties (zero `rtl.css`).
 4. **Dual Styling Modes**:
-   - **Tailwind CSS v4** (`@import "@ui-sdk/core/layer.css"; @import "tailwindcss"; ...`) for modern web apps.
+   - **Tailwind CSS v4** (`@layer ui-sdk; @import "tailwindcss"; @import "@ui-sdk/core/web.css";`) for modern web apps.
    - **Zero-dependency standalone CSS** (`tokens.css` + per-component stylesheets) for WordPress/PHP/HTML sites without a Tailwind build step.
 5. **RTL-First**: Logical CSS properties (`ps-`, `pe-`, `ms-`, `me-`, `start-`, `end-`, `text-start`, `margin-inline-*`, `padding-inline-*`) throughout, verified under `dir="rtl"`.
 6. **Agent-Operable Frontend (WebMCP)**: Built-in `@ui-sdk/web/agent` (`snapshot`, `query`, `act`) so browser agents and in-app assistants can read and drive components deterministically.

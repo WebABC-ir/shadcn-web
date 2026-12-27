@@ -16,7 +16,7 @@ Instructions for AI coding agents working in this repository.
 - **Native Light DOM Progressive Enhancement**: Components must enhance server-rendered `<ui-*>` HTML in place via `@ui-sdk/web/*`. Never introduce Shadow DOM or client-side template wrappers that overwrite server-rendered child DOM.
 - **UI SDK for All Interactive Behavior**: Never hand-roll focus traps, Escape dismissal, roving tabindex, typeahead, or popup positioning. Back all interactive primitives with `@ui-sdk/web/*` or `@ui-sdk/core/*`.
 - **Dual CSS & 8-Style Compatibility**:
-  - In Tailwind v4 mode, preserve `@import "@ui-sdk/core/layer.css";` before `@import "tailwindcss";` and `@import "@ui-sdk/core/web.css" layer(components);` after it.
+  - In Tailwind v4 mode, preserve `@layer ui-sdk;` before `@import "tailwindcss";` and `@import "@ui-sdk/core/web.css";` after it.
   - Preserve compatibility with all 8 `[data-shadcn-style]` structural styles (`vega`, `nova`, `maia`, `lyra`, `mira`, `luma`, `sera`, `rhea`) and standalone zero-dep CSS builds.
 - **RTL-First Styling**: Use CSS logical properties (`ps-`, `pe-`, `ms-`, `me-`, `start-`, `end-`, `text-start`, `margin-inline-*`, `padding-inline-*`) instead of physical `left`/`right` properties. Never add a separate `rtl.css`.
 - **Anti-FOUC**: Always place the `hidden` attribute on initial overlay/backdrop elements (`ui-dialog-content`, `ui-dialog-backdrop`, `ui-combobox-content`, `ui-popover-content`, `ui-drawer-content`).

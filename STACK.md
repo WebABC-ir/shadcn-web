@@ -5,7 +5,7 @@
 | Layer                                  | Technology                                                                                | Role                                                                                                                                                                                   |
 | :------------------------------------- | :---------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Web Components & Behaviors**         | `@ui-sdk/web` + `@ui-sdk/core`                                                            | Native Light DOM custom elements (`<ui-dialog>`, `<ui-combobox>`, `<ui-tabs>`, etc.), keyboard navigation, focus traps, Top Layer popups, ARIA, RTL (`isRTL`), and WebMCP agent bridge |
-| **Styling (Mode A — Modern Apps)**     | `tailwindcss` v4 + `@ui-sdk/core/layer.css`                                               | Utility-first styling with shadcn CSS variables (`@theme inline`), logical RTL utilities, and 8 `[data-shadcn-style]` themes                                                           |
+| **Styling (Mode A — Modern Apps)**     | `tailwindcss` v4 + `@layer ui-sdk` + `@ui-sdk/core/web.css`                               | Utility-first styling with shadcn CSS variables (`@theme inline`), logical RTL utilities, and 8 `[data-shadcn-style]` themes                                                           |
 | **Styling (Mode B — Standalone / WP)** | Zero-dep CSS bundler (`scripts/build-css.mjs`)                                            | Minified `tokens.css` + 8 structural style sheets + per-component CSS for WordPress/PHP/HTML sites without Tailwind                                                                    |
 | **Class Ergonomics**                   | `cn` (`^0.5.2`) + pure `createVariants()` helper                                          | Single shadcn `cn` package (replaces `clsx` + `tailwind-merge`, ~37x faster) + zero-dep `variants.ts` (replaces `class-variance-authority`)                                            |
 | **Icons**                              | `lucide` / inline SVGs                                                                    | Framework-agnostic SVG icons (zero React dependency, zero icon-font requests)                                                                                                          |
@@ -28,9 +28,9 @@
 Always enforce this exact import order so Tailwind v4 utilities cleanly override UI SDK base rules:
 
 ```css
-@import "@ui-sdk/core/layer.css";
+@layer ui-sdk;
 @import "tailwindcss";
-@import "@ui-sdk/core/web.css" layer(components);
+@import "@ui-sdk/core/web.css";
 ```
 
 ### Mode B: Standalone Zero-Dependency CSS (WordPress / Plain HTML)
@@ -76,7 +76,7 @@ shadcn-web/
 │   │   ├── cn.ts                  # Optional clsx + tailwind-merge
 │   │   └── agent.ts               # @ui-sdk/web/agent + WebMCP bridge
 │   ├── styles/
-│   │   ├── theme.css              # Tailwind v4 + @ui-sdk/core/layer.css + tokens
+│   │   ├── theme.css              # Tailwind v4 + @layer ui-sdk + @ui-sdk/core/web.css + tokens
 │   │   ├── tokens.css             # Standalone zero-dep CSS tokens
 │   │   └── presets/               # vega, nova, maia, lyra, mira, luma, sera, rhea
 │   └── ui/

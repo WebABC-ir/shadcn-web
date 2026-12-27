@@ -3,9 +3,48 @@
 Open-source (MIT), zero-account `shadcn`-compatible Web Components registry built directly on **Vercel UI SDK (`@ui-sdk/web` + `@ui-sdk/core`)**, **Tailwind CSS v4**, and the **8 official shadcn structural styles** (`Vega`, `Nova`, `Maia`, `Lyra`, `Mira`, `Luma`, `Sera`, `Rhea`).
 
 - **Zero React & Zero Lit runtime** — native Light DOM custom elements that progressively enhance server-rendered HTML (`render.php`, WordPress, HTMX, FastAPI/Rails/Laravel, plain HTML) and work natively in React 19, Vue, and Svelte.
-- **Dual CSS modes** — works with Tailwind CSS v4 (`@ui-sdk/core/layer.css`) or zero-dependency standalone CSS tokens.
-- **8 official `[data-shadcn-style]` themes & RTL-first** — pure CSS logical properties throughout, zero `rtl.css`.
-- **Agent-operable (WebMCP)** — built-in `@ui-sdk/web/agent` support (`snapshot`, `query`, `act`).
+- **15 interactive primitives** — `button`, `dialog`, `combobox`, `tabs`, `popover`, `alert-dialog`, `drawer`, `select`, `accordion`, `toast`, `toggle-group`, `navigation-menu`, `date-picker`, `slider`, and `command`.
+- **Dual CSS modes** — Tailwind CSS v4 (`@layer ui-sdk; @import "tailwindcss"; @import "@ui-sdk/core/web.css";`) or zero-dependency standalone CSS (`dist/css/shadcn-web.min.css`).
+- **8 official `[data-shadcn-style]` themes & RTL-first** — pure CSS logical properties throughout, zero `rtl.css`, verified with `axe-core` WCAG 2.0/2.1 AA in LTR, RTL, and Dark mode.
+- **Agent-operable (WebMCP)** — built-in `@ui-sdk/web/agent` bridge (`snapshot`, `query`, `act`).
+- **IDE metadata** — auto-generated `custom-elements.json` and VS Code `html-custom-data.json`.
+
+## Quick Start
+
+```bash
+bun install
+bun run build          # Builds public/r/*.json, custom-elements.json, html-custom-data.json, and dist/css/
+bun run dev            # Starts the interactive Vite playground (all 15 primitives + WebMCP + 8 styles + LTR/RTL)
+```
+
+## Registry Installation (`shadcn` CLI)
+
+Every item in `registry.json` compiles to a standard `shadcn` registry manifest under `public/r/<name>.json` (19 total: 15 UI primitives + `tokens`, `cn`, `variants`, `agent`):
+
+```bash
+npx shadcn@latest add https://<your-host>/r/tokens.json
+npx shadcn@latest add https://<your-host>/r/button.json
+npx shadcn@latest add https://<your-host>/r/dialog.json
+```
+
+## Scripts
+
+| Command                             | Description                                                                                                 |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `bun run dev`                       | Run the interactive Vite 8 playground                                                                       |
+| `bun run build`                     | Build `public/r/*.json`, `custom-elements.json`, `html-custom-data.json`, and `dist/css/shadcn-web.min.css` |
+| `bun run build:playground`          | Production Vite build of the playground                                                                     |
+| `bun run typecheck`                 | Run `bun check --no-script`                                                                                 |
+| `bun run lint`                      | Run `bun lint --no-script`                                                                                  |
+| `bun run fmt` / `bun run fmt:check` | Format / verify formatting with `bun fmt`                                                                   |
+| `bun test`                          | Run unit tests (`tests/`)                                                                                   |
+| `bun run test:e2e`                  | Run Playwright + `@axe-core/playwright` E2E & WCAG AA suite (LTR, RTL, Dark)                                |
+
+## Examples
+
+- [`examples/html-cdn/`](./examples/html-cdn/) — Zero-build standalone HTML + `dist/css/shadcn-web.min.css`
+- [`examples/wordpress-block/`](./examples/wordpress-block/) — Server-rendered PHP (`combobox-render.php`) with conditional JS loading
+- [`examples/react-19/`](./examples/react-19/) — Native React 19 custom elements with zero wrapper components
 
 ## Docs
 

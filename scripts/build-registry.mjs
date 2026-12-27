@@ -1,8 +1,12 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency shadcn CLI registry builder.
- * Reads registry.json and emits public/r/<name>.json + public/r/index.json
- * with embedded file contents compatible with `npx shadcn@latest add`.
+ * Zero-dependency shadcn CLI registry & IDE metadata builder.
+ *
+ * 1. Reads registry.json and emits public/r/<name>.json + public/r/index.json
+ *    with embedded file contents compatible with `npx shadcn@latest add`.
+ * 2. Filters @ui-sdk/web's custom-elements.json and html-custom-data.json to
+ *    the exact primitives shipped by shadcn-web, writing them to both the repo
+ *    root (for VS Code / IDE tooling) and public/r/ (for hosted consumers).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -10,6 +14,30 @@ import path from "node:path";
 const root = process.cwd();
 const registryPath = path.join(root, "registry.json");
 const outDir = path.join(root, "public", "r");
+
+/**
+ * Exact `@ui-sdk/web/*` entry modules backing the 15 shadcn-web UI primitives
+ * (plus `overlays` for `<ui-overlay-host>` and `calendar` embedded by `date-picker`).
+ */
+const UI_SDK_ENTRIES = new Set([
+  "accordion",
+  "alert-dialog",
+  "button",
+  "calendar",
+  "combobox",
+  "command",
+  "date-picker",
+  "dialog",
+  "drawer",
+  "navigation-menu",
+  "overlays",
+  "popover",
+  "select",
+  "slider",
+  "tabs",
+  "toast",
+  "toggle",
+]);
 
 const manifest = JSON.parse(fs.readFileSync(registryPath, "utf8"));
 fs.mkdirSync(outDir, { recursive: true });
@@ -57,3 +85,53 @@ fs.writeFileSync(
   "utf8",
 );
 console.log(`Built public/r/index.json (${index.length} items)`);
+
+// Emit filtered Custom Elements Manifest (custom-elements.json)
+const uiSdkDir = path.join(root, "node_modules", "@ui-sdk", "web");
+const sourceCemPath = path.join(uiSdkDir, "custom-elements.json");
+if (fs.existsSync(sourceCemPath)) {
+  const sourceCem = JSON.parse(fs.readFileSync(sourceCemPath, "utf8"));
+  const filteredModules = (sourceCem.modules ?? []).filter((mod) => {
+    const match = /^dist\/entries\/([^/]+)\.js$/.exec(mod.path ?? "");
+    return match !== null && UI_SDK_ENTRIES.has(match[1]);
+  });
+
+  const filteredCem = {
+    schemaVersion: sourceCem.schemaVersion ?? "2.1.0",
+    readme: "",
+    modules: filteredModules,
+  };
+
+  const cemJson = JSON.stringify(filteredCem, null, 2) + "\n";
+  fs.writeFileSync(path.join(root, "custom-elements.json"), cemJson, "utf8");
+  fs.writeFileSync(path.join(outDir, "custom-elements.json"), cemJson, "utf8");
+  console.log(`Built custom-elements.json (${filteredModules.length} modules)`);
+}
+
+// Emit filtered VS Code HTML Custom Data (html-custom-data.json)
+const sourceHcdPath = path.join(uiSdkDir, "html-custom-data.json");
+if (fs.existsSync(sourceHcdPath)) {
+  const sourceHcd = JSON.parse(fs.readFileSync(sourceHcdPath, "utf8"));
+  const filteredTags = (sourceHcd.tags ?? []).filter((tag) => {
+    const desc =
+      typeof tag.description === "string"
+        ? tag.description
+        : (tag.description?.value ?? "");
+    const match = /import "@ui-sdk\/web\/([^"]+)"/.exec(desc);
+    return match !== null && UI_SDK_ENTRIES.has(match[1]);
+  });
+
+  const filteredHcd = {
+    version: sourceHcd.version ?? 1.1,
+    tags: filteredTags,
+    ...(sourceHcd.globalAttributes
+      ? { globalAttributes: sourceHcd.globalAttributes }
+      : {}),
+    ...(sourceHcd.valueSets ? { valueSets: sourceHcd.valueSets } : {}),
+  };
+
+  const hcdJson = JSON.stringify(filteredHcd, null, 2) + "\n";
+  fs.writeFileSync(path.join(root, "html-custom-data.json"), hcdJson, "utf8");
+  fs.writeFileSync(path.join(outDir, "html-custom-data.json"), hcdJson, "utf8");
+  console.log(`Built html-custom-data.json (${filteredTags.length} tags)`);
+}
