@@ -41,7 +41,10 @@ test.describe("color-picker, image-cropper, label, timeline, token-input, tree, 
       const registryBranch = page
         .locator("#pg-tree")
         .getByRole("treeitem", { name: "registry/ui" });
-      await registryBranch.click();
+      const registryLabel = page.locator(
+        '#pg-tree ui-tree-item[value="registry"] > ui-tree-item-label',
+      );
+      await registryLabel.click();
       await expect(registryBranch).toHaveAttribute("aria-expanded", "true");
       await page
         .locator("#pg-tree")
@@ -50,7 +53,7 @@ test.describe("color-picker, image-cropper, label, timeline, token-input, tree, 
       await expect(page.locator("#pg-tree-status")).toHaveText(
         "Selected: registry/ui/dialog.ts",
       );
-      await registryBranch.click();
+      await registryLabel.click();
       await expect(registryBranch).toHaveAttribute("aria-expanded", "false");
 
       // 6. Trigger Menu: type @Ada in Commit Note textarea and insert via Enter
