@@ -14885,6 +14885,13 @@
       }
     },
     {
+      "name": "sc-content-toggle",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-content-toggle>` — Zero-React, zero-Lit Light DOM dual-panel switcher. Toggles `[data-toggle-switch]` (`aria-checked`), updates `data-state=\"a|b\"`, shows/hides `[data-toggle-pane=\"a|b\"]`, and dispatches `togglechange`.\n\n`import \"registry/ui/content-toggle.ts\";`"
+      }
+    },
+    {
       "name": "sc-copy-button",
       "description": {
         "kind": "markdown",
@@ -14910,6 +14917,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-data-table>` — Zero-React Light DOM progressive enhancement for `<table>`. Supports client-side sorting on `th[data-sort]` (`aria-sort`) and instant row filtering via `input[data-filter]`.\n\n`import \"registry/ui/data-table.ts\";`"
+      }
+    },
+    {
+      "name": "sc-embed-lite",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-embed-lite>` — Zero-React, zero-Lit click-to-load iframe facade. Preconnects the embed origin on hover/focus and swaps the poster for a live `<iframe>` on click of `[data-embed-play]` (or any `<button>`), saving hundreds of KB on initial load for YouTube, Vimeo, and third-party embeds.\n\n`import \"registry/ui/embed-lite.ts\";`"
       }
     },
     {
@@ -14945,6 +14959,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-hold-to-confirm>` — Zero-React Light DOM press-and-hold destructive confirmation. Tracks pointer or keyboard (`Space`/`Enter`) hold for `duration` ms, updates `--sc-hold-progress` (0..1), cancels safely on release/leave, and dispatches `holdconfirmed`.\n\n`import \"registry/ui/hold-to-confirm.ts\";`"
+      }
+    },
+    {
+      "name": "sc-hotspot",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-hotspot>` — Zero-React, zero-Lit Light DOM interactive image hotspots. Toggles `aria-expanded` on `[data-hotspot-pin]` buttons with exclusive open, click-outside dismissal (`[data-hotspot-popover]`), Escape key closing, and `hotspotchange` events.\n\n`import \"registry/ui/hotspot.ts\";`"
       }
     },
     {
@@ -15155,6 +15176,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-toc>` — Zero-React Light DOM table-of-contents scroll-spy element. Tracks headings linked by `a[href^=\"#\"]` via IntersectionObserver and marks the active link with `aria-current=\"location\"` and `data-active`.\n\n`import \"registry/ui/toc.ts\";`"
+      }
+    },
+    {
+      "name": "sc-typed",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-typed>` — Zero-React, zero-Lit Light DOM rotating/typing text element. Cycles through JSON-encoded `words` attribute while automatically pausing offscreen (`IntersectionObserver`), on hidden tabs (`visibilitychange`), and disabling motion under `prefers-reduced-motion: reduce`.\n\n`import \"registry/ui/typed.ts\";`"
       }
     }
   ]

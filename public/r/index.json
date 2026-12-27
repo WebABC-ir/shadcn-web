@@ -700,6 +700,30 @@
       "type": "registry:ui",
       "title": "Theme Toggle",
       "files": ["registry/ui/theme-toggle.ts"]
+    },
+    {
+      "name": "embed-lite",
+      "type": "registry:ui",
+      "title": "Embed Lite",
+      "files": ["registry/ui/embed-lite.ts"]
+    },
+    {
+      "name": "content-toggle",
+      "type": "registry:ui",
+      "title": "Content Toggle",
+      "files": ["registry/ui/content-toggle.ts"]
+    },
+    {
+      "name": "hotspot",
+      "type": "registry:ui",
+      "title": "Image Hotspot",
+      "files": ["registry/ui/hotspot.ts"]
+    },
+    {
+      "name": "typed",
+      "type": "registry:ui",
+      "title": "Typed Text",
+      "files": ["registry/ui/typed.ts"]
     }
   ]
 }

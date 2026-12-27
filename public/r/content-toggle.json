@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "content-toggle",
+  "type": "registry:ui",
+  "title": "Content Toggle",
+  "files": [
+    {
+      "path": "registry/ui/content-toggle.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-content-toggle>` — Zero-React, zero-Lit Light DOM dual-panel switcher.\n * Toggles `[data-toggle-switch]` (`aria-checked`), updates `data-state=\"a|b\"`,\n * shows/hides `[data-toggle-pane=\"a|b\"]`, and dispatches `togglechange`.\n */\nexport class ScContentToggleElement extends HTMLElement {\n  connectedCallback() {\n    this.sync(this.getAttribute(\"data-state\") === \"b\", false);\n    this.addEventListener(\"click\", this.handleClick);\n  }\n\n  disconnectedCallback() {\n    this.removeEventListener(\"click\", this.handleClick);\n  }\n\n  get state(): \"a\" | \"b\" {\n    return this.getAttribute(\"data-state\") === \"b\" ? \"b\" : \"a\";\n  }\n\n  set state(next: \"a\" | \"b\") {\n    this.sync(next === \"b\", true);\n  }\n\n  private sync(isB: boolean, emit: boolean) {\n    const nextState: \"a\" | \"b\" = isB ? \"b\" : \"a\";\n    this.setAttribute(\"data-state\", nextState);\n\n    this.querySelectorAll<HTMLElement>(\"[data-toggle-switch]\").forEach(\n      (btn) => {\n        btn.setAttribute(\"aria-checked\", isB ? \"true\" : \"false\");\n      },\n    );\n\n    this.querySelectorAll<HTMLElement>(\"[data-toggle-pane]\").forEach((pane) => {\n      const paneIsB = pane.getAttribute(\"data-toggle-pane\") === \"b\";\n      pane.hidden = isB ? !paneIsB : paneIsB;\n    });\n\n    if (emit) {\n      this.dispatchEvent(\n        new CustomEvent(\"togglechange\", {\n          bubbles: true,\n          detail: { state: nextState },\n        }),\n      );\n    }\n  }\n\n  private handleClick = (event: Event) => {\n    const target = event.target;\n    if (!(target instanceof Element)) return;\n    const btn = target.closest<HTMLElement>(\"[data-toggle-switch]\");\n    if (!btn || !this.contains(btn)) return;\n    const nextIsB = btn.getAttribute(\"aria-checked\") !== \"true\";\n    this.sync(nextIsB, true);\n  };\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-content-toggle\")\n) {\n  customElements.define(\"sc-content-toggle\", ScContentToggleElement);\n}\n\nexport const contentToggleClasses = {\n  root: \"flex flex-col gap-4 text-start\",\n  bar: \"inline-flex items-center gap-3\",\n  pane: \"text-start\",\n} as const;\n"
+    }
+  ]
+}

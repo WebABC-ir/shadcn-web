@@ -20,6 +20,10 @@ const NON_UI_SDK_MODULES = new Set([
   "code-tabs.ts",
   "command-bar.ts",
   "theme-toggle.ts",
+  "embed-lite.ts",
+  "content-toggle.ts",
+  "hotspot.ts",
+  "typed.ts",
   "confirm-button.ts",
   "copy-button.ts",
   "countdown.ts",
@@ -146,7 +150,7 @@ describe("RTL logical styles and standalone CSS", () => {
       .filter((name) => name.endsWith(".ts"))
       .sort();
 
-    expect(files.length).toBe(112);
+    expect(files.length).toBe(116);
 
     for (const file of files) {
       const source = fs.readFileSync(path.join(uiDir, file), "utf8");

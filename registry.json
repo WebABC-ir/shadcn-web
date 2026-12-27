@@ -8,9 +8,18 @@
       "title": "Design Tokens & 8 Shadcn Structural Styles",
       "description": "OKLCH v4 tokens, dark mode, RTL logical properties, and all 8 official [data-shadcn-style] structural styles (Vega through Rhea).",
       "files": [
-        { "path": "registry/styles/tokens.css", "type": "registry:style" },
-        { "path": "registry/styles/presets.css", "type": "registry:style" },
-        { "path": "registry/styles/theme.css", "type": "registry:style" }
+        {
+          "path": "registry/styles/tokens.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "registry/styles/presets.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "registry/styles/theme.css",
+          "type": "registry:style"
+        }
       ]
     },
     {
@@ -18,14 +27,24 @@
       "type": "registry:lib",
       "title": "cn Utility",
       "dependencies": ["cn"],
-      "files": [{ "path": "registry/lib/cn.ts", "type": "registry:lib" }]
+      "files": [
+        {
+          "path": "registry/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
     },
     {
       "name": "variants",
       "type": "registry:lib",
       "title": "Pure Variant Builder (CVA Replacement)",
       "dependencies": ["cn"],
-      "files": [{ "path": "registry/lib/variants.ts", "type": "registry:lib" }]
+      "files": [
+        {
+          "path": "registry/lib/variants.ts",
+          "type": "registry:lib"
+        }
+      ]
     },
     {
       "name": "agent",
@@ -33,7 +52,12 @@
       "title": "WebMCP Agent Bridge",
       "description": "Exposes snapshot, query, and act tools from @ui-sdk/web/agent.",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/lib/agent.ts", "type": "registry:lib" }]
+      "files": [
+        {
+          "path": "registry/lib/agent.ts",
+          "type": "registry:lib"
+        }
+      ]
     },
     {
       "name": "button",
@@ -41,35 +65,60 @@
       "title": "Button",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core", "cn"],
       "registryDependencies": ["variants"],
-      "files": [{ "path": "registry/ui/button.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/button.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/dialog.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/dialog.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/combobox.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/combobox.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/tabs.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/tabs.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/popover.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/popover.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "alert-dialog",
@@ -77,7 +126,10 @@
       "title": "Alert Dialog",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
       "files": [
-        { "path": "registry/ui/alert-dialog.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/alert-dialog.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -86,21 +138,36 @@
       "title": "Drawer",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core", "cn"],
       "registryDependencies": ["variants"],
-      "files": [{ "path": "registry/ui/drawer.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/drawer.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/select.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/select.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/accordion.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/accordion.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "toast",
@@ -108,7 +175,12 @@
       "title": "Toast",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core", "cn"],
       "registryDependencies": ["variants"],
-      "files": [{ "path": "registry/ui/toast.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/toast.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "toggle-group",
@@ -117,7 +189,10 @@
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core", "cn"],
       "registryDependencies": ["variants"],
       "files": [
-        { "path": "registry/ui/toggle-group.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/toggle-group.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -126,7 +201,10 @@
       "title": "Navigation Menu",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
       "files": [
-        { "path": "registry/ui/navigation-menu.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/navigation-menu.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -134,147 +212,252 @@
       "type": "registry:ui",
       "title": "Date Picker & Calendar",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/date-picker.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/date-picker.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/slider.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/slider.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "command",
       "type": "registry:ui",
       "title": "Command",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/command.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/command.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/tooltip.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/tooltip.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/checkbox.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/checkbox.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/switch.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/switch.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "radio",
       "type": "registry:ui",
       "title": "Radio Group",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/radio.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/radio.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "menu",
       "type": "registry:ui",
       "title": "Dropdown & Context Menu",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/menu.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/menu.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "carousel",
       "type": "registry:ui",
       "title": "Carousel",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/carousel.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/carousel.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "field",
       "type": "registry:ui",
       "title": "Field & Field Set",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/field.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/field.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "input",
       "type": "registry:ui",
       "title": "Input & Input Group",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/input.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/input.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/textarea.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/textarea.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/collapsible.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/collapsible.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/progress.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/progress.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/separator.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/separator.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/avatar.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/avatar.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "hover-card",
       "type": "registry:ui",
       "title": "Hover Card",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/hover-card.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/hover-card.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/pagination.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/pagination.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "meter",
       "type": "registry:ui",
       "title": "Meter",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/meter.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/meter.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll Area",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/scroll-area.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/scroll-area.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "toolbar",
       "type": "registry:ui",
       "title": "Toolbar",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/toolbar.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/toolbar.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "number-input",
@@ -282,7 +465,10 @@
       "title": "Number Input",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
       "files": [
-        { "path": "registry/ui/number-input.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/number-input.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -290,7 +476,12 @@
       "type": "registry:ui",
       "title": "OTP Input",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/otp-input.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/otp-input.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "password-input",
@@ -298,7 +489,10 @@
       "title": "Password Input",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
       "files": [
-        { "path": "registry/ui/password-input.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/password-input.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -306,7 +500,12 @@
       "type": "registry:ui",
       "title": "Rating",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/rating.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/rating.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "segmented-control",
@@ -314,7 +513,10 @@
       "title": "Segmented Control",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
       "files": [
-        { "path": "registry/ui/segmented-control.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/segmented-control.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -322,7 +524,12 @@
       "type": "registry:ui",
       "title": "Menubar",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/menubar.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/menubar.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "autocomplete",
@@ -330,7 +537,10 @@
       "title": "Autocomplete",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
       "files": [
-        { "path": "registry/ui/autocomplete.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/autocomplete.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -338,35 +548,60 @@
       "type": "registry:ui",
       "title": "Date Input",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/date-input.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/date-input.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "time-input",
       "type": "registry:ui",
       "title": "Time Input",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/time-input.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/time-input.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "file-input",
       "type": "registry:ui",
       "title": "File Input",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/file-input.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/file-input.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "listbox",
       "type": "registry:ui",
       "title": "Listbox",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/listbox.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/listbox.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/resizable.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/resizable.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "color-picker",
@@ -374,7 +609,10 @@
       "title": "Color Picker",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
       "files": [
-        { "path": "registry/ui/color-picker.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/color-picker.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -383,7 +621,10 @@
       "title": "Image Cropper",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
       "files": [
-        { "path": "registry/ui/image-cropper.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/image-cropper.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -391,28 +632,48 @@
       "type": "registry:ui",
       "title": "Label",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/label.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/label.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/timeline.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/timeline.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "token-input",
       "type": "registry:ui",
       "title": "Token Input",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/token-input.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/token-input.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "tree",
       "type": "registry:ui",
       "title": "Tree",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/tree.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/tree.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "trigger-menu",
@@ -420,7 +681,10 @@
       "title": "Trigger Menu",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
       "files": [
-        { "path": "registry/ui/trigger-menu.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/trigger-menu.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -428,7 +692,12 @@
       "type": "registry:ui",
       "title": "Waterfall",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
-      "files": [{ "path": "registry/ui/waterfall.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/waterfall.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "alert",
@@ -436,7 +705,12 @@
       "title": "Alert & Callout",
       "dependencies": ["cn"],
       "registryDependencies": ["variants"],
-      "files": [{ "path": "registry/ui/alert.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/alert.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "badge",
@@ -444,13 +718,23 @@
       "title": "Badge",
       "dependencies": ["cn"],
       "registryDependencies": ["variants"],
-      "files": [{ "path": "registry/ui/badge.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/badge.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "breadcrumbs",
       "type": "registry:ui",
       "title": "Breadcrumbs",
-      "files": [{ "path": "registry/ui/breadcrumbs.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/breadcrumbs.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "button-group",
@@ -459,7 +743,10 @@
       "dependencies": ["cn"],
       "registryDependencies": ["variants"],
       "files": [
-        { "path": "registry/ui/button-group.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/button-group.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -468,13 +755,23 @@
       "title": "Card",
       "dependencies": ["cn"],
       "registryDependencies": ["variants"],
-      "files": [{ "path": "registry/ui/card.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/card.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "empty-state",
       "type": "registry:ui",
       "title": "Empty State",
-      "files": [{ "path": "registry/ui/empty-state.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/empty-state.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "kbd",
@@ -482,7 +779,12 @@
       "title": "Kbd",
       "dependencies": ["cn"],
       "registryDependencies": ["variants"],
-      "files": [{ "path": "registry/ui/kbd.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/kbd.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "skeleton",
@@ -490,7 +792,12 @@
       "title": "Skeleton",
       "dependencies": ["cn"],
       "registryDependencies": ["variants"],
-      "files": [{ "path": "registry/ui/skeleton.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/skeleton.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "spinner",
@@ -498,7 +805,12 @@
       "title": "Spinner",
       "dependencies": ["cn"],
       "registryDependencies": ["variants"],
-      "files": [{ "path": "registry/ui/spinner.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/spinner.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "steps",
@@ -506,32 +818,55 @@
       "title": "Steps",
       "dependencies": ["cn"],
       "registryDependencies": ["variants"],
-      "files": [{ "path": "registry/ui/steps.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/steps.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "blockquote",
       "type": "registry:ui",
       "title": "Blockquote",
-      "files": [{ "path": "registry/ui/blockquote.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/blockquote.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "code-block",
       "type": "registry:ui",
       "title": "Code Block",
-      "files": [{ "path": "registry/ui/code-block.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/code-block.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "copy-button",
       "type": "registry:ui",
       "title": "Copy Button",
-      "files": [{ "path": "registry/ui/copy-button.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/copy-button.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "before-after",
       "type": "registry:ui",
       "title": "Before & After Slider",
       "files": [
-        { "path": "registry/ui/before-after.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/before-after.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -539,143 +874,241 @@
       "type": "registry:ui",
       "title": "Announcement Bar",
       "files": [
-        { "path": "registry/ui/announcement-bar.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/announcement-bar.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
       "name": "show-more",
       "type": "registry:ui",
       "title": "Show More",
-      "files": [{ "path": "registry/ui/show-more.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/show-more.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "pricing-toggle",
       "type": "registry:ui",
       "title": "Pricing Toggle",
       "files": [
-        { "path": "registry/ui/pricing-toggle.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/pricing-toggle.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data Table",
-      "files": [{ "path": "registry/ui/data-table.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/data-table.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "lightbox",
       "type": "registry:ui",
       "title": "Lightbox",
-      "files": [{ "path": "registry/ui/lightbox.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/lightbox.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "toc",
       "type": "registry:ui",
       "title": "Table of Contents",
-      "files": [{ "path": "registry/ui/toc.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/toc.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "countdown",
       "type": "registry:ui",
       "title": "Countdown",
-      "files": [{ "path": "registry/ui/countdown.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/countdown.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "counter",
       "type": "registry:ui",
       "title": "Counter",
-      "files": [{ "path": "registry/ui/counter.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/counter.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "back-to-top",
       "type": "registry:ui",
       "title": "Back to Top",
-      "files": [{ "path": "registry/ui/back-to-top.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/back-to-top.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "reading-progress",
       "type": "registry:ui",
       "title": "Reading Progress",
       "files": [
-        { "path": "registry/ui/reading-progress.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/reading-progress.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "files": [{ "path": "registry/ui/sidebar.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/sidebar.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "infinite-scroll",
       "type": "registry:ui",
       "title": "Infinite Scroll",
       "files": [
-        { "path": "registry/ui/infinite-scroll.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/infinite-scroll.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
       "name": "swatches",
       "type": "registry:ui",
       "title": "Swatches",
-      "files": [{ "path": "registry/ui/swatches.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/swatches.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "mini-cart",
       "type": "registry:ui",
       "title": "Mini Cart",
-      "files": [{ "path": "registry/ui/mini-cart.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/mini-cart.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "quick-view",
       "type": "registry:ui",
       "title": "Quick View",
-      "files": [{ "path": "registry/ui/quick-view.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/quick-view.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "product-gallery",
       "type": "registry:ui",
       "title": "Product Gallery",
       "files": [
-        { "path": "registry/ui/product-gallery.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/product-gallery.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
       "name": "sticky-atc",
       "type": "registry:ui",
       "title": "Sticky Add to Cart",
-      "files": [{ "path": "registry/ui/sticky-atc.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/sticky-atc.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "filter-bar",
       "type": "registry:ui",
       "title": "Filter Bar",
-      "files": [{ "path": "registry/ui/filter-bar.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/filter-bar.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "stepper",
       "type": "registry:ui",
       "title": "Stepper",
-      "files": [{ "path": "registry/ui/stepper.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/stepper.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "marquee",
       "type": "registry:ui",
       "title": "Marquee",
-      "files": [{ "path": "registry/ui/marquee.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/marquee.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "code-tabs",
       "type": "registry:ui",
       "title": "Code Tabs",
-      "files": [{ "path": "registry/ui/code-tabs.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/code-tabs.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "floating-label",
       "type": "registry:ui",
       "title": "Floating Label",
       "files": [
-        { "path": "registry/ui/floating-label.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/floating-label.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -683,27 +1116,43 @@
       "type": "registry:ui",
       "title": "Password Strength",
       "files": [
-        { "path": "registry/ui/password-strength.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/password-strength.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
       "name": "scroll-spy",
       "type": "registry:ui",
       "title": "Scroll Spy",
-      "files": [{ "path": "registry/ui/scroll-spy.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/scroll-spy.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "inline-edit",
       "type": "registry:ui",
       "title": "Inline Edit",
-      "files": [{ "path": "registry/ui/inline-edit.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/inline-edit.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "confirm-button",
       "type": "registry:ui",
       "title": "Confirm Button",
       "files": [
-        { "path": "registry/ui/confirm-button.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/confirm-button.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -711,7 +1160,10 @@
       "type": "registry:ui",
       "title": "Split Button",
       "files": [
-        { "path": "registry/ui/split-button.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/split-button.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -719,7 +1171,10 @@
       "type": "registry:ui",
       "title": "Loading Button",
       "files": [
-        { "path": "registry/ui/loading-button.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/loading-button.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -727,7 +1182,10 @@
       "type": "registry:ui",
       "title": "New Items Pill",
       "files": [
-        { "path": "registry/ui/new-items-pill.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/new-items-pill.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -735,7 +1193,10 @@
       "type": "registry:ui",
       "title": "Reorder List",
       "files": [
-        { "path": "registry/ui/reorder-list.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/reorder-list.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -743,7 +1204,10 @@
       "type": "registry:ui",
       "title": "Blur-Up Image",
       "files": [
-        { "path": "registry/ui/blur-up-image.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/blur-up-image.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -751,7 +1215,10 @@
       "type": "registry:ui",
       "title": "Hold to Confirm",
       "files": [
-        { "path": "registry/ui/hold-to-confirm.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/hold-to-confirm.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -759,7 +1226,10 @@
       "type": "registry:ui",
       "title": "Expanding Search",
       "files": [
-        { "path": "registry/ui/expanding-search.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/expanding-search.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -767,21 +1237,32 @@
       "type": "registry:ui",
       "title": "Hide on Scroll",
       "files": [
-        { "path": "registry/ui/hide-on-scroll.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/hide-on-scroll.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
       "name": "spark-bars",
       "type": "registry:ui",
       "title": "Spark Bars",
-      "files": [{ "path": "registry/ui/spark-bars.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/spark-bars.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "segment-meter",
       "type": "registry:ui",
       "title": "Segment Meter",
       "files": [
-        { "path": "registry/ui/segment-meter.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/segment-meter.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -789,21 +1270,32 @@
       "type": "registry:ui",
       "title": "Live Activity",
       "files": [
-        { "path": "registry/ui/live-activity.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/live-activity.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
       "name": "icon-morph",
       "type": "registry:ui",
       "title": "Icon Morph",
-      "files": [{ "path": "registry/ui/icon-morph.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/icon-morph.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "snap-carousel",
       "type": "registry:ui",
       "title": "Snap Carousel",
       "files": [
-        { "path": "registry/ui/snap-carousel.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/snap-carousel.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -811,7 +1303,10 @@
       "type": "registry:ui",
       "title": "Slider Detents",
       "files": [
-        { "path": "registry/ui/slider-detents.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/slider-detents.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -819,7 +1314,10 @@
       "type": "registry:ui",
       "title": "Sticky Header",
       "files": [
-        { "path": "registry/ui/sticky-header.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/sticky-header.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -827,7 +1325,10 @@
       "type": "registry:ui",
       "title": "Animated Pagination",
       "files": [
-        { "path": "registry/ui/animated-pagination.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/animated-pagination.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -835,21 +1336,76 @@
       "type": "registry:ui",
       "title": "Scroll Shadow",
       "files": [
-        { "path": "registry/ui/scroll-shadow.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/scroll-shadow.ts",
+          "type": "registry:ui"
+        }
       ]
     },
     {
       "name": "command-bar",
       "type": "registry:ui",
       "title": "Command Bar",
-      "files": [{ "path": "registry/ui/command-bar.ts", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "registry/ui/command-bar.ts",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "theme-toggle",
       "type": "registry:ui",
       "title": "Theme Toggle",
       "files": [
-        { "path": "registry/ui/theme-toggle.ts", "type": "registry:ui" }
+        {
+          "path": "registry/ui/theme-toggle.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "embed-lite",
+      "type": "registry:ui",
+      "title": "Embed Lite",
+      "files": [
+        {
+          "path": "registry/ui/embed-lite.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "content-toggle",
+      "type": "registry:ui",
+      "title": "Content Toggle",
+      "files": [
+        {
+          "path": "registry/ui/content-toggle.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hotspot",
+      "type": "registry:ui",
+      "title": "Image Hotspot",
+      "files": [
+        {
+          "path": "registry/ui/hotspot.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "typed",
+      "type": "registry:ui",
+      "title": "Typed Text",
+      "files": [
+        {
+          "path": "registry/ui/typed.ts",
+          "type": "registry:ui"
+        }
       ]
     }
   ]

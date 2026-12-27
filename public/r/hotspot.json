@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hotspot",
+  "type": "registry:ui",
+  "title": "Image Hotspot",
+  "files": [
+    {
+      "path": "registry/ui/hotspot.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-hotspot>` — Zero-React, zero-Lit Light DOM interactive image hotspots.\n * Toggles `aria-expanded` on `[data-hotspot-pin]` buttons with exclusive open,\n * click-outside dismissal (`[data-hotspot-popover]`), Escape key closing, and\n * `hotspotchange` events.\n */\nexport class ScHotspotElement extends HTMLElement {\n  connectedCallback() {\n    document.addEventListener(\"click\", this.handleDocumentClick);\n    document.addEventListener(\"keydown\", this.handleKeydown);\n  }\n\n  disconnectedCallback() {\n    document.removeEventListener(\"click\", this.handleDocumentClick);\n    document.removeEventListener(\"keydown\", this.handleKeydown);\n  }\n\n  closeAll(except: Element | null = null) {\n    this.querySelectorAll<HTMLElement>(\n      '[data-hotspot-pin][aria-expanded=\"true\"]',\n    ).forEach((pin) => {\n      if (pin !== except) {\n        pin.setAttribute(\"aria-expanded\", \"false\");\n      }\n    });\n  }\n\n  private handleDocumentClick = (event: Event) => {\n    const target = event.target;\n    if (!(target instanceof Element)) return;\n\n    const pin = target.closest<HTMLElement>(\"[data-hotspot-pin]\");\n    if (pin && this.contains(pin)) {\n      const wasOpen = pin.getAttribute(\"aria-expanded\") === \"true\";\n      this.closeAll(pin);\n      const nextOpen = !wasOpen;\n      pin.setAttribute(\"aria-expanded\", String(nextOpen));\n      this.dispatchEvent(\n        new CustomEvent(\"hotspotchange\", {\n          bubbles: true,\n          detail: { pin, open: nextOpen },\n        }),\n      );\n      return;\n    }\n\n    if (!target.closest(\"[data-hotspot-popover]\")) {\n      this.closeAll(null);\n    }\n  };\n\n  private handleKeydown = (event: KeyboardEvent) => {\n    if (event.key === \"Escape\") {\n      this.closeAll(null);\n    }\n  };\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-hotspot\")\n) {\n  customElements.define(\"sc-hotspot\", ScHotspotElement);\n}\n\nexport const hotspotClasses = {\n  root: \"relative block overflow-hidden rounded-[var(--radius-lg)]\",\n  pin: \"inline-flex size-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground shadow-md transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\",\n  popover:\n    \"rounded-[var(--radius-md)] border border-border bg-popover p-3 text-start text-sm text-popover-foreground shadow-md\",\n} as const;\n"
+    }
+  ]
+}
