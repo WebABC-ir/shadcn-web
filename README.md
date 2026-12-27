@@ -1,62 +1,146 @@
 # shadcn-web
 
-Open-source (MIT), zero-account `shadcn`-compatible Web Components registry built directly on **Vercel UI SDK (`@ui-sdk/web` + `@ui-sdk/core`)**, **Tailwind CSS v4**, and the **8 official shadcn structural styles** (`Vega`, `Nova`, `Maia`, `Lyra`, `Mira`, `Luma`, `Sera`, `Rhea`).
+**Zero-React, zero-Lit `shadcn/ui` Web Components registry.** 111 accessible Light DOM components built on **Vercel UI SDK (`@ui-sdk/web` + `@ui-sdk/core`)**, **Tailwind CSS v4**, and all **8 official shadcn structural styles** (`Vega`, `Nova`, `Maia`, `Lyra`, `Mira`, `Luma`, `Sera`, `Rhea`).
 
-- **Zero React & Zero Lit runtime** — native Light DOM custom elements that progressively enhance server-rendered HTML (`render.php`, WordPress, HTMX, FastAPI/Rails/Laravel, plain HTML) and work natively in React 19, Vue, and Svelte.
-- **111 UI components (115 manifests)** —
-  - **53 `@ui-sdk/web` primitives** (100% of `@ui-sdk/web` UI entries): `button`, `dialog`, `combobox`, `tabs`, `popover`, `alert-dialog`, `drawer`, `select`, `accordion`, `toast`, `toggle-group`, `navigation-menu`, `date-picker`, `slider`, `command`, `tooltip`, `checkbox`, `switch`, `radio`, `menu`, `carousel`, `field`, `input`, `textarea`, `collapsible`, `progress`, `separator`, `avatar`, `hover-card`, `pagination`, `meter`, `scroll-area`, `toolbar`, `number-input`, `otp-input`, `password-input`, `rating`, `segmented-control`, `menubar`, `autocomplete`, `date-input`, `time-input`, `file-input`, `listbox`, `resizable`, `color-picker`, `image-cropper`, `label`, `timeline`, `token-input`, `tree`, `trigger-menu`, and `waterfall`.
-  - **12 zero-JS CSS/HTML foundations**: `alert`, `badge`, `breadcrumbs`, `button-group`, `card`, `empty-state`, `kbd`, `skeleton`, `spinner`, `steps`, `blockquote`, and `code-block`.
-  - **14 interactive Light DOM widgets**: `copy-button`, `before-after`, `announcement-bar`, `show-more`, `pricing-toggle`, `data-table`, `lightbox`, `toc`, `countdown`, `counter`, `back-to-top`, `reading-progress`, `sidebar`, and `infinite-scroll`.
-  - **6 Commerce Kit widgets**: `swatches`, `mini-cart`, `quick-view`, `product-gallery`, `sticky-atc`, and `filter-bar`.
-  - **6 Workflow, Forms & Content UX widgets**: `stepper`, `marquee`, `code-tabs`, `floating-label`, `password-strength`, and `scroll-spy`.
-  - **6 Action Controls & Micro-UI widgets**: `inline-edit`, `confirm-button`, `split-button`, `loading-button`, `new-items-pill`, and `reorder-list`.
-  - **8 Motion, Feedback & Data Micro-Primitives**: `blur-up-image`, `hold-to-confirm`, `expanding-search`, `hide-on-scroll`, `spark-bars`, `segment-meter`, `live-activity`, and `icon-morph`.
-  - **6 Layout, Navigation & Interactive Surfaces**: `snap-carousel`, `slider-detents`, `sticky-header`, `animated-pagination`, `scroll-shadow`, and `command-bar`.
-- **Dual CSS modes** — Tailwind CSS v4 (`@layer ui-sdk; @import "tailwindcss"; @import "@ui-sdk/core/web.css";`) or zero-dependency standalone CSS (`dist/css/shadcn-web.min.css`).
-- **8 official `[data-shadcn-style]` themes & RTL-first** — pure CSS logical properties throughout, zero `rtl.css`, verified with `axe-core` WCAG 2.0/2.1 AA in LTR, RTL, and Dark mode.
-- **Agent-operable (WebMCP)** — built-in `@ui-sdk/web/agent` bridge (`snapshot`, `query`, `act`).
-- **IDE metadata** — auto-generated `custom-elements.json` and VS Code `html-custom-data.json`.
+Drop straight into **plain HTML, WordPress, HTMX, Laravel, Rails, Django, FastAPI, Astro, React 19, Vue, or Svelte**—with progressive enhancement, pure CSS logical RTL, WCAG 2.1 AA verification, and built-in WebMCP agent control.
+
+## Why shadcn-web?
+
+| Capability                                 | `shadcn-web`                                      | React `shadcn/ui`        | Lit / Shadow DOM WC Ports                  |
+| ------------------------------------------ | ------------------------------------------------- | ------------------------ | ------------------------------------------ |
+| **Runtime**                                | Native Light DOM (`@ui-sdk/web` + `HTMLElement`)  | React 18/19              | Lit + Shadow DOM                           |
+| **Works in SSR / PHP / HTMX / plain HTML** | Native progressive enhancement                    | Requires React hydration | Requires Shadow DOM / declarative wrappers |
+| **Tailwind CSS v4 styling**                | Direct Light DOM utility styling + standalone CSS | Direct                   | Blocked by Shadow DOM boundaries           |
+| **Official shadcn styles**                 | All 8 (`Vega` – `Rhea`) via `[data-shadcn-style]` | Manual init              | Custom tokens                              |
+| **RTL support**                            | Pure CSS logical properties (zero `rtl.css`)      | Manual / partial         | Varies                                     |
+| **AI agent control (WebMCP)**              | Built-in (`snapshot`, `query`, `act`)             | None                     | None                                       |
+| **Registry install**                       | `npx shadcn@latest add` (`115` manifests)         | `npx shadcn@latest add`  | npm package only                           |
+
+## Key Features
+
+- **111 UI components (`115` registry manifests)**: 100% of `@ui-sdk/web` primitives (`53`) plus `58` zero-JS foundations, interactive Light DOM widgets, Commerce Kit, workflow/forms UX, action controls, motion micro-primitives, and layout surfaces.
+- **Dual CSS modes**: Use Tailwind CSS v4 (`@layer ui-sdk; @import "tailwindcss"; @import "@ui-sdk/core/web.css";`) or drop in the zero-dependency standalone stylesheet (`dist/css/shadcn-web.min.css`, ~69 kB minified).
+- **8 official `[data-shadcn-style]` themes**: Switch between `vega`, `nova`, `maia`, `lyra`, `mira`, `luma`, `sera`, and `rhea` at runtime via a single HTML attribute.
+- **RTL-first & WCAG 2.0/2.1 AA**: Built exclusively with CSS logical properties (no physical `left`/`right` overrides) and verified across **35 Playwright + `axe-core` E2E tests** in LTR, RTL, Light, and Dark modes.
+- **Agent-operable (WebMCP)**: Exposes `@ui-sdk/web/agent` (`snapshot`, `query`, `act`) so browser AI agents can inspect and drive every interactive primitive deterministically.
+- **First-class IDE IntelliSense**: Ships auto-generated `custom-elements.json` (`101` modules) and VS Code `html-custom-data.json` (`406` custom element tags).
 
 ## Quick Start
+
+### 1. Install via `shadcn` CLI
+
+Every item in `registry.json` compiles to a standard `shadcn` registry manifest under `public/r/<name>.json` (`115` total: `111` UI components + `tokens`, `cn`, `variants`, `agent`):
+
+```bash
+npx shadcn@latest add https://<your-org>.github.io/shadcn-web/r/tokens.json
+npx shadcn@latest add https://<your-org>.github.io/shadcn-web/r/button.json
+npx shadcn@latest add https://<your-org>.github.io/shadcn-web/r/dialog.json
+```
+
+### 2. Zero-Build HTML + Standalone CSS
+
+```html
+<html lang="en" dir="ltr" data-shadcn-style="vega">
+  <head>
+    <link rel="stylesheet" href="./dist/css/shadcn-web.min.css" />
+  </head>
+  <body>
+    <ui-button variant="default">Save changes</ui-button>
+    <sc-copy-button value="npx shadcn@latest add button"
+      >Copy command</sc-copy-button
+    >
+  </body>
+</html>
+```
+
+### 3. Run the Interactive Playground Locally
 
 ```bash
 bun install
 bun run build          # Builds public/r/*.json, custom-elements.json, html-custom-data.json, and dist/css/
-bun run dev            # Starts the interactive Vite playground (all 111 UI components + WebMCP + 8 styles + LTR/RTL)
+bun run dev            # Interactive Vite 8 playground (111 components, 8 styles, LTR/RTL, Dark mode, WebMCP)
 ```
 
-## Registry Installation (`shadcn` CLI)
+## Component Catalog (111 UI Components)
 
-Every item in `registry.json` compiles to a standard `shadcn` registry manifest under `public/r/<name>.json` (115 total: 111 UI components + `tokens`, `cn`, `variants`, `agent`):
+<details open>
+<summary><strong>53 <code>@ui-sdk/web</code> Primitives</strong> (100% coverage)</summary>
 
-```bash
-npx shadcn@latest add https://<your-host>/r/tokens.json
-npx shadcn@latest add https://<your-host>/r/button.json
-npx shadcn@latest add https://<your-host>/r/dialog.json
-```
+`accordion`, `alert-dialog`, `autocomplete`, `avatar`, `button`, `carousel`, `checkbox`, `collapsible`, `color-picker`, `combobox`, `command`, `date-input`, `date-picker`, `dialog`, `drawer`, `field`, `file-input`, `hover-card`, `image-cropper`, `input`, `label`, `listbox`, `menu`, `menubar`, `meter`, `navigation-menu`, `number-input`, `otp-input`, `pagination`, `password-input`, `popover`, `progress`, `radio`, `rating`, `resizable`, `scroll-area`, `segmented-control`, `select`, `separator`, `slider`, `switch`, `tabs`, `textarea`, `time-input`, `timeline`, `toast`, `toggle-group`, `token-input`, `toolbar`, `tooltip`, `tree`, `trigger-menu`, `waterfall`
 
-## Scripts
+</details>
 
-| Command                             | Description                                                                                                 |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `bun run dev`                       | Run the interactive Vite 8 playground                                                                       |
-| `bun run build`                     | Build `public/r/*.json`, `custom-elements.json`, `html-custom-data.json`, and `dist/css/shadcn-web.min.css` |
-| `bun run build:playground`          | Production Vite build of the playground                                                                     |
-| `bun run typecheck`                 | Run `bun check --no-script`                                                                                 |
-| `bun run lint`                      | Run `bun lint --no-script`                                                                                  |
-| `bun run fmt` / `bun run fmt:check` | Format / verify formatting with `bun fmt`                                                                   |
-| `bun test`                          | Run unit tests (`tests/`)                                                                                   |
-| `bun run test:smoke`                | Clean-room zero-React Web Components build smoke test across all 115 `public/r/*.json` manifests            |
-| `bun run test:e2e`                  | Run Playwright + `@axe-core/playwright` E2E & WCAG AA suite (35 tests across LTR, RTL, Light & Dark)        |
+<details>
+<summary><strong>12 Zero-JS CSS/HTML Foundations</strong></summary>
 
-## Examples
+`alert`, `badge`, `blockquote`, `breadcrumbs`, `button-group`, `card`, `code-block`, `empty-state`, `kbd`, `skeleton`, `spinner`, `steps`
+
+</details>
+
+<details>
+<summary><strong>14 Interactive Light DOM Widgets</strong></summary>
+
+`announcement-bar`, `back-to-top`, `before-after`, `copy-button`, `countdown`, `counter`, `data-table`, `infinite-scroll`, `lightbox`, `pricing-toggle`, `reading-progress`, `show-more`, `sidebar`, `toc`
+
+</details>
+
+<details>
+<summary><strong>6 Commerce Kit Widgets</strong></summary>
+
+`filter-bar`, `mini-cart`, `product-gallery`, `quick-view`, `sticky-atc`, `swatches`
+
+</details>
+
+<details>
+<summary><strong>6 Workflow, Forms &amp; Content UX Widgets</strong></summary>
+
+`code-tabs`, `floating-label`, `marquee`, `password-strength`, `scroll-spy`, `stepper`
+
+</details>
+
+<details>
+<summary><strong>6 Action Controls &amp; Micro-UI Widgets</strong></summary>
+
+`confirm-button`, `inline-edit`, `loading-button`, `new-items-pill`, `reorder-list`, `split-button`
+
+</details>
+
+<details>
+<summary><strong>8 Motion, Feedback &amp; Data Micro-Primitives</strong></summary>
+
+`blur-up-image`, `expanding-search`, `hide-on-scroll`, `hold-to-confirm`, `icon-morph`, `live-activity`, `segment-meter`, `spark-bars`
+
+</details>
+
+<details>
+<summary><strong>6 Layout, Navigation &amp; Interactive Surfaces</strong></summary>
+
+`animated-pagination`, `command-bar`, `scroll-shadow`, `slider-detents`, `snap-carousel`, `sticky-header`
+
+</details>
+
+## Framework Examples
 
 - [`examples/html-cdn/`](./examples/html-cdn/) — Zero-build standalone HTML + `dist/css/shadcn-web.min.css`
 - [`examples/wordpress-block/`](./examples/wordpress-block/) — Server-rendered PHP (`combobox-render.php`) with conditional JS loading
 - [`examples/react-19/`](./examples/react-19/) — Native React 19 custom elements with zero wrapper components
 
-## Docs
+## Scripts
 
-- [PRD.md](./PRD.md) — product scope, Lit-free decision, goals, non-goals, and milestones
-- [STACK.md](./STACK.md) — architecture, dual CSS layers, 8 structural styles, and WordPress integration pattern
-- [AGENTS.md](./AGENTS.md) — rules and workflows for AI coding agents
+| Command                    | Description                                                                                                 |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `bun run dev`              | Start the interactive Vite 8 playground                                                                     |
+| `bun run build`            | Build `public/r/*.json`, `custom-elements.json`, `html-custom-data.json`, and `dist/css/shadcn-web.min.css` |
+| `bun run build:playground` | Production Vite build of the playground                                                                     |
+| `bun run quality`          | Run format check, lint, typecheck, and unit tests                                                           |
+| `bun test`                 | Run Bun unit tests (`23` tests, `1,364` assertions)                                                         |
+| `bun run test:smoke`       | Clean-room zero-React Web Components build smoke test across all `115` manifests                            |
+| `bun run test:e2e`         | Run Playwright + `@axe-core/playwright` E2E & WCAG AA suite (`35` tests across LTR, RTL, Light & Dark)      |
+
+## Documentation & License
+
+- [PRD.md](./PRD.md) — product scope, zero-Lit architecture decision, goals, and milestones
+- [STACK.md](./STACK.md) — dual CSS layers, 8 structural styles, and WordPress integration pattern
+- [AGENTS.md](./AGENTS.md) — rules and verification workflows for AI coding agents
+
+Released under the [MIT License](./LICENSE).
