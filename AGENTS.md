@@ -52,3 +52,21 @@ This repository lives inside `/Users/alib/Studio/dev` alongside `wp-content/them
 1. Confirm `registry.json`, `public/r/*.json`, `custom-elements.json`, and `html-custom-data.json` are regenerated from source.
 2. Confirm no `registry/ui/*.ts` file imports React or Lit, and no `registry/styles/components.css` rule uses physical `left`/`right` spacing tokens.
 3. Pass `bun check --no-script`, `bun lint --no-script`, `bun fmt --no-script --check`, `bun test`, and `bun run test:e2e`.
+
+<!-- bun-fleet:bun-optimization:start -->
+
+## Bun 1.5 Runtime & Optimization Rules
+
+- **Package Manager & Lockfile**: Use `bun install` and commit text `bun.lock` (never npm/pnpm/yarn or legacy binary `bun.lockb`).
+- **Quality Gate**: Run `bun check --no-script`, `bun lint --no-script`, and `bun fmt --no-script --check` (or `bun run quality`) before committing.
+
+### Detected Stack Guardrails
+
+- Tailwind CSS v4: use `@tailwindcss/vite` + `@import "tailwindcss";` on Vite apps, avoid mixing Sass with v4, add `@source` for monorepo UI packages, and remove unused `postcss`/`autoprefixer`/`tailwind.config.*`.
+- E2E Tests: run Playwright (`bunx playwright test`) and Cypress (`bunx cypress run`) on their dedicated runners, not `bun test`.
+
+<!-- bun-fleet:bun-optimization:end -->
+
+## Versioning Policy
+
+- Increment `package.json` patch version sequentially by `0.0.1` on each release/feature commit (`0.1.32`, `0.1.33`, ..., `0.1.99`), then roll over to `0.2.0` after `0.1.99`.
