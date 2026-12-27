@@ -20,9 +20,7 @@ describe("createVariants", () => {
       tone: "neutral",
       size: "sm",
     },
-    compoundVariants: [
-      { tone: "danger", size: "lg", className: "font-bold" },
-    ],
+    compoundVariants: [{ tone: "danger", size: "lg", className: "font-bold" }],
   });
 
   test("applies default variants and resolves Tailwind conflicts via cn", () => {
@@ -45,7 +43,7 @@ describe("registry.json integrity", () => {
   test("every declared registry file exists on disk", () => {
     const root = path.resolve(import.meta.dir, "..");
     const manifest = JSON.parse(
-      fs.readFileSync(path.join(root, "registry.json"), "utf8")
+      fs.readFileSync(path.join(root, "registry.json"), "utf8"),
     );
     expect(Array.isArray(manifest.items)).toBe(true);
     for (const item of manifest.items) {

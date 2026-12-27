@@ -6,5 +6,8 @@ import "../../registry/ui/popover";
 import { mountAgentBridge } from "../../registry/lib/agent";
 
 // Expose WebMCP agent bridge on window for interactive testing
-(window as unknown as { __shadcnWebAgent?: ReturnType<typeof mountAgentBridge> }).__shadcnWebAgent =
-  mountAgentBridge();
+(
+  window as unknown as {
+    __shadcnWebAgent?: ReturnType<typeof mountAgentBridge>;
+  }
+).__shadcnWebAgent = mountAgentBridge();

@@ -54,6 +54,6 @@ for (const item of manifest.items) {
 fs.writeFileSync(
   path.join(outDir, "index.json"),
   JSON.stringify({ name: manifest.name, items: index }, null, 2) + "\n",
-  "utf8"
+  "utf8",
 );
 console.log(`Built public/r/index.json (${index.length} items)`);

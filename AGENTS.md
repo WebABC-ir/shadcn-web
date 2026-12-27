@@ -25,6 +25,7 @@ Instructions for AI coding agents working in this repository.
 ## 3. Registry & Manifest Discipline
 
 Whenever you add, rename, or change dependencies of a file in `registry/`:
+
 1. Update `registry.json` with accurate `dependencies`, `registryDependencies`, and `files` paths.
 2. Re-run the quality and build pipeline (`bun run build && bun run typecheck && bun run lint && bun run fmt:check && bun test`) so `public/r/*.json`, standalone CSS, types, lint, and tests stay green.
 3. Use `cn` from `"cn"` and `createVariants()` from `registry/lib/variants.ts`—do not add `clsx`, `tailwind-merge`, `class-variance-authority`, or `typescript` back to `package.json`.
@@ -32,6 +33,7 @@ Whenever you add, rename, or change dependencies of a file in `registry/`:
 ## 4. WordPress Workspace Context
 
 This repository lives inside `/Users/alib/Studio/dev` alongside `wp-content/themes/shadcn-wp-theme` and `wp-content/plugins/shadcn-blocks`:
+
 - Keep WordPress-specific integration strictly inside `examples/wordpress-block/`—never leak WordPress globals (`wp.*`) or PHP assumptions into `registry/`.
 - Ensure `examples/wordpress-block/` demonstrates progressive enhancement (`render.php` + `hidden` overlays + conditional per-block module enqueueing + `0 KB` JS on static blocks).
 

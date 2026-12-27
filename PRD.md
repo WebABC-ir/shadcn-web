@@ -16,6 +16,7 @@ It delivers copy-and-own, accessible, RTL-first, agent-operable UI components wi
 ## 3. Core Design Decision: No Lit (For Now)
 
 `shadcn-web` **excludes Lit** by design:
+
 - `@ui-sdk/web` already registers native **Light DOM** custom elements (`<ui-dialog>`, `<ui-combobox>`, `<ui-tabs>`, etc.) directly via `customElements.define`.
 - Server-rendered HTML (such as WordPress `render.php`, Blade, Jinja, ERB, or HTMX partials) upgrades progressively in place without child DOM clobbering and without an extra runtime.
 - Lit (or `lit-html`) may be evaluated later **only** as an optional companion package for complex client-rendered data widgets (e.g., virtualized data grids or client-side builders).
@@ -49,6 +50,7 @@ It delivers copy-and-own, accessible, RTL-first, agent-operable UI components wi
 Priorities are aligned directly with the interactive primitives currently hand-rolled in `shadcn-blocks/assets/js/`:
 
 ### Phase 1 — Foundation & 5-Component Vertical Slice (MVP)
+
 - Core files: `theme.css` (Tailwind v4 cascade + shadcn tokens), `styles/*.css` (8 `[data-shadcn-style]` structural variations), `cn.ts`, `agent.ts` (WebMCP bridge), and zero-dep standalone CSS build script.
 - Components:
   1. `Button` (`@ui-sdk/web/button`)
@@ -60,9 +62,11 @@ Priorities are aligned directly with the interactive primitives currently hand-r
 - Working examples: `examples/html-cdn/`, `examples/wordpress-block/`, `examples/react-19/`.
 
 ### Phase 2 — Core Interactive Suite (10 Additional Primitives)
+
 Add: `AlertDialog`, `Drawer`, `Select`, `Accordion`, `Toast`, `ToggleGroup`, `NavigationMenu`, `DatePicker` / `Calendar`, `Slider` (`range-slider`), and `Command` (`command-search`).
 
 ### Phase 3 — Docs, Automated Verification & Public Release
+
 - Interactive Vite docs site with live **LTR / RTL toggle**, **8-style switcher (`Vega`–`Rhea`)**, dark mode toggle, keyboard map, and WebMCP agent playground.
 - Automated Playwright + `@axe-core/playwright` keyboard and WCAG AA checks in both `dir="ltr"` and `dir="rtl"`.
 - Public GitHub release (MIT) with hosted `public/r/*.json` registry endpoints.

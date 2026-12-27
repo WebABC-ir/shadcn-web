@@ -35,10 +35,13 @@
     --control-height-sm: 2rem;
     --control-padding-x: 1rem;
     --surface-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    --popover-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --popover-shadow:
+      0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --font-sans:
+      ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --font-heading: var(--font-sans);
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-mono:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
   .dark {
@@ -65,7 +68,9 @@
   }
 
   [dir="rtl"] {
-    --font-sans: "Vazirmatn", "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, system-ui, sans-serif;
+    --font-sans:
+      "Vazirmatn", "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma,
+      system-ui, sans-serif;
     --font-heading: var(--font-sans);
   }
 }
@@ -77,7 +82,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

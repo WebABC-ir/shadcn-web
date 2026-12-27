@@ -30,7 +30,7 @@ export const buttonVariants = createVariants({
 export type ButtonVariantProps = VariantProps<typeof buttonVariants>;
 
 export function buttonClasses(
-  props?: ButtonVariantProps & { className?: string }
+  props?: ButtonVariantProps & { className?: string },
 ): string {
   return buttonVariants(props);
 }

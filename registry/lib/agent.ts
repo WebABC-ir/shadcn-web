@@ -12,7 +12,8 @@ export function mountAgentBridge() {
     agent,
     tools: {
       snapshot: () => agent.snapshot(),
-      query: (options: Parameters<typeof agent.query>[0]) => agent.query(options),
+      query: (options: Parameters<typeof agent.query>[0]) =>
+        agent.query(options),
       act: (request: Parameters<typeof agent.act>[0]) => agent.act(request),
     },
     definitions: agentTools,

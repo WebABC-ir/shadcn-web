@@ -14,7 +14,7 @@ export interface VariantsConfig<T extends VariantSchema> {
 }
 
 export type VariantProps<F> = F extends (
-  props?: infer P & { className?: string }
+  props?: infer P & { className?: string },
 ) => string
   ? Omit<NonNullable<P>, "className">
   : never;
@@ -24,7 +24,7 @@ export type VariantProps<F> = F extends (
  * backed by `cn` for conflict-free Tailwind CSS class merging.
  */
 export function createVariants<T extends VariantSchema>(
-  config: VariantsConfig<T>
+  config: VariantsConfig<T>,
 ) {
   return (props?: VariantSelection<T> & { className?: string }): string => {
     const classes: Array<string | undefined> = [config.base];
