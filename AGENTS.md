@@ -37,11 +37,12 @@ This repository lives inside `/Users/alib/Studio/dev` alongside `wp-content/them
 - Keep WordPress-specific integration strictly inside `examples/wordpress-block/`—never leak WordPress globals (`wp.*`) or PHP assumptions into `registry/`.
 - Ensure `examples/wordpress-block/` demonstrates progressive enhancement (`render.php` + `hidden` overlays + conditional per-block module enqueueing + `0 KB` JS on static blocks).
 
-## 5. Git, Versioning & Hygiene
+## 5. Git, Versioning & Naming
 
-- **SemVer Version Bumping**: Always bump `package.json` version meaningfully—never stay stuck on `0.1.xxx`:
-  - **Minor (`X.Y.0`)** for new phases, primitives, or backward-compatible features (e.g., `0.1.0` -> `0.2.0` -> `0.3.0`).
-  - **Patch (`X.Y.Z`)** for bug fixes, accessibility fixes, docs, or tooling tweaks.
-- Keep commits small, scoped, and conventional (`feat(ui): ...`, `fix(registry): ...`, `ci(pages): ...`, `docs: ...`).
+- **SemVer Versioning**:
+  - **Patch (`0.1.0` → `0.1.1`)** for routine changes: bug fixes, docs, tooling, tests, or incremental component additions.
+  - **Minor (`0.1.0` → `0.2.0`)** only for major milestones, broad architectural additions, or substantial feature sets.
+- **Descriptive Naming**: Never use milestone labels like `phase`, `wave`, `step`, or `batch` in commit messages, filenames, or test descriptions. Name files, tests, and commits strictly after what they contain or do (for example, `tests/component-presets.test.ts`, `tests/styles.test.ts`, `tests/registry.test.ts`).
+- Keep commits small, scoped, and conventional (`feat(ui): ...`, `fix(registry): ...`, `test(unit): ...`, `ci(pages): ...`, `docs: ...`).
 - Never commit `node_modules/`, `.env`, or build artifacts outside tracked registry outputs.
 - Pin `@ui-sdk/web` and `@ui-sdk/core` to matching versions during UI SDK beta.
