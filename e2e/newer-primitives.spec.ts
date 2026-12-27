@@ -28,7 +28,9 @@ test.describe("newer primitives E2E and WCAG AA", () => {
       await expect(switchControl).toHaveAttribute("aria-checked", "true");
 
       // Radio
-      const radios = page.getByRole("radio");
+      const radios = page
+        .getByRole("radiogroup", { name: "Release cadence" })
+        .getByRole("radio");
       await expect(radios).toHaveCount(2);
       await radios.nth(1).click();
       await expect(radios.nth(1)).toHaveAttribute("aria-checked", "true");

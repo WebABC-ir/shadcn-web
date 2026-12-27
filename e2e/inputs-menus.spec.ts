@@ -17,7 +17,7 @@ test.describe("number-input, otp-input, password-input, rating, segmented-contro
       }, dir);
 
       // Number Input increment & decrement
-      const quantityInput = page.getByRole("spinbutton", { name: "Quantity" });
+      const quantityInput = page.getByRole("textbox", { name: "Quantity" });
       await expect(quantityInput).toHaveValue("3");
       await page.getByRole("button", { name: "Increase quantity" }).click();
       await expect(quantityInput).toHaveValue("4");
@@ -25,14 +25,16 @@ test.describe("number-input, otp-input, password-input, rating, segmented-contro
       await expect(quantityInput).toHaveValue("3");
 
       // OTP Input digits
-      const otpInput = page.locator("#pg-otp input");
+      const otpInput = page.getByRole("textbox", { name: "Verification code" });
       await otpInput.fill("482910");
       await expect(otpInput).toHaveValue("482910");
 
       // Password Input visibility toggle
       const passwordControl = page.locator("#pg-password-control");
       await expect(passwordControl).toHaveAttribute("type", "password");
-      const toggleBtn = page.getByRole("button", { name: "Show password" });
+      const toggleBtn = page.locator(
+        "#pg-password ui-password-input-toggle button",
+      );
       await toggleBtn.click();
       await expect(passwordControl).toHaveAttribute("type", "text");
       await toggleBtn.click();
