@@ -60,6 +60,14 @@ import "../registry/ui/announcement-bar";
 import "../registry/ui/show-more";
 import "../registry/ui/pricing-toggle";
 import "../registry/ui/data-table";
+import "../registry/ui/lightbox";
+import "../registry/ui/toc";
+import "../registry/ui/countdown";
+import "../registry/ui/counter";
+import "../registry/ui/back-to-top";
+import "../registry/ui/reading-progress";
+import "../registry/ui/sidebar";
+import "../registry/ui/infinite-scroll";
 
 import { mountAgentBridge } from "../registry/lib/agent";
 
@@ -463,3 +471,21 @@ if (waterfallEl) {
     `${sizes[item.value] ?? ""}, starts at ${start}ms, takes ${duration}ms`;
   waterfallEl.items = trace;
 }
+
+// 13. Infinite scroll feed demo
+const infiniteScrollEl = document.getElementById("pg-infinite-scroll") as
+  (HTMLElement & { done?: boolean }) | null;
+const infiniteFeedList = document.getElementById("pg-infinite-feed-list");
+let feedCount = 2;
+infiniteScrollEl?.addEventListener("loadmore", () => {
+  if (!infiniteFeedList) return;
+  feedCount += 1;
+  const li = document.createElement("li");
+  li.className =
+    "rounded-md border border-border bg-muted/30 px-3 py-2 text-xs";
+  li.textContent = `Registry entry #${feedCount} loaded on demand`;
+  infiniteFeedList.appendChild(li);
+  if (feedCount >= 4) {
+    infiniteScrollEl.done = true;
+  }
+});

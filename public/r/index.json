@@ -454,6 +454,54 @@
       "type": "registry:ui",
       "title": "Data Table",
       "files": ["registry/ui/data-table.ts"]
+    },
+    {
+      "name": "lightbox",
+      "type": "registry:ui",
+      "title": "Lightbox",
+      "files": ["registry/ui/lightbox.ts"]
+    },
+    {
+      "name": "toc",
+      "type": "registry:ui",
+      "title": "Table of Contents",
+      "files": ["registry/ui/toc.ts"]
+    },
+    {
+      "name": "countdown",
+      "type": "registry:ui",
+      "title": "Countdown",
+      "files": ["registry/ui/countdown.ts"]
+    },
+    {
+      "name": "counter",
+      "type": "registry:ui",
+      "title": "Counter",
+      "files": ["registry/ui/counter.ts"]
+    },
+    {
+      "name": "back-to-top",
+      "type": "registry:ui",
+      "title": "Back to Top",
+      "files": ["registry/ui/back-to-top.ts"]
+    },
+    {
+      "name": "reading-progress",
+      "type": "registry:ui",
+      "title": "Reading Progress",
+      "files": ["registry/ui/reading-progress.ts"]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "files": ["registry/ui/sidebar.ts"]
+    },
+    {
+      "name": "infinite-scroll",
+      "type": "registry:ui",
+      "title": "Infinite Scroll",
+      "files": ["registry/ui/infinite-scroll.ts"]
     }
   ]
 }

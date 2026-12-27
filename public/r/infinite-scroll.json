@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "infinite-scroll",
+  "type": "registry:ui",
+  "title": "Infinite Scroll",
+  "files": [
+    {
+      "path": "registry/ui/infinite-scroll.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-infinite-scroll>` — Zero-React Light DOM progressive feed loader.\n * Dispatches `loadmore` when `[data-sentinel]` intersects (unless `manual` is set)\n * or when `[data-load-more]` is clicked, honoring `loading` and `done` attributes.\n */\nexport class ScInfiniteScrollElement extends HTMLElement {\n  private observer: IntersectionObserver | null = null;\n\n  connectedCallback() {\n    this.addEventListener(\"click\", this.handleClick);\n    const sentinel = this.querySelector<HTMLElement>(\"[data-sentinel]\");\n    if (\n      sentinel &&\n      !this.hasAttribute(\"manual\") &&\n      typeof IntersectionObserver !== \"undefined\"\n    ) {\n      this.observer = new IntersectionObserver(\n        (entries) => {\n          if (entries.some((entry) => entry.isIntersecting)) {\n            this.triggerLoad();\n          }\n        },\n        { rootMargin: \"0px 0px 120px 0px\" },\n      );\n      this.observer.observe(sentinel);\n    }\n  }\n\n  disconnectedCallback() {\n    this.observer?.disconnect();\n    this.observer = null;\n    this.removeEventListener(\"click\", this.handleClick);\n  }\n\n  get loading(): boolean {\n    return this.hasAttribute(\"loading\");\n  }\n\n  set loading(value: boolean) {\n    this.toggleAttribute(\"loading\", value);\n    this.setAttribute(\"aria-busy\", String(value));\n  }\n\n  get done(): boolean {\n    return this.hasAttribute(\"done\");\n  }\n\n  set done(value: boolean) {\n    this.toggleAttribute(\"done\", value);\n    const btn = this.querySelector<HTMLButtonElement>(\"[data-load-more]\");\n    if (btn) {\n      btn.hidden = value;\n    }\n  }\n\n  triggerLoad() {\n    if (this.loading || this.done) return;\n    this.dispatchEvent(new CustomEvent(\"loadmore\", { bubbles: true }));\n  }\n\n  private handleClick = (event: Event) => {\n    const target = event.target;\n    if (!(target instanceof Element) || !target.closest(\"[data-load-more]\")) {\n      return;\n    }\n    this.triggerLoad();\n  };\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-infinite-scroll\")\n) {\n  customElements.define(\"sc-infinite-scroll\", ScInfiniteScrollElement);\n}\n\nexport const infiniteScrollClasses = {\n  root: \"flex flex-col gap-3 text-start\",\n  list: \"m-0 flex list-none flex-col gap-2 p-0\",\n} as const;\n"
+    }
+  ]
+}

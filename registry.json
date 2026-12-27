@@ -561,6 +561,58 @@
       "type": "registry:ui",
       "title": "Data Table",
       "files": [{ "path": "registry/ui/data-table.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "lightbox",
+      "type": "registry:ui",
+      "title": "Lightbox",
+      "files": [{ "path": "registry/ui/lightbox.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "toc",
+      "type": "registry:ui",
+      "title": "Table of Contents",
+      "files": [{ "path": "registry/ui/toc.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "countdown",
+      "type": "registry:ui",
+      "title": "Countdown",
+      "files": [{ "path": "registry/ui/countdown.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "counter",
+      "type": "registry:ui",
+      "title": "Counter",
+      "files": [{ "path": "registry/ui/counter.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "back-to-top",
+      "type": "registry:ui",
+      "title": "Back to Top",
+      "files": [{ "path": "registry/ui/back-to-top.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "reading-progress",
+      "type": "registry:ui",
+      "title": "Reading Progress",
+      "files": [
+        { "path": "registry/ui/reading-progress.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "files": [{ "path": "registry/ui/sidebar.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "infinite-scroll",
+      "type": "registry:ui",
+      "title": "Infinite Scroll",
+      "files": [
+        { "path": "registry/ui/infinite-scroll.ts", "type": "registry:ui" }
+      ]
     }
   ]
 }

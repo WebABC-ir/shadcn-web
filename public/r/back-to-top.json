@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "back-to-top",
+  "type": "registry:ui",
+  "title": "Back to Top",
+  "files": [
+    {
+      "path": "registry/ui/back-to-top.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-back-to-top>` — Zero-React Light DOM scroll-to-top control.\n * Reveals when `window.scrollY >= threshold` (default 300) and scrolls to top on click\n * (respecting `prefers-reduced-motion`).\n */\nexport class ScBackToTopElement extends HTMLElement {\n  connectedCallback() {\n    this.sync();\n    window.addEventListener(\"scroll\", this.handleScroll, { passive: true });\n    this.addEventListener(\"click\", this.handleClick);\n  }\n\n  disconnectedCallback() {\n    window.removeEventListener(\"scroll\", this.handleScroll);\n    this.removeEventListener(\"click\", this.handleClick);\n  }\n\n  private getThreshold(): number {\n    const raw = Number(this.getAttribute(\"threshold\") ?? \"300\");\n    return Number.isFinite(raw) ? raw : 300;\n  }\n\n  private sync() {\n    const visible = window.scrollY >= this.getThreshold();\n    this.toggleAttribute(\"data-visible\", visible);\n    if (!this.hasAttribute(\"always-visible\")) {\n      this.hidden = !visible;\n    }\n  }\n\n  private handleScroll = () => {\n    this.sync();\n  };\n\n  private handleClick = (event: Event) => {\n    const btn = this.querySelector(\"button\");\n    if (btn && event.target instanceof Node && !btn.contains(event.target)) {\n      return;\n    }\n    const reduced =\n      typeof window.matchMedia === \"function\" &&\n      window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    window.scrollTo({ top: 0, behavior: reduced ? \"auto\" : \"smooth\" });\n    this.dispatchEvent(new CustomEvent(\"scrolltop\", { bubbles: true }));\n  };\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-back-to-top\")\n) {\n  customElements.define(\"sc-back-to-top\", ScBackToTopElement);\n}\n\nexport const backToTopClasses = {\n  root: \"inline-flex items-center\",\n  floating: \"fixed bottom-4 end-4 z-40\",\n} as const;\n"
+    }
+  ]
+}

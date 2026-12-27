@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>shadcn-web — Interactive Playground (71 Components + WebMCP)</title>
+    <title>shadcn-web — Interactive Playground (79 Components + WebMCP)</title>
   </head>
   <body>
     <header
@@ -14,7 +14,7 @@
       >
         <div class="flex items-center gap-2.5">
           <span class="text-base font-semibold tracking-tight">shadcn-web</span>
-          <span class="pg-badge">71 components</span>
+          <span class="pg-badge">79 components</span>
           <span id="pg-style-badge" class="pg-badge">vega</span>
         </div>
 
@@ -2588,11 +2588,261 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </div>
       </section>
 
-      <!-- Section 12: Keyboard Navigation Map -->
+      <!-- Section 12: Navigation, Media, Scroll & Feed Widgets -->
+      <section
+        id="pg-media-scroll-widgets"
+        aria-labelledby="sec-media-scroll-widgets"
+        class="flex flex-col gap-4"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-media-scroll-widgets" class="text-lg font-semibold">
+            12. Navigation, Media, Scroll &amp; Feed Widgets
+          </h2>
+          <span class="pg-badge"
+            >Lightbox · TOC · Countdown · Counter · BackToTop · ReadingProgress
+            · Sidebar · InfiniteScroll</span
+          >
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Lightbox -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Lightbox</h3>
+            <sc-lightbox id="pg-lightbox" class="block text-start">
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  class="sc-btn sc-btn--outline sc-btn--sm"
+                  data-lightbox-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Crect width='640' height='360' fill='%231e293b'/%3E%3Ctext x='50%25' y='50%25' fill='%23f8fafc' font-family='sans-serif' font-size='28' text-anchor='middle' dominant-baseline='middle'%3ESlide 1%3C/text%3E%3C/svg%3E"
+                  data-lightbox-alt="Architecture overview preview"
+                  data-lightbox-caption="Slide 1 — Light DOM Architecture"
+                >
+                  Preview Slide 1
+                </button>
+                <button
+                  type="button"
+                  class="sc-btn sc-btn--outline sc-btn--sm"
+                  data-lightbox-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Crect width='640' height='360' fill='%230f172a'/%3E%3Ctext x='50%25' y='50%25' fill='%23f8fafc' font-family='sans-serif' font-size='28' text-anchor='middle' dominant-baseline='middle'%3ESlide 2%3C/text%3E%3C/svg%3E"
+                  data-lightbox-alt="Logical RTL preview"
+                  data-lightbox-caption="Slide 2 — Pure Logical CSS"
+                >
+                  Preview Slide 2
+                </button>
+              </div>
+              <dialog class="sc-lightbox-dialog" aria-label="Media preview">
+                <div class="flex flex-col gap-3">
+                  <img
+                    data-lightbox-image
+                    src=""
+                    alt=""
+                    class="max-h-72 w-full rounded-md border border-border object-contain"
+                  />
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <span
+                      data-lightbox-caption-text
+                      class="font-medium text-foreground"
+                    ></span>
+                    <span
+                      data-lightbox-counter
+                      class="font-mono text-muted-foreground"
+                    ></span>
+                  </div>
+                  <div class="flex items-center justify-end gap-2">
+                    <button
+                      type="button"
+                      data-lightbox-prev
+                      class="sc-btn sc-btn--outline sc-btn--sm"
+                      aria-label="Previous image"
+                    >
+                      Prev
+                    </button>
+                    <button
+                      type="button"
+                      data-lightbox-next
+                      class="sc-btn sc-btn--outline sc-btn--sm"
+                      aria-label="Next image"
+                    >
+                      Next
+                    </button>
+                    <button
+                      type="button"
+                      data-lightbox-close
+                      class="sc-btn sc-btn--sm"
+                      aria-label="Close lightbox"
+                    >
+                      Close
+                    </button>
+                  </div>
+                </div>
+              </dialog>
+            </sc-lightbox>
+          </article>
+
+          <!-- Table of Contents -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Table of Contents</h3>
+            <sc-toc id="pg-toc">
+              <nav aria-label="Table of contents">
+                <ul class="sc-toc-list">
+                  <li>
+                    <a href="#sec-overlays" class="sc-toc-link">Overlays</a>
+                  </li>
+                  <li>
+                    <a href="#sec-foundations" class="sc-toc-link"
+                      >Foundations</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#sec-widgets" class="sc-toc-link">Widgets</a>
+                  </li>
+                </ul>
+              </nav>
+            </sc-toc>
+          </article>
+
+          <!-- Countdown & Counter -->
+          <article class="pg-card flex flex-col gap-4">
+            <h3 class="m-0 text-sm font-semibold">Countdown &amp; Counter</h3>
+            <sc-countdown
+              id="pg-countdown"
+              seconds="93784"
+              class="sc-countdown"
+            >
+              <div class="sc-countdown-unit">
+                <span data-days class="text-sm font-semibold">01</span>
+                <span class="text-[0.6875rem] text-muted-foreground">Days</span>
+              </div>
+              <div class="sc-countdown-unit">
+                <span data-hours class="text-sm font-semibold">02</span>
+                <span class="text-[0.6875rem] text-muted-foreground">Hrs</span>
+              </div>
+              <div class="sc-countdown-unit">
+                <span data-minutes class="text-sm font-semibold">03</span>
+                <span class="text-[0.6875rem] text-muted-foreground">Min</span>
+              </div>
+              <div class="sc-countdown-unit">
+                <span data-seconds class="text-sm font-semibold">04</span>
+                <span class="text-[0.6875rem] text-muted-foreground">Sec</span>
+              </div>
+            </sc-countdown>
+
+            <div
+              class="flex items-baseline gap-2 text-xs text-muted-foreground"
+            >
+              <span>Shipped components:</span>
+              <sc-counter
+                id="pg-counter"
+                from="0"
+                to="79"
+                duration="0"
+                suffix="+"
+                class="sc-counter text-lg"
+                >79+</sc-counter
+              >
+            </div>
+          </article>
+
+          <!-- Reading Progress & Back to Top -->
+          <article class="pg-card flex flex-col gap-4">
+            <h3 class="m-0 text-sm font-semibold">
+              Reading Progress &amp; Back to Top
+            </h3>
+            <sc-reading-progress
+              id="pg-reading-progress"
+              aria-label="Page reading progress"
+              class="sc-reading-progress"
+            >
+              <span class="sc-reading-progress-bar"></span>
+            </sc-reading-progress>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs text-muted-foreground"
+                >Updates live as the page scrolls.</span
+              >
+              <sc-back-to-top
+                id="pg-back-to-top"
+                always-visible
+                class="sc-back-to-top"
+              >
+                <button type="button" class="sc-btn sc-btn--outline sc-btn--sm">
+                  Back to top ↑
+                </button>
+              </sc-back-to-top>
+            </div>
+          </article>
+
+          <!-- Sidebar -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Sidebar</h3>
+            <sc-sidebar id="pg-sidebar" class="sc-sidebar">
+              <aside class="sc-sidebar-rail" aria-label="Workspace navigation">
+                <button
+                  type="button"
+                  data-sidebar-toggle
+                  class="sc-btn sc-btn--outline sc-btn--sm"
+                  aria-label="Toggle sidebar"
+                >
+                  ☰
+                </button>
+                <a
+                  href="#sec-overlays"
+                  class="rounded-sm px-2 py-1 text-xs text-foreground hover:bg-accent"
+                  ><span class="sc-sidebar-label">Primitives</span></a
+                >
+                <a
+                  href="#sec-foundations"
+                  class="rounded-sm px-2 py-1 text-xs text-foreground hover:bg-accent"
+                  ><span class="sc-sidebar-label">Foundations</span></a
+                >
+              </aside>
+              <div class="sc-sidebar-main">
+                <strong class="text-xs font-semibold">Main Workspace</strong>
+                <p class="m-0 text-xs text-muted-foreground">
+                  Logical border-inline-end rail flips seamlessly in RTL.
+                </p>
+              </div>
+            </sc-sidebar>
+          </article>
+
+          <!-- Infinite Scroll -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Infinite Scroll</h3>
+            <sc-infinite-scroll
+              id="pg-infinite-scroll"
+              manual
+              class="sc-infinite-scroll"
+            >
+              <ul
+                id="pg-infinite-feed-list"
+                class="m-0 flex list-none flex-col gap-2 p-0"
+              >
+                <li
+                  class="rounded-md border border-border bg-muted/30 px-3 py-2 text-xs"
+                >
+                  Registry entry #1
+                </li>
+                <li
+                  class="rounded-md border border-border bg-muted/30 px-3 py-2 text-xs"
+                >
+                  Registry entry #2
+                </li>
+              </ul>
+              <button
+                type="button"
+                data-load-more
+                class="sc-btn sc-btn--outline sc-btn--sm self-start"
+              >
+                Load more
+              </button>
+            </sc-infinite-scroll>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 13: Keyboard Navigation Map -->
       <section aria-labelledby="sec-keyboard" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-keyboard" class="text-lg font-semibold">
-            12. Keyboard Navigation Map
+            13. Keyboard Navigation Map
           </h2>
           <span class="pg-badge">WAI-ARIA APG · LTR &amp; RTL</span>
         </div>
@@ -2659,11 +2909,11 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </article>
       </section>
 
-      <!-- Section 13: WebMCP Agent Bridge -->
+      <!-- Section 14: WebMCP Agent Bridge -->
       <section aria-labelledby="sec-agent" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-agent" class="text-lg font-semibold">
-            13. WebMCP Agent Bridge Inspector
+            14. WebMCP Agent Bridge Inspector
           </h2>
           <span class="pg-badge">@ui-sdk/web/agent</span>
         </div>
