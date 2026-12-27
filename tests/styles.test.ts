@@ -20,16 +20,22 @@ const NON_UI_SDK_MODULES = new Set([
   "counter.ts",
   "data-table.ts",
   "empty-state.ts",
+  "filter-bar.ts",
   "infinite-scroll.ts",
   "kbd.ts",
   "lightbox.ts",
+  "mini-cart.ts",
   "pricing-toggle.ts",
+  "product-gallery.ts",
+  "quick-view.ts",
   "reading-progress.ts",
   "show-more.ts",
   "sidebar.ts",
   "skeleton.ts",
   "spinner.ts",
   "steps.ts",
+  "sticky-atc.ts",
+  "swatches.ts",
   "toc.ts",
 ]);
 
@@ -69,6 +75,12 @@ describe("RTL logical styles and standalone CSS", () => {
       ".sc-reading-progress",
       ".sc-sidebar",
       ".sc-infinite-scroll",
+      ".sc-swatches",
+      ".sc-mini-cart",
+      ".sc-quick-view-dialog",
+      ".sc-product-gallery",
+      ".sc-sticky-atc",
+      ".sc-filter-bar",
     ]) {
       expect(css).toContain(selector);
     }
@@ -81,7 +93,7 @@ describe("RTL logical styles and standalone CSS", () => {
       .filter((name) => name.endsWith(".ts"))
       .sort();
 
-    expect(files.length).toBe(79);
+    expect(files.length).toBe(85);
 
     for (const file of files) {
       const source = fs.readFileSync(path.join(uiDir, file), "utf8");

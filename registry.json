@@ -613,6 +613,44 @@
       "files": [
         { "path": "registry/ui/infinite-scroll.ts", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "swatches",
+      "type": "registry:ui",
+      "title": "Swatches",
+      "files": [{ "path": "registry/ui/swatches.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "mini-cart",
+      "type": "registry:ui",
+      "title": "Mini Cart",
+      "files": [{ "path": "registry/ui/mini-cart.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "quick-view",
+      "type": "registry:ui",
+      "title": "Quick View",
+      "files": [{ "path": "registry/ui/quick-view.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "product-gallery",
+      "type": "registry:ui",
+      "title": "Product Gallery",
+      "files": [
+        { "path": "registry/ui/product-gallery.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "sticky-atc",
+      "type": "registry:ui",
+      "title": "Sticky Add to Cart",
+      "files": [{ "path": "registry/ui/sticky-atc.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "filter-bar",
+      "type": "registry:ui",
+      "title": "Filter Bar",
+      "files": [{ "path": "registry/ui/filter-bar.ts", "type": "registry:ui" }]
     }
   ]
 }

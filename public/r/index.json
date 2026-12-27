@@ -502,6 +502,42 @@
       "type": "registry:ui",
       "title": "Infinite Scroll",
       "files": ["registry/ui/infinite-scroll.ts"]
+    },
+    {
+      "name": "swatches",
+      "type": "registry:ui",
+      "title": "Swatches",
+      "files": ["registry/ui/swatches.ts"]
+    },
+    {
+      "name": "mini-cart",
+      "type": "registry:ui",
+      "title": "Mini Cart",
+      "files": ["registry/ui/mini-cart.ts"]
+    },
+    {
+      "name": "quick-view",
+      "type": "registry:ui",
+      "title": "Quick View",
+      "files": ["registry/ui/quick-view.ts"]
+    },
+    {
+      "name": "product-gallery",
+      "type": "registry:ui",
+      "title": "Product Gallery",
+      "files": ["registry/ui/product-gallery.ts"]
+    },
+    {
+      "name": "sticky-atc",
+      "type": "registry:ui",
+      "title": "Sticky Add to Cart",
+      "files": ["registry/ui/sticky-atc.ts"]
+    },
+    {
+      "name": "filter-bar",
+      "type": "registry:ui",
+      "title": "Filter Bar",
+      "files": ["registry/ui/filter-bar.ts"]
     }
   ]
 }

@@ -68,6 +68,12 @@ import "../registry/ui/back-to-top";
 import "../registry/ui/reading-progress";
 import "../registry/ui/sidebar";
 import "../registry/ui/infinite-scroll";
+import "../registry/ui/swatches";
+import "../registry/ui/mini-cart";
+import "../registry/ui/quick-view";
+import "../registry/ui/product-gallery";
+import "../registry/ui/sticky-atc";
+import "../registry/ui/filter-bar";
 
 import { mountAgentBridge } from "../registry/lib/agent";
 
@@ -489,3 +495,14 @@ infiniteScrollEl?.addEventListener("loadmore", () => {
     infiniteScrollEl.done = true;
   }
 });
+
+// 14. Commerce Kit sticky Add-to-Cart demo
+const stickyAtcStatus = document.getElementById("pg-sticky-atc-status");
+document
+  .getElementById("pg-sticky-atc")
+  ?.addEventListener("addtocart", (event) => {
+    const sku = (event as CustomEvent<{ sku?: string }>).detail?.sku ?? "";
+    if (stickyAtcStatus) {
+      stickyAtcStatus.textContent = sku ? `Added ${sku}` : "Added to cart";
+    }
+  });

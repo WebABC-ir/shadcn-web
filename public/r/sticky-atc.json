@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sticky-atc",
+  "type": "registry:ui",
+  "title": "Sticky Add to Cart",
+  "files": [
+    {
+      "path": "registry/ui/sticky-atc.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-sticky-atc>` — Zero-React Light DOM sticky Add-to-Cart bar.\n * Observes a `target` selector (primary Add-to-Cart button) and reveals when it\n * scrolls out of view (unless `always-visible` is set). Dispatches `addtocart`.\n */\nexport class ScStickyAtcElement extends HTMLElement {\n  private observer: IntersectionObserver | null = null;\n\n  connectedCallback() {\n    this.addEventListener(\"click\", this.handleClick);\n    const selector = this.getAttribute(\"target\");\n    if (\n      selector &&\n      !this.hasAttribute(\"always-visible\") &&\n      typeof IntersectionObserver !== \"undefined\"\n    ) {\n      const targetEl = document.querySelector(selector);\n      if (targetEl) {\n        this.observer = new IntersectionObserver(\n          (entries) => {\n            const visible = entries.some((entry) => entry.isIntersecting);\n            this.hidden = visible;\n            this.toggleAttribute(\"data-visible\", !visible);\n          },\n          { threshold: 0 },\n        );\n        this.observer.observe(targetEl);\n        return;\n      }\n    }\n    this.setAttribute(\"data-visible\", \"\");\n  }\n\n  disconnectedCallback() {\n    this.observer?.disconnect();\n    this.observer = null;\n    this.removeEventListener(\"click\", this.handleClick);\n  }\n\n  private handleClick = (event: Event) => {\n    const target = event.target;\n    if (!(target instanceof Element) || !target.closest(\"[data-atc-action]\")) {\n      return;\n    }\n    this.dispatchEvent(\n      new CustomEvent(\"addtocart\", {\n        bubbles: true,\n        detail: { sku: this.getAttribute(\"sku\") ?? \"\" },\n      }),\n    );\n  };\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-sticky-atc\")\n) {\n  customElements.define(\"sc-sticky-atc\", ScStickyAtcElement);\n}\n\nexport const stickyAtcClasses = {\n  root: \"flex items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-border bg-card px-4 py-3 text-start text-card-foreground shadow-[var(--popover-shadow)]\",\n} as const;\n"
+    }
+  ]
+}

@@ -92,14 +92,24 @@ const NATIVE_WIDGETS = [
   "infinite-scroll",
 ] as const;
 
+const COMMERCE_KIT = [
+  "swatches",
+  "mini-cart",
+  "quick-view",
+  "product-gallery",
+  "sticky-atc",
+  "filter-bar",
+] as const;
+
 const ALL_COMPONENTS = [
   ...UI_SDK_PRIMITIVES,
   ...ZERO_JS_FOUNDATIONS,
   ...NATIVE_WIDGETS,
+  ...COMMERCE_KIT,
 ] as const;
 
-describe("79-component registry inventory (53 @ui-sdk/web + 12 foundations + 14 native widgets)", () => {
-  test("registry.json declares all 79 ui components without duplicates", () => {
+describe("85-component registry inventory (53 @ui-sdk/web + 12 foundations + 14 native widgets + 6 commerce kit)", () => {
+  test("registry.json declares all 85 ui components without duplicates", () => {
     const manifest = JSON.parse(
       fs.readFileSync(path.join(ROOT, "registry.json"), "utf8"),
     ) as { items: Array<{ name: string; type: string }> };
@@ -109,7 +119,7 @@ describe("79-component registry inventory (53 @ui-sdk/web + 12 foundations + 14 
       .map((item) => item.name);
 
     expect(new Set(uiItems).size).toBe(uiItems.length);
-    expect(uiItems.length).toBe(79);
+    expect(uiItems.length).toBe(85);
 
     for (const name of ALL_COMPONENTS) {
       expect(uiItems).toContain(name);
