@@ -348,7 +348,7 @@ const resizableStatus = document.getElementById("pg-resizable-status");
 document
   .getElementById("pg-resizable")
   ?.addEventListener("layoutchange", (event) => {
-    const layout = (event as CustomEvent<{ layout?: number[] }>).detail?.layout;
+    const layout = (event as CustomEvent<{ value?: number[] }>).detail?.value;
     if (resizableStatus && Array.isArray(layout) && layout.length >= 2) {
       resizableStatus.textContent = `Layout: ${Math.round(layout[0])}% / ${Math.round(layout[1])}%`;
     }
