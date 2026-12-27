@@ -16,7 +16,7 @@ const registryPath = path.join(root, "registry.json");
 const outDir = path.join(root, "public", "r");
 
 /**
- * Exact `@ui-sdk/web/*` entry modules backing the 45 shadcn-web UI primitives
+ * Exact `@ui-sdk/web/*` entry modules backing the 53 shadcn-web UI primitives
  * (plus `overlays` for `<ui-overlay-host>` and `calendar` embedded by `date-picker`).
  */
 const UI_SDK_ENTRIES = new Set([
@@ -29,6 +29,7 @@ const UI_SDK_ENTRIES = new Set([
   "carousel",
   "checkbox",
   "collapsible",
+  "color-picker",
   "combobox",
   "command",
   "date-input",
@@ -38,7 +39,9 @@ const UI_SDK_ENTRIES = new Set([
   "field",
   "file-input",
   "hover-card",
+  "image-cropper",
   "input",
+  "label",
   "listbox",
   "menu",
   "menubar",
@@ -63,10 +66,15 @@ const UI_SDK_ENTRIES = new Set([
   "tabs",
   "textarea",
   "time-input",
+  "timeline",
   "toast",
   "toggle",
+  "token-input",
   "toolbar",
   "tooltip",
+  "tree",
+  "trigger-menu",
+  "waterfall",
 ]);
 
 const manifest = JSON.parse(fs.readFileSync(registryPath, "utf8"));

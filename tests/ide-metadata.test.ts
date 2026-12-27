@@ -52,6 +52,14 @@ const BACKING_MODULES = [
   "file-input",
   "listbox",
   "resizable",
+  "color-picker",
+  "image-cropper",
+  "label",
+  "timeline",
+  "token-input",
+  "tree",
+  "trigger-menu",
+  "waterfall",
 ];
 
 const CORE_TAGS = [
@@ -104,10 +112,18 @@ const CORE_TAGS = [
   "ui-file-input",
   "ui-listbox",
   "ui-resizable",
+  "ui-color-picker",
+  "ui-image-cropper",
+  "ui-label",
+  "ui-timeline",
+  "ui-token-input",
+  "ui-tree",
+  "ui-trigger-menu",
+  "ui-waterfall",
 ];
 
 describe("IDE and Custom Elements metadata", () => {
-  test("custom-elements.json covers all 47 backing @ui-sdk/web modules", () => {
+  test("custom-elements.json covers all 55 backing @ui-sdk/web modules", () => {
     const cemPath = path.join(root, "custom-elements.json");
     expect(fs.existsSync(cemPath)).toBe(true);
 

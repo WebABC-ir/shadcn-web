@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline",
+  "type": "registry:ui",
+  "title": "Timeline",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/timeline.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/timeline\";\n\nexport { createTimelineController } from \"@ui-sdk/web/timeline\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/timeline` Light DOM parts.\n */\nexport const timelineClasses = {\n  root: \"flex flex-col gap-3 text-start\",\n  item: \"relative flex flex-col gap-0.5 ps-6 text-start outline-none focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-ring\",\n  marker:\n    \"absolute top-1.5 start-0 size-2.5 rounded-full border-2 border-primary bg-background data-[status=completed]:bg-primary\",\n  connector: \"absolute top-4 bottom-0 start-1 w-px bg-border\",\n  title: \"text-sm font-medium text-foreground\",\n  time: \"font-mono text-xs text-muted-foreground tabular-nums\",\n  description: \"text-xs text-muted-foreground\",\n} as const;\n"
+    }
+  ]
+}

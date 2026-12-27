@@ -6,6 +6,7 @@ import { avatarClasses } from "../registry/ui/avatar";
 import { carouselClasses } from "../registry/ui/carousel";
 import { checkboxClasses } from "../registry/ui/checkbox";
 import { collapsibleClasses } from "../registry/ui/collapsible";
+import { colorPickerClasses } from "../registry/ui/color-picker";
 import { commandClasses } from "../registry/ui/command";
 import { dateInputClasses } from "../registry/ui/date-input";
 import { calendarClasses, datePickerClasses } from "../registry/ui/date-picker";
@@ -13,7 +14,9 @@ import { drawerClasses, drawerContentVariants } from "../registry/ui/drawer";
 import { fieldClasses } from "../registry/ui/field";
 import { fileInputClasses } from "../registry/ui/file-input";
 import { hoverCardClasses } from "../registry/ui/hover-card";
+import { imageCropperClasses } from "../registry/ui/image-cropper";
 import { inputClasses } from "../registry/ui/input";
+import { labelClasses } from "../registry/ui/label";
 import { listboxClasses } from "../registry/ui/listbox";
 import { menuClasses } from "../registry/ui/menu";
 import { menubarClasses } from "../registry/ui/menubar";
@@ -35,13 +38,18 @@ import { sliderClasses } from "../registry/ui/slider";
 import { switchClasses } from "../registry/ui/switch";
 import { textareaClasses } from "../registry/ui/textarea";
 import { timeInputClasses } from "../registry/ui/time-input";
+import { timelineClasses } from "../registry/ui/timeline";
 import { toastClasses, toastVariants } from "../registry/ui/toast";
 import {
   toggleGroupClasses,
   toggleVariants,
 } from "../registry/ui/toggle-group";
+import { tokenInputClasses } from "../registry/ui/token-input";
 import { toolbarClasses } from "../registry/ui/toolbar";
 import { tooltipClasses } from "../registry/ui/tooltip";
+import { treeClasses } from "../registry/ui/tree";
+import { triggerMenuClasses } from "../registry/ui/trigger-menu";
+import { waterfallClasses } from "../registry/ui/waterfall";
 
 describe("component variant builders", () => {
   test("drawerContentVariants resolves side variants and caller overrides", () => {
@@ -131,5 +139,16 @@ describe("component class presets", () => {
     expect(fileInputClasses.root).toContain("text-start");
     expect(listboxClasses.indicator).toContain("ms-auto");
     expect(resizableClasses.panel).toContain("text-start");
+  });
+
+  test("color-picker, image-cropper, label, timeline, token-input, tree, trigger-menu, and waterfall presets expose logical styling", () => {
+    expect(colorPickerClasses.root).toContain("text-start");
+    expect(imageCropperClasses.root).toContain("text-start");
+    expect(labelClasses.root).toContain("text-start");
+    expect(timelineClasses.item).toContain("ps-6");
+    expect(tokenInputClasses.root).toContain("text-start");
+    expect(treeClasses.group).toContain("ps-4");
+    expect(triggerMenuClasses.content).toContain("text-start");
+    expect(waterfallClasses.rowHeader).toContain("pe-2");
   });
 });

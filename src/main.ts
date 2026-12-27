@@ -46,6 +46,14 @@ import "../registry/ui/time-input";
 import "../registry/ui/file-input";
 import "../registry/ui/listbox";
 import "../registry/ui/resizable";
+import "../registry/ui/color-picker";
+import "../registry/ui/image-cropper";
+import "../registry/ui/label";
+import "../registry/ui/timeline";
+import "../registry/ui/token-input";
+import "../registry/ui/tree";
+import "../registry/ui/trigger-menu";
+import "../registry/ui/waterfall";
 
 import { mountAgentBridge } from "../registry/lib/agent";
 
@@ -113,7 +121,7 @@ confirmBtn?.addEventListener("click", async () => {
 document.getElementById("pg-toast-default")?.addEventListener("click", () => {
   toast({
     title: "Registry synced",
-    description: "49 shadcn-web manifests are up to date.",
+    description: "57 shadcn-web manifests are up to date.",
   });
 });
 
@@ -133,7 +141,7 @@ document.getElementById("pg-toast-error")?.addEventListener("click", () => {
 
 document.getElementById("pg-toast-promise")?.addEventListener("click", () => {
   const job = new Promise<string>((resolve) => {
-    setTimeout(() => resolve("Deployed 45 primitives"), 900);
+    setTimeout(() => resolve("Deployed 53 primitives"), 900);
   });
   toast.promise(job, {
     loading: { title: "Publishing registry..." },
@@ -345,3 +353,107 @@ document
       resizableStatus.textContent = `Layout: ${Math.round(layout[0])}% / ${Math.round(layout[1])}%`;
     }
   });
+
+// 12. Color picker, image cropper, tree, token input, trigger menu & waterfall
+const colorStatus = document.getElementById("pg-color-status");
+document
+  .getElementById("pg-color-picker")
+  ?.addEventListener("valuechange", (event) => {
+    const value = (event as CustomEvent<{ value?: string }>).detail?.value;
+    if (colorStatus && value) {
+      colorStatus.textContent = value;
+    }
+  });
+
+const cropperEl = document.getElementById("pg-cropper") as
+  (HTMLElement & { src?: string }) | null;
+const cropperStatus = document.getElementById("pg-cropper-status");
+if (cropperEl) {
+  const svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#e2e8f0"/><circle cx="460" cy="120" r="52" fill="#f8fafc"/><path d="M0 240 160 130l130 95 140-115 210 130v120H0z" fill="#64748b"/><path d="M0 300l220-75 170 65 250-55v125H0z" fill="#1e293b"/></svg>';
+  cropperEl.setAttribute(
+    "src",
+    `data:image/svg+xml,${encodeURIComponent(svg)}`,
+  );
+  cropperEl.addEventListener("cropchange", (event) => {
+    const crop = (
+      event as CustomEvent<{
+        crop?: { x: number; y: number; width: number; height: number };
+      }>
+    ).detail?.crop;
+    if (cropperStatus && crop) {
+      cropperStatus.textContent = `${Math.round(crop.width)}×${Math.round(crop.height)}`;
+    }
+  });
+}
+
+const treeStatus = document.getElementById("pg-tree-status");
+document.getElementById("pg-tree")?.addEventListener("valuechange", (event) => {
+  const value = (event as CustomEvent<{ value?: string }>).detail?.value;
+  if (treeStatus && value) {
+    treeStatus.textContent = `Selected: ${value}`;
+  }
+});
+
+const mentionItems = [
+  { value: "ada", label: "Ada Lovelace" },
+  { value: "grace", label: "Grace Hopper" },
+  { value: "linus", label: "Linus Torvalds" },
+];
+
+const tokenTriggerMenu = document.getElementById("pg-token-trigger-menu") as
+  (HTMLElement & { triggers?: unknown[] }) | null;
+if (tokenTriggerMenu) {
+  tokenTriggerMenu.triggers = [
+    { char: "@", type: "mention", items: mentionItems },
+  ];
+}
+
+const standaloneTriggerMenu = document.getElementById("pg-trigger-menu") as
+  (HTMLElement & { triggers?: unknown[] }) | null;
+const triggerStatus = document.getElementById("pg-trigger-status");
+if (standaloneTriggerMenu) {
+  standaloneTriggerMenu.triggers = [
+    { char: "@", type: "mention", items: mentionItems },
+  ];
+  standaloneTriggerMenu.addEventListener("select", (event) => {
+    const item = (
+      event as CustomEvent<{ item?: { label?: string; value?: string } }>
+    ).detail?.item;
+    if (triggerStatus && item?.label) {
+      triggerStatus.textContent = `Inserted: ${item.label}`;
+    }
+  });
+}
+
+const waterfallEl = document.getElementById("pg-waterfall") as
+  | (HTMLElement & {
+      items?: Array<{
+        value: string;
+        label: string;
+        start: number;
+        duration: number;
+      }>;
+      getBarLabel?: (
+        item: { value: string },
+        timing: { start: number; duration: number },
+      ) => string;
+    })
+  | null;
+if (waterfallEl) {
+  const trace = [
+    { value: "document", label: "index.html", start: 0, duration: 120 },
+    { value: "styles", label: "shadcn-web.css", start: 130, duration: 80 },
+    { value: "registry", label: "ui-sdk.js", start: 140, duration: 240 },
+    { value: "agent", label: "webmcp.js", start: 380, duration: 95 },
+  ];
+  const sizes: Record<string, string> = {
+    document: "12 kB",
+    styles: "34 kB",
+    registry: "18 kB",
+    agent: "4 kB",
+  };
+  waterfallEl.getBarLabel = (item, { start, duration }) =>
+    `${sizes[item.value] ?? ""}, starts at ${start}ms, takes ${duration}ms`;
+  waterfallEl.items = trace;
+}

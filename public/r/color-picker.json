@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-picker",
+  "type": "registry:ui",
+  "title": "Color Picker",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/color-picker.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/color-picker\";\n\nexport { createColorPickerController } from \"@ui-sdk/web/color-picker\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/color-picker` Light DOM parts.\n */\nexport const colorPickerClasses = {\n  root: \"flex flex-col gap-3 text-start\",\n  area: \"relative h-36 w-full cursor-crosshair overflow-hidden rounded-md border border-border [background:var(--color-area-background)]\",\n  areaThumb:\n    \"size-4 rounded-full border-2 border-white shadow-sm [background:var(--color-picker-color)] focus-visible:outline-2 focus-visible:outline-ring\",\n  slider:\n    \"relative h-3 w-full cursor-pointer rounded-full border border-border [background:var(--color-slider-background)]\",\n  sliderThumb:\n    \"size-4 rounded-full border-2 border-white shadow-sm [background:var(--color-picker-color)] focus-visible:outline-2 focus-visible:outline-ring\",\n  input:\n    \"flex h-9 w-full rounded-md border border-border bg-background px-3 font-mono text-sm text-foreground shadow-xs focus-visible:outline-2 focus-visible:outline-ring\",\n  swatch:\n    \"size-9 shrink-0 rounded-md border border-border [background:var(--color-picker-color)]\",\n  swatches: \"flex flex-wrap items-center gap-1.5\",\n  swatchItem:\n    \"size-6 cursor-pointer rounded-sm border border-border transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-ring\",\n} as const;\n"
+    }
+  ]
+}

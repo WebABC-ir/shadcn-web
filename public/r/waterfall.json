@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "waterfall",
+  "type": "registry:ui",
+  "title": "Waterfall",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/waterfall.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/waterfall\";\n\nexport {\n  createWaterfallController,\n  visibleWaterfallRows,\n} from \"@ui-sdk/web/waterfall\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/waterfall` Light DOM parts.\n */\nexport const waterfallClasses = {\n  root: \"flex flex-col overflow-hidden rounded-md border border-border bg-background text-start text-xs\",\n  headerRow:\n    \"grid grid-cols-[minmax(7rem,1fr)_4.5rem_2fr] items-center border-b border-border bg-muted/40 px-2 py-1.5 font-medium text-muted-foreground\",\n  row: \"grid grid-cols-[minmax(7rem,1fr)_4.5rem_2fr] items-center border-b border-border px-2 py-1.5 last:border-b-0 hover:bg-accent/50 data-[selected]:bg-accent\",\n  rowHeader: \"truncate pe-2 font-mono text-foreground\",\n  cell: \"font-mono text-muted-foreground tabular-nums\",\n  bar: \"relative h-4 w-full rounded-xs bg-muted/40\",\n} as const;\n"
+    }
+  ]
+}

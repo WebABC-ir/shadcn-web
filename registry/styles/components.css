@@ -1594,4 +1594,252 @@
     outline: 2px solid var(--ring);
     outline-offset: -2px;
   }
+
+  /* Color Picker */
+  .sc-color-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: start;
+  }
+  .sc-color-picker-area {
+    position: relative;
+    height: 8rem;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--color-area-background);
+    cursor: crosshair;
+  }
+  .sc-color-picker-slider {
+    position: relative;
+    height: 0.75rem;
+    width: 100%;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: var(--color-slider-background);
+    cursor: pointer;
+  }
+  .sc-color-picker-thumb {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 9999px;
+    border: 2px solid #fff;
+    background: var(--color-picker-color);
+    box-shadow: var(--surface-shadow);
+  }
+  .sc-color-picker-swatch {
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--color-picker-color);
+  }
+
+  /* Image Cropper */
+  .sc-image-cropper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: start;
+  }
+  .sc-image-cropper-viewport {
+    position: relative;
+    height: 11rem;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--muted);
+    padding: 0.5rem;
+    user-select: none;
+  }
+  .sc-image-cropper-selection {
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 0 9999px rgb(0 0 0 / 0.4);
+  }
+  .sc-image-cropper-handle {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 9999px;
+    border: 2px solid var(--primary);
+    background-color: var(--background);
+  }
+
+  /* Label */
+  .sc-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--foreground);
+    text-align: start;
+    user-select: none;
+  }
+
+  /* Timeline */
+  .sc-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: start;
+  }
+  .sc-timeline-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-inline-start: 1.5rem;
+    text-align: start;
+  }
+  .sc-timeline-marker {
+    position: absolute;
+    inset-block-start: 0.35rem;
+    inset-inline-start: 0;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+    border: 2px solid var(--primary);
+    background-color: var(--background);
+  }
+  .sc-timeline-connector {
+    position: absolute;
+    inset-block-start: 1.1rem;
+    inset-block-end: -0.75rem;
+    inset-inline-start: 0.25rem;
+    width: 1px;
+    background-color: var(--border);
+  }
+
+  /* Token Input */
+  .sc-token-input {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: var(--control-height);
+    width: 100%;
+    padding-block: 0.375rem;
+    padding-inline: 0.625rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    text-align: start;
+    box-shadow: var(--surface-shadow);
+  }
+  .sc-token-input:focus-within {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+  }
+  .sc-token-input-token {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-block: 0.125rem;
+    padding-inline: 0.375rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background-color: var(--secondary);
+    color: var(--secondary-foreground);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  /* Tree */
+  .sc-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.375rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    font-size: 0.875rem;
+    text-align: start;
+    box-shadow: var(--surface-shadow);
+  }
+  .sc-tree-label {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding-block: 0.25rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    user-select: none;
+  }
+  .sc-tree-label:hover,
+  .sc-tree-label[data-selected] {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .sc-tree-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-inline-start: 1rem;
+  }
+
+  /* Trigger Menu */
+  .sc-trigger-menu-content {
+    min-width: 12rem;
+    padding: 0.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    text-align: start;
+    box-shadow: var(--popover-shadow);
+  }
+  .sc-trigger-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.375rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    text-align: start;
+    cursor: pointer;
+  }
+  .sc-trigger-menu-item[data-highlighted],
+  .sc-trigger-menu-item:hover {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /* Waterfall */
+  .sc-waterfall {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    font-size: 0.75rem;
+    text-align: start;
+  }
+  .sc-waterfall-header-row,
+  .sc-waterfall-row {
+    display: grid;
+    grid-template-columns: minmax(7rem, 1fr) 4.5rem 2fr;
+    align-items: center;
+    padding-block: 0.375rem;
+    padding-inline: 0.5rem;
+    border-block-end: 1px solid var(--border);
+  }
+  .sc-waterfall-header-row {
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+    font-weight: 500;
+  }
+  .sc-waterfall-row:last-child {
+    border-block-end: 0;
+  }
 }

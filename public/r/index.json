@@ -298,6 +298,54 @@
       "type": "registry:ui",
       "title": "Resizable",
       "files": ["registry/ui/resizable.ts"]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "files": ["registry/ui/color-picker.ts"]
+    },
+    {
+      "name": "image-cropper",
+      "type": "registry:ui",
+      "title": "Image Cropper",
+      "files": ["registry/ui/image-cropper.ts"]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "files": ["registry/ui/label.ts"]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "files": ["registry/ui/timeline.ts"]
+    },
+    {
+      "name": "token-input",
+      "type": "registry:ui",
+      "title": "Token Input",
+      "files": ["registry/ui/token-input.ts"]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "files": ["registry/ui/tree.ts"]
+    },
+    {
+      "name": "trigger-menu",
+      "type": "registry:ui",
+      "title": "Trigger Menu",
+      "files": ["registry/ui/trigger-menu.ts"]
+    },
+    {
+      "name": "waterfall",
+      "type": "registry:ui",
+      "title": "Waterfall",
+      "files": ["registry/ui/waterfall.ts"]
     }
   ]
 }

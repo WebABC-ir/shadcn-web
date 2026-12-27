@@ -367,6 +367,68 @@
       "title": "Resizable",
       "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
       "files": [{ "path": "registry/ui/resizable.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [
+        { "path": "registry/ui/color-picker.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "image-cropper",
+      "type": "registry:ui",
+      "title": "Image Cropper",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [
+        { "path": "registry/ui/image-cropper.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/label.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/timeline.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "token-input",
+      "type": "registry:ui",
+      "title": "Token Input",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/token-input.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/tree.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "trigger-menu",
+      "type": "registry:ui",
+      "title": "Trigger Menu",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [
+        { "path": "registry/ui/trigger-menu.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "waterfall",
+      "type": "registry:ui",
+      "title": "Waterfall",
+      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "files": [{ "path": "registry/ui/waterfall.ts", "type": "registry:ui" }]
     }
   ]
 }

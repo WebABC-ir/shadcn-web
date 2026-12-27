@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "token-input",
+  "type": "registry:ui",
+  "title": "Token Input",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/token-input.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/token-input\";\n\nexport {\n  createTokenInputController,\n  defaultCodec,\n  fromText,\n  toLabel,\n  toText,\n} from \"@ui-sdk/web/token-input\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/token-input` Light DOM parts.\n */\nexport const tokenInputClasses = {\n  root: \"flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1.5 text-start text-sm text-foreground shadow-xs focus-within:outline-2 focus-within:outline-ring\",\n  editor: \"min-w-24 flex-1 text-start outline-none\",\n  token:\n    \"inline-flex items-center gap-1 rounded-sm border border-border bg-secondary px-1.5 py-0.5 text-xs font-medium text-secondary-foreground\",\n  tokenRemove:\n    \"inline-flex size-4 cursor-pointer items-center justify-center rounded-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground\",\n} as const;\n"
+    }
+  ]
+}

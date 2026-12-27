@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label",
+  "type": "registry:ui",
+  "title": "Label",
+  "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+  "files": [
+    {
+      "path": "registry/ui/label.ts",
+      "type": "registry:ui",
+      "content": "import \"@ui-sdk/web/label\";\n\n/**\n * Tailwind CSS v4 class presets for `@ui-sdk/web/label` Light DOM parts.\n */\nexport const labelClasses = {\n  root: \"inline-flex items-center gap-2 text-start text-sm font-medium leading-none text-foreground select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50\",\n} as const;\n"
+    }
+  ]
+}

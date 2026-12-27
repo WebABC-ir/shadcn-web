@@ -2284,6 +2284,538 @@
       ]
     },
     {
+      "name": "ui-color-picker",
+      "description": {
+        "kind": "markdown",
+        "value": "Choose a color by dragging across an area and along sliders, typing any CSS color, or picking a preset.\n\nUse the following composition to build a `ui-color-picker`:\n\n```text\nui-color-picker\n├── ui-color-picker-area\n│   ├── ui-color-picker-area-canvas\n│   └── ui-color-picker-area-thumb\n├── ui-color-picker-slider\n│   └── ui-color-picker-slider-thumb\n├── ui-color-picker-slider\n│   └── ui-color-picker-slider-thumb\n├── ui-color-picker-swatch\n├── ui-color-picker-input\n├── ui-color-picker-channel-input\n├── ui-color-picker-eye-dropper\n└── ui-color-picker-swatches\n    ├── ui-color-picker-swatch-item\n    └── ui-color-picker-swatch-item\n```\n\nEvery part is optional, so use the ones your picker needs.\n\n- **ui-color-picker** holds the value and is a group around the parts.\n- **ui-color-picker-area** edits two channels, like saturation across and brightness up. A press moves the thumb there and starts a drag. Its background is `--color-area-background`, so give it a size and that background.\n- **ui-color-picker-area-canvas** paints the area pixel by pixel, for channels no gradient can draw, like OKLCH's chroma and lightness.\n- **ui-color-picker-area-thumb** shows where the color sits in the area. It's a slider that screen readers hear as both channels.\n- **ui-color-picker-slider** edits one `channel`, like `hue` or `alpha`, drawn by `--color-slider-background`.\n- **ui-color-picker-slider-thumb** shows where the channel sits along its slider.\n- **ui-color-picker-swatch** shows the color, named for screen readers, like \"vivid blue\".\n- **ui-color-picker-input** wraps an `<input>`, which reads any CSS color when you press Enter or leave it. Text that isn't a color goes back to the value.\n- **ui-color-picker-channel-input** edits one `channel` as a number, in the units people read it in, like 0 to 255 for red.\n- **ui-color-picker-eye-dropper** picks a color from anywhere on the screen, where the browser can.\n- **ui-color-picker-swatches** and **ui-color-picker-swatch-item** are a list of preset colors.\n\nEach part writes the color as `--color-picker-color`, so a thumb or a swatch fills itself with `background: var(--color-picker-color)`. The picker is form-associated, so it submits its value like a native input. The inputs, the canvas, the eye dropper and preset items use the `<input>`, `<canvas>` or `<button>` you put inside them, or make one.\n\nParts: `<ui-color-picker-area>`, `<ui-color-picker-area-thumb>`, `<ui-color-picker-area-canvas>`, `<ui-color-picker-slider>`, `<ui-color-picker-slider-thumb>`, `<ui-color-picker-input>`, `<ui-color-picker-channel-input>`, `<ui-color-picker-swatch>`, `<ui-color-picker-eye-dropper>`, `<ui-color-picker-swatches>`, `<ui-color-picker-swatch-item>`.\n\nDefined by `import \"@ui-sdk/web/color-picker\"`.\n\nStyling hooks: `data-disabled` (Present when the picker is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the picker shows its color but can't change it), `data-required` (Present when the picker is required), `data-out-of-gamut` (Present while a drag or a key holds a color outside the gamut. The value is the closest color inside, and the parts move there once the change commits)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The value, as a CSS color, like `\"#0ea5e9\"` or `\"oklch(0.62 0.19 259)\"`. Pass it to control the picker.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-value",
+          "description": {
+            "kind": "markdown",
+            "value": "The value at first, when uncontrolled. A form reset returns to it.\n\n`string`"
+          }
+        },
+        {
+          "name": "space",
+          "description": {
+            "kind": "markdown",
+            "value": "The space the parts edit in, which decides their channels: `\"hsv\"` has hue, saturation and brightness, `\"hsl\"` hue, saturation and lightness, `\"srgb\"` red, green and blue, `\"oklch\"` lightness, chroma and hue.\n\n`\"hsv\" | \"hsl\" | \"srgb\" | \"oklch\"`"
+          },
+          "values": [
+            {
+              "name": "hsv"
+            },
+            {
+              "name": "hsl"
+            },
+            {
+              "name": "srgb"
+            },
+            {
+              "name": "oklch"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "description": {
+            "kind": "markdown",
+            "value": "How the value is written: `\"hex\"`, or a space in its CSS syntax, like `\"oklch\"`.\n\n`\"hsl\" | \"srgb\" | \"oklch\" | \"srgb-linear\" | \"display-p3\" | \"hwb\" | \"lab\" | \"lch\" | \"oklab\" | \"xyz-d65\" | \"xyz-d50\" | \"hex\"`"
+          },
+          "values": [
+            {
+              "name": "hsl"
+            },
+            {
+              "name": "srgb"
+            },
+            {
+              "name": "oklch"
+            },
+            {
+              "name": "srgb-linear"
+            },
+            {
+              "name": "display-p3"
+            },
+            {
+              "name": "hwb"
+            },
+            {
+              "name": "lab"
+            },
+            {
+              "name": "lch"
+            },
+            {
+              "name": "oklab"
+            },
+            {
+              "name": "xyz-d65"
+            },
+            {
+              "name": "xyz-d50"
+            },
+            {
+              "name": "hex"
+            }
+          ]
+        },
+        {
+          "name": "gamut",
+          "description": {
+            "kind": "markdown",
+            "value": "The colors the value can hold. A drag can go past the edge, and the value is the closest color inside it; once the drag ends, the picker moves there too. `\"p3\"` allows wide-gamut screens' colors, and `false` any color.\n\n`false | \"srgb\" | \"p3\"`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Disables every part: they can't be focused or changed, and the value isn't submitted.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "read-only",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps the parts focusable and the value submitted, but stops changes.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "required",
+          "description": {
+            "kind": "markdown",
+            "value": "Marks it required, with `data-required`. A color picker always has a value, so it never blocks a form.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "name",
+          "description": {
+            "kind": "markdown",
+            "value": "The name the value submits under. Without one, the picker submits nothing.\n\n`string`"
+          }
+        },
+        {
+          "name": "form",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of a form to belong to, when it isn't inside that form.\n\n`string`"
+          }
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-color-picker-area",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-color-picker>`.\n\nDefined by `import \"@ui-sdk/web/color-picker\"`.\n\nStyling hooks: `data-disabled` (Present when the picker is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the picker shows its color but can't change it), `data-required` (Present when the picker is required), `data-out-of-gamut` (Present while a drag or a key holds a color outside the gamut. The value is the closest color inside, and the parts move there once the change commits)."
+      },
+      "attributes": [
+        {
+          "name": "x",
+          "description": {
+            "kind": "markdown",
+            "value": "The channel across, left to right.\n\n`\"alpha\" | \"hue\" | \"saturation\" | \"brightness\" | \"lightness\" | \"chroma\" | \"red\" | \"green\" | \"blue\"`"
+          },
+          "values": [
+            {
+              "name": "alpha"
+            },
+            {
+              "name": "hue"
+            },
+            {
+              "name": "saturation"
+            },
+            {
+              "name": "brightness"
+            },
+            {
+              "name": "lightness"
+            },
+            {
+              "name": "chroma"
+            },
+            {
+              "name": "red"
+            },
+            {
+              "name": "green"
+            },
+            {
+              "name": "blue"
+            }
+          ]
+        },
+        {
+          "name": "y",
+          "description": {
+            "kind": "markdown",
+            "value": "The channel up, bottom to top.\n\n`\"alpha\" | \"hue\" | \"saturation\" | \"brightness\" | \"lightness\" | \"chroma\" | \"red\" | \"green\" | \"blue\"`"
+          },
+          "values": [
+            {
+              "name": "alpha"
+            },
+            {
+              "name": "hue"
+            },
+            {
+              "name": "saturation"
+            },
+            {
+              "name": "brightness"
+            },
+            {
+              "name": "lightness"
+            },
+            {
+              "name": "chroma"
+            },
+            {
+              "name": "red"
+            },
+            {
+              "name": "green"
+            },
+            {
+              "name": "blue"
+            }
+          ]
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-color-picker> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-color-picker-area-thumb",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-color-picker>`.\n\nDefined by `import \"@ui-sdk/web/color-picker\"`.\n\nStyling hooks: `data-area-thumb` (Present on the area's thumb, which a press on the area moves and focuses), `data-disabled` (Present when the picker is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the picker shows its color but can't change it), `data-required` (Present when the picker is required), `data-out-of-gamut` (Present while a drag or a key holds a color outside the gamut. The value is the closest color inside, and the parts move there once the change commits)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-color-picker> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-color-picker-area-canvas",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-color-picker>`.\n\nDefined by `import \"@ui-sdk/web/color-picker\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-color-picker> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-color-picker-slider",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-color-picker>`.\n\nDefined by `import \"@ui-sdk/web/color-picker\"`.\n\nStyling hooks: `data-disabled` (Present when the picker is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the picker shows its color but can't change it), `data-required` (Present when the picker is required), `data-orientation` (The slider's axis), `data-channel` (The channel the part edits), `data-out-of-gamut` (Present while a drag or a key holds a color outside the gamut. The value is the closest color inside, and the parts move there once the change commits)."
+      },
+      "attributes": [
+        {
+          "name": "channel",
+          "description": {
+            "kind": "markdown",
+            "value": "The channel the slider edits, like `\"hue\"` or `\"alpha\"`.\n\n`\"alpha\" | \"hue\" | \"saturation\" | \"brightness\" | \"lightness\" | \"chroma\" | \"red\" | \"green\" | \"blue\"`"
+          },
+          "values": [
+            {
+              "name": "alpha"
+            },
+            {
+              "name": "hue"
+            },
+            {
+              "name": "saturation"
+            },
+            {
+              "name": "brightness"
+            },
+            {
+              "name": "lightness"
+            },
+            {
+              "name": "chroma"
+            },
+            {
+              "name": "red"
+            },
+            {
+              "name": "green"
+            },
+            {
+              "name": "blue"
+            }
+          ]
+        },
+        {
+          "name": "orientation",
+          "description": {
+            "kind": "markdown",
+            "value": "The slider's axis. Vertical sliders grow upward.\n\n`\"horizontal\" | \"vertical\"`"
+          },
+          "values": [
+            {
+              "name": "horizontal"
+            },
+            {
+              "name": "vertical"
+            }
+          ]
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-color-picker> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-color-picker-slider-thumb",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-color-picker>`.\n\nDefined by `import \"@ui-sdk/web/color-picker\"`.\n\nStyling hooks: `data-disabled` (Present when the picker is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the picker shows its color but can't change it), `data-required` (Present when the picker is required), `data-orientation` (The slider's axis), `data-channel` (The channel the part edits), `data-out-of-gamut` (Present while a drag or a key holds a color outside the gamut. The value is the closest color inside, and the parts move there once the change commits)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-color-picker> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-color-picker-input",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-color-picker>`.\n\nDefined by `import \"@ui-sdk/web/color-picker\"`.\n\nStyling hooks: `data-disabled` (Present when the picker is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the picker shows its color but can't change it), `data-required` (Present when the picker is required), `data-out-of-gamut` (Present while a drag or a key holds a color outside the gamut. The value is the closest color inside, and the parts move there once the change commits)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-color-picker> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-color-picker-channel-input",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-color-picker>`.\n\nDefined by `import \"@ui-sdk/web/color-picker\"`.\n\nStyling hooks: `data-disabled` (Present when the picker is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the picker shows its color but can't change it), `data-required` (Present when the picker is required), `data-channel` (The channel the part edits), `data-out-of-gamut` (Present while a drag or a key holds a color outside the gamut. The value is the closest color inside, and the parts move there once the change commits)."
+      },
+      "attributes": [
+        {
+          "name": "channel",
+          "description": {
+            "kind": "markdown",
+            "value": "The channel the input edits, like `\"hue\"` or `\"alpha\"`.\n\n`\"alpha\" | \"hue\" | \"saturation\" | \"brightness\" | \"lightness\" | \"chroma\" | \"red\" | \"green\" | \"blue\"`"
+          },
+          "values": [
+            {
+              "name": "alpha"
+            },
+            {
+              "name": "hue"
+            },
+            {
+              "name": "saturation"
+            },
+            {
+              "name": "brightness"
+            },
+            {
+              "name": "lightness"
+            },
+            {
+              "name": "chroma"
+            },
+            {
+              "name": "red"
+            },
+            {
+              "name": "green"
+            },
+            {
+              "name": "blue"
+            }
+          ]
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-color-picker> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-color-picker-swatch",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-color-picker>`.\n\nDefined by `import \"@ui-sdk/web/color-picker\"`.\n\nStyling hooks: `data-disabled` (Present when the picker is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the picker shows its color but can't change it), `data-required` (Present when the picker is required), `data-out-of-gamut` (Present while a drag or a key holds a color outside the gamut. The value is the closest color inside, and the parts move there once the change commits)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-color-picker> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-color-picker-eye-dropper",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-color-picker>`.\n\nDefined by `import \"@ui-sdk/web/color-picker\"`.\n\nStyling hooks: `data-disabled` (Present when the picker is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the picker shows its color but can't change it), `data-required` (Present when the picker is required), `data-out-of-gamut` (Present while a drag or a key holds a color outside the gamut. The value is the closest color inside, and the parts move there once the change commits), `data-unsupported` (Present when the browser can't pick a color from the screen)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-color-picker> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-color-picker-swatches",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-color-picker>`.\n\nDefined by `import \"@ui-sdk/web/color-picker\"`.\n\nStyling hooks: `data-disabled` (Present when the picker is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the picker shows its color but can't change it), `data-required` (Present when the picker is required), `data-out-of-gamut` (Present while a drag or a key holds a color outside the gamut. The value is the closest color inside, and the parts move there once the change commits)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-color-picker> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-color-picker-swatch-item",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-color-picker>`.\n\nDefined by `import \"@ui-sdk/web/color-picker\"`.\n\nStyling hooks: `data-selected` (Present on the swatch item whose color is the value), `data-disabled` (Present when the picker is disabled, by its own prop or a `<fieldset>`), `data-readonly` (Present when the picker shows its color but can't change it)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The color it picks, as any CSS color.\n\n`string`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-color-picker> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
       "name": "ui-combobox",
       "description": {
         "kind": "markdown",
@@ -5740,6 +6272,304 @@
       ]
     },
     {
+      "name": "ui-image-cropper",
+      "description": {
+        "kind": "markdown",
+        "value": "Choose the part of an image to keep by moving and resizing a selection, or by panning and zooming the image under it.\n\nUse the following composition to build a `ui-image-cropper`:\n\n```text\nui-image-cropper\n├── ui-image-cropper-viewport\n│   ├── ui-image-cropper-image\n│   ├── ui-image-cropper-selection\n│   │   └── ui-image-cropper-grid\n│   └── ui-image-cropper-handle\n├── ui-image-cropper-zoom\n├── ui-image-cropper-rotate\n└── ui-image-cropper-flip\n```\n\n- **ui-image-cropper** holds the crop and the image's `src`, and is a group around the parts.\n- **ui-image-cropper-viewport** is the area the image shows in. Give it a size, and its padding keeps the image off its edges.\n- **ui-image-cropper-image** wraps your `<img>`, with its `alt`, and turns and flips it.\n- **ui-image-cropper-selection** shows the crop over the image. It's a slider you drag or move with the arrow keys.\n- **ui-image-cropper-grid** draws lines across the selection, in thirds, for you to style.\n- **ui-image-cropper-handle** resizes the selection from one edge or corner, its `position`, like `\"se\"` for the bottom right. It goes beside the selection, not inside it, and sits on its edge or corner.\n- **ui-image-cropper-zoom** wraps a range input from 1, the largest crop, to `max-zoom`.\n- **ui-image-cropper-rotate** turns the image a quarter clockwise.\n- **ui-image-cropper-flip** mirrors the image left to right, or top to bottom with `direction=\"vertical\"`.\n\nThe viewport, image and selection are needed. The rest are optional. The zoom, rotate and flip use the `<input>` or `<button>` you put inside them, or make one.\n\nParts: `<ui-image-cropper-viewport>`, `<ui-image-cropper-image>`, `<ui-image-cropper-selection>`, `<ui-image-cropper-grid>`, `<ui-image-cropper-handle>`, `<ui-image-cropper-zoom>`, `<ui-image-cropper-rotate>`, `<ui-image-cropper-flip>`.\n\nDefined by `import \"@ui-sdk/web/image-cropper\"`.\n\nStyling hooks: `data-mode` (How the crop changes), `data-shape` (The selection's shape), `data-loading` (Present until the image loads, while nothing can change), `data-disabled` (Present when the cropper is disabled), `data-error` (Present when the image failed to load), `data-dragging` (Present while a pointer drags the selection, the image or, on a handle, that handle. Show the grid with it)."
+      },
+      "attributes": [
+        {
+          "name": "src",
+          "description": {
+            "kind": "markdown",
+            "value": "The image's URL, like an object URL for a file someone picked.\n\n`string`"
+          }
+        },
+        {
+          "name": "mode",
+          "description": {
+            "kind": "markdown",
+            "value": "`\"box\"` moves and resizes a selection over the whole image. `\"frame\"` keeps the selection still and as large as it fits, and pans and zooms the image under it, like an avatar editor.\n\n`\"frame\" | \"box\"`"
+          },
+          "values": [
+            {
+              "name": "frame"
+            },
+            {
+              "name": "box"
+            }
+          ]
+        },
+        {
+          "name": "aspect-ratio",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps the crop's width over its height, like `1` for a square or `16 / 9`. Changing it fits the crop to the new ratio.\n\n`number`"
+          }
+        },
+        {
+          "name": "shape",
+          "description": {
+            "kind": "markdown",
+            "value": "The selection's shape, as `data-shape`. A circle is still a box to the crop, so pass `shape: \"circle\"` to `cropImage` too.\n\n`\"circle\" | \"rectangle\"`"
+          },
+          "values": [
+            {
+              "name": "circle"
+            },
+            {
+              "name": "rectangle"
+            }
+          ]
+        },
+        {
+          "name": "min-width",
+          "description": {
+            "kind": "markdown",
+            "value": "The narrowest the crop gets, in image pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "min-height",
+          "description": {
+            "kind": "markdown",
+            "value": "The shortest the crop gets, in image pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "max-zoom",
+          "description": {
+            "kind": "markdown",
+            "value": "How far the crop magnifies the image, where 1 is the largest crop the image allows.\n\n`number`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Stops every change: the selection can't be focused, and the buttons and zoom are disabled.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-image-cropper-viewport",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-image-cropper>`.\n\nDefined by `import \"@ui-sdk/web/image-cropper\"`.\n\nStyling hooks: `data-mode` (How the crop changes), `data-shape` (The selection's shape), `data-loading` (Present until the image loads, while nothing can change), `data-disabled` (Present when the cropper is disabled), `data-error` (Present when the image failed to load), `data-dragging` (Present while a pointer drags the selection, the image or, on a handle, that handle. Show the grid with it)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-image-cropper> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-image-cropper-image",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-image-cropper>`.\n\nDefined by `import \"@ui-sdk/web/image-cropper\"`.\n\nStyling hooks: `data-mode` (How the crop changes), `data-shape` (The selection's shape), `data-loading` (Present until the image loads, while nothing can change), `data-disabled` (Present when the cropper is disabled), `data-error` (Present when the image failed to load)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-image-cropper> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-image-cropper-selection",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-image-cropper>`.\n\nDefined by `import \"@ui-sdk/web/image-cropper\"`.\n\nStyling hooks: `data-mode` (How the crop changes), `data-shape` (The selection's shape), `data-loading` (Present until the image loads, while nothing can change), `data-disabled` (Present when the cropper is disabled), `data-error` (Present when the image failed to load), `data-dragging` (Present while a pointer drags the selection, the image or, on a handle, that handle. Show the grid with it)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-image-cropper> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-image-cropper-grid",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-image-cropper>`.\n\nDefined by `import \"@ui-sdk/web/image-cropper\"`.\n\nStyling hooks: `data-mode` (How the crop changes), `data-shape` (The selection's shape), `data-loading` (Present until the image loads, while nothing can change), `data-disabled` (Present when the cropper is disabled), `data-error` (Present when the image failed to load), `data-dragging` (Present while a pointer drags the selection, the image or, on a handle, that handle. Show the grid with it)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-image-cropper> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-image-cropper-handle",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-image-cropper>`.\n\nDefined by `import \"@ui-sdk/web/image-cropper\"`.\n\nStyling hooks: `data-position` (The edge or corner the handle resizes), `data-mode` (How the crop changes), `data-shape` (The selection's shape), `data-loading` (Present until the image loads, while nothing can change), `data-disabled` (Present when the cropper is disabled), `data-error` (Present when the image failed to load), `data-dragging` (Present while a pointer drags the selection, the image or, on a handle, that handle. Show the grid with it)."
+      },
+      "attributes": [
+        {
+          "name": "position",
+          "description": {
+            "kind": "markdown",
+            "value": "The edge or corner it resizes, like `\"nw\"` for the top left corner.\n\n`\"s\" | \"e\" | \"n\" | \"w\" | \"ne\" | \"nw\" | \"se\" | \"sw\"`"
+          },
+          "values": [
+            {
+              "name": "s"
+            },
+            {
+              "name": "e"
+            },
+            {
+              "name": "n"
+            },
+            {
+              "name": "w"
+            },
+            {
+              "name": "ne"
+            },
+            {
+              "name": "nw"
+            },
+            {
+              "name": "se"
+            },
+            {
+              "name": "sw"
+            }
+          ]
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-image-cropper> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-image-cropper-zoom",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-image-cropper>`.\n\nDefined by `import \"@ui-sdk/web/image-cropper\"`.\n\nStyling hooks: `data-mode` (How the crop changes), `data-shape` (The selection's shape), `data-loading` (Present until the image loads, while nothing can change), `data-disabled` (Present when the cropper is disabled), `data-error` (Present when the image failed to load)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-image-cropper> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-image-cropper-rotate",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-image-cropper>`.\n\nDefined by `import \"@ui-sdk/web/image-cropper\"`.\n\nStyling hooks: `data-mode` (How the crop changes), `data-shape` (The selection's shape), `data-loading` (Present until the image loads, while nothing can change), `data-disabled` (Present when the cropper is disabled), `data-error` (Present when the image failed to load)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-image-cropper> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-image-cropper-flip",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-image-cropper>`.\n\nDefined by `import \"@ui-sdk/web/image-cropper\"`.\n\nStyling hooks: `data-direction` (Which way the button mirrors the image), `data-mode` (How the crop changes), `data-shape` (The selection's shape), `data-loading` (Present until the image loads, while nothing can change), `data-disabled` (Present when the cropper is disabled), `data-error` (Present when the image failed to load)."
+      },
+      "attributes": [
+        {
+          "name": "direction",
+          "description": {
+            "kind": "markdown",
+            "value": "Which way it mirrors the image.\n\n`\"horizontal\" | \"vertical\"`"
+          },
+          "values": [
+            {
+              "name": "horizontal"
+            },
+            {
+              "name": "vertical"
+            }
+          ]
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-image-cropper> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
       "name": "ui-input",
       "description": {
         "kind": "markdown",
@@ -5854,6 +6684,23 @@
             "kind": "markdown",
             "value": "The id of the <ui-input-group> it belongs to, when it isn't inside it.\n\n`string`"
           }
+        }
+      ]
+    },
+    {
+      "name": "ui-label",
+      "description": {
+        "kind": "markdown",
+        "value": "Name any control with a label, and let a press on the label reach it.\n\nDefined by `import \"@ui-sdk/web/label\"`."
+      },
+      "attributes": [
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
         }
       ]
     },
@@ -11793,6 +12640,223 @@
       ]
     },
     {
+      "name": "ui-timeline",
+      "description": {
+        "kind": "markdown",
+        "value": "Show dated events in order, like an activity feed, a changelog or an order's progress, with arrow keys between them.\n\nUse the following composition to build a `ui-timeline`:\n\n```text\nui-timeline\n├── ui-timeline-item\n│   ├── ui-timeline-marker\n│   ├── ui-timeline-connector\n│   ├── ui-timeline-title\n│   ├── ui-timeline-time\n│   │   └── time\n│   └── ui-timeline-description\n└── ui-timeline-item\n```\n\nEvery part inside an item is optional. `ui-timeline-marker` is the dot or icon on the line, and `ui-timeline-connector` the line to the next event. Both are hidden from screen readers, so they're only for looks.\n\nParts: `<ui-timeline-item>`, `<ui-timeline-marker>`, `<ui-timeline-connector>`, `<ui-timeline-time>`, `<ui-timeline-title>`, `<ui-timeline-description>`.\n\nDefined by `import \"@ui-sdk/web/timeline\"`.\n\nStyling hooks: `data-orientation` (Which way the events run), `data-busy` (Present while a feed is loading or changing events, with `busy`)."
+      },
+      "attributes": [
+        {
+          "name": "orientation",
+          "description": {
+            "kind": "markdown",
+            "value": "Which arrow keys move between events: up and down, or left and right.\n\n`\"horizontal\" | \"vertical\"`"
+          },
+          "values": [
+            {
+              "name": "horizontal"
+            },
+            {
+              "name": "vertical"
+            }
+          ]
+        },
+        {
+          "name": "loop",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether arrow keys wrap from the last event to the first.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "feed",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the events are a feed that loads more as people scroll, rather than a list. Each event becomes an article with its position, and Page Down and Page Up move between them from anywhere inside one.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "busy",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether a feed is loading or changing events, which sets `aria-busy` so screen readers wait until it's done. Only a feed reads it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-timeline-item",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-timeline>`.\n\nDefined by `import \"@ui-sdk/web/timeline\"`.\n\nStyling hooks: `data-complete` (Present when the event's status is `complete`), `data-orientation` (Which way the events run), `data-current` (Present when the event's status is `current`), `data-upcoming` (Present when the event's status is `upcoming`), `data-first` (Present on the first event. Written once it's in the page), `data-last` (Present on the last event. Written once it's in the page)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "Names the event for the controller's `focus()`. Generated when left out.\n\n`string`"
+          }
+        },
+        {
+          "name": "status",
+          "description": {
+            "kind": "markdown",
+            "value": "Where the event stands in a process. The `\"current\"` one sets `aria-current=\"step\"` and takes the tab stop first.\n\n`\"complete\" | \"current\" | \"upcoming\"`"
+          },
+          "values": [
+            {
+              "name": "complete"
+            },
+            {
+              "name": "current"
+            },
+            {
+              "name": "upcoming"
+            }
+          ]
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-timeline> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-timeline-marker",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-timeline>`.\n\nDefined by `import \"@ui-sdk/web/timeline\"`.\n\nStyling hooks: `data-complete` (Present when the event's status is `complete`), `data-orientation` (Which way the events run), `data-current` (Present when the event's status is `current`), `data-upcoming` (Present when the event's status is `upcoming`)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-timeline> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-timeline-connector",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-timeline>`.\n\nDefined by `import \"@ui-sdk/web/timeline\"`.\n\nStyling hooks: `data-complete` (Present when the event's status is `complete`), `data-orientation` (Which way the events run), `data-current` (Present when the event's status is `current`), `data-upcoming` (Present when the event's status is `upcoming`)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-timeline> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-timeline-time",
+      "description": {
+        "kind": "markdown",
+        "value": "Binds to the `<time>` inside it, so its `datetime` stays machine readable.\n\nPart of `<ui-timeline>`.\n\nDefined by `import \"@ui-sdk/web/timeline\"`.\n\nStyling hooks: `data-complete` (Present when the event's status is `complete`), `data-orientation` (Which way the events run), `data-current` (Present when the event's status is `current`), `data-upcoming` (Present when the event's status is `upcoming`)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-timeline> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-timeline-title",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-timeline>`.\n\nDefined by `import \"@ui-sdk/web/timeline\"`.\n\nStyling hooks: `data-complete` (Present when the event's status is `complete`), `data-orientation` (Which way the events run), `data-current` (Present when the event's status is `current`), `data-upcoming` (Present when the event's status is `upcoming`)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-timeline> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-timeline-description",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-timeline>`.\n\nDefined by `import \"@ui-sdk/web/timeline\"`.\n\nStyling hooks: `data-complete` (Present when the event's status is `complete`), `data-orientation` (Which way the events run), `data-current` (Present when the event's status is `current`), `data-upcoming` (Present when the event's status is `upcoming`)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-timeline> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
       "name": "ui-toggle",
       "description": {
         "kind": "markdown",
@@ -11953,6 +13017,209 @@
           "description": {
             "kind": "markdown",
             "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-token-input",
+      "description": {
+        "kind": "markdown",
+        "value": "Mix editable text with tokens for files, people, tags, and other references.\n\nUse the following composition to build a `ui-token-input`:\n\n```text\nui-token-input\n├── ui-token-input-editor\n└── ui-trigger-menu\n```\n\nAnd for each token, inside a `<template>`:\n\n```text\nui-token-input-token\n└── ui-token-input-token-remove\n```\n\n`ui-token-input` holds the value, and `ui-token-input-editor` is the text people edit. A Trigger Menu inside it suggests tokens when someone types `@`, `/`, or another trigger. Put a `<template>` inside it, or set its `renderToken` property, to give each token your own markup.\n\nParts: `<ui-token-input-editor>`, `<ui-token-input-token>`, `<ui-token-input-token-remove>`.\n\nDefined by `import \"@ui-sdk/web/token-input\"`."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The value. Pass it to control the input.\n\n`string`"
+          }
+        },
+        {
+          "name": "submit-shortcut",
+          "description": {
+            "kind": "markdown",
+            "value": "Which keys submit: `\"enter\"`, with Shift+Enter for a new line, or `\"mod+enter\"`, with Enter for a new line, which many Japanese and Chinese writers prefer.\n\n`\"enter\" | \"mod+enter\"`"
+          },
+          "values": [
+            {
+              "name": "enter"
+            },
+            {
+              "name": "mod+enter"
+            }
+          ]
+        },
+        {
+          "name": "token-deletion",
+          "description": {
+            "kind": "markdown",
+            "value": "How Backspace and Delete treat a token next to the caret. `\"whole\"` removes it in one press, `\"select\"` selects it first and removes it on the second, and `\"revert\"` turns it back into its text, so a trigger menu opens on it again.\n\n`\"select\" | \"whole\" | \"revert\"`"
+          },
+          "values": [
+            {
+              "name": "select"
+            },
+            {
+              "name": "whole"
+            },
+            {
+              "name": "revert"
+            }
+          ]
+        },
+        {
+          "name": "copy",
+          "description": {
+            "kind": "markdown",
+            "value": "What copying writes as plain text: `\"codec\"` keeps tokens through any app that pastes text, `\"label\"` writes what people read.\n\n`\"label\" | \"codec\"`"
+          },
+          "values": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "codec"
+            }
+          ]
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Disables the input: it can't be focused or changed, and isn't submitted.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "read-only",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps the input focusable and submitted, but stops changes.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "required",
+          "description": {
+            "kind": "markdown",
+            "value": "Blocks form submission while the input is empty.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "name",
+          "description": {
+            "kind": "markdown",
+            "value": "The name the codec text submits under. Without one, the input submits nothing.\n\n`string`"
+          }
+        },
+        {
+          "name": "form",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of a form to belong to, when the input isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-token-input-editor",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-token-input>`.\n\nDefined by `import \"@ui-sdk/web/token-input\"`.\n\nStyling hooks: `data-empty` (Present while the input holds nothing. Show the placeholder with it), `data-disabled` (Present when the input is disabled, by its own prop, a field or a `<fieldset>`), `data-readonly` (Present when the input is read-only)."
+      },
+      "attributes": [
+        {
+          "name": "placeholder",
+          "description": {
+            "kind": "markdown",
+            "value": "Text shown while the input is empty, through `aria-placeholder`. Show it with `data-empty:before:content-[attr(aria-placeholder)]`.\n\n`string`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-token-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-token-input-token",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-token-input>`.\n\nDefined by `import \"@ui-sdk/web/token-input\"`.\n\nStyling hooks: `data-token-type` (The token's type, like `file` or `mention`. Also on its host), `data-pending` (Present while the token loads. Also on its host), `data-disabled` (Present when the input is disabled, by its own prop, a field or a `<fieldset>`), `data-readonly` (Present when the input is read-only), `data-slot`, `data-selected` (Present while the token is in the selection, or selected for removal. Also on its host), `data-unresolved` (Present while the token needs the user, like an ambiguous mention. Also on its host)."
+      },
+      "attributes": [
+        {
+          "name": "token",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the token it shows. Adapters pass it for you.\n\n`string`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-token-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-token-input-token-remove",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-token-input>`.\n\nDefined by `import \"@ui-sdk/web/token-input\"`.\n\nStyling hooks: `data-disabled` (Present when the input is disabled, by its own prop, a field or a `<fieldset>`), `data-readonly` (Present when the input is read-only)."
+      },
+      "attributes": [
+        {
+          "name": "token",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the token it shows. Adapters pass it for you.\n\n`string`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-token-input> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
           },
           "valueSet": "v"
         }
@@ -12412,6 +13679,1143 @@
           "description": {
             "kind": "markdown",
             "value": "The id of the <ui-tooltip> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-tree",
+      "description": {
+        "kind": "markdown",
+        "value": "Browse a hierarchy of files, pages, or choices with expandable branches.\n\nUse the following composition to build a `ui-tree`:\n\n```text\nui-tree\n├── ui-tree-item\n│   ├── ui-tree-item-label\n│   │   └── ui-tree-item-indicator\n│   └── ui-tree-group\n│       └── ui-tree-item\n│           └── ui-tree-item-label\n└── ui-tree-item\n    └── ui-tree-item-label\n```\n\nGive the tree an accessible name and every item a unique `value`. An item with a `ui-tree-group` inside it is a branch. The group holds its children; the label names the item. The indicator and checkbox are optional, and they belong to the item around them, so put them inside its label to make them part of the row.\n\nParts: `<ui-tree-item>`, `<ui-tree-item-label>`, `<ui-tree-item-indicator>`, `<ui-tree-item-checkbox>`, `<ui-tree-group>`.\n\nDefined by `import \"@ui-sdk/web/tree\"`."
+      },
+      "attributes": [
+        {
+          "name": "mode",
+          "description": {
+            "kind": "markdown",
+            "value": "How many items can be selected.\n\n`\"multiple\" | \"none\" | \"single\"`"
+          },
+          "values": [
+            {
+              "name": "multiple"
+            },
+            {
+              "name": "none"
+            },
+            {
+              "name": "single"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The selected value. Pass it to control the selection. `null` selects nothing, and with `mode: \"multiple\"` it's a list.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-value",
+          "description": {
+            "kind": "markdown",
+            "value": "The value selected at first, when uncontrolled.\n\n`string`"
+          }
+        },
+        {
+          "name": "activation",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether moving focus with the keyboard selects, with one item selectable: `\"automatic\"` selects the focused item, `\"manual\"` waits for Enter, Space or a press.\n\n`\"automatic\" | \"manual\"`"
+          },
+          "values": [
+            {
+              "name": "automatic"
+            },
+            {
+              "name": "manual"
+            }
+          ]
+        },
+        {
+          "name": "expanded",
+          "description": {
+            "kind": "markdown",
+            "value": "The expanded branches' values. Pass it to control which branches are open. In the attribute, separate values with commas.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-expanded",
+          "description": {
+            "kind": "markdown",
+            "value": "The branches expanded at first, when uncontrolled. The ancestors of `current` are added. In the attribute, separate values with commas.\n\n`string`"
+          }
+        },
+        {
+          "name": "expand-on-press",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether pressing a branch's row expands or collapses it. Its indicator always does.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "checkable",
+          "description": {
+            "kind": "markdown",
+            "value": "Gives every item a tri-state checkbox, kept apart from the selection. Checking a branch checks everything in it, and a branch shows mixed while only some of it is checked. Space checks the focused item.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "checked",
+          "description": {
+            "kind": "markdown",
+            "value": "The checked items' values, as `checkStrategy` reports them. Pass it to control the checkboxes. In the attribute, separate values with commas.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-checked",
+          "description": {
+            "kind": "markdown",
+            "value": "The items checked at first, when uncontrolled. A branch stands for everything in it. In the attribute, separate values with commas.\n\n`string`"
+          }
+        },
+        {
+          "name": "check-strategy",
+          "description": {
+            "kind": "markdown",
+            "value": "Which items the checked value lists: `\"leaf\"` the checked leaves, `\"trunk\"` the outermost fully checked items, `\"branch\"` every fully checked item, and `\"independent\"` each item on its own, with no cascading.\n\n`\"branch\" | \"leaf\" | \"trunk\" | \"independent\"`"
+          },
+          "values": [
+            {
+              "name": "branch"
+            },
+            {
+              "name": "leaf"
+            },
+            {
+              "name": "trunk"
+            },
+            {
+              "name": "independent"
+            }
+          ]
+        },
+        {
+          "name": "pending-announcement",
+          "description": {
+            "kind": "markdown",
+            "value": "What screen readers hear once an item's action has been pending for a second, so a slow action doesn't pass in silence. Set it in the page's language. An empty string says nothing.\n\n`string`"
+          }
+        },
+        {
+          "name": "current",
+          "description": {
+            "kind": "markdown",
+            "value": "The value of the item for the current page. It gets `aria-current=\"page\"`, takes the tab stop first, and its ancestors expand, at first and whenever it changes.\n\n`string`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Disables every item. Items stay focusable unless `focusableWhenDisabled` is false.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "focusable-when-disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether disabled items take focus, so a screen reader still finds them.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "keep-mounted",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether collapsed branches keep their groups in the page, hidden.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "hidden-until-found",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps collapsed groups in the page as `hidden=\"until-found\"`, so the browser's find in page can match their text and expand them.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-tree-item",
+      "description": {
+        "kind": "markdown",
+        "value": "An item's parent is the item around it, and a group inside it makes it a branch.\n\nPart of `<ui-tree>`.\n\nDefined by `import \"@ui-sdk/web/tree\"`.\n\nStyling hooks: `data-level` (The item's depth, from 1 at the top level. Also in the `--tree-level` variable), `data-branch` (Present on a branch: an item with children, or with `branch` set), `data-expanded` (Present while a branch is expanded), `data-indeterminate` (Present while only some of a branch is checked, with `checkable`), `data-selected` (Present while the item is selected), `data-current` (Present on the item for the current page, from `current`), `data-checked` (Present while the item's checkbox is checked, with `checkable`), `data-disabled` (Present when the item, or the whole tree, is disabled), `data-unchecked` (Present while the item's checkbox is unchecked, with `checkable`), `data-loading` (Present while `loadChildren` loads the branch's children), `data-failed` (Present after the branch's children failed to load, until it loads again), `data-pending` (Present while the item's `onAction` Promise hasn't settled)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "Identifies the item, unique in the tree. Passed to `action`, and listed by the value, `expanded` and `checked`.\n\n`string`"
+          }
+        },
+        {
+          "name": "branch",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether it's a branch. Adapters set it when it has a group; set it yourself for a branch whose children load later.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Stops it from being selected, checked, expanded or run. It stays focusable unless `focusableWhenDisabled` is false.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "label",
+          "description": {
+            "kind": "markdown",
+            "value": "The text typeahead matches, when its label isn't plain text.\n\n`string`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-tree> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-tree-item-label",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-tree>`.\n\nDefined by `import \"@ui-sdk/web/tree\"`.\n\nStyling hooks: `data-level` (The item's depth, from 1 at the top level. Also in the `--tree-level` variable), `data-branch` (Present on a branch: an item with children, or with `branch` set), `data-expanded` (Present while a branch is expanded), `data-selected` (Present while the item is selected), `data-current` (Present on the item for the current page, from `current`), `data-disabled` (Present when the item, or the whole tree, is disabled), `data-loading` (Present while `loadChildren` loads the branch's children), `data-failed` (Present after the branch's children failed to load, until it loads again), `data-pending` (Present while the item's `onAction` Promise hasn't settled)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-tree> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-tree-item-indicator",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-tree>`.\n\nDefined by `import \"@ui-sdk/web/tree\"`.\n\nStyling hooks: `data-level` (The item's depth, from 1 at the top level. Also in the `--tree-level` variable), `data-branch` (Present on a branch: an item with children, or with `branch` set), `data-expanded` (Present while a branch is expanded), `data-loading` (Present while `loadChildren` loads the branch's children), `data-failed` (Present after the branch's children failed to load, until it loads again), `data-pending` (Present while the item's `onAction` Promise hasn't settled)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-tree> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-tree-item-checkbox",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-tree>`.\n\nDefined by `import \"@ui-sdk/web/tree\"`.\n\nStyling hooks: `data-indeterminate` (Present while only some of a branch is checked, with `checkable`), `data-checked` (Present while the item's checkbox is checked, with `checkable`), `data-unchecked` (Present while the item's checkbox is unchecked, with `checkable`)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-tree> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-tree-group",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-tree>`.\n\nDefined by `import \"@ui-sdk/web/tree\"`.\n\nStyling hooks: `data-open` (Present while the group's branch is expanded), `data-closed` (Present while the group's branch is collapsed, including while it animates out)."
+      },
+      "attributes": [
+        {
+          "name": "keep-mounted",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the group stays in the page, hidden, while collapsed. Overrides the tree's.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "hidden-until-found",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the group stays findable with `hidden=\"until-found\"` while collapsed. Overrides the tree's.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-tree> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-trigger-menu",
+      "description": {
+        "kind": "markdown",
+        "value": "\"Opens suggestions at the caret when you type a trigger such as @, /, or #.\"\n\nUse the following composition to build a `ui-trigger-menu`:\n\n```text\nui-trigger-menu\n├── ui-trigger-menu-input\n│   └── textarea\n├── ui-trigger-menu-status\n└── ui-trigger-menu-content\n    ├── ui-trigger-menu-empty\n    └── ui-trigger-menu-list\n        ├── ui-trigger-menu-item\n        └── ui-trigger-menu-item\n```\n\n`ui-trigger-menu` holds the triggers and what each one lists, set as its `triggers` property. `ui-trigger-menu-input` wraps the `<textarea>` or `<input>` people type in, and `ui-trigger-menu-content` is the popup with the suggestions. Without a `ui-trigger-menu-content` among its direct children, the menu renders the current trigger's items for you, and so does a list without items of its own. Inside a Token Input, leave out `ui-trigger-menu-input`: the menu suggests into the token input.\n\nParts: `<ui-trigger-menu-input>`, `<ui-trigger-menu-content>`, `<ui-trigger-menu-list>`, `<ui-trigger-menu-item>`, `<ui-trigger-menu-item-icon>`, `<ui-trigger-menu-group>`, `<ui-trigger-menu-group-label>`, `<ui-trigger-menu-separator>`, `<ui-trigger-menu-empty>`, `<ui-trigger-menu-status>`, `<ui-trigger-menu-hint>`.\n\nDefined by `import \"@ui-sdk/web/trigger-menu\"`."
+      },
+      "attributes": [
+        {
+          "name": "container",
+          "description": {
+            "kind": "markdown",
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+          }
+        },
+        {
+          "name": "open",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the menu is open. Pass it to control it; it shows only while there's a match.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "pending-announcement",
+          "description": {
+            "kind": "markdown",
+            "value": "What screen readers hear once an `select` Promise has been pending for a second, so a slow action doesn't pass in silence. Set it in the page's language. An empty string says nothing.\n\n`string`"
+          }
+        },
+        {
+          "name": "status",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether items that come from outside are loading or failed, for the status and empty parts. Loaders report their own.\n\n`\"error\" | \"idle\" | \"loading\"`"
+          },
+          "values": [
+            {
+              "name": "error"
+            },
+            {
+              "name": "idle"
+            },
+            {
+              "name": "loading"
+            }
+          ]
+        },
+        {
+          "name": "auto-highlight",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the first match is highlighted so Enter and Tab choose it. Visual only: screen readers hear about it once an arrow key moves the highlight, so typed characters keep being echoed.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "loop",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether arrow keys wrap from the last item to the first.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "shortcut",
+          "description": {
+            "kind": "markdown",
+            "value": "Reopens a match dismissed with Escape, with the caret in it.\n\n`string`"
+          }
+        },
+        {
+          "name": "dismissible",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether Escape, an outside press, focus or the window leaving, Android's back gesture and a sheet's swipe can close it. Triggers, Close parts and the controller always can. Pass `false` while it holds unsaved work, and ask in `dismissattempt`.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-trigger-menu-input",
+      "description": {
+        "kind": "markdown",
+        "value": "A wrapper, so the field stays a real textarea or input.\n\nPart of `<ui-trigger-menu>`.\n\nDefined by `import \"@ui-sdk/web/trigger-menu\"`.\n\nStyling hooks: `data-closed` (Present while the list is closed, including while it animates out), `data-open` (Present while the list is open), `data-trigger` (The trigger of the current match, like `@`, while there is one)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-trigger-menu> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ui-trigger-menu-content",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-trigger-menu>`.\n\nDefined by `import \"@ui-sdk/web/trigger-menu\"`.\n\nStyling hooks: `data-closed` (Present while the list is closed, including while it animates out), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the list animates out. Style the state you animate to), `data-side` (Where the list ended up, after flipping away from edges), `data-align` (How the list lines up with the trigger), `data-open` (Present while the list is open), `data-trigger` (The trigger of the current match, like `@`, while there is one), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up)."
+      },
+      "attributes": [
+        {
+          "name": "side",
+          "description": {
+            "kind": "markdown",
+            "value": "Which side of the anchor the popup opens on. Flips to the other side when there isn't room. Which side of the trigger the list opens on.\n\n`\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"`"
+          },
+          "values": [
+            {
+              "name": "top"
+            },
+            {
+              "name": "bottom"
+            },
+            {
+              "name": "left"
+            },
+            {
+              "name": "right"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
+        },
+        {
+          "name": "align",
+          "description": {
+            "kind": "markdown",
+            "value": "How the popup lines up with the anchor along that side. `start` and `end` follow the reading direction. How the list lines up with the trigger along that side.\n\n`\"center\" | \"start\" | \"end\"`"
+          },
+          "values": [
+            {
+              "name": "center"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
+        },
+        {
+          "name": "side-offset",
+          "description": {
+            "kind": "markdown",
+            "value": "Gap between the anchor and the popup, in pixels. Gap between the line of text and the list, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "align-offset",
+          "description": {
+            "kind": "markdown",
+            "value": "Shift along the anchor, in pixels. Shift along the text, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "collision-padding",
+          "description": {
+            "kind": "markdown",
+            "value": "Space to keep from the viewport edges, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "arrow-padding",
+          "description": {
+            "kind": "markdown",
+            "value": "Space to keep between the arrow and the popup's corners, in pixels.\n\n`number`"
+          }
+        },
+        {
+          "name": "container",
+          "description": {
+            "kind": "markdown",
+            "value": "Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.\n\n`string`"
+          }
+        },
+        {
+          "name": "anchor",
+          "description": {
+            "kind": "markdown",
+            "value": "Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.\n\n`string`"
+          }
+        },
+        {
+          "name": "keep-mounted",
+          "description": {
+            "kind": "markdown",
+            "value": "Whether the list stays in the page, hidden, while closed.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-trigger-menu> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-trigger-menu-list",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-trigger-menu>`.\n\nDefined by `import \"@ui-sdk/web/trigger-menu\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-trigger-menu> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-trigger-menu-item",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-trigger-menu>`.\n\nDefined by `import \"@ui-sdk/web/trigger-menu\"`.\n\nStyling hooks: `data-disabled` (Present when the item can't be chosen), `data-highlighted` (Present on the highlighted item. Focus stays in the field), `data-has-icon` (Present on an item while it holds an icon part)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "What `select` receives when the item is chosen.\n\n`string`"
+          }
+        },
+        {
+          "name": "label",
+          "description": {
+            "kind": "markdown",
+            "value": "The text inserted and matched, when the content isn't plain text.\n\n`string`"
+          }
+        },
+        {
+          "name": "keywords",
+          "description": {
+            "kind": "markdown",
+            "value": "More words filtering matches. In the attribute, separate values with commas.\n\n`string`"
+          }
+        },
+        {
+          "name": "disabled",
+          "description": {
+            "kind": "markdown",
+            "value": "Keeps the item from being chosen. It can still be highlighted, as the listbox pattern asks.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-trigger-menu> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-trigger-menu-item-icon",
+      "description": {
+        "kind": "markdown",
+        "value": "An icon inside a suggestion. Screen readers and filtering skip it.\n\nPart of `<ui-trigger-menu>`.\n\nDefined by `import \"@ui-sdk/web/trigger-menu\"`.\n\nStyling hooks: `data-mirror` (Present on an icon that flips in right-to-left text, with `mirror`)."
+      },
+      "attributes": [
+        {
+          "name": "mirror",
+          "description": {
+            "kind": "markdown",
+            "value": "Flips the icon horizontally in right-to-left text, for icons that point a way, like arrows and chevrons. Icons that picture a thing, like a clock or a check, stay as they are.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-trigger-menu> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-trigger-menu-group",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-trigger-menu>`.\n\nDefined by `import \"@ui-sdk/web/trigger-menu\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-trigger-menu> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-trigger-menu-group-label",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-trigger-menu>`.\n\nDefined by `import \"@ui-sdk/web/trigger-menu\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-trigger-menu> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-trigger-menu-separator",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-trigger-menu>`.\n\nDefined by `import \"@ui-sdk/web/trigger-menu\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-trigger-menu> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-trigger-menu-empty",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-trigger-menu>`.\n\nDefined by `import \"@ui-sdk/web/trigger-menu\"`.\n\nStyling hooks: `data-empty` (Present while no item matches), `data-loading` (Present while items load)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-trigger-menu> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-trigger-menu-status",
+      "description": {
+        "kind": "markdown",
+        "value": "Without content, the status says the count and the keys.\n\nPart of `<ui-trigger-menu>`.\n\nDefined by `import \"@ui-sdk/web/trigger-menu\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-trigger-menu> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-trigger-menu-hint",
+      "description": {
+        "kind": "markdown",
+        "value": "Without content, the hint shows the arguments to type.\n\nPart of `<ui-trigger-menu>`.\n\nDefined by `import \"@ui-sdk/web/trigger-menu\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-trigger-menu> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-waterfall",
+      "description": {
+        "kind": "markdown",
+        "value": "Show a trace or a page's requests as bars on a shared time axis, with spans that expand to show what they started.\n\nUse the following composition to build a `ui-waterfall`:\n\n```text\nui-waterfall\n├── ui-waterfall-header-row\n│   ├── ui-waterfall-column-header\n│   └── ui-waterfall-column-header\n│       ├── ui-waterfall-axis\n│       │   └── ui-waterfall-tick\n│       └── ui-waterfall-mark\n├── ui-waterfall-row\n│   ├── ui-waterfall-row-header\n│   │   └── ui-waterfall-indicator\n│   ├── ui-waterfall-cell\n│   └── ui-waterfall-bar\n└── ui-waterfall-row\n    ├── ui-waterfall-row-header\n    └── ui-waterfall-bar\n```\n\nPass every span as `items` and write a `ui-waterfall-row` for each with the span's `value`. The rows are flat siblings: the waterfall reads each one's level, place among its siblings and children from `items`. Give the waterfall an accessible name.\n\n`ui-waterfall-row-header` names the span, and holds the `ui-waterfall-indicator` of a span with children. `ui-waterfall-bar` is the cell on the time axis. `ui-waterfall-cell` is any other column, like a status or a size. The header row, the axis and marks are optional.\n\nParts: `<ui-waterfall-header-row>`, `<ui-waterfall-column-header>`, `<ui-waterfall-axis>`, `<ui-waterfall-tick>`, `<ui-waterfall-mark>`, `<ui-waterfall-row>`, `<ui-waterfall-row-header>`, `<ui-waterfall-indicator>`, `<ui-waterfall-cell>`, `<ui-waterfall-bar>`.\n\nDefined by `import \"@ui-sdk/web/waterfall\"`."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The selected span's value. Pass it to control the selection. `null` selects nothing.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-value",
+          "description": {
+            "kind": "markdown",
+            "value": "The span selected at first, when uncontrolled.\n\n`string`"
+          }
+        },
+        {
+          "name": "expanded",
+          "description": {
+            "kind": "markdown",
+            "value": "The expanded spans' values. Pass it to control which spans show their children. In the attribute, separate values with commas.\n\n`string`"
+          }
+        },
+        {
+          "name": "default-expanded",
+          "description": {
+            "kind": "markdown",
+            "value": "The spans expanded at first, when uncontrolled. In the attribute, separate values with commas.\n\n`string`"
+          }
+        },
+        {
+          "name": "locale",
+          "description": {
+            "kind": "markdown",
+            "value": "The locale times are formatted in. Defaults to the page's `lang`, or the browser's language without one, once the page is interactive. Server markup uses English until then, so it never disagrees with the client.\n\n`string`"
+          }
+        },
+        {
+          "name": "debug",
+          "description": {
+            "kind": "markdown",
+            "value": "Logs every change to the console, with its reason and what caused it.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-waterfall-header-row",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-waterfall>`.\n\nDefined by `import \"@ui-sdk/web/waterfall\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-waterfall> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-waterfall-column-header",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-waterfall>`.\n\nDefined by `import \"@ui-sdk/web/waterfall\"`."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-waterfall> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-waterfall-axis",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-waterfall>`.\n\nDefined by `import \"@ui-sdk/web/waterfall\"`."
+      },
+      "attributes": [
+        {
+          "name": "max-ticks",
+          "description": {
+            "kind": "markdown",
+            "value": "The most ticks the axis shows. Ticks fall on round times, so it may show fewer.\n\n`number`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-waterfall> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-waterfall-tick",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-waterfall>`.\n\nDefined by `import \"@ui-sdk/web/waterfall\"`."
+      },
+      "attributes": [
+        {
+          "name": "time",
+          "description": {
+            "kind": "markdown",
+            "value": "The moment it marks, in milliseconds.\n\n`number`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-waterfall> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-waterfall-mark",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-waterfall>`.\n\nDefined by `import \"@ui-sdk/web/waterfall\"`.\n\nStyling hooks: `data-outside` (Present while the mark's time is outside the range, so it doesn't show on the axis)."
+      },
+      "attributes": [
+        {
+          "name": "time",
+          "description": {
+            "kind": "markdown",
+            "value": "The moment it marks, in milliseconds.\n\n`number`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-waterfall> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-waterfall-row",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-waterfall>`.\n\nDefined by `import \"@ui-sdk/web/waterfall\"`.\n\nStyling hooks: `data-level` (The span's depth, from 1 at the top level. Also in the `--waterfall-level` variable), `data-branch` (Present on a span with children), `data-expanded` (Present while a span with children is expanded), `data-selected` (Present on the selected span's row and its parts)."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "description": {
+            "kind": "markdown",
+            "value": "The value of the span the row shows.\n\n`string`"
+          }
+        },
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-waterfall> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-waterfall-row-header",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-waterfall>`.\n\nDefined by `import \"@ui-sdk/web/waterfall\"`.\n\nStyling hooks: `data-level` (The span's depth, from 1 at the top level. Also in the `--waterfall-level` variable), `data-branch` (Present on a span with children), `data-expanded` (Present while a span with children is expanded), `data-selected` (Present on the selected span's row and its parts)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-waterfall> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-waterfall-indicator",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-waterfall>`.\n\nDefined by `import \"@ui-sdk/web/waterfall\"`.\n\nStyling hooks: `data-level` (The span's depth, from 1 at the top level. Also in the `--waterfall-level` variable), `data-branch` (Present on a span with children), `data-expanded` (Present while a span with children is expanded)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-waterfall> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-waterfall-cell",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-waterfall>`.\n\nDefined by `import \"@ui-sdk/web/waterfall\"`.\n\nStyling hooks: `data-level` (The span's depth, from 1 at the top level. Also in the `--waterfall-level` variable), `data-branch` (Present on a span with children), `data-expanded` (Present while a span with children is expanded), `data-selected` (Present on the selected span's row and its parts)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-waterfall> it belongs to, when it isn't inside it.\n\n`string`"
+          }
+        },
+        {
+          "name": "as-child",
+          "description": {
+            "kind": "markdown",
+            "value": "Binds its first child instead of itself, like a link, and takes no box of its own.\n\n`boolean`"
+          },
+          "valueSet": "v"
+        }
+      ]
+    },
+    {
+      "name": "ui-waterfall-bar",
+      "description": {
+        "kind": "markdown",
+        "value": "Part of `<ui-waterfall>`.\n\nDefined by `import \"@ui-sdk/web/waterfall\"`.\n\nStyling hooks: `data-level` (The span's depth, from 1 at the top level. Also in the `--waterfall-level` variable), `data-branch` (Present on a span with children), `data-expanded` (Present while a span with children is expanded), `data-selected` (Present on the selected span's row and its parts)."
+      },
+      "attributes": [
+        {
+          "name": "for",
+          "description": {
+            "kind": "markdown",
+            "value": "The id of the <ui-waterfall> it belongs to, when it isn't inside it.\n\n`string`"
           }
         },
         {

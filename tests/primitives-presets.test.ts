@@ -34,6 +34,14 @@ const EXTENDED_PRIMITIVES = [
   "file-input",
   "listbox",
   "resizable",
+  "color-picker",
+  "image-cropper",
+  "label",
+  "timeline",
+  "token-input",
+  "tree",
+  "trigger-menu",
+  "waterfall",
 ] as const;
 
 describe("extended primitive modules and logical styling", () => {
