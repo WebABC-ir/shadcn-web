@@ -43,6 +43,9 @@ jobs:
       - name: Unit tests
         run: bun test
 
+      - name: Clean-room zero-React Web Components smoke test
+        run: bun run test:smoke
+
       - name: Install Playwright Chromium
         run: bunx playwright install --with-deps chromium
 

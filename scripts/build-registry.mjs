@@ -16,7 +16,7 @@ const registryPath = path.join(root, "registry.json");
 const outDir = path.join(root, "public", "r");
 
 /**
- * Exact `@ui-sdk/web/*` entry modules backing the 15 shadcn-web UI primitives
+ * Exact `@ui-sdk/web/*` entry modules backing the 21 shadcn-web UI primitives
  * (plus `overlays` for `<ui-overlay-host>` and `calendar` embedded by `date-picker`).
  */
 const UI_SDK_ENTRIES = new Set([

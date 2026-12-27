@@ -38,6 +38,7 @@ npx shadcn@latest add https://<your-host>/r/dialog.json
 | `bun run lint`                      | Run `bun lint --no-script`                                                                                  |
 | `bun run fmt` / `bun run fmt:check` | Format / verify formatting with `bun fmt`                                                                   |
 | `bun test`                          | Run unit tests (`tests/`)                                                                                   |
+| `bun run test:smoke`                | Clean-room zero-React Web Components build smoke test across all 25 `public/r/*.json` manifests             |
 | `bun run test:e2e`                  | Run Playwright + `@axe-core/playwright` E2E & WCAG AA suite (LTR, RTL, Dark)                                |
 
 ## Examples

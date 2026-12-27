@@ -73,7 +73,8 @@ Priorities are aligned directly with the interactive primitives previously hand-
 
 - [x] Interactive Vite playground (`index.html` + `src/main.ts`) with live **LTR / RTL toggle**, **8-style switcher (`Vega`–`Rhea`)**, dark mode toggle, **keyboard navigation map**, all 21 interactive primitives, and WebMCP agent inspector.
 - [x] Automated Playwright + `@axe-core/playwright` keyboard and WCAG 2.0/2.1 AA checks in both `dir="ltr"` and `dir="rtl"` (Light & Dark), plus Bun unit tests covering all 21 primitives, presets, RTL logical CSS, and IDE metadata.
-- [ ] Clean-room `npx shadcn@latest add` smoke test into a blank Vite + Tailwind v4 project and hosted GitHub Pages public release (`public/r/*.json`).
+- [x] Clean-room zero-React Web Components smoke test (`bun run test:smoke`) materializing all 25 `public/r/*.json` manifests into a blank Vite + Tailwind v4 project with zero manual fixes.
+- [ ] Hosted GitHub Pages public release (`public/r/*.json`) live verification after pushing `v0.1.2`.
 
 ## 8. Success Criteria
 
