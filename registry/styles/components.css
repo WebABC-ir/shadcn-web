@@ -3415,9 +3415,7 @@
     color: var(--card-foreground);
     font-size: 0.75rem;
     font-weight: 500;
-    transition:
-      box-shadow 180ms ease,
-      background-color 180ms ease;
+    transition: box-shadow 180ms ease;
   }
   .sc-sticky-header[data-stuck] {
     box-shadow: var(--popover-shadow);
