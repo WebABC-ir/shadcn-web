@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sticky-header",
+  "type": "registry:ui",
+  "title": "Sticky Header",
+  "files": [
+    {
+      "path": "registry/ui/sticky-header.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-sticky-header>` — Zero-React Light DOM sticky header with scroll elevation.\n * Toggles `data-stuck` when the target scroll container (or `window`) scrolls past `threshold` px,\n * and emits `stuckchange`.\n */\nexport class ScStickyHeaderElement extends HTMLElement {\n  private scrollTarget: Window | HTMLElement | null = null;\n\n  get threshold(): number {\n    const parsed = Number(this.getAttribute(\"threshold\") ?? \"8\");\n    return Number.isFinite(parsed) && parsed >= 0 ? parsed : 8;\n  }\n\n  connectedCallback() {\n    const selector = this.getAttribute(\"target\");\n    const container = selector\n      ? document.querySelector<HTMLElement>(selector)\n      : null;\n    this.scrollTarget = container ?? window;\n    this.scrollTarget.addEventListener(\"scroll\", this.handleScroll, {\n      passive: true,\n    });\n    this.sync(false);\n  }\n\n  disconnectedCallback() {\n    this.scrollTarget?.removeEventListener(\"scroll\", this.handleScroll);\n  }\n\n  private readScrollTop(): number {\n    if (this.scrollTarget instanceof HTMLElement) {\n      return this.scrollTarget.scrollTop;\n    }\n    return window.scrollY || document.documentElement.scrollTop || 0;\n  }\n\n  private sync(emit: boolean) {\n    const stuck = this.readScrollTop() > this.threshold;\n    const wasStuck = this.hasAttribute(\"data-stuck\");\n    if (stuck === wasStuck) return;\n\n    if (stuck) {\n      this.setAttribute(\"data-stuck\", \"\");\n    } else {\n      this.removeAttribute(\"data-stuck\");\n    }\n\n    if (emit) {\n      this.dispatchEvent(\n        new CustomEvent(\"stuckchange\", {\n          bubbles: true,\n          detail: { stuck },\n        }),\n      );\n    }\n  }\n\n  private handleScroll = () => {\n    this.sync(true);\n  };\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-sticky-header\")\n) {\n  customElements.define(\"sc-sticky-header\", ScStickyHeaderElement);\n}\n\nexport const stickyHeaderClasses = {\n  root: \"sticky top-0 z-10 block transition-shadow duration-200\",\n} as const;\n"
+    }
+  ]
+}

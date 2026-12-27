@@ -14829,6 +14829,13 @@
       ]
     },
     {
+      "name": "sc-animated-pagination",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-animated-pagination>` — Zero-React Light DOM numbered pagination with a sliding active pill. Uses pure logical inline-start coordinates so the pill slides cleanly in both LTR and RTL.\n\n`import \"registry/ui/animated-pagination.ts\";`"
+      }
+    },
+    {
       "name": "sc-announcement-bar",
       "description": {
         "kind": "markdown",
@@ -14861,6 +14868,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-code-tabs>` — Zero-React Light DOM synced package-manager / language code tabs. Manages `role=\"tablist\"` / `role=\"tab\"` / `role=\"tabpanel\"`, RTL-aware arrow keys, cross-instance `sync-key` synchronization, and dispatches `codetabchange`.\n\n`import \"registry/ui/code-tabs.ts\";`"
+      }
+    },
+    {
+      "name": "sc-command-bar",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-command-bar>` — Zero-React Light DOM floating bulk-action / selection command bar. Opens automatically when `count > 0`, displays selected count, dispatches `commandaction`, and clears selection on `[data-command-clear]` or Escape.\n\n`import \"registry/ui/command-bar.ts\";`"
       }
     },
     {
@@ -15039,6 +15053,13 @@
       }
     },
     {
+      "name": "sc-scroll-shadow",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-scroll-shadow>` — Zero-React Light DOM scroll edge-shadow wrapper. Automatically toggles `data-shadow-start` and `data-shadow-end` on scroll for both horizontal (LTR & RTL) and vertical containers.\n\n`import \"registry/ui/scroll-shadow.ts\";`"
+      }
+    },
+    {
       "name": "sc-scroll-spy",
       "description": {
         "kind": "markdown",
@@ -15067,6 +15088,20 @@
       }
     },
     {
+      "name": "sc-slider-detents",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-slider-detents>` — Zero-React Light DOM range slider with magnetic discrete detents. Snaps to configured `stops` (comma-separated numbers), syncs clickable `[data-detent-stop]` ticks, updates `[data-detent-output]`, and emits `detentchange`.\n\n`import \"registry/ui/slider-detents.ts\";`"
+      }
+    },
+    {
+      "name": "sc-snap-carousel",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-snap-carousel>` — Zero-React Light DOM CSS scroll-snap carousel. Supports logical inline scroll-snap (LTR & RTL), `[data-snap-prev]` / `[data-snap-next]` buttons, `[data-snap-dot]` indicators, and `slidechange` events.\n\n`import \"registry/ui/snap-carousel.ts\";`"
+      }
+    },
+    {
       "name": "sc-spark-bars",
       "description": {
         "kind": "markdown",
@@ -15092,6 +15127,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-sticky-atc>` — Zero-React Light DOM sticky Add-to-Cart bar. Observes a `target` selector (primary Add-to-Cart button) and reveals when it scrolls out of view (unless `always-visible` is set). Dispatches `addtocart`.\n\n`import \"registry/ui/sticky-atc.ts\";`"
+      }
+    },
+    {
+      "name": "sc-sticky-header",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-sticky-header>` — Zero-React Light DOM sticky header with scroll elevation. Toggles `data-stuck` when the target scroll container (or `window`) scrolls past `threshold` px, and emits `stuckchange`.\n\n`import \"registry/ui/sticky-header.ts\";`"
       }
     },
     {

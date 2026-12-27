@@ -797,6 +797,52 @@
       "type": "registry:ui",
       "title": "Icon Morph",
       "files": [{ "path": "registry/ui/icon-morph.ts", "type": "registry:ui" }]
+    },
+    {
+      "name": "snap-carousel",
+      "type": "registry:ui",
+      "title": "Snap Carousel",
+      "files": [
+        { "path": "registry/ui/snap-carousel.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "slider-detents",
+      "type": "registry:ui",
+      "title": "Slider Detents",
+      "files": [
+        { "path": "registry/ui/slider-detents.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "sticky-header",
+      "type": "registry:ui",
+      "title": "Sticky Header",
+      "files": [
+        { "path": "registry/ui/sticky-header.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "animated-pagination",
+      "type": "registry:ui",
+      "title": "Animated Pagination",
+      "files": [
+        { "path": "registry/ui/animated-pagination.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "scroll-shadow",
+      "type": "registry:ui",
+      "title": "Scroll Shadow",
+      "files": [
+        { "path": "registry/ui/scroll-shadow.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "command-bar",
+      "type": "registry:ui",
+      "title": "Command Bar",
+      "files": [{ "path": "registry/ui/command-bar.ts", "type": "registry:ui" }]
     }
   ]
 }

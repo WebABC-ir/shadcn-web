@@ -94,6 +94,12 @@ import "../registry/ui/spark-bars";
 import "../registry/ui/segment-meter";
 import "../registry/ui/live-activity";
 import "../registry/ui/icon-morph";
+import "../registry/ui/snap-carousel";
+import "../registry/ui/slider-detents";
+import "../registry/ui/sticky-header";
+import "../registry/ui/animated-pagination";
+import "../registry/ui/scroll-shadow";
+import "../registry/ui/command-bar";
 
 import { mountAgentBridge } from "../registry/lib/agent";
 
@@ -590,3 +596,29 @@ document
       iconMorphStatus.textContent = pressed ? "Active" : "Idle";
     }
   });
+
+// 17. Layout, Navigation & Interactive Surfaces demos
+const animatedPageStatus = document.getElementById("pg-animated-page-status");
+document
+  .getElementById("pg-animated-pagination")
+  ?.addEventListener("pagechange", (event) => {
+    const page = (event as CustomEvent<{ page?: number }>).detail?.page;
+    if (animatedPageStatus && typeof page === "number") {
+      animatedPageStatus.textContent = `Page ${page} of 5`;
+    }
+  });
+
+const commandBarStatus = document.getElementById("pg-command-bar-status");
+const commandBarEl = document.getElementById("pg-command-bar");
+commandBarEl?.addEventListener("commandaction", (event) => {
+  const detail = (event as CustomEvent<{ action?: string; count?: number }>)
+    .detail;
+  if (commandBarStatus && detail?.action) {
+    commandBarStatus.textContent = `Ran ${detail.action} on ${detail.count ?? 0} items`;
+  }
+});
+commandBarEl?.addEventListener("commandclear", () => {
+  if (commandBarStatus) {
+    commandBarStatus.textContent = "Selection cleared";
+  }
+});

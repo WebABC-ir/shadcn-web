@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>shadcn-web — Interactive Playground (105 Components + WebMCP)</title>
+    <title>shadcn-web — Interactive Playground (111 Components + WebMCP)</title>
   </head>
   <body>
     <header
@@ -14,7 +14,7 @@
       >
         <div class="flex items-center gap-2.5">
           <span class="text-base font-semibold tracking-tight">shadcn-web</span>
-          <span class="pg-badge">105 components</span>
+          <span class="pg-badge">111 components</span>
           <span id="pg-style-badge" class="pg-badge">vega</span>
         </div>
 
@@ -3929,11 +3929,354 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </div>
       </section>
 
-      <!-- Section 17: Keyboard Navigation Map -->
+      <!-- Section 17: Layout, Navigation & Interactive Surfaces -->
+      <section
+        id="pg-layout-surfaces"
+        aria-labelledby="sec-layout-surfaces"
+        class="flex flex-col gap-4"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-layout-surfaces" class="text-lg font-semibold">
+            17. Layout, Navigation &amp; Interactive Surfaces
+          </h2>
+          <span class="pg-badge"
+            >SnapCarousel · SliderDetents · StickyHeader · AnimatedPagination ·
+            ScrollShadow · CommandBar</span
+          >
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Snap Carousel -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">Snap Carousel</h3>
+              <span class="text-xs text-muted-foreground">CSS Scroll-Snap</span>
+            </div>
+            <sc-snap-carousel id="pg-snap-carousel" class="sc-snap-carousel">
+              <div
+                data-snap-track
+                tabindex="0"
+                role="region"
+                aria-label="Snap carousel slides"
+                class="sc-snap-track focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <div data-snap-slide class="sc-snap-slide">
+                  Slide 1 — Native CSS scroll-snap with zero layout thrash.
+                </div>
+                <div data-snap-slide class="sc-snap-slide">
+                  Slide 2 — Logical inline scrolling reverses in RTL.
+                </div>
+                <div data-snap-slide class="sc-snap-slide">
+                  Slide 3 — Keyboard ArrowLeft, ArrowRight, Home, End.
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-snap-prev
+                    class="sc-btn sc-btn--outline sc-btn--sm"
+                    aria-label="Previous slide"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    data-snap-next
+                    class="sc-btn sc-btn--outline sc-btn--sm"
+                    aria-label="Next slide"
+                  >
+                    ›
+                  </button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-snap-dot="0"
+                    class="sc-snap-dot"
+                    aria-label="Go to slide 1"
+                  ></button>
+                  <button
+                    type="button"
+                    data-snap-dot="1"
+                    class="sc-snap-dot"
+                    aria-label="Go to slide 2"
+                  ></button>
+                  <button
+                    type="button"
+                    data-snap-dot="2"
+                    class="sc-snap-dot"
+                    aria-label="Go to slide 3"
+                  ></button>
+                </div>
+                <span
+                  data-snap-status
+                  class="font-mono text-xs text-muted-foreground tabular-nums"
+                  >1 / 3</span
+                >
+              </div>
+            </sc-snap-carousel>
+          </article>
+
+          <!-- Slider Detents -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">Slider Detents</h3>
+              <span class="text-xs text-muted-foreground">Magnetic stops</span>
+            </div>
+            <sc-slider-detents
+              id="pg-slider-detents"
+              stops="0,25,50,75,100"
+              value="50"
+              suffix="%"
+              class="sc-slider-detents"
+            >
+              <div class="flex items-center justify-between text-xs">
+                <label for="pg-detent-range" class="text-muted-foreground"
+                  >Compression quality</label
+                >
+                <span
+                  data-detent-output
+                  class="font-mono font-medium tabular-nums"
+                  >50%</span
+                >
+              </div>
+              <input
+                id="pg-detent-range"
+                type="range"
+                data-detent-input
+                min="0"
+                max="100"
+                value="50"
+                class="sc-slider-detents-input"
+              />
+              <div class="sc-slider-detents-stops">
+                <button
+                  type="button"
+                  data-detent-stop="0"
+                  class="sc-slider-detents-stop"
+                >
+                  0%
+                </button>
+                <button
+                  type="button"
+                  data-detent-stop="25"
+                  class="sc-slider-detents-stop"
+                >
+                  25%
+                </button>
+                <button
+                  type="button"
+                  data-detent-stop="50"
+                  class="sc-slider-detents-stop"
+                >
+                  50%
+                </button>
+                <button
+                  type="button"
+                  data-detent-stop="75"
+                  class="sc-slider-detents-stop"
+                >
+                  75%
+                </button>
+                <button
+                  type="button"
+                  data-detent-stop="100"
+                  class="sc-slider-detents-stop"
+                >
+                  100%
+                </button>
+              </div>
+            </sc-slider-detents>
+          </article>
+
+          <!-- Animated Pagination -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">Animated Pagination</h3>
+              <span
+                id="pg-animated-page-status"
+                class="text-xs text-muted-foreground"
+                >Page 1 of 5</span
+              >
+            </div>
+            <nav aria-label="Animated numbered pagination">
+              <sc-animated-pagination
+                id="pg-animated-pagination"
+                page="1"
+                class="sc-animated-pagination"
+              >
+                <button
+                  type="button"
+                  data-page-prev
+                  class="sc-btn sc-btn--outline sc-btn--sm"
+                  aria-label="Previous page"
+                >
+                  ‹
+                </button>
+                <div data-page-list class="sc-animated-pagination-list">
+                  <span
+                    data-page-indicator
+                    aria-hidden="true"
+                    class="sc-animated-pagination-indicator"
+                  ></span>
+                  <button
+                    type="button"
+                    data-page-btn="1"
+                    class="sc-animated-pagination-btn"
+                  >
+                    1
+                  </button>
+                  <button
+                    type="button"
+                    data-page-btn="2"
+                    class="sc-animated-pagination-btn"
+                  >
+                    2
+                  </button>
+                  <button
+                    type="button"
+                    data-page-btn="3"
+                    class="sc-animated-pagination-btn"
+                  >
+                    3
+                  </button>
+                  <button
+                    type="button"
+                    data-page-btn="4"
+                    class="sc-animated-pagination-btn"
+                  >
+                    4
+                  </button>
+                  <button
+                    type="button"
+                    data-page-btn="5"
+                    class="sc-animated-pagination-btn"
+                  >
+                    5
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  data-page-next
+                  class="sc-btn sc-btn--outline sc-btn--sm"
+                  aria-label="Next page"
+                >
+                  ›
+                </button>
+              </sc-animated-pagination>
+            </nav>
+          </article>
+
+          <!-- Scroll Shadow -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Scroll Shadow</h3>
+            <sc-scroll-shadow id="pg-scroll-shadow" class="sc-scroll-shadow">
+              <div
+                data-scroll-viewport
+                tabindex="0"
+                role="region"
+                aria-label="Scrollable category tags"
+                class="sc-scroll-shadow-viewport focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <span class="sc-badge sc-badge--outline">Tokens</span>
+                <span class="sc-badge sc-badge--outline">Overlays</span>
+                <span class="sc-badge sc-badge--outline">Forms</span>
+                <span class="sc-badge sc-badge--outline">Navigation</span>
+                <span class="sc-badge sc-badge--outline">Commerce</span>
+                <span class="sc-badge sc-badge--outline">Micro-UI</span>
+                <span class="sc-badge sc-badge--outline">Motion</span>
+                <span class="sc-badge sc-badge--outline">WebMCP</span>
+                <span class="sc-badge sc-badge--outline">Logical RTL</span>
+                <span class="sc-badge sc-badge--outline">Zero-JS</span>
+              </div>
+            </sc-scroll-shadow>
+          </article>
+
+          <!-- Sticky Header -->
+          <article class="pg-card flex flex-col gap-3">
+            <h3 class="m-0 text-sm font-semibold">Sticky Header</h3>
+            <div
+              id="pg-sticky-scroll-box"
+              tabindex="0"
+              role="region"
+              aria-label="Sticky header scroll demo"
+              class="h-28 overflow-y-auto rounded-md border border-border bg-muted/20 focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <sc-sticky-header
+                id="pg-sticky-header"
+                target="#pg-sticky-scroll-box"
+                threshold="8"
+                class="sc-sticky-header"
+              >
+                <span>Release Feed</span>
+                <span class="text-[0.6875rem] text-muted-foreground"
+                  >Elevates on scroll</span
+                >
+              </sc-sticky-header>
+              <div
+                class="flex flex-col gap-3 p-3 text-xs text-muted-foreground"
+              >
+                <p class="m-0">Entry 1 — Adds data-stuck past 8px.</p>
+                <p class="m-0">Entry 2 — Uses logical inset-block-start.</p>
+                <p class="m-0">Entry 3 — Passive scroll listener.</p>
+                <p class="m-0">Entry 4 — Keyboard focusable region.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Command Bar -->
+          <article class="pg-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="m-0 text-sm font-semibold">Command Bar</h3>
+              <span
+                id="pg-command-bar-status"
+                class="text-xs text-muted-foreground"
+              ></span>
+            </div>
+            <sc-command-bar
+              id="pg-command-bar"
+              count="3"
+              class="sc-command-bar"
+              role="region"
+              aria-label="Bulk selection actions"
+            >
+              <strong data-command-count class="font-mono text-xs"
+                >3 selected</strong
+              >
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  data-command-action="Archive"
+                  class="sc-btn sc-btn--outline sc-btn--sm"
+                >
+                  Archive
+                </button>
+                <button
+                  type="button"
+                  data-command-action="Export"
+                  class="sc-btn sc-btn--sm"
+                >
+                  Export
+                </button>
+                <button
+                  type="button"
+                  data-command-clear
+                  class="sc-btn sc-btn--ghost sc-btn--sm"
+                >
+                  Clear
+                </button>
+              </div>
+            </sc-command-bar>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 18: Keyboard Navigation Map -->
       <section aria-labelledby="sec-keyboard" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-keyboard" class="text-lg font-semibold">
-            17. Keyboard Navigation Map
+            18. Keyboard Navigation Map
           </h2>
           <span class="pg-badge">WAI-ARIA APG · LTR &amp; RTL</span>
         </div>
@@ -4000,11 +4343,11 @@ Added field, input, textarea, collapsible, progress, and separator.</textarea>
         </article>
       </section>
 
-      <!-- Section 18: WebMCP Agent Bridge -->
+      <!-- Section 19: WebMCP Agent Bridge -->
       <section aria-labelledby="sec-agent" class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h2 id="sec-agent" class="text-lg font-semibold">
-            18. WebMCP Agent Bridge Inspector
+            19. WebMCP Agent Bridge Inspector
           </h2>
           <span class="pg-badge">@ui-sdk/web/agent</span>
         </div>

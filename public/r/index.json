@@ -658,6 +658,42 @@
       "type": "registry:ui",
       "title": "Icon Morph",
       "files": ["registry/ui/icon-morph.ts"]
+    },
+    {
+      "name": "snap-carousel",
+      "type": "registry:ui",
+      "title": "Snap Carousel",
+      "files": ["registry/ui/snap-carousel.ts"]
+    },
+    {
+      "name": "slider-detents",
+      "type": "registry:ui",
+      "title": "Slider Detents",
+      "files": ["registry/ui/slider-detents.ts"]
+    },
+    {
+      "name": "sticky-header",
+      "type": "registry:ui",
+      "title": "Sticky Header",
+      "files": ["registry/ui/sticky-header.ts"]
+    },
+    {
+      "name": "animated-pagination",
+      "type": "registry:ui",
+      "title": "Animated Pagination",
+      "files": ["registry/ui/animated-pagination.ts"]
+    },
+    {
+      "name": "scroll-shadow",
+      "type": "registry:ui",
+      "title": "Scroll Shadow",
+      "files": ["registry/ui/scroll-shadow.ts"]
+    },
+    {
+      "name": "command-bar",
+      "type": "registry:ui",
+      "title": "Command Bar",
+      "files": ["registry/ui/command-bar.ts"]
     }
   ]
 }

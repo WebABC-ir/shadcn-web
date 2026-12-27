@@ -32383,6 +32383,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/animated-pagination.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScAnimatedPaginationElement",
+          "description": "`<sc-animated-pagination>` — Zero-React Light DOM numbered pagination with a sliding active pill. Uses pure logical inline-start coordinates so the pill slides cleanly in both LTR and RTL.",
+          "tagName": "sc-animated-pagination",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-animated-pagination",
+          "declaration": {
+            "name": "ScAnimatedPaginationElement",
+            "module": "registry/ui/animated-pagination.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/announcement-bar.ts",
       "declarations": [
         {
@@ -32507,6 +32533,32 @@
           "declaration": {
             "name": "ScCodeTabsElement",
             "module": "registry/ui/code-tabs.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/command-bar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScCommandBarElement",
+          "description": "`<sc-command-bar>` — Zero-React Light DOM floating bulk-action / selection command bar. Opens automatically when `count > 0`, displays selected count, dispatches `commandaction`, and clears selection on `[data-command-clear]` or Escape.",
+          "tagName": "sc-command-bar",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-command-bar",
+          "declaration": {
+            "name": "ScCommandBarElement",
+            "module": "registry/ui/command-bar.ts"
           }
         }
       ]
@@ -33163,6 +33215,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/scroll-shadow.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScScrollShadowElement",
+          "description": "`<sc-scroll-shadow>` — Zero-React Light DOM scroll edge-shadow wrapper. Automatically toggles `data-shadow-start` and `data-shadow-end` on scroll for both horizontal (LTR & RTL) and vertical containers.",
+          "tagName": "sc-scroll-shadow",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-scroll-shadow",
+          "declaration": {
+            "name": "ScScrollShadowElement",
+            "module": "registry/ui/scroll-shadow.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/scroll-spy.ts",
       "declarations": [
         {
@@ -33267,6 +33345,58 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/slider-detents.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScSliderDetentsElement",
+          "description": "`<sc-slider-detents>` — Zero-React Light DOM range slider with magnetic discrete detents. Snaps to configured `stops` (comma-separated numbers), syncs clickable `[data-detent-stop]` ticks, updates `[data-detent-output]`, and emits `detentchange`.",
+          "tagName": "sc-slider-detents",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-slider-detents",
+          "declaration": {
+            "name": "ScSliderDetentsElement",
+            "module": "registry/ui/slider-detents.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/snap-carousel.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScSnapCarouselElement",
+          "description": "`<sc-snap-carousel>` — Zero-React Light DOM CSS scroll-snap carousel. Supports logical inline scroll-snap (LTR & RTL), `[data-snap-prev]` / `[data-snap-next]` buttons, `[data-snap-dot]` indicators, and `slidechange` events.",
+          "tagName": "sc-snap-carousel",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-snap-carousel",
+          "declaration": {
+            "name": "ScSnapCarouselElement",
+            "module": "registry/ui/snap-carousel.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/spark-bars.ts",
       "declarations": [
         {
@@ -33365,6 +33495,32 @@
           "declaration": {
             "name": "ScStickyAtcElement",
             "module": "registry/ui/sticky-atc.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/sticky-header.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScStickyHeaderElement",
+          "description": "`<sc-sticky-header>` — Zero-React Light DOM sticky header with scroll elevation. Toggles `data-stuck` when the target scroll container (or `window`) scrolls past `threshold` px, and emits `stuckchange`.",
+          "tagName": "sc-sticky-header",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-sticky-header",
+          "declaration": {
+            "name": "ScStickyHeaderElement",
+            "module": "registry/ui/sticky-header.ts"
           }
         }
       ]

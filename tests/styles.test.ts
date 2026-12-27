@@ -6,6 +6,7 @@ const root = path.resolve(import.meta.dir, "..");
 
 const NON_UI_SDK_MODULES = new Set([
   "alert.ts",
+  "animated-pagination.ts",
   "announcement-bar.ts",
   "back-to-top.ts",
   "badge.ts",
@@ -17,6 +18,7 @@ const NON_UI_SDK_MODULES = new Set([
   "card.ts",
   "code-block.ts",
   "code-tabs.ts",
+  "command-bar.ts",
   "confirm-button.ts",
   "copy-button.ts",
   "countdown.ts",
@@ -44,17 +46,21 @@ const NON_UI_SDK_MODULES = new Set([
   "quick-view.ts",
   "reading-progress.ts",
   "reorder-list.ts",
+  "scroll-shadow.ts",
   "scroll-spy.ts",
   "segment-meter.ts",
   "show-more.ts",
   "sidebar.ts",
   "skeleton.ts",
+  "slider-detents.ts",
+  "snap-carousel.ts",
   "spark-bars.ts",
   "spinner.ts",
   "split-button.ts",
   "stepper.ts",
   "steps.ts",
   "sticky-atc.ts",
+  "sticky-header.ts",
   "swatches.ts",
   "toc.ts",
 ]);
@@ -121,6 +127,12 @@ describe("RTL logical styles and standalone CSS", () => {
       ".sc-segment-meter",
       ".sc-live-activity",
       ".sc-icon-morph",
+      ".sc-snap-carousel",
+      ".sc-slider-detents",
+      ".sc-sticky-header",
+      ".sc-animated-pagination",
+      ".sc-scroll-shadow",
+      ".sc-command-bar",
     ]) {
       expect(css).toContain(selector);
     }
@@ -133,7 +145,7 @@ describe("RTL logical styles and standalone CSS", () => {
       .filter((name) => name.endsWith(".ts"))
       .sort();
 
-    expect(files.length).toBe(105);
+    expect(files.length).toBe(111);
 
     for (const file of files) {
       const source = fs.readFileSync(path.join(uiDir, file), "utf8");
