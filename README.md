@@ -2,6 +2,8 @@
 
 **Zero-React, zero-Lit `shadcn/ui` Web Components registry.** 111 accessible Light DOM components built on **Vercel UI SDK (`@ui-sdk/web` + `@ui-sdk/core`)**, **Tailwind CSS v4**, and all **8 official shadcn structural styles** (`Vega`, `Nova`, `Maia`, `Lyra`, `Mira`, `Luma`, `Sera`, `Rhea`).
 
+**[GitHub Repository](https://github.com/WebABC-ir/shadcn-web)** · **[Architecture (`STACK.md`)](./STACK.md)** · **[Product Scope (`PRD.md`)](./PRD.md)** · **[MIT License](./LICENSE)**
+
 Drop straight into **plain HTML, WordPress, HTMX, Laravel, Rails, Django, FastAPI, Astro, React 19, Vue, or Svelte**—with progressive enhancement, pure CSS logical RTL, WCAG 2.1 AA verification, and built-in WebMCP agent control.
 
 ## Why shadcn-web?

@@ -122,7 +122,7 @@ Priorities are aligned directly with the interactive primitives previously hand-
 - [x] Interactive Vite playground (`index.html` + `src/main.ts`) with live **LTR / RTL toggle**, **8-style switcher (`Vega`–`Rhea`)**, dark mode toggle, **keyboard navigation map**, all 111 UI components, and WebMCP agent inspector.
 - [x] Automated Playwright + `@axe-core/playwright` keyboard and WCAG 2.0/2.1 AA checks in both `dir="ltr"` and `dir="rtl"` (Light & Dark, 35 tests passing), plus Bun unit tests covering all 111 components, presets, RTL logical CSS, and IDE metadata.
 - [x] Clean-room zero-React Web Components smoke test (`bun run test:smoke`) materializing all 115 `public/r/*.json` manifests into a blank Vite + Tailwind v4 project with zero manual fixes.
-- [ ] Hosted GitHub Pages public release (`public/r/*.json`) live verification after configuring `origin` and pushing release tags.
+- [x] GitHub repository configured at `https://github.com/WebABC-ir/shadcn-web` with GitHub Actions CI (`ci.yml`) and GitHub Pages (`pages.yml`) deployment.
 
 ## 8. Success Criteria
 

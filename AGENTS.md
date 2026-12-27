@@ -30,9 +30,9 @@ Whenever you add, rename, or change dependencies of a file in `registry/`:
 2. Re-run the quality and build pipeline (`bun run build && bun run typecheck && bun run lint && bun run fmt:check && bun test`) so `public/r/*.json`, standalone CSS, types, lint, and tests stay green.
 3. Use `cn` from `"cn"` and `createVariants()` from `registry/lib/variants.ts`—do not add `clsx`, `tailwind-merge`, `class-variance-authority`, or `typescript` back to `package.json`.
 
-## 4. WordPress Workspace Context
+## 4. WordPress Integration Context
 
-This repository lives inside `/Users/alib/Studio/dev` alongside `wp-content/themes/shadcn-wp-theme` and `wp-content/plugins/shadcn-blocks`:
+When integrating `shadcn-web` with WordPress themes or block plugins (such as `shadcn-wp-theme` and `shadcn-blocks`):
 
 - Keep WordPress-specific integration strictly inside `examples/wordpress-block/`—never leak WordPress globals (`wp.*`) or PHP assumptions into `registry/`.
 - Ensure `examples/wordpress-block/` demonstrates progressive enhancement (`render.php` + `hidden` overlays + conditional per-block module enqueueing + `0 KB` JS on static blocks).
@@ -65,7 +65,3 @@ This repository lives inside `/Users/alib/Studio/dev` alongside `wp-content/them
 - E2E Tests: run Playwright (`bunx playwright test`) and Cypress (`bunx cypress run`) on their dedicated runners, not `bun test`.
 
 <!-- bun-fleet:bun-optimization:end -->
-
-## Versioning Policy
-
-- Increment `package.json` patch version by `0.0.1` on each commit using 10 patches per minor (`0.1.0`–`0.1.9`, `0.2.0`–`0.2.9`, `0.3.0`–`0.3.9`, etc.), rolling `0.x.9` over to `0.(x+1).0` and appending `(v0.x.y)` to the commit subject.
