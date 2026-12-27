@@ -124,6 +124,36 @@ fs.writeFileSync(
 );
 console.log(`Built public/r/index.json (${index.length} items)`);
 
+// Collect native Light DOM <sc-*> custom elements from registry/ui/*.ts
+const uiDir = path.join(root, "registry", "ui");
+const nativeElements = [];
+for (const file of fs
+  .readdirSync(uiDir)
+  .filter((name) => name.endsWith(".ts"))
+  .sort()) {
+  const source = fs.readFileSync(path.join(uiDir, file), "utf8");
+  const defMatch =
+    /customElements\.define\(\s*"(sc-[a-z0-9-]+)"\s*,\s*([A-Za-z0-9_]+)\s*\)/.exec(
+      source,
+    );
+  if (!defMatch) continue;
+  const [, tagName, className] = defMatch;
+  const docMatch = /\/\*\*([\s\S]*?)\*\//.exec(source);
+  const summary = docMatch
+    ? docMatch[1]
+        .replace(/^\s*\*\s?/gm, "")
+        .replace(/\s+/g, " ")
+        .trim()
+    : `Native Light DOM custom element <${tagName}>.`;
+
+  nativeElements.push({
+    file: `registry/ui/${file}`,
+    tagName,
+    className,
+    summary,
+  });
+}
+
 // Emit filtered Custom Elements Manifest (custom-elements.json)
 const uiSdkDir = path.join(root, "node_modules", "@ui-sdk", "web");
 const sourceCemPath = path.join(uiSdkDir, "custom-elements.json");
@@ -134,16 +164,40 @@ if (fs.existsSync(sourceCemPath)) {
     return match !== null && UI_SDK_ENTRIES.has(match[1]);
   });
 
+  const nativeModules = nativeElements.map((el) => ({
+    kind: "javascript-module",
+    path: el.file,
+    declarations: [
+      {
+        kind: "class",
+        name: el.className,
+        description: el.summary,
+        tagName: el.tagName,
+        customElement: true,
+        superclass: { name: "HTMLElement" },
+      },
+    ],
+    exports: [
+      {
+        kind: "custom-element-definition",
+        name: el.tagName,
+        declaration: { name: el.className, module: el.file },
+      },
+    ],
+  }));
+
   const filteredCem = {
     schemaVersion: sourceCem.schemaVersion ?? "2.1.0",
     readme: "",
-    modules: filteredModules,
+    modules: [...filteredModules, ...nativeModules],
   };
 
   const cemJson = JSON.stringify(filteredCem, null, 2) + "\n";
   fs.writeFileSync(path.join(root, "custom-elements.json"), cemJson, "utf8");
   fs.writeFileSync(path.join(outDir, "custom-elements.json"), cemJson, "utf8");
-  console.log(`Built custom-elements.json (${filteredModules.length} modules)`);
+  console.log(
+    `Built custom-elements.json (${filteredCem.modules.length} modules: ${filteredModules.length} @ui-sdk/web + ${nativeModules.length} native)`,
+  );
 }
 
 // Emit filtered VS Code HTML Custom Data (html-custom-data.json)
@@ -159,9 +213,17 @@ if (fs.existsSync(sourceHcdPath)) {
     return match !== null && UI_SDK_ENTRIES.has(match[1]);
   });
 
+  const nativeTags = nativeElements.map((el) => ({
+    name: el.tagName,
+    description: {
+      kind: "markdown",
+      value: `${el.summary}\n\n\`import "${el.file}";\``,
+    },
+  }));
+
   const filteredHcd = {
     version: sourceHcd.version ?? 1.1,
-    tags: filteredTags,
+    tags: [...filteredTags, ...nativeTags],
     ...(sourceHcd.globalAttributes
       ? { globalAttributes: sourceHcd.globalAttributes }
       : {}),
@@ -171,5 +233,7 @@ if (fs.existsSync(sourceHcdPath)) {
   const hcdJson = JSON.stringify(filteredHcd, null, 2) + "\n";
   fs.writeFileSync(path.join(root, "html-custom-data.json"), hcdJson, "utf8");
   fs.writeFileSync(path.join(outDir, "html-custom-data.json"), hcdJson, "utf8");
-  console.log(`Built html-custom-data.json (${filteredTags.length} tags)`);
+  console.log(
+    `Built html-custom-data.json (${filteredHcd.tags.length} tags: ${filteredTags.length} @ui-sdk/web + ${nativeTags.length} native)`,
+  );
 }

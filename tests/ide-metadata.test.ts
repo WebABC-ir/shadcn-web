@@ -122,8 +122,31 @@ const CORE_TAGS = [
   "ui-waterfall",
 ];
 
+const NATIVE_SC_TAGS = [
+  "sc-announcement-bar",
+  "sc-back-to-top",
+  "sc-before-after",
+  "sc-copy-button",
+  "sc-countdown",
+  "sc-counter",
+  "sc-data-table",
+  "sc-filter-bar",
+  "sc-infinite-scroll",
+  "sc-lightbox",
+  "sc-mini-cart",
+  "sc-pricing-toggle",
+  "sc-product-gallery",
+  "sc-quick-view",
+  "sc-reading-progress",
+  "sc-show-more",
+  "sc-sidebar",
+  "sc-sticky-atc",
+  "sc-swatches",
+  "sc-toc",
+];
+
 describe("IDE and Custom Elements metadata", () => {
-  test("custom-elements.json covers all 55 backing @ui-sdk/web modules", () => {
+  test("custom-elements.json covers all 55 backing @ui-sdk/web modules and 20 native sc-* modules", () => {
     const cemPath = path.join(root, "custom-elements.json");
     expect(fs.existsSync(cemPath)).toBe(true);
 
@@ -133,15 +156,21 @@ describe("IDE and Custom Elements metadata", () => {
     };
 
     expect(cem.schemaVersion).toBe("2.1.0");
-    expect(cem.modules.length).toBe(BACKING_MODULES.length);
+    expect(cem.modules.length).toBe(
+      BACKING_MODULES.length + NATIVE_SC_TAGS.length,
+    );
 
     const modulePaths = new Set(cem.modules.map((m) => m.path));
     for (const entry of BACKING_MODULES) {
       expect(modulePaths.has(`dist/entries/${entry}.js`)).toBe(true);
     }
+    for (const tag of NATIVE_SC_TAGS) {
+      const file = tag.replace(/^sc-/, "");
+      expect(modulePaths.has(`registry/ui/${file}.ts`)).toBe(true);
+    }
   });
 
-  test("html-custom-data.json includes all registered custom element tags", () => {
+  test("html-custom-data.json includes all registered @ui-sdk/web and native sc-* tags", () => {
     const hcdPath = path.join(root, "html-custom-data.json");
     expect(fs.existsSync(hcdPath)).toBe(true);
 
@@ -153,7 +182,7 @@ describe("IDE and Custom Elements metadata", () => {
     expect(hcd.version).toBe(1.1);
     const tagNames = new Set(hcd.tags.map((t) => t.name));
 
-    for (const tag of CORE_TAGS) {
+    for (const tag of [...CORE_TAGS, ...NATIVE_SC_TAGS]) {
       expect(tagNames.has(tag)).toBe(true);
     }
   });

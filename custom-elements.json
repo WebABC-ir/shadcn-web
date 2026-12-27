@@ -32380,6 +32380,526 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/announcement-bar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScAnnouncementBarElement",
+          "description": "`<sc-announcement-bar>` — Zero-React, dismissible Light DOM announcement banner with optional `storage-key` persistence.",
+          "tagName": "sc-announcement-bar",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-announcement-bar",
+          "declaration": {
+            "name": "ScAnnouncementBarElement",
+            "module": "registry/ui/announcement-bar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/back-to-top.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScBackToTopElement",
+          "description": "`<sc-back-to-top>` — Zero-React Light DOM scroll-to-top control. Reveals when `window.scrollY >= threshold` (default 300) and scrolls to top on click (respecting `prefers-reduced-motion`).",
+          "tagName": "sc-back-to-top",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-back-to-top",
+          "declaration": {
+            "name": "ScBackToTopElement",
+            "module": "registry/ui/back-to-top.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/before-after.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScBeforeAfterElement",
+          "description": "`<sc-before-after>` — Zero-React, RTL-aware Light DOM comparison slider. Controls `--sc-position` (0..100%) via pointer drag or keyboard arrows on `[data-handle]`.",
+          "tagName": "sc-before-after",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-before-after",
+          "declaration": {
+            "name": "ScBeforeAfterElement",
+            "module": "registry/ui/before-after.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/copy-button.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScCopyButtonElement",
+          "description": "`<sc-copy-button>` — Zero-React, Light DOM clipboard copy custom element. Copies `value` attribute or text from a `target` CSS selector, sets `data-copied`, and dispatches a `copy` CustomEvent.",
+          "tagName": "sc-copy-button",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-copy-button",
+          "declaration": {
+            "name": "ScCopyButtonElement",
+            "module": "registry/ui/copy-button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/countdown.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScCountdownElement",
+          "description": "`<sc-countdown>` — Zero-React Light DOM countdown timer. Accepts `target` (ISO timestamp) or `seconds` (relative duration) and updates `[data-days]`, `[data-hours]`, `[data-minutes]`, and `[data-seconds]` slots.",
+          "tagName": "sc-countdown",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-countdown",
+          "declaration": {
+            "name": "ScCountdownElement",
+            "module": "registry/ui/countdown.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/counter.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScCounterElement",
+          "description": "`<sc-counter>` — Zero-React Light DOM animated stat counter. Counts from `from` (default 0) to `to` over `duration` ms once visible, respecting `prefers-reduced-motion`.",
+          "tagName": "sc-counter",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-counter",
+          "declaration": {
+            "name": "ScCounterElement",
+            "module": "registry/ui/counter.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/data-table.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScDataTableElement",
+          "description": "`<sc-data-table>` — Zero-React Light DOM progressive enhancement for `<table>`. Supports client-side sorting on `th[data-sort]` (`aria-sort`) and instant row filtering via `input[data-filter]`.",
+          "tagName": "sc-data-table",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-data-table",
+          "declaration": {
+            "name": "ScDataTableElement",
+            "module": "registry/ui/data-table.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/filter-bar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScFilterBarElement",
+          "description": "`<sc-filter-bar>` — Zero-React Light DOM faceted catalog filter bar. Toggles `[data-filter-chip]` buttons (`aria-pressed`), filters `[data-filter-item]` nodes by `data-tags`, updates `[data-filter-count]`, and dispatches `filterchange`.",
+          "tagName": "sc-filter-bar",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-filter-bar",
+          "declaration": {
+            "name": "ScFilterBarElement",
+            "module": "registry/ui/filter-bar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/infinite-scroll.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScInfiniteScrollElement",
+          "description": "`<sc-infinite-scroll>` — Zero-React Light DOM progressive feed loader. Dispatches `loadmore` when `[data-sentinel]` intersects (unless `manual` is set) or when `[data-load-more]` is clicked, honoring `loading` and `done` attributes.",
+          "tagName": "sc-infinite-scroll",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-infinite-scroll",
+          "declaration": {
+            "name": "ScInfiniteScrollElement",
+            "module": "registry/ui/infinite-scroll.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/lightbox.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScLightboxElement",
+          "description": "`<sc-lightbox>` — Zero-React, Top-Layer `<dialog>` Light DOM media/gallery viewer. Triggers on `[data-lightbox-src]` buttons, supports RTL-aware ArrowLeft/ArrowRight navigation, Escape close, and dispatches `indexchange`.",
+          "tagName": "sc-lightbox",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-lightbox",
+          "declaration": {
+            "name": "ScLightboxElement",
+            "module": "registry/ui/lightbox.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/mini-cart.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScMiniCartElement",
+          "description": "`<sc-mini-cart>` — Zero-React Light DOM cart state controller. Manages `[data-cart-item]` rows (`data-price`, `data-qty`), increment/decrement/remove buttons, live `[data-cart-count]` & `[data-cart-subtotal]`, and dispatches `cartchange`.",
+          "tagName": "sc-mini-cart",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-mini-cart",
+          "declaration": {
+            "name": "ScMiniCartElement",
+            "module": "registry/ui/mini-cart.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/pricing-toggle.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScPricingToggleElement",
+          "description": "`<sc-pricing-toggle>` — Zero-React Light DOM billing period switcher. Switches `[data-period-trigger=\"<key>\"]` buttons and updates `[data-price-<key>]` text nodes (or `[data-period-panel=\"<key>\"]` visibility).",
+          "tagName": "sc-pricing-toggle",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-pricing-toggle",
+          "declaration": {
+            "name": "ScPricingToggleElement",
+            "module": "registry/ui/pricing-toggle.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/product-gallery.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScProductGalleryElement",
+          "description": "`<sc-product-gallery>` — Zero-React Light DOM product image gallery. Switches `[data-gallery-stage]` image from `[data-gallery-thumb]` buttons with `aria-pressed`, RTL-aware arrow keys, and dispatches `slidechange`.",
+          "tagName": "sc-product-gallery",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-product-gallery",
+          "declaration": {
+            "name": "ScProductGalleryElement",
+            "module": "registry/ui/product-gallery.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/quick-view.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScQuickViewElement",
+          "description": "`<sc-quick-view>` — Zero-React, Top-Layer `<dialog>` product quick-view modal. Populates dialog slots from `[data-quick-view-trigger]` attributes (`data-title`, `data-price`, `data-description`, `data-image`) and dispatches `quickviewopen`.",
+          "tagName": "sc-quick-view",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-quick-view",
+          "declaration": {
+            "name": "ScQuickViewElement",
+            "module": "registry/ui/quick-view.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/reading-progress.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScReadingProgressElement",
+          "description": "`<sc-reading-progress>` — Zero-React Light DOM scroll progress indicator. Updates `--sc-progress` (0%..100%) and `aria-valuenow` as the page scrolls.",
+          "tagName": "sc-reading-progress",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-reading-progress",
+          "declaration": {
+            "name": "ScReadingProgressElement",
+            "module": "registry/ui/reading-progress.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/show-more.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScShowMoreElement",
+          "description": "`<sc-show-more>` — Zero-React Light DOM expandable clamp container. Toggles `data-expanded` when `[data-toggle]` is clicked and syncs `aria-expanded`.",
+          "tagName": "sc-show-more",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-show-more",
+          "declaration": {
+            "name": "ScShowMoreElement",
+            "module": "registry/ui/show-more.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/sidebar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScSidebarElement",
+          "description": "`<sc-sidebar>` — Zero-React Light DOM collapsible navigation rail. Toggles `data-collapsed` via `[data-sidebar-toggle]` buttons, persists state when `storage-key` is provided, and dispatches `collapsechange`.",
+          "tagName": "sc-sidebar",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-sidebar",
+          "declaration": {
+            "name": "ScSidebarElement",
+            "module": "registry/ui/sidebar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/sticky-atc.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScStickyAtcElement",
+          "description": "`<sc-sticky-atc>` — Zero-React Light DOM sticky Add-to-Cart bar. Observes a `target` selector (primary Add-to-Cart button) and reveals when it scrolls out of view (unless `always-visible` is set). Dispatches `addtocart`.",
+          "tagName": "sc-sticky-atc",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-sticky-atc",
+          "declaration": {
+            "name": "ScStickyAtcElement",
+            "module": "registry/ui/sticky-atc.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/swatches.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScSwatchesElement",
+          "description": "`<sc-swatches>` — Zero-React Light DOM product variant selector (color, size, material). Manages `role=\"radiogroup\"` / `role=\"radio\"`, `aria-checked`, RTL-aware arrow keys, optional `<input>` sync, and dispatches `swatchchange`.",
+          "tagName": "sc-swatches",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-swatches",
+          "declaration": {
+            "name": "ScSwatchesElement",
+            "module": "registry/ui/swatches.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/toc.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScTocElement",
+          "description": "`<sc-toc>` — Zero-React Light DOM table-of-contents scroll-spy element. Tracks headings linked by `a[href^=\"#\"]` via IntersectionObserver and marks the active link with `aria-current=\"location\"` and `data-active`.",
+          "tagName": "sc-toc",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-toc",
+          "declaration": {
+            "name": "ScTocElement",
+            "module": "registry/ui/toc.ts"
+          }
+        }
+      ]
     }
   ]
 }

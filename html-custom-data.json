@@ -14827,6 +14827,146 @@
           "valueSet": "v"
         }
       ]
+    },
+    {
+      "name": "sc-announcement-bar",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-announcement-bar>` — Zero-React, dismissible Light DOM announcement banner with optional `storage-key` persistence.\n\n`import \"registry/ui/announcement-bar.ts\";`"
+      }
+    },
+    {
+      "name": "sc-back-to-top",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-back-to-top>` — Zero-React Light DOM scroll-to-top control. Reveals when `window.scrollY >= threshold` (default 300) and scrolls to top on click (respecting `prefers-reduced-motion`).\n\n`import \"registry/ui/back-to-top.ts\";`"
+      }
+    },
+    {
+      "name": "sc-before-after",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-before-after>` — Zero-React, RTL-aware Light DOM comparison slider. Controls `--sc-position` (0..100%) via pointer drag or keyboard arrows on `[data-handle]`.\n\n`import \"registry/ui/before-after.ts\";`"
+      }
+    },
+    {
+      "name": "sc-copy-button",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-copy-button>` — Zero-React, Light DOM clipboard copy custom element. Copies `value` attribute or text from a `target` CSS selector, sets `data-copied`, and dispatches a `copy` CustomEvent.\n\n`import \"registry/ui/copy-button.ts\";`"
+      }
+    },
+    {
+      "name": "sc-countdown",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-countdown>` — Zero-React Light DOM countdown timer. Accepts `target` (ISO timestamp) or `seconds` (relative duration) and updates `[data-days]`, `[data-hours]`, `[data-minutes]`, and `[data-seconds]` slots.\n\n`import \"registry/ui/countdown.ts\";`"
+      }
+    },
+    {
+      "name": "sc-counter",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-counter>` — Zero-React Light DOM animated stat counter. Counts from `from` (default 0) to `to` over `duration` ms once visible, respecting `prefers-reduced-motion`.\n\n`import \"registry/ui/counter.ts\";`"
+      }
+    },
+    {
+      "name": "sc-data-table",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-data-table>` — Zero-React Light DOM progressive enhancement for `<table>`. Supports client-side sorting on `th[data-sort]` (`aria-sort`) and instant row filtering via `input[data-filter]`.\n\n`import \"registry/ui/data-table.ts\";`"
+      }
+    },
+    {
+      "name": "sc-filter-bar",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-filter-bar>` — Zero-React Light DOM faceted catalog filter bar. Toggles `[data-filter-chip]` buttons (`aria-pressed`), filters `[data-filter-item]` nodes by `data-tags`, updates `[data-filter-count]`, and dispatches `filterchange`.\n\n`import \"registry/ui/filter-bar.ts\";`"
+      }
+    },
+    {
+      "name": "sc-infinite-scroll",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-infinite-scroll>` — Zero-React Light DOM progressive feed loader. Dispatches `loadmore` when `[data-sentinel]` intersects (unless `manual` is set) or when `[data-load-more]` is clicked, honoring `loading` and `done` attributes.\n\n`import \"registry/ui/infinite-scroll.ts\";`"
+      }
+    },
+    {
+      "name": "sc-lightbox",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-lightbox>` — Zero-React, Top-Layer `<dialog>` Light DOM media/gallery viewer. Triggers on `[data-lightbox-src]` buttons, supports RTL-aware ArrowLeft/ArrowRight navigation, Escape close, and dispatches `indexchange`.\n\n`import \"registry/ui/lightbox.ts\";`"
+      }
+    },
+    {
+      "name": "sc-mini-cart",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-mini-cart>` — Zero-React Light DOM cart state controller. Manages `[data-cart-item]` rows (`data-price`, `data-qty`), increment/decrement/remove buttons, live `[data-cart-count]` & `[data-cart-subtotal]`, and dispatches `cartchange`.\n\n`import \"registry/ui/mini-cart.ts\";`"
+      }
+    },
+    {
+      "name": "sc-pricing-toggle",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-pricing-toggle>` — Zero-React Light DOM billing period switcher. Switches `[data-period-trigger=\"<key>\"]` buttons and updates `[data-price-<key>]` text nodes (or `[data-period-panel=\"<key>\"]` visibility).\n\n`import \"registry/ui/pricing-toggle.ts\";`"
+      }
+    },
+    {
+      "name": "sc-product-gallery",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-product-gallery>` — Zero-React Light DOM product image gallery. Switches `[data-gallery-stage]` image from `[data-gallery-thumb]` buttons with `aria-pressed`, RTL-aware arrow keys, and dispatches `slidechange`.\n\n`import \"registry/ui/product-gallery.ts\";`"
+      }
+    },
+    {
+      "name": "sc-quick-view",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-quick-view>` — Zero-React, Top-Layer `<dialog>` product quick-view modal. Populates dialog slots from `[data-quick-view-trigger]` attributes (`data-title`, `data-price`, `data-description`, `data-image`) and dispatches `quickviewopen`.\n\n`import \"registry/ui/quick-view.ts\";`"
+      }
+    },
+    {
+      "name": "sc-reading-progress",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-reading-progress>` — Zero-React Light DOM scroll progress indicator. Updates `--sc-progress` (0%..100%) and `aria-valuenow` as the page scrolls.\n\n`import \"registry/ui/reading-progress.ts\";`"
+      }
+    },
+    {
+      "name": "sc-show-more",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-show-more>` — Zero-React Light DOM expandable clamp container. Toggles `data-expanded` when `[data-toggle]` is clicked and syncs `aria-expanded`.\n\n`import \"registry/ui/show-more.ts\";`"
+      }
+    },
+    {
+      "name": "sc-sidebar",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-sidebar>` — Zero-React Light DOM collapsible navigation rail. Toggles `data-collapsed` via `[data-sidebar-toggle]` buttons, persists state when `storage-key` is provided, and dispatches `collapsechange`.\n\n`import \"registry/ui/sidebar.ts\";`"
+      }
+    },
+    {
+      "name": "sc-sticky-atc",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-sticky-atc>` — Zero-React Light DOM sticky Add-to-Cart bar. Observes a `target` selector (primary Add-to-Cart button) and reveals when it scrolls out of view (unless `always-visible` is set). Dispatches `addtocart`.\n\n`import \"registry/ui/sticky-atc.ts\";`"
+      }
+    },
+    {
+      "name": "sc-swatches",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-swatches>` — Zero-React Light DOM product variant selector (color, size, material). Manages `role=\"radiogroup\"` / `role=\"radio\"`, `aria-checked`, RTL-aware arrow keys, optional `<input>` sync, and dispatches `swatchchange`.\n\n`import \"registry/ui/swatches.ts\";`"
+      }
+    },
+    {
+      "name": "sc-toc",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-toc>` — Zero-React Light DOM table-of-contents scroll-spy element. Tracks headings linked by `a[href^=\"#\"]` via IntersectionObserver and marks the active link with `aria-current=\"location\"` and `data-active`.\n\n`import \"registry/ui/toc.ts\";`"
+      }
     }
   ]
 }
