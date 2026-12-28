@@ -32946,6 +32946,58 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/chart.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScChartElement",
+          "description": "`<sc-chart>` — Zero-React Light DOM chart container, legend, and accessible hover/focus tooltip coordinator wired to `--chart-1`..`--chart-5` tokens. Annotate SVG/HTML data marks with `data-chart-point`, `data-chart-label`, `data-chart-value`, and optional `data-chart-series`.",
+          "tagName": "sc-chart",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-chart",
+          "declaration": {
+            "name": "ScChartElement",
+            "module": "registry/ui/chart.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/checkbox-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScCheckboxGroupElement",
+          "description": "`<sc-checkbox-group>` — Zero-React Light DOM multi-checkbox group with Base UI-parity parent \"select all\" indeterminate sync and value management. Mark the optional master checkbox with `data-select-all`.",
+          "tagName": "sc-checkbox-group",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-checkbox-group",
+          "declaration": {
+            "name": "ScCheckboxGroupElement",
+            "module": "registry/ui/checkbox-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/code-tabs.ts",
       "declarations": [
         {
@@ -33102,6 +33154,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/context-menu.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScContextMenuElement",
+          "description": "`<sc-context-menu>` — Zero-React Light DOM right-click & keyboard context menu. Wrap a trigger surface (`[data-context-menu-trigger]`) and menu popup (`[data-context-menu-content]` with `hidden` to prevent FOUC). Supports right-click, `Shift+F10` / `ContextMenu` key, roving Arrow keys, viewport clamping, and Escape / outside-click dismissal.",
+          "tagName": "sc-context-menu",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-context-menu",
+          "declaration": {
+            "name": "ScContextMenuElement",
+            "module": "registry/ui/context-menu.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/copy-button.ts",
       "declarations": [
         {
@@ -33226,6 +33304,32 @@
           "declaration": {
             "name": "ScDatePopoverElement",
             "module": "registry/ui/date-popover.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/direction.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScDirectionElement",
+          "description": "`<sc-direction>` — Zero-React Light DOM scoped LTR/RTL direction wrapper. Mirrors shadcn/ui DirectionProvider without React context. Attributes: `dir=\"ltr|rtl|auto\"`, optional `storage-key` for persistence.",
+          "tagName": "sc-direction",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-direction",
+          "declaration": {
+            "name": "ScDirectionElement",
+            "module": "registry/ui/direction.ts"
           }
         }
       ]
@@ -33382,6 +33486,32 @@
           "declaration": {
             "name": "ScFloatingLabelElement",
             "module": "registry/ui/floating-label.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/form.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScFormElement",
+          "description": "`<sc-form>` — Zero-React Light DOM Base UI-parity form validation orchestrator. Wrap a native `<form>` element. Maps HTML5 `ValidityState` and imperative `setErrors({ field: \"message\" })` onto `[data-field-error=\"<name>\"]` slots and sets `aria-invalid=\"true\"` automatically.",
+          "tagName": "sc-form",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-form",
+          "declaration": {
+            "name": "ScFormElement",
+            "module": "registry/ui/form.ts"
           }
         }
       ]
@@ -33726,6 +33856,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/message-scroller.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScMessageScrollerElement",
+          "description": "`<sc-message-scroller>` — Zero-React Light DOM streaming-safe thread scroller. Mirrors shadcn/ui 2026 MessageScroller: auto-follows streaming updates while pinned to the bottom, disengages cleanly when the user scrolls up, toggles an optional `[data-scroll-bottom]` button, and preserves scroll position when prepending older messages via `preserveScrollOnPrepend(fn)`.",
+          "tagName": "sc-message-scroller",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-message-scroller",
+          "declaration": {
+            "name": "ScMessageScrollerElement",
+            "module": "registry/ui/message-scroller.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/mini-cart.ts",
       "declarations": [
         {
@@ -33902,6 +34058,32 @@
           "declaration": {
             "name": "ScProductGalleryElement",
             "module": "registry/ui/product-gallery.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/questionnaire.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScQuestionnaireElement",
+          "description": "`<sc-questionnaire>` — Zero-React Light DOM interactive clarifying Q&A card. Mirrors shadcn/ui 2026 Questionnaire: supports single or multi-select (`multiple` attribute) `[data-option]` buttons, optional `[data-other-input]` free-text input, and `[data-submit]` button dispatching `sc:submit`.",
+          "tagName": "sc-questionnaire",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-questionnaire",
+          "declaration": {
+            "name": "ScQuestionnaireElement",
+            "module": "registry/ui/questionnaire.ts"
           }
         }
       ]
@@ -34786,6 +34968,32 @@
           "declaration": {
             "name": "ScTooltipGroupElement",
             "module": "registry/ui/tooltip-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/trace.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScTraceElement",
+          "description": "`<sc-trace>` — Zero-React Light DOM collapsible agent reasoning & tool trace. Mirrors shadcn/ui 2026 Trace: renders a vertical list of step lines with `status=\"pending|running|done|error\"` and expandable `[data-trace-panel]` blocks for tool arguments, terminal output, or `<sc-code-block>` snippets.",
+          "tagName": "sc-trace",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-trace",
+          "declaration": {
+            "name": "ScTraceElement",
+            "module": "registry/ui/trace.ts"
           }
         }
       ]

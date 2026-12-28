@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message",
+  "type": "registry:ui",
+  "title": "Message",
+  "description": "Zero-JS conversation turn container with avatar, header, content, and hover/focus action bar.",
+  "dependencies": ["cn"],
+  "registryDependencies": ["variants"],
+  "files": [
+    {
+      "path": "registry/ui/message.ts",
+      "type": "registry:ui",
+      "content": "import { createVariants, type VariantProps } from \"../lib/variants\";\n\nexport const messageVariants = createVariants({\n  base: \"group/message flex w-full gap-3 text-start\",\n  variants: {\n    role: {\n      assistant: \"flex-row items-start\",\n      user: \"flex-row-reverse items-start\",\n      system: \"justify-center items-center text-xs text-muted-foreground\",\n    },\n  },\n  defaultVariants: {\n    role: \"assistant\",\n  },\n});\n\nexport type MessageVariantProps = VariantProps<typeof messageVariants>;\n\nexport function messageClasses(\n  props?: MessageVariantProps & { className?: string },\n): string {\n  return messageVariants(props);\n}\n\nexport const messagePresets = {\n  avatar: \"mt-0.5 shrink-0\",\n  body: \"flex min-w-0 flex-1 flex-col gap-1.5\",\n  header: \"flex items-center gap-2 text-xs text-muted-foreground\",\n  author: \"font-medium text-foreground\",\n  timestamp: \"text-[11px] tabular-nums text-muted-foreground\",\n  content: \"text-sm leading-relaxed text-foreground text-start\",\n  footer: \"flex items-center gap-1.5 pt-1 text-xs text-muted-foreground\",\n  actions:\n    \"inline-flex items-center gap-1 opacity-0 transition-opacity group-hover/message:opacity-100 group-focus-within/message:opacity-100\",\n} as const;\n"
+    }
+  ]
+}

@@ -15166,6 +15166,20 @@
       }
     },
     {
+      "name": "sc-chart",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-chart>` — Zero-React Light DOM chart container, legend, and accessible hover/focus tooltip coordinator wired to `--chart-1`..`--chart-5` tokens. Annotate SVG/HTML data marks with `data-chart-point`, `data-chart-label`, `data-chart-value`, and optional `data-chart-series`.\n\n`import \"registry/ui/chart.ts\";`"
+      }
+    },
+    {
+      "name": "sc-checkbox-group",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-checkbox-group>` — Zero-React Light DOM multi-checkbox group with Base UI-parity parent \"select all\" indeterminate sync and value management. Mark the optional master checkbox with `data-select-all`.\n\n`import \"registry/ui/checkbox-group.ts\";`"
+      }
+    },
+    {
       "name": "sc-code-tabs",
       "description": {
         "kind": "markdown",
@@ -15208,6 +15222,13 @@
       }
     },
     {
+      "name": "sc-context-menu",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-context-menu>` — Zero-React Light DOM right-click & keyboard context menu. Wrap a trigger surface (`[data-context-menu-trigger]`) and menu popup (`[data-context-menu-content]` with `hidden` to prevent FOUC). Supports right-click, `Shift+F10` / `ContextMenu` key, roving Arrow keys, viewport clamping, and Escape / outside-click dismissal.\n\n`import \"registry/ui/context-menu.ts\";`"
+      }
+    },
+    {
       "name": "sc-copy-button",
       "description": {
         "kind": "markdown",
@@ -15240,6 +15261,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-date-popover>` — Zero-React Light DOM single-date or date-range popover picker. Syncs selected ISO date (`YYYY-MM-DD` or `YYYY-MM-DD to YYYY-MM-DD`) to `[data-dp-input]` and localized label to `[data-dp-display]`. Supports `mode=\"single\"|\"range\"`, `min`, `max`, `week-start`, `placeholder`, `locale`, Today/Clear actions, Escape/outside-click close with focus restoration, and `datechange` + `shadcn:date-change` events.\n\n`import \"registry/ui/date-popover.ts\";`"
+      }
+    },
+    {
+      "name": "sc-direction",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-direction>` — Zero-React Light DOM scoped LTR/RTL direction wrapper. Mirrors shadcn/ui DirectionProvider without React context. Attributes: `dir=\"ltr|rtl|auto\"`, optional `storage-key` for persistence.\n\n`import \"registry/ui/direction.ts\";`"
       }
     },
     {
@@ -15282,6 +15310,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-floating-label>` — Zero-React Light DOM progressive-enhancement floating label field. Tracks `data-filled` and `data-focused` on its native Light DOM `<input>`, `<textarea>`, or `<select>` while preserving native `<label for>` accessibility.\n\n`import \"registry/ui/floating-label.ts\";`"
+      }
+    },
+    {
+      "name": "sc-form",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-form>` — Zero-React Light DOM Base UI-parity form validation orchestrator. Wrap a native `<form>` element. Maps HTML5 `ValidityState` and imperative `setErrors({ field: \"message\" })` onto `[data-field-error=\"<name>\"]` slots and sets `aria-invalid=\"true\"` automatically.\n\n`import \"registry/ui/form.ts\";`"
       }
     },
     {
@@ -15376,6 +15411,13 @@
       }
     },
     {
+      "name": "sc-message-scroller",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-message-scroller>` — Zero-React Light DOM streaming-safe thread scroller. Mirrors shadcn/ui 2026 MessageScroller: auto-follows streaming updates while pinned to the bottom, disengages cleanly when the user scrolls up, toggles an optional `[data-scroll-bottom]` button, and preserves scroll position when prepending older messages via `preserveScrollOnPrepend(fn)`.\n\n`import \"registry/ui/message-scroller.ts\";`"
+      }
+    },
+    {
       "name": "sc-mini-cart",
       "description": {
         "kind": "markdown",
@@ -15422,6 +15464,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-product-gallery>` — Zero-React Light DOM product image gallery. Switches `[data-gallery-stage]` image (src, srcset, alt) from `[data-gallery-thumb]` buttons with `aria-pressed`, `aria-current`, `data-active`, `is-active`, optional hover zoom (`[data-gallery-zoom-toggle]` + `[data-gallery-stage-wrap]`), optional native `<dialog data-gallery-lightbox>` with prev/next/counter/close, RTL-aware arrow keys, and `slidechange` event.\n\n`import \"registry/ui/product-gallery.ts\";`"
+      }
+    },
+    {
+      "name": "sc-questionnaire",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-questionnaire>` — Zero-React Light DOM interactive clarifying Q&A card. Mirrors shadcn/ui 2026 Questionnaire: supports single or multi-select (`multiple` attribute) `[data-option]` buttons, optional `[data-other-input]` free-text input, and `[data-submit]` button dispatching `sc:submit`.\n\n`import \"registry/ui/questionnaire.ts\";`"
       }
     },
     {
@@ -15660,6 +15709,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-tooltip-group>` — Zero-React Light DOM shared hover-intent delay coordinator. Delays the first tooltip open (`delay` ms, default 320), then opens sibling triggers instantly within `skip-delay` ms (default 400).\n\n`import \"registry/ui/tooltip-group.ts\";`"
+      }
+    },
+    {
+      "name": "sc-trace",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-trace>` — Zero-React Light DOM collapsible agent reasoning & tool trace. Mirrors shadcn/ui 2026 Trace: renders a vertical list of step lines with `status=\"pending|running|done|error\"` and expandable `[data-trace-panel]` blocks for tool arguments, terminal output, or `<sc-code-block>` snippets.\n\n`import \"registry/ui/trace.ts\";`"
       }
     },
     {

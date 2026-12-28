@@ -147,8 +147,9 @@ bun run dev            # Interactive Vite 8 playground (111 components, 8 styles
 
 Released under the [MIT License](./LICENSE).
 
-## Domain Categories & Consumer Sync (v0.8.0)
+## Domain Categories, shadcn/ui + Base UI Parity & Consumer Sync (v0.9.0)
 
-- **Flat CLI source + 7 domain barrels:** All 142 `registry/ui/<slug>.ts` modules remain flat for `shadcn` CLI compatibility, while `registry/categories/catalog.json` partitions them into 7 disjoint domains (`core`, `forms`, `ecommerce`, `interactive`, `navigation`, `data`, `media`) exposed via clean `package.json` subpath `exports` (`./core`, `./forms`, `./ecommerce`, `./interactive`, `./navigation`, `./data`, `./media`, `./motion`, `./categories`, `./ui/*`).
-- **SSR-safe custom elements:** All 78 native `sc-*` modules and `shadcn-motion.ts` extend `BaseHTMLElement` from `registry/lib/element.ts` (registered as `element` in `registryDependencies`), so every category barrel imports cleanly in Node, Bun, Astro, and Workers.
-- **Multi-repo WordPress sync:** Run `bun run build:registry && bun run sync:consumers` to rebuild `public/r/*.json` (147 items) and sync ESM bundles, motion assets, CSS, and canonical category manifests into all 6 sibling WordPress repos.
+- **161 UI components (`166` registry items):** Full parity with **shadcn/ui** (including 2026 AI Elements: `attachment`, `bubble`, `marker`, `message`, `message-scroller`, `questionnaire`, `trace`, plus `aspect-ratio`, `chart`, `context-menu`, `direction`, `input-group`, `item`, `native-select`, `table`, `toggle`) and **Base UI** (`checkbox-group`, `fieldset`, `form`).
+- **Flat CLI source + 7 domain barrels:** All 161 `registry/ui/<slug>.ts` modules remain flat for `shadcn` CLI compatibility, while `registry/categories/catalog.json` partitions them into 7 disjoint domains (`core`, `forms`, `ecommerce`, `interactive`, `navigation`, `data`, `media`) exposed via clean `package.json` subpath `exports` (`./core`, `./forms`, `./ecommerce`, `./interactive`, `./navigation`, `./data`, `./media`, `./motion`, `./categories`, `./ui/*`).
+- **SSR-safe custom elements:** All 86 native `sc-*` modules and `shadcn-motion.ts` extend `BaseHTMLElement` from `registry/lib/element.ts` (registered as `element` in `registryDependencies`), so every category barrel imports cleanly in Node, Bun, Astro, and Workers (`141` custom-elements modules, `451` HTML tags).
+- **Multi-repo WordPress sync:** Run `bun run build:registry && bun run sync:consumers` to rebuild `public/r/*.json` (`166` items) and sync ESM bundles, motion assets, CSS, and canonical category manifests into all 6 sibling WordPress repos.

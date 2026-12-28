@@ -18,7 +18,10 @@ export class ScQuotaRingElement extends BaseHTMLElement {
 
   private render(): void {
     const max = Math.max(1, Number(this.getAttribute("max")) || 100);
-    const value = Math.max(0, Math.min(max, Number(this.getAttribute("value")) || 0));
+    const value = Math.max(
+      0,
+      Math.min(max, Number(this.getAttribute("value")) || 0),
+    );
     const pct = Math.round((value / max) * 100);
     const size = Math.max(28, Number(this.getAttribute("size")) || 56);
     const stroke = Math.max(2, Number(this.getAttribute("stroke")) || 5);
@@ -68,7 +71,8 @@ export class ScQuotaRingElement extends BaseHTMLElement {
       fg.setAttribute("stroke", "var(--primary, currentColor)");
       fg.setAttribute("stroke-width", String(stroke));
       fg.setAttribute("stroke-linecap", "round");
-      fg.style.transition = "stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1)";
+      fg.style.transition =
+        "stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1)";
 
       svg.append(bg, fg);
       txt = document.createElement("span");

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bubble",
+  "type": "registry:ui",
+  "title": "Bubble",
+  "description": "Zero-JS chat message bubble primitive with logical RTL corner radii and role variants.",
+  "dependencies": ["cn"],
+  "registryDependencies": ["variants"],
+  "files": [
+    {
+      "path": "registry/ui/bubble.ts",
+      "type": "registry:ui",
+      "content": "import { createVariants, type VariantProps } from \"../lib/variants\";\n\nexport const bubbleVariants = createVariants({\n  base: \"inline-block max-w-[85%] rounded-2xl text-start text-sm leading-relaxed break-words\",\n  variants: {\n    variant: {\n      user: \"bg-primary text-primary-foreground rounded-ee-sm\",\n      assistant: \"bg-muted text-foreground rounded-es-sm\",\n      outline: \"border border-border bg-card text-card-foreground\",\n      system: \"bg-secondary/60 text-secondary-foreground text-xs\",\n    },\n    size: {\n      default: \"px-4 py-2.5\",\n      compact: \"px-3 py-1.5 text-xs\",\n    },\n  },\n  defaultVariants: {\n    variant: \"user\",\n    size: \"default\",\n  },\n});\n\nexport type BubbleVariantProps = VariantProps<typeof bubbleVariants>;\n\nexport function bubbleClasses(\n  props?: BubbleVariantProps & { className?: string },\n): string {\n  return bubbleVariants(props);\n}\n"
+    }
+  ]
+}

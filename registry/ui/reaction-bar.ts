@@ -13,7 +13,9 @@ export class ScReactionBarElement extends BaseHTMLElement {
   }
 
   private onClick = (event: Event) => {
-    const btn = (event.target as Element | null)?.closest<HTMLButtonElement>("button[data-reaction]");
+    const btn = (event.target as Element | null)?.closest<HTMLButtonElement>(
+      "button[data-reaction]",
+    );
     if (!btn || !this.contains(btn)) return;
 
     const active = btn.getAttribute("aria-pressed") === "true";

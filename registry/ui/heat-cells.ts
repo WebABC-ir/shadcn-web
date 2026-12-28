@@ -25,9 +25,10 @@ export class ScHeatCellsElement extends BaseHTMLElement {
   private renderFromAttr(): void {
     const raw = this.getAttribute("values");
     if (!raw) return;
-    const items: ScHeatCellItem[] = raw
-      .split(",")
-      .map((s, i) => ({ label: `Day ${i + 1}`, count: Math.max(0, Number(s.trim()) || 0) }));
+    const items: ScHeatCellItem[] = raw.split(",").map((s, i) => ({
+      label: `Day ${i + 1}`,
+      count: Math.max(0, Number(s.trim()) || 0),
+    }));
     this.setData(items);
   }
 
@@ -39,7 +40,8 @@ export class ScHeatCellsElement extends BaseHTMLElement {
 
     const frag = document.createDocumentFragment();
     for (const item of items) {
-      const level = item.count <= 0 ? 0 : Math.min(4, Math.ceil((item.count / max) * 4));
+      const level =
+        item.count <= 0 ? 0 : Math.min(4, Math.ceil((item.count / max) * 4));
       const cell = document.createElement("span");
       cell.className = "sc-heat-cell";
       cell.dataset.level = String(level);

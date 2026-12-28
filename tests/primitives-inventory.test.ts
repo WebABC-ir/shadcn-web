@@ -161,7 +161,7 @@ describe("142-component registry inventory (53 @ui-sdk/web + 12 foundations + 14
       .map((item) => item.name);
 
     expect(new Set(uiItems).size).toBe(uiItems.length);
-    expect(uiItems.length).toBe(142);
+    expect(uiItems.length).toBe(161);
 
     for (const name of ALL_COMPONENTS) {
       expect(uiItems).toContain(name);

@@ -34,7 +34,9 @@ export class ScSparkBarsElement extends BaseHTMLElement {
       .map((v) => Number(v.trim()))
       .filter((v) => Number.isFinite(v));
     if (!values.length) return;
-    const labels = (this.getAttribute("labels") || "").split(",").map((s) => s.trim());
+    const labels = (this.getAttribute("labels") || "")
+      .split(",")
+      .map((s) => s.trim());
     const unit = this.getAttribute("unit") || "";
     const max = Math.max(...values, 1);
 
@@ -45,7 +47,9 @@ export class ScSparkBarsElement extends BaseHTMLElement {
       bar.className = "sc-spark-bar";
       const pct = Math.max(8, Math.round((val / max) * 100));
       bar.style.blockSize = `${pct}%`;
-      const lbl = labels[idx] ? `${labels[idx]}: ${val}${unit}` : `${val}${unit}`;
+      const lbl = labels[idx]
+        ? `${labels[idx]}: ${val}${unit}`
+        : `${val}${unit}`;
       bar.setAttribute("aria-label", lbl);
       const show = () => {
         if (this.readoutEl) this.readoutEl.textContent = lbl;
@@ -62,7 +66,10 @@ export class ScSparkBarsElement extends BaseHTMLElement {
   }
 }
 
-if (typeof customElements !== "undefined" && !customElements.get("sc-spark-bars")) {
+if (
+  typeof customElements !== "undefined" &&
+  !customElements.get("sc-spark-bars")
+) {
   customElements.define("sc-spark-bars", ScSparkBarsElement);
 }
 

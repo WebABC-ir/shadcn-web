@@ -16,8 +16,11 @@ export class ScFilterGridElement extends BaseHTMLElement {
 
   public filter(tag: string): void {
     this.activeFilter = tag || "all";
-    const items = Array.from(this.querySelectorAll<HTMLElement>("[data-filter-item]"));
-    const reduce = !!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    const items = Array.from(
+      this.querySelectorAll<HTMLElement>("[data-filter-item]"),
+    );
+    const reduce = !!window.matchMedia?.("(prefers-reduced-motion: reduce)")
+      ?.matches;
 
     const firstRects = new Map<HTMLElement, DOMRect>();
     if (!reduce) {
@@ -32,7 +35,9 @@ export class ScFilterGridElement extends BaseHTMLElement {
         .split(/[,\s]+/)
         .map((s) => s.trim().toLowerCase())
         .filter(Boolean);
-      const match = this.activeFilter === "all" || tags.includes(this.activeFilter.toLowerCase());
+      const match =
+        this.activeFilter === "all" ||
+        tags.includes(this.activeFilter.toLowerCase());
       el.hidden = !match;
       if (match) visibleCount++;
     }
@@ -51,7 +56,7 @@ export class ScFilterGridElement extends BaseHTMLElement {
                 { transform: `translate3d(${dx}px, ${dy}px, 0)` },
                 { transform: "translate3d(0, 0, 0)" },
               ],
-              { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+              { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
             );
           }
         } else {
@@ -60,14 +65,17 @@ export class ScFilterGridElement extends BaseHTMLElement {
               { opacity: 0, transform: "scale(0.96)" },
               { opacity: 1, transform: "scale(1)" },
             ],
-            { duration: 200, easing: "ease-out" }
+            { duration: 200, easing: "ease-out" },
           );
         }
       }
     }
 
-    for (const btn of this.querySelectorAll<HTMLElement>("[data-filter-trigger]")) {
-      const isCurrent = (btn.dataset.filterTrigger || "all") === this.activeFilter;
+    for (const btn of this.querySelectorAll<HTMLElement>(
+      "[data-filter-trigger]",
+    )) {
+      const isCurrent =
+        (btn.dataset.filterTrigger || "all") === this.activeFilter;
       btn.setAttribute("aria-pressed", isCurrent ? "true" : "false");
       btn.toggleAttribute("data-selected", isCurrent);
     }
@@ -76,18 +84,23 @@ export class ScFilterGridElement extends BaseHTMLElement {
       new CustomEvent("sc:filtered", {
         bubbles: true,
         detail: { filter: this.activeFilter, visibleCount },
-      })
+      }),
     );
   }
 
   private onFilterClick = (e: MouseEvent) => {
-    const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-filter-trigger]");
+    const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>(
+      "[data-filter-trigger]",
+    );
     if (!trigger || !this.contains(trigger)) return;
     this.filter(trigger.dataset.filterTrigger || "all");
   };
 }
 
-if (typeof customElements !== "undefined" && !customElements.get("sc-filter-grid")) {
+if (
+  typeof customElements !== "undefined" &&
+  !customElements.get("sc-filter-grid")
+) {
   customElements.define("sc-filter-grid", ScFilterGridElement);
 }
 

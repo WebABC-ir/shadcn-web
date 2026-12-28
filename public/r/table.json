@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table",
+  "type": "registry:ui",
+  "title": "Table",
+  "description": "Zero-JS lightweight semantic `<table>` styling primitive with density variants and logical RTL alignment.",
+  "dependencies": ["cn"],
+  "registryDependencies": ["variants"],
+  "files": [
+    {
+      "path": "registry/ui/table.ts",
+      "type": "registry:ui",
+      "content": "import { createVariants, type VariantProps } from \"../lib/variants\";\n\nexport const tableVariants = createVariants({\n  base: \"w-full caption-bottom text-start text-sm border-collapse\",\n  variants: {\n    density: {\n      default: \"[&_th]:px-4 [&_th]:py-3 [&_td]:px-4 [&_td]:py-3\",\n      compact: \"[&_th]:px-3 [&_th]:py-2 [&_td]:px-3 [&_td]:py-2 text-xs\",\n      relaxed: \"[&_th]:px-5 [&_th]:py-4 [&_td]:px-5 [&_td]:py-4\",\n    },\n  },\n  defaultVariants: {\n    density: \"default\",\n  },\n});\n\nexport type TableVariantProps = VariantProps<typeof tableVariants>;\n\nexport function tableClasses(\n  props?: TableVariantProps & { className?: string },\n): string {\n  return tableVariants(props);\n}\n\nexport const tablePresets = {\n  wrapper:\n    \"relative w-full overflow-x-auto rounded-[var(--radius-md)] border border-border\",\n  header: \"[&_tr]:border-b [&_tr]:border-border bg-muted/40\",\n  body: \"[&_tr:last-child]:border-0\",\n  footer:\n    \"border-t border-border bg-muted/50 font-medium [&>tr]:last:border-b-0\",\n  row: \"border-b border-border transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted\",\n  head: \"h-10 text-start align-middle font-medium text-muted-foreground whitespace-nowrap\",\n  cell: \"align-middle text-start text-foreground\",\n  caption: \"mt-3 text-xs text-muted-foreground text-start\",\n} as const;\n"
+    }
+  ]
+}

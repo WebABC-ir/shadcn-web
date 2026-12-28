@@ -9,7 +9,9 @@ export class ScNumberStepperElement extends BaseHTMLElement {
   private inputEl: HTMLInputElement | null = null;
 
   connectedCallback() {
-    this.inputEl = this.querySelector<HTMLInputElement>("input[type='number'], input");
+    this.inputEl = this.querySelector<HTMLInputElement>(
+      "input[type='number'], input",
+    );
     this.addEventListener("pointerdown", this.onPointerDown);
     this.addEventListener("pointerup", this.stopHold);
     this.addEventListener("pointerleave", this.stopHold);
@@ -41,19 +43,22 @@ export class ScNumberStepperElement extends BaseHTMLElement {
   }
 
   private hitWall(dir: 1 | -1) {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches)
+      return;
     this.animate(
       [
         { transform: "translate3d(0,0,0)" },
         { transform: `translate3d(${dir * 3}px,0,0)` },
         { transform: "translate3d(0,0,0)" },
       ],
-      { duration: 150, easing: "ease-out" }
+      { duration: 150, easing: "ease-out" },
     );
   }
 
   private onPointerDown = (e: PointerEvent) => {
-    const btn = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-step]");
+    const btn = (e.target as HTMLElement | null)?.closest<HTMLElement>(
+      "[data-step]",
+    );
     if (!btn || !this.contains(btn)) return;
     const dir = Number(btn.dataset.step) || 0;
     if (!dir) return;
@@ -70,7 +75,10 @@ export class ScNumberStepperElement extends BaseHTMLElement {
   };
 }
 
-if (typeof customElements !== "undefined" && !customElements.get("sc-number-stepper")) {
+if (
+  typeof customElements !== "undefined" &&
+  !customElements.get("sc-number-stepper")
+) {
   customElements.define("sc-number-stepper", ScNumberStepperElement);
 }
 

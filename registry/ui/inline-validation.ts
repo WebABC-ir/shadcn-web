@@ -14,7 +14,8 @@ export class ScInlineValidationElement extends BaseHTMLElement {
     this.setAttribute("role", "alert");
     this.setAttribute("aria-live", "polite");
     this.style.display = "grid";
-    this.style.transition = "grid-template-rows 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease";
+    this.style.transition =
+      "grid-template-rows 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease";
     if (!this.inner) {
       this.inner = document.createElement("div");
       this.inner.style.overflow = "hidden";
@@ -31,7 +32,10 @@ export class ScInlineValidationElement extends BaseHTMLElement {
     this.sync();
   }
 
-  public setMessage(message: string, state: "error" | "ok" | "hint" = "error"): void {
+  public setMessage(
+    message: string,
+    state: "error" | "ok" | "hint" = "error",
+  ): void {
     if (!message) {
       this.removeAttribute("message");
       this.removeAttribute("state");

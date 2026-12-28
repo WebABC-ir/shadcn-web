@@ -29,11 +29,15 @@ const seen = new Map();
 for (const [catKey, meta] of Object.entries(catalog.categories)) {
   for (const slug of meta.components) {
     if (!diskSlugs.has(slug)) {
-      console.error(`ERROR: "${slug}" in category "${catKey}" does not exist in registry/ui/`);
+      console.error(
+        `ERROR: "${slug}" in category "${catKey}" does not exist in registry/ui/`,
+      );
       process.exit(1);
     }
     if (seen.has(slug)) {
-      console.error(`ERROR: "${slug}" duplicated in "${seen.get(slug)}" and "${catKey}"`);
+      console.error(
+        `ERROR: "${slug}" duplicated in "${seen.get(slug)}" and "${catKey}"`,
+      );
       process.exit(1);
     }
     seen.set(slug, catKey);
@@ -42,7 +46,9 @@ for (const [catKey, meta] of Object.entries(catalog.categories)) {
 
 const orphans = [...diskSlugs].filter((s) => !seen.has(s));
 if (orphans.length) {
-  console.error(`ERROR: Uncategorized registry/ui components: ${orphans.join(", ")}`);
+  console.error(
+    `ERROR: Uncategorized registry/ui components: ${orphans.join(", ")}`,
+  );
   process.exit(1);
 }
 

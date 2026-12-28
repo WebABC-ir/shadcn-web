@@ -14,7 +14,8 @@ export class ScLiveActivityElement extends BaseHTMLElement {
 
   connectedCallback() {
     if (!this.hasAttribute("role")) this.setAttribute("role", "status");
-    if (!this.hasAttribute("aria-live")) this.setAttribute("aria-live", "polite");
+    if (!this.hasAttribute("aria-live"))
+      this.setAttribute("aria-live", "polite");
     if (!this.labelEl) {
       const dot = document.createElement("span");
       dot.className = "sc-live-dot";
@@ -41,10 +42,19 @@ export class ScLiveActivityElement extends BaseHTMLElement {
     this.sync();
   }
 
-  public update(opts: { label?: string; meta?: string; progress?: number; state?: "idle" | "running" | "done" | "error" }) {
+  public update(opts: {
+    label?: string;
+    meta?: string;
+    progress?: number;
+    state?: "idle" | "running" | "done" | "error";
+  }) {
     if (opts.label !== undefined) this.setAttribute("label", opts.label);
     if (opts.meta !== undefined) this.setAttribute("meta", opts.meta);
-    if (opts.progress !== undefined) this.setAttribute("progress", String(Math.max(0, Math.min(100, opts.progress))));
+    if (opts.progress !== undefined)
+      this.setAttribute(
+        "progress",
+        String(Math.max(0, Math.min(100, opts.progress))),
+      );
     if (opts.state !== undefined) this.setAttribute("state", opts.state);
   }
 
@@ -52,7 +62,10 @@ export class ScLiveActivityElement extends BaseHTMLElement {
     if (!this.labelEl || !this.metaEl || !this.fillEl) return;
     this.labelEl.textContent = this.getAttribute("label") || "";
     this.metaEl.textContent = this.getAttribute("meta") || "";
-    const pct = Math.max(0, Math.min(100, Number(this.getAttribute("progress")) || 0));
+    const pct = Math.max(
+      0,
+      Math.min(100, Number(this.getAttribute("progress")) || 0),
+    );
     this.fillEl.style.inlineSize = `${pct}%`;
     const state = this.getAttribute("state") || "idle";
     this.dataset.state = state;
@@ -60,7 +73,10 @@ export class ScLiveActivityElement extends BaseHTMLElement {
   }
 }
 
-if (typeof customElements !== "undefined" && !customElements.get("sc-live-activity")) {
+if (
+  typeof customElements !== "undefined" &&
+  !customElements.get("sc-live-activity")
+) {
   customElements.define("sc-live-activity", ScLiveActivityElement);
 }
 

@@ -16,7 +16,9 @@ export class ScSortableTableElement extends BaseHTMLElement {
   }
 
   private onClick = (event: Event) => {
-    const th = (event.target as Element | null)?.closest<HTMLTableCellElement>("th[data-sort-key]");
+    const th = (event.target as Element | null)?.closest<HTMLTableCellElement>(
+      "th[data-sort-key]",
+    );
     if (!th || !this.contains(th)) return;
     const tr = th.parentElement;
     if (!tr) return;
@@ -37,7 +39,9 @@ export class ScSortableTableElement extends BaseHTMLElement {
 
     const tbody = this.querySelector("tbody");
     if (!tbody) return;
-    const rows = Array.from(tbody.querySelectorAll<HTMLTableRowElement>(":scope > tr"));
+    const rows = Array.from(
+      tbody.querySelectorAll<HTMLTableRowElement>(":scope > tr"),
+    );
     if (rows.length < 2) return;
 
     const firstTops = new Map<HTMLTableRowElement, number>();
@@ -53,10 +57,20 @@ export class ScSortableTableElement extends BaseHTMLElement {
       const vb = (cb?.dataset.sortValue ?? cb?.textContent ?? "").trim();
       const na = Number(va);
       const nb = Number(vb);
-      if (va !== "" && vb !== "" && Number.isFinite(na) && Number.isFinite(nb)) {
+      if (
+        va !== "" &&
+        vb !== "" &&
+        Number.isFinite(na) &&
+        Number.isFinite(nb)
+      ) {
         return (na - nb) * dir;
       }
-      return va.localeCompare(vb, undefined, { numeric: true, sensitivity: "base" }) * dir;
+      return (
+        va.localeCompare(vb, undefined, {
+          numeric: true,
+          sensitivity: "base",
+        }) * dir
+      );
     });
 
     const frag = document.createDocumentFragment();
@@ -73,7 +87,10 @@ export class ScSortableTableElement extends BaseHTMLElement {
       const dy = prev - row.getBoundingClientRect().top;
       if (Math.abs(dy) > 1 && typeof row.animate === "function") {
         row.animate(
-          [{ transform: `translate3d(0, ${dy}px, 0)` }, { transform: "translate3d(0, 0, 0)" }],
+          [
+            { transform: `translate3d(0, ${dy}px, 0)` },
+            { transform: "translate3d(0, 0, 0)" },
+          ],
           { duration: 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
         );
       }

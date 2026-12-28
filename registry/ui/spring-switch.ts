@@ -43,7 +43,9 @@ export class ScSpringSwitchElement extends BaseHTMLElement {
     const target = next !== undefined ? next : !this.checked;
     if (target === this.checked) return;
     this.checked = target;
-    this.dispatchEvent(new CustomEvent("change", { bubbles: true, detail: { checked: target } }));
+    this.dispatchEvent(
+      new CustomEvent("change", { bubbles: true, detail: { checked: target } }),
+    );
   }
 
   private onPointerDown = (e: PointerEvent) => {
@@ -57,7 +59,9 @@ export class ScSpringSwitchElement extends BaseHTMLElement {
     this.dragging = false;
     const dx = e.clientX - this.startX;
     if (Math.abs(dx) >= 10) {
-      const isRtl = typeof getComputedStyle === "function" && getComputedStyle(this).direction === "rtl";
+      const isRtl =
+        typeof getComputedStyle === "function" &&
+        getComputedStyle(this).direction === "rtl";
       const toOn = isRtl ? dx < 0 : dx > 0;
       this.toggle(toOn);
     } else {
@@ -76,7 +80,9 @@ export class ScSpringSwitchElement extends BaseHTMLElement {
     const on = this.checked;
     this.setAttribute("aria-checked", on ? "true" : "false");
     this.setAttribute("data-state", on ? "checked" : "unchecked");
-    const input = this.querySelector<HTMLInputElement>("input[type='checkbox']");
+    const input = this.querySelector<HTMLInputElement>(
+      "input[type='checkbox']",
+    );
     if (input) input.checked = on;
   }
 }
@@ -90,5 +96,6 @@ if (
 
 export const springSwitchClasses = {
   root: "inline-flex h-5 w-9 cursor-pointer items-center rounded-full border-2 border-transparent bg-input transition-colors data-[state=checked]:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-  thumb: "pointer-events-none block size-4 rounded-full bg-background shadow-sm transition-transform",
+  thumb:
+    "pointer-events-none block size-4 rounded-full bg-background shadow-sm transition-transform",
 } as const;

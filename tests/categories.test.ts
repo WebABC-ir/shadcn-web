@@ -66,7 +66,7 @@ describe("domain category modularity", () => {
     const total = Object.values(
       built.categories as Record<string, { components: string[] }>,
     ).reduce((sum, meta) => sum + meta.components.length, 0);
-    expect(total).toBe(142);
+    expect(total).toBe(161);
     expect(Object.keys(built.categories)).toEqual([
       "core",
       "forms",
@@ -88,7 +88,9 @@ describe("domain category modularity", () => {
       "media",
       "motion",
     ]) {
-      const mod = await import(path.join(ROOT, "registry/categories", `${cat}.ts`));
+      const mod = await import(
+        path.join(ROOT, "registry/categories", `${cat}.ts`)
+      );
       expect(Object.keys(mod).length).toBeGreaterThan(0);
     }
   });

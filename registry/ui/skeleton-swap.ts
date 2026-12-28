@@ -24,8 +24,12 @@ export class ScSkeletonSwapElement extends BaseHTMLElement {
 
   private sync(animate: boolean): void {
     const isLoaded = this.hasAttribute("loaded");
-    const skel = this.querySelector<HTMLElement>('[data-slot="skeleton"], [slot="skeleton"]');
-    const content = this.querySelector<HTMLElement>('[data-slot="content"], [slot="content"]');
+    const skel = this.querySelector<HTMLElement>(
+      '[data-slot="skeleton"], [slot="skeleton"]',
+    );
+    const content = this.querySelector<HTMLElement>(
+      '[data-slot="content"], [slot="content"]',
+    );
 
     const apply = () => {
       if (skel) skel.hidden = isLoaded;
@@ -39,7 +43,9 @@ export class ScSkeletonSwapElement extends BaseHTMLElement {
     const reduced =
       typeof window !== "undefined" &&
       !!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => unknown;
+    };
 
     if (animate && !reduced && typeof doc.startViewTransition === "function") {
       doc.startViewTransition(apply);

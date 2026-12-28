@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "direction",
+  "type": "registry:ui",
+  "title": "Direction",
+  "description": "`<sc-direction>` — Zero-React Light DOM scoped LTR/RTL direction wrapper with optional localStorage persistence.",
+  "registryDependencies": ["element"],
+  "files": [
+    {
+      "path": "registry/ui/direction.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-direction>` — Zero-React Light DOM scoped LTR/RTL direction wrapper.\n * Mirrors shadcn/ui DirectionProvider without React context.\n * Attributes: `dir=\"ltr|rtl|auto\"`, optional `storage-key` for persistence.\n */\nimport { BaseHTMLElement } from \"../lib/element\";\n\nexport type ScDirectionValue = \"ltr\" | \"rtl\" | \"auto\";\n\nexport class ScDirectionElement extends BaseHTMLElement {\n  static observedAttributes = [\"dir\"];\n\n  connectedCallback() {\n    const key = this.getAttribute(\"storage-key\");\n    if (key && typeof window !== \"undefined\") {\n      try {\n        const saved = window.localStorage.getItem(key);\n        if (saved === \"ltr\" || saved === \"rtl\" || saved === \"auto\") {\n          this.setAttribute(\"dir\", saved);\n        }\n      } catch {\n        // Ignore storage restrictions\n      }\n    }\n    this.syncDirection();\n  }\n\n  attributeChangedCallback() {\n    this.syncDirection();\n  }\n\n  public setDirection(dir: ScDirectionValue): void {\n    this.setAttribute(\"dir\", dir);\n    const key = this.getAttribute(\"storage-key\");\n    if (key && typeof window !== \"undefined\") {\n      try {\n        window.localStorage.setItem(key, dir);\n      } catch {\n        // Ignore storage restrictions\n      }\n    }\n    this.dispatchEvent(\n      new CustomEvent(\"sc:direction-change\", {\n        bubbles: true,\n        detail: { dir },\n      }),\n    );\n  }\n\n  public toggle(): ScDirectionValue {\n    const next: ScDirectionValue = this.direction === \"rtl\" ? \"ltr\" : \"rtl\";\n    this.setDirection(next);\n    return next;\n  }\n\n  public get direction(): ScDirectionValue {\n    const raw = this.getAttribute(\"dir\");\n    if (raw === \"rtl\" || raw === \"ltr\" || raw === \"auto\") return raw;\n    if (typeof document !== \"undefined\") {\n      return document.documentElement.dir === \"rtl\" ? \"rtl\" : \"ltr\";\n    }\n    return \"ltr\";\n  }\n\n  private syncDirection(): void {\n    this.setAttribute(\"data-dir\", this.direction);\n  }\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-direction\")\n) {\n  customElements.define(\"sc-direction\", ScDirectionElement);\n}\n\nexport const directionClasses = {\n  root: \"block text-start\",\n} as const;\n"
+    }
+  ]
+}

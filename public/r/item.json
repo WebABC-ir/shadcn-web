@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "item",
+  "type": "registry:ui",
+  "title": "Item",
+  "description": "Zero-JS versatile list/row container with media, title, description, header, footer, and action slots.",
+  "dependencies": ["cn"],
+  "registryDependencies": ["variants"],
+  "files": [
+    {
+      "path": "registry/ui/item.ts",
+      "type": "registry:ui",
+      "content": "import { createVariants, type VariantProps } from \"../lib/variants\";\n\nexport const itemVariants = createVariants({\n  base: \"group/item flex flex-wrap items-center gap-3 rounded-[var(--radius-md)] border text-start text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50\",\n  variants: {\n    variant: {\n      default: \"border-transparent bg-transparent\",\n      outline: \"border-border bg-card\",\n      muted: \"border-transparent bg-muted/50\",\n    },\n    size: {\n      default: \"p-4 gap-4\",\n      sm: \"px-3.5 py-2.5 gap-3\",\n      xs: \"px-2.5 py-2 gap-2 text-xs\",\n    },\n  },\n  defaultVariants: {\n    variant: \"default\",\n    size: \"default\",\n  },\n});\n\nexport type ItemVariantProps = VariantProps<typeof itemVariants>;\n\nexport function itemClasses(\n  props?: ItemVariantProps & { className?: string },\n): string {\n  return itemVariants(props);\n}\n\nexport const itemPresets = {\n  group: \"flex flex-col divide-y divide-border\",\n  separator: \"my-0 h-px bg-border\",\n  header: \"flex basis-full items-center justify-between gap-2\",\n  footer: \"flex basis-full items-center justify-between gap-2\",\n  media: \"flex shrink-0 items-center justify-center gap-2 self-center\",\n  mediaIcon:\n    \"flex size-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-border bg-muted text-foreground\",\n  mediaAvatar: \"shrink-0\",\n  mediaImage:\n    \"size-10 shrink-0 overflow-hidden rounded-[var(--radius-sm)] object-cover\",\n  content: \"flex min-w-0 flex-1 flex-col gap-0.5 text-start\",\n  title:\n    \"flex items-center gap-2 text-sm font-medium leading-snug text-foreground\",\n  description: \"line-clamp-2 text-xs leading-relaxed text-muted-foreground\",\n  actions: \"ms-auto flex shrink-0 items-center gap-2\",\n} as const;\n"
+    }
+  ]
+}

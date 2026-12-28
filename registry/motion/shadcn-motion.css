@@ -5,10 +5,10 @@
  */
 
 :root {
-	--ui-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-	--ui-ease-snappy: cubic-bezier(0.2, 0, 0, 1);
-	--ui-motion-fast: 140ms;
-	--ui-motion-base: 220ms;
+  --ui-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ui-ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --ui-motion-fast: 140ms;
+  --ui-motion-base: 220ms;
 }
 
 /* 1. Press Depth — tactile micro-feedback on buttons & interactive cards */
@@ -17,311 +17,321 @@
 ui-copy-button,
 ui-loading-button,
 ui-hold-confirm {
-	transition:
-		transform var(--ui-motion-fast) var(--ui-ease-spring),
-		background-color var(--ui-motion-fast) ease,
-		border-color var(--ui-motion-fast) ease,
-		color var(--ui-motion-fast) ease,
-		box-shadow var(--ui-motion-fast) ease;
-	will-change: transform;
+  transition:
+    transform var(--ui-motion-fast) var(--ui-ease-spring),
+    background-color var(--ui-motion-fast) ease,
+    border-color var(--ui-motion-fast) ease,
+    color var(--ui-motion-fast) ease,
+    box-shadow var(--ui-motion-fast) ease;
+  will-change: transform;
 }
 
 [data-motion="press"]:active:not(:disabled):not([aria-disabled="true"]),
 .ui-press:active:not(:disabled):not([aria-disabled="true"]),
 ui-copy-button:active:not([disabled]),
 ui-loading-button:active:not([disabled]) {
-	transform: scale(0.975);
+  transform: scale(0.975);
 }
 
 /* 2. Value Flash — marks freshly updated counters, scores, and previews */
 @keyframes ui-value-flash {
-	0% {
-		background-color: color-mix(in oklab, var(--primary, #2d59c3) 22%, transparent);
-		box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary, #2d59c3) 28%, transparent);
-	}
-	100% {
-		background-color: transparent;
-		box-shadow: 0 0 0 0 transparent;
-	}
+  0% {
+    background-color: color-mix(
+      in oklab,
+      var(--primary, #2d59c3) 22%,
+      transparent
+    );
+    box-shadow: 0 0 0 2px
+      color-mix(in oklab, var(--primary, #2d59c3) 28%, transparent);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 transparent;
+  }
 }
 
 .is-value-flash {
-	animation: ui-value-flash 680ms var(--ui-ease-spring) 1;
-	border-radius: var(--radius-sm, 0.375rem);
+  animation: ui-value-flash 680ms var(--ui-ease-spring) 1;
+  border-radius: var(--radius-sm, 0.375rem);
 }
 
 /* 3. Skeleton Swap — zero-CLS reveal when async content resolves */
 [data-motion="skeleton-swap"],
 .ui-skeleton-swap {
-	opacity: 1;
-	transform: translateY(0);
-	transition:
-		opacity var(--ui-motion-base) var(--ui-ease-spring),
-		transform var(--ui-motion-base) var(--ui-ease-spring);
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--ui-motion-base) var(--ui-ease-spring),
+    transform var(--ui-motion-base) var(--ui-ease-spring);
 }
 
 @starting-style {
-	[data-motion="skeleton-swap"],
-	.ui-skeleton-swap {
-		opacity: 0;
-		transform: translateY(3px);
-	}
+  [data-motion="skeleton-swap"],
+  .ui-skeleton-swap {
+    opacity: 0;
+    transform: translateY(3px);
+  }
 }
 
 /* 4. Status Tag — in-place tense transition (idle / saving / saved / error) */
 .ui-status-tag {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.375rem;
-	transition:
-		background-color var(--ui-motion-base) ease,
-		color var(--ui-motion-base) ease,
-		border-color var(--ui-motion-base) ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  transition:
+    background-color var(--ui-motion-base) ease,
+    color var(--ui-motion-base) ease,
+    border-color var(--ui-motion-base) ease;
 }
 
 .ui-status-tag[data-state="saving"] {
-	opacity: 0.85;
+  opacity: 0.85;
 }
 
 .ui-status-tag[data-state="saved"] {
-	border-color: color-mix(in oklab, var(--primary, #2d59c3) 45%, transparent);
+  border-color: color-mix(in oklab, var(--primary, #2d59c3) 45%, transparent);
 }
 
 /* 5. Shared Sliding Tab Indicator (LTR & RTL safe) */
 [data-motion-tabs] {
-	position: relative;
-	isolation: isolate;
+  position: relative;
+  isolation: isolate;
 }
 
 [data-motion-tabs] > .ui-tab-indicator {
-	position: absolute;
-	inset-block: 4px;
-	inset-inline-start: 0;
-	z-index: 0;
-	pointer-events: none;
-	border-radius: var(--radius-md, 0.375rem);
-	background: var(--background, #ffffff);
-	box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.06);
-	width: var(--ui-ind-w, 0px);
-	transform: translate3d(var(--ui-ind-x, 0px), 0, 0);
-	opacity: var(--ui-ind-o, 0);
-	transition:
-		transform var(--ui-motion-base) var(--ui-ease-spring),
-		width var(--ui-motion-base) var(--ui-ease-spring),
-		opacity var(--ui-motion-fast) ease;
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-start: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: var(--radius-md, 0.375rem);
+  background: var(--background, #ffffff);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.06);
+  width: var(--ui-ind-w, 0px);
+  transform: translate3d(var(--ui-ind-x, 0px), 0, 0);
+  opacity: var(--ui-ind-o, 0);
+  transition:
+    transform var(--ui-motion-base) var(--ui-ease-spring),
+    width var(--ui-motion-base) var(--ui-ease-spring),
+    opacity var(--ui-motion-fast) ease;
 }
 
 [data-motion-tabs] > :not(.ui-tab-indicator) {
-	position: relative;
-	z-index: 1;
+  position: relative;
+  z-index: 1;
 }
 
 [data-motion-tabs] > [data-selected],
 [data-motion-tabs] > [aria-selected="true"],
 [data-motion-tabs] > .is-active {
-	background-color: transparent !important;
-	box-shadow: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
 }
 
 /* 6. Copy Button & Loading Button (width-locked micro-morph) */
 ui-copy-button,
 ui-loading-button,
 ui-hold-confirm {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 0.375rem;
-	position: relative;
-	overflow: hidden;
-	cursor: pointer;
-	user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
 }
 
 ui-copy-button[data-state="copied"],
 ui-loading-button[data-state="success"] {
-	border-color: color-mix(in oklab, var(--primary, #2d59c3) 55%, transparent);
-	color: var(--primary, #2d59c3);
+  border-color: color-mix(in oklab, var(--primary, #2d59c3) 55%, transparent);
+  color: var(--primary, #2d59c3);
 }
 
 ui-loading-button[data-state="loading"],
 button[data-loading="true"] {
-	cursor: progress;
-	pointer-events: none;
-	opacity: 0.85;
+  cursor: progress;
+  pointer-events: none;
+  opacity: 0.85;
 }
 
 @keyframes ui-spin {
-	to {
-		transform: rotate(360deg);
-	}
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .ui-motion-spinner {
-	display: inline-block;
-	inline-size: 0.875em;
-	block-size: 0.875em;
-	border: 2px solid currentColor;
-	border-inline-end-color: transparent;
-	border-radius: 9999px;
-	animation: ui-spin 650ms linear infinite;
-	flex-shrink: 0;
+  display: inline-block;
+  inline-size: 0.875em;
+  block-size: 0.875em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 9999px;
+  animation: ui-spin 650ms linear infinite;
+  flex-shrink: 0;
 }
 
 /* 7. Hold to Confirm — progress fill guard rail for destructive actions */
 ui-hold-confirm::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: 0;
-	background: color-mix(in oklab, var(--destructive, #dc2626) 22%, transparent);
-	transform-origin: left center;
-	transform: scaleX(var(--ui-hold-progress, 0));
-	transition: transform 40ms linear;
-	pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: color-mix(in oklab, var(--destructive, #dc2626) 22%, transparent);
+  transform-origin: left center;
+  transform: scaleX(var(--ui-hold-progress, 0));
+  transition: transform 40ms linear;
+  pointer-events: none;
 }
 
 :dir(rtl) ui-hold-confirm::before {
-	transform-origin: right center;
+  transform-origin: right center;
 }
 
 ui-hold-confirm > * {
-	position: relative;
-	z-index: 1;
+  position: relative;
+  z-index: 1;
 }
 
 /* 7b. Progressive non-blocking 2-step confirm arm state */
 [data-confirm-armed="1"] {
-	border-color: var(--destructive, #dc2626) !important;
-	color: var(--destructive, #dc2626) !important;
-	background-color: color-mix(in oklab, var(--destructive, #dc2626) 12%, transparent) !important;
-	box-shadow: 0 0 0 2px color-mix(in oklab, var(--destructive, #dc2626) 24%, transparent);
+  border-color: var(--destructive, #dc2626) !important;
+  color: var(--destructive, #dc2626) !important;
+  background-color: color-mix(
+    in oklab,
+    var(--destructive, #dc2626) 12%,
+    transparent
+  ) !important;
+  box-shadow: 0 0 0 2px
+    color-mix(in oklab, var(--destructive, #dc2626) 24%, transparent);
 }
 
 /* 8. Progress Bar — indeterminate handover to determinate */
 ui-progress-bar {
-	display: block;
-	position: relative;
-	inline-size: 100%;
-	block-size: 0.25rem;
-	overflow: hidden;
-	border-radius: 9999px;
-	background: color-mix(in oklab, var(--primary, #2d59c3) 14%, transparent);
+  display: block;
+  position: relative;
+  inline-size: 100%;
+  block-size: 0.25rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--primary, #2d59c3) 14%, transparent);
 }
 
 ui-progress-bar .ui-progress-fill {
-	position: absolute;
-	inset-block: 0;
-	inset-inline-start: 0;
-	inline-size: 100%;
-	background: var(--primary, #2d59c3);
-	border-radius: inherit;
-	transform-origin: left center;
-	transform: scaleX(var(--ui-progress, 0));
-	transition: transform 240ms var(--ui-ease-spring);
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  background: var(--primary, #2d59c3);
+  border-radius: inherit;
+  transform-origin: left center;
+  transform: scaleX(var(--ui-progress, 0));
+  transition: transform 240ms var(--ui-ease-spring);
 }
 
 :dir(rtl) ui-progress-bar .ui-progress-fill {
-	transform-origin: right center;
+  transform-origin: right center;
 }
 
 @keyframes ui-progress-indeterminate {
-	0% {
-		transform: translateX(-100%) scaleX(0.35);
-	}
-	50% {
-		transform: translateX(40%) scaleX(0.55);
-	}
-	100% {
-		transform: translateX(120%) scaleX(0.35);
-	}
+  0% {
+    transform: translateX(-100%) scaleX(0.35);
+  }
+  50% {
+    transform: translateX(40%) scaleX(0.55);
+  }
+  100% {
+    transform: translateX(120%) scaleX(0.35);
+  }
 }
 
 ui-progress-bar[mode="indeterminate"] .ui-progress-fill {
-	animation: ui-progress-indeterminate 1.25s var(--ui-ease-snappy) infinite;
+  animation: ui-progress-indeterminate 1.25s var(--ui-ease-snappy) infinite;
 }
 
 /* 9. Task Steps — compact live narration list */
 ui-task-steps {
-	display: flex;
-	flex-direction: column;
-	gap: 0.375rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
 }
 
 ui-task-steps .ui-task-step {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	font-size: 0.75rem;
-	color: var(--muted-foreground, #64748b);
-	transition: color var(--ui-motion-base) ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground, #64748b);
+  transition: color var(--ui-motion-base) ease;
 }
 
 ui-task-steps .ui-task-step[data-status="active"] {
-	color: var(--foreground, #0f172a);
-	font-weight: 500;
+  color: var(--foreground, #0f172a);
+  font-weight: 500;
 }
 
 ui-task-steps .ui-task-step[data-status="done"] {
-	color: var(--primary, #2d59c3);
+  color: var(--primary, #2d59c3);
 }
 
 ui-task-steps .ui-task-step[data-status="error"] {
-	color: var(--destructive, #dc2626);
+  color: var(--destructive, #dc2626);
 }
 
 /* 10. View Transitions API smooth admin shell crossfade */
 @keyframes ui-vt-fade-in {
-	from {
-		opacity: 0;
-		transform: translateY(3px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes ui-vt-fade-out {
-	from {
-		opacity: 1;
-	}
-	to {
-		opacity: 0;
-	}
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 ::view-transition-old(webabc-view) {
-	animation: ui-vt-fade-out 120ms ease-out both;
+  animation: ui-vt-fade-out 120ms ease-out both;
 }
 
 ::view-transition-new(webabc-view) {
-	animation: ui-vt-fade-in 180ms var(--ui-ease-spring) both;
+  animation: ui-vt-fade-in 180ms var(--ui-ease-spring) both;
 }
 
 /* Strict Reduced-Motion Compliance */
 @media (prefers-reduced-motion: reduce) {
-	[data-motion="press"],
-	.ui-press,
-	ui-copy-button,
-	ui-loading-button,
-	ui-hold-confirm,
-	[data-motion="skeleton-swap"],
-	.ui-skeleton-swap,
-	[data-motion-tabs] > .ui-tab-indicator,
-	ui-progress-bar .ui-progress-fill {
-		transition: none !important;
-		animation: none !important;
-		transform: none !important;
-	}
+  [data-motion="press"],
+  .ui-press,
+  ui-copy-button,
+  ui-loading-button,
+  ui-hold-confirm,
+  [data-motion="skeleton-swap"],
+  .ui-skeleton-swap,
+  [data-motion-tabs] > .ui-tab-indicator,
+  ui-progress-bar .ui-progress-fill {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
 
-	.is-value-flash,
-	.ui-motion-spinner,
-	ui-progress-bar[mode="indeterminate"] .ui-progress-fill {
-		animation: none !important;
-	}
+  .is-value-flash,
+  .ui-motion-spinner,
+  ui-progress-bar[mode="indeterminate"] .ui-progress-fill {
+    animation: none !important;
+  }
 
-	::view-transition-old(webabc-view),
-	::view-transition-new(webabc-view) {
-		animation: none !important;
-	}
+  ::view-transition-old(webabc-view),
+  ::view-transition-new(webabc-view) {
+    animation: none !important;
+  }
 }

@@ -35,20 +35,24 @@ export class ScSegmentedControlElement extends BaseHTMLElement {
   private get items(): HTMLElement[] {
     return Array.from(
       this.querySelectorAll<HTMLElement>(
-        ':scope > [role="radio"], :scope > button, :scope > [data-value]'
-      )
+        ':scope > [role="radio"], :scope > button, :scope > [data-value]',
+      ),
     );
   }
 
   public get value(): string {
     const active = this.items.find(
-      (el) => el.getAttribute("aria-checked") === "true" || el.hasAttribute("data-selected")
+      (el) =>
+        el.getAttribute("aria-checked") === "true" ||
+        el.hasAttribute("data-selected"),
     );
     return active?.dataset.value ?? active?.textContent?.trim() ?? "";
   }
 
   public set value(next: string) {
-    const target = this.items.find((el) => (el.dataset.value ?? el.textContent?.trim()) === next);
+    const target = this.items.find(
+      (el) => (el.dataset.value ?? el.textContent?.trim()) === next,
+    );
     if (target) this.select(target, false);
   }
 
@@ -65,16 +69,19 @@ export class ScSegmentedControlElement extends BaseHTMLElement {
         new CustomEvent("sc:change", {
           bubbles: true,
           detail: { value: el.dataset.value ?? el.textContent?.trim() ?? "" },
-        })
+        }),
       );
     }
   }
 
   private syncIndicator() {
     if (!this.indicator) return;
-    const active = this.items.find(
-      (el) => el.getAttribute("aria-checked") === "true" || el.hasAttribute("data-selected")
-    ) ?? this.items[0];
+    const active =
+      this.items.find(
+        (el) =>
+          el.getAttribute("aria-checked") === "true" ||
+          el.hasAttribute("data-selected"),
+      ) ?? this.items[0];
     if (!active) {
       this.indicator.style.opacity = "0";
       return;
@@ -92,7 +99,7 @@ export class ScSegmentedControlElement extends BaseHTMLElement {
 
   private onClick = (e: MouseEvent) => {
     const target = (e.target as HTMLElement | null)?.closest<HTMLElement>(
-      ':scope > [role="radio"], :scope > button, :scope > [data-value]'
+      ':scope > [role="radio"], :scope > button, :scope > [data-value]',
     );
     if (target && target.parentElement === this) this.select(target, true);
   };
@@ -104,8 +111,10 @@ export class ScSegmentedControlElement extends BaseHTMLElement {
     if (idx < 0) return;
     const isRtl = getComputedStyle(this).direction === "rtl";
     let nextIdx: number;
-    if (e.key === "ArrowRight") nextIdx = (idx + (isRtl ? -1 : 1) + list.length) % list.length;
-    else if (e.key === "ArrowLeft") nextIdx = (idx + (isRtl ? 1 : -1) + list.length) % list.length;
+    if (e.key === "ArrowRight")
+      nextIdx = (idx + (isRtl ? -1 : 1) + list.length) % list.length;
+    else if (e.key === "ArrowLeft")
+      nextIdx = (idx + (isRtl ? 1 : -1) + list.length) % list.length;
     else if (e.key === "Home") nextIdx = 0;
     else if (e.key === "End") nextIdx = list.length - 1;
     else return;
@@ -115,13 +124,18 @@ export class ScSegmentedControlElement extends BaseHTMLElement {
   };
 }
 
-if (typeof customElements !== "undefined" && !customElements.get("sc-segmented-control")) {
+if (
+  typeof customElements !== "undefined" &&
+  !customElements.get("sc-segmented-control")
+) {
   customElements.define("sc-segmented-control", ScSegmentedControlElement);
 }
 
 export const segmentedControlClasses = {
   root: "relative inline-flex items-center rounded-lg bg-muted p-1 text-muted-foreground",
-  thumb: "sc-segmented-thumb pointer-events-none absolute inset-y-1 start-0 rounded-md bg-background shadow-xs transition-[transform,inline-size] duration-200 ease-out motion-reduce:transition-none",
-  indicator: "sc-segmented-thumb pointer-events-none absolute inset-y-1 start-0 w-[var(--segmented-control-indicator-width,var(--sc-seg-w))] rounded-md bg-background shadow-xs transition-[transform,inline-size] duration-200 ease-out motion-reduce:transition-none",
+  thumb:
+    "sc-segmented-thumb pointer-events-none absolute inset-y-1 start-0 rounded-md bg-background shadow-xs transition-[transform,inline-size] duration-200 ease-out motion-reduce:transition-none",
+  indicator:
+    "sc-segmented-thumb pointer-events-none absolute inset-y-1 start-0 w-[var(--segmented-control-indicator-width,var(--sc-seg-w))] rounded-md bg-background shadow-xs transition-[transform,inline-size] duration-200 ease-out motion-reduce:transition-none",
   item: "relative z-10 inline-flex items-center justify-center rounded-md px-3 py-1.5 text-sm font-medium transition-colors data-[selected]:text-foreground",
 } as const;

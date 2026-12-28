@@ -16,7 +16,11 @@ export class ScWizardStepsElement extends BaseHTMLElement {
     this.sync(0);
   }
 
-  attributeChangedCallback(name: string, oldVal: string | null, newVal: string | null) {
+  attributeChangedCallback(
+    name: string,
+    oldVal: string | null,
+    newVal: string | null,
+  ) {
     if (name !== "step" || !this.isConnected) return;
     const prev = Number(oldVal ?? this.current) || 0;
     const next = Math.max(0, Number(newVal) || 0);
@@ -39,7 +43,9 @@ export class ScWizardStepsElement extends BaseHTMLElement {
   }
 
   private getPanels(): HTMLElement[] {
-    return Array.from(this.querySelectorAll<HTMLElement>(":scope > [data-wizard-step]"));
+    return Array.from(
+      this.querySelectorAll<HTMLElement>(":scope > [data-wizard-step]"),
+    );
   }
 
   private sync(direction: number): void {
@@ -47,14 +53,21 @@ export class ScWizardStepsElement extends BaseHTMLElement {
     const reduced =
       typeof window !== "undefined" &&
       !!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    const isRtl = typeof getComputedStyle === "function" && getComputedStyle(this).direction === "rtl";
+    const isRtl =
+      typeof getComputedStyle === "function" &&
+      getComputedStyle(this).direction === "rtl";
     const sign = (direction >= 0 ? 1 : -1) * (isRtl ? -1 : 1);
 
     panels.forEach((panel, idx) => {
       const active = idx === this.current;
       panel.hidden = !active;
       panel.toggleAttribute("data-active", active);
-      if (active && direction !== 0 && !reduced && typeof panel.animate === "function") {
+      if (
+        active &&
+        direction !== 0 &&
+        !reduced &&
+        typeof panel.animate === "function"
+      ) {
         panel.animate(
           [
             { opacity: 0, transform: `translate3d(${sign * 16}px, 0, 0)` },

@@ -13,7 +13,8 @@ export interface ScTaskStepItem {
 export class ScTaskStepsElement extends BaseHTMLElement {
   connectedCallback() {
     if (!this.hasAttribute("role")) this.setAttribute("role", "status");
-    if (!this.hasAttribute("aria-live")) this.setAttribute("aria-live", "polite");
+    if (!this.hasAttribute("aria-live"))
+      this.setAttribute("aria-live", "polite");
   }
 
   public setSteps(steps: ScTaskStepItem[]): void {

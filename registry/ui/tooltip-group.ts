@@ -42,12 +42,16 @@ export class ScTooltipGroupElement extends BaseHTMLElement {
   }
 
   private onEnter = (event: Event) => {
-    const trigger = (event.target as Element | null)?.closest<HTMLElement>("[data-tooltip]");
+    const trigger = (event.target as Element | null)?.closest<HTMLElement>(
+      "[data-tooltip]",
+    );
     if (!trigger || !this.contains(trigger)) return;
     if (this.warmTimer) clearTimeout(this.warmTimer);
     if (this.openTimer) clearTimeout(this.openTimer);
 
-    const delay = this.warm ? 0 : Math.max(0, Number(this.getAttribute("delay")) || 320);
+    const delay = this.warm
+      ? 0
+      : Math.max(0, Number(this.getAttribute("delay")) || 320);
     if (delay === 0) {
       this.show(trigger);
     } else {
@@ -56,13 +60,18 @@ export class ScTooltipGroupElement extends BaseHTMLElement {
   };
 
   private onLeave = (event: Event) => {
-    const trigger = (event.target as Element | null)?.closest<HTMLElement>("[data-tooltip]");
+    const trigger = (event.target as Element | null)?.closest<HTMLElement>(
+      "[data-tooltip]",
+    );
     if (!trigger || !this.contains(trigger)) return;
     if (this.openTimer) clearTimeout(this.openTimer);
     trigger.removeAttribute("data-tooltip-open");
     if (this.activeTrigger === trigger) this.activeTrigger = null;
 
-    const skipDelay = Math.max(0, Number(this.getAttribute("skip-delay")) || 400);
+    const skipDelay = Math.max(
+      0,
+      Number(this.getAttribute("skip-delay")) || 400,
+    );
     if (this.warmTimer) clearTimeout(this.warmTimer);
     this.warmTimer = setTimeout(() => {
       this.warm = false;

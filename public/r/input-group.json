@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group",
+  "type": "registry:ui",
+  "title": "Input Group",
+  "description": "Zero-JS composable input/textarea container with leading/trailing addons, buttons, and focus-ring forwarding.",
+  "dependencies": ["cn"],
+  "registryDependencies": ["variants"],
+  "files": [
+    {
+      "path": "registry/ui/input-group.ts",
+      "type": "registry:ui",
+      "content": "import { createVariants, type VariantProps } from \"../lib/variants\";\n\nexport const inputGroupVariants = createVariants({\n  base: \"group/input-group relative flex w-full items-center rounded-[var(--radius-md)] border border-input bg-background text-start shadow-xs transition-[color,box-shadow] has-[:focus-visible]:border-ring has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring/50 has-[[aria-invalid=true]]:border-destructive has-[[aria-invalid=true]]:ring-destructive/20\",\n  variants: {\n    size: {\n      default: \"min-h-9\",\n      sm: \"min-h-8 text-xs\",\n      lg: \"min-h-11\",\n    },\n  },\n  defaultVariants: {\n    size: \"default\",\n  },\n});\n\nexport type InputGroupVariantProps = VariantProps<typeof inputGroupVariants>;\n\nexport function inputGroupClasses(\n  props?: InputGroupVariantProps & { className?: string },\n): string {\n  return inputGroupVariants(props);\n}\n\nexport const inputGroupPresets = {\n  input:\n    \"flex-1 min-w-0 border-0 bg-transparent px-3 py-1.5 text-sm text-foreground placeholder:text-muted-foreground outline-none focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50\",\n  textarea:\n    \"flex-1 min-w-0 resize-none border-0 bg-transparent px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground outline-none focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50\",\n  addon:\n    \"flex shrink-0 items-center gap-1.5 px-2.5 text-xs font-medium text-muted-foreground select-none\",\n  addonStart: \"border-e border-border\",\n  addonEnd: \"border-s border-border\",\n  button: \"mx-1 shrink-0\",\n} as const;\n"
+    }
+  ]
+}

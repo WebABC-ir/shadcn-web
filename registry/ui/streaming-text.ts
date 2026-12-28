@@ -13,7 +13,8 @@ export class ScStreamingTextElement extends BaseHTMLElement {
   }
 
   connectedCallback() {
-    if (!this.hasAttribute("aria-live")) this.setAttribute("aria-live", "polite");
+    if (!this.hasAttribute("aria-live"))
+      this.setAttribute("aria-live", "polite");
     const initial = this.getAttribute("text");
     if (initial) {
       this.stream(initial);
@@ -24,7 +25,11 @@ export class ScStreamingTextElement extends BaseHTMLElement {
     this.stop();
   }
 
-  attributeChangedCallback(name: string, _old: string | null, next: string | null) {
+  attributeChangedCallback(
+    name: string,
+    _old: string | null,
+    next: string | null,
+  ) {
     if (name === "text" && next !== null && this.isConnected) {
       this.stream(next);
     }

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "attachment",
+  "type": "registry:ui",
+  "title": "Attachment",
+  "description": "Zero-JS file/media attachment chip and list primitive for chat and form interfaces.",
+  "dependencies": ["cn"],
+  "registryDependencies": ["variants"],
+  "files": [
+    {
+      "path": "registry/ui/attachment.ts",
+      "type": "registry:ui",
+      "content": "import { createVariants, type VariantProps } from \"../lib/variants\";\n\nexport const attachmentVariants = createVariants({\n  base: \"inline-flex items-center gap-2.5 rounded-[var(--radius-md)] border border-border bg-muted/40 text-start text-sm text-foreground transition-colors\",\n  variants: {\n    size: {\n      default: \"px-3 py-2\",\n      sm: \"px-2.5 py-1.5 text-xs\",\n    },\n    variant: {\n      default: \"bg-muted/40\",\n      card: \"bg-card shadow-xs\",\n    },\n  },\n  defaultVariants: {\n    size: \"default\",\n    variant: \"default\",\n  },\n});\n\nexport type AttachmentVariantProps = VariantProps<typeof attachmentVariants>;\n\nexport function attachmentClasses(\n  props?: AttachmentVariantProps & { className?: string },\n): string {\n  return attachmentVariants(props);\n}\n\nexport const attachmentPresets = {\n  list: \"flex flex-wrap items-center gap-2\",\n  preview: \"size-9 shrink-0 rounded-[var(--radius-sm)] object-cover\",\n  icon: \"flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-background border border-border text-muted-foreground\",\n  info: \"flex min-w-0 flex-col text-start\",\n  name: \"truncate text-xs font-medium text-foreground max-w-44\",\n  meta: \"text-[11px] text-muted-foreground tabular-nums\",\n  remove:\n    \"ms-1 inline-flex size-5 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\",\n} as const;\n"
+    }
+  ]
+}

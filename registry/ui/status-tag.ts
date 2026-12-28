@@ -10,7 +10,8 @@ export class ScStatusTagElement extends BaseHTMLElement {
 
   connectedCallback() {
     if (!this.hasAttribute("role")) this.setAttribute("role", "status");
-    if (!this.hasAttribute("aria-live")) this.setAttribute("aria-live", "polite");
+    if (!this.hasAttribute("aria-live"))
+      this.setAttribute("aria-live", "polite");
     this.classList.add("ui-status-tag");
     this.sync();
   }
@@ -19,7 +20,10 @@ export class ScStatusTagElement extends BaseHTMLElement {
     this.sync();
   }
 
-  public setStatus(state: "idle" | "running" | "done" | "error", label: string): void {
+  public setStatus(
+    state: "idle" | "running" | "done" | "error",
+    label: string,
+  ): void {
     const rect = this.getBoundingClientRect();
     if (rect.width > 0) {
       this.style.minInlineSize = `${Math.ceil(rect.width)}px`;

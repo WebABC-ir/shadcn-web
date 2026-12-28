@@ -25,7 +25,8 @@ export class ScTagInputElement extends BaseHTMLElement {
       this.inputEl = document.createElement("input");
       this.inputEl.type = "text";
       this.inputEl.className = "sc-tag-field";
-      this.inputEl.placeholder = this.getAttribute("placeholder") || "Add item…";
+      this.inputEl.placeholder =
+        this.getAttribute("placeholder") || "Add item…";
 
       if (this.hasAttribute("name")) {
         this.hiddenEl = document.createElement("input");
@@ -33,7 +34,11 @@ export class ScTagInputElement extends BaseHTMLElement {
         this.hiddenEl.name = this.getAttribute("name") || "";
       }
 
-      this.replaceChildren(this.chipsEl, this.inputEl, ...(this.hiddenEl ? [this.hiddenEl] : []));
+      this.replaceChildren(
+        this.chipsEl,
+        this.inputEl,
+        ...(this.hiddenEl ? [this.hiddenEl] : []),
+      );
       this.inputEl.addEventListener("keydown", this.onKeyDown);
       this.chipsEl.addEventListener("click", this.onChipClick);
     }
@@ -69,7 +74,12 @@ export class ScTagInputElement extends BaseHTMLElement {
   }
 
   private emit() {
-    this.dispatchEvent(new CustomEvent("sc:change", { bubbles: true, detail: { tags: [...this.tags] } }));
+    this.dispatchEvent(
+      new CustomEvent("sc:change", {
+        bubbles: true,
+        detail: { tags: [...this.tags] },
+      }),
+    );
   }
 
   private render() {
@@ -78,7 +88,8 @@ export class ScTagInputElement extends BaseHTMLElement {
     this.tags.forEach((tag, i) => {
       const chip = document.createElement("span");
       chip.className = "sc-tag-chip";
-      if (this.armedRemove && i === this.tags.length - 1) chip.dataset.armed = "1";
+      if (this.armedRemove && i === this.tags.length - 1)
+        chip.dataset.armed = "1";
       const txt = document.createElement("span");
       txt.textContent = tag;
       const btn = document.createElement("button");
@@ -120,12 +131,17 @@ export class ScTagInputElement extends BaseHTMLElement {
   };
 
   private onChipClick = (e: MouseEvent) => {
-    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>(".sc-tag-remove");
+    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>(
+      ".sc-tag-remove",
+    );
     if (btn?.dataset.tag) this.removeTag(btn.dataset.tag);
   };
 }
 
-if (typeof customElements !== "undefined" && !customElements.get("sc-tag-input")) {
+if (
+  typeof customElements !== "undefined" &&
+  !customElements.get("sc-tag-input")
+) {
   customElements.define("sc-tag-input", ScTagInputElement);
 }
 

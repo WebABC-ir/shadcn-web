@@ -52,7 +52,8 @@ describe("extended primitive modules and logical styling", () => {
         "utf8",
       );
       expect(
-        source.includes("@ui-sdk/web") || source.includes("customElements.define"),
+        source.includes("@ui-sdk/web") ||
+          source.includes("customElements.define"),
       ).toBe(true);
       expect(source).not.toMatch(/\b(ml|mr|pl|pr|left|right)-\[/);
     }
