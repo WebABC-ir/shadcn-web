@@ -4,7 +4,8 @@
  * variables (`--sc-rs-start`/`--sc-rs-end` + `--bcx-rs-start`/`--bcx-rs-end`),
  * `rangechange` events, and optional URL query-param filter application.
  */
-export class ScRangeSliderElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScRangeSliderElement extends BaseHTMLElement {
   private minInput: HTMLInputElement | null = null;
   private maxInput: HTMLInputElement | null = null;
   private outputEl: HTMLElement | null = null;

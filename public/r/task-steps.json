@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "task-steps",
+  "type": "registry:ui",
+  "title": "Task Steps",
+  "description": "`<sc-task-steps>` — Zero-React Light DOM live step narration for async operations. Supports declarative `<li data-status=\"pending|active|done|error\">` children or imperative `setSteps([...])` updates.",
+  "files": [
+    {
+      "path": "registry/ui/task-steps.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-task-steps>` — Zero-React Light DOM live step narration for async operations.\n * Supports declarative `<li data-status=\"pending|active|done|error\">` children or\n * imperative `setSteps([...])` updates.\n */\nimport { BaseHTMLElement } from \"../lib/element\";\nexport interface ScTaskStepItem {\n  id: string;\n  label: string;\n  status: \"pending\" | \"active\" | \"done\" | \"error\";\n}\n\nexport class ScTaskStepsElement extends BaseHTMLElement {\n  connectedCallback() {\n    if (!this.hasAttribute(\"role\")) this.setAttribute(\"role\", \"status\");\n    if (!this.hasAttribute(\"aria-live\")) this.setAttribute(\"aria-live\", \"polite\");\n  }\n\n  public setSteps(steps: ScTaskStepItem[]): void {\n    const frag = document.createDocumentFragment();\n    for (const step of steps) {\n      const row = document.createElement(\"div\");\n      row.className = \"ui-task-step\";\n      row.dataset.stepId = step.id;\n      row.dataset.status = step.status;\n\n      const icon = document.createElement(\"span\");\n      icon.setAttribute(\"aria-hidden\", \"true\");\n      if (step.status === \"active\") {\n        icon.className = \"ui-motion-spinner\";\n      } else if (step.status === \"done\") {\n        icon.textContent = \"✓\";\n      } else if (step.status === \"error\") {\n        icon.textContent = \"✕\";\n      } else {\n        icon.textContent = \"○\";\n      }\n\n      const text = document.createElement(\"span\");\n      text.textContent = step.label;\n      row.append(icon, text);\n      frag.appendChild(row);\n    }\n    this.replaceChildren(frag);\n  }\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-task-steps\")\n) {\n  customElements.define(\"sc-task-steps\", ScTaskStepsElement);\n}\n\nexport const taskStepsClasses = {\n  root: \"flex flex-col gap-1.5 text-xs\",\n  step: \"flex items-center gap-2 text-muted-foreground data-[status=active]:font-medium data-[status=active]:text-foreground data-[status=done]:text-foreground data-[status=error]:text-destructive\",\n} as const;\n"
+    }
+  ]
+}

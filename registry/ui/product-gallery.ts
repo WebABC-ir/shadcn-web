@@ -6,7 +6,8 @@
  * native `<dialog data-gallery-lightbox>` with prev/next/counter/close, RTL-aware
  * arrow keys, and `slidechange` event.
  */
-export class ScProductGalleryElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScProductGalleryElement extends BaseHTMLElement {
   private index = 0;
   private zoomEnabled = false;
 

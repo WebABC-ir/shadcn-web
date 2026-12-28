@@ -3,7 +3,8 @@
  * Snaps to configured `stops` (comma-separated numbers), syncs clickable `[data-detent-stop]` ticks,
  * updates `[data-detent-output]`, and emits `detentchange`.
  */
-export class ScSliderDetentsElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScSliderDetentsElement extends BaseHTMLElement {
   static observedAttributes = ["value", "stops"];
 
   connectedCallback() {

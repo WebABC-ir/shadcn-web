@@ -5,7 +5,8 @@
  * IntersectionObserver pause, auto-generated dots (`[data-slider-dots]`), live
  * counter (`[data-slider-counter]`), pointer swipe, and RTL-aware keyboard nav.
  */
-export class ScContentSliderElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScContentSliderElement extends BaseHTMLElement {
   private index = 0;
   private maxIndex = 0;
   private spv = 1;

@@ -3,7 +3,8 @@
  * Manages `role="radiogroup"` / `role="radio"`, `aria-checked`, RTL-aware arrow keys,
  * optional `<input>` sync, and dispatches `swatchchange`.
  */
-export class ScSwatchesElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScSwatchesElement extends BaseHTMLElement {
   connectedCallback() {
     if (!this.hasAttribute("role")) {
       this.setAttribute("role", "radiogroup");

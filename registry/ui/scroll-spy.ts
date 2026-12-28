@@ -3,7 +3,8 @@
  * Observes linked section IDs via IntersectionObserver and updates `[data-spy-link]`
  * (`aria-current="location"`, `data-active`), dispatching `spychange`.
  */
-export class ScScrollSpyElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScScrollSpyElement extends BaseHTMLElement {
   private observer: IntersectionObserver | null = null;
 
   connectedCallback() {

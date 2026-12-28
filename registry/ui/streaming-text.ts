@@ -2,7 +2,8 @@
  * `<sc-streaming-text>` — Zero-React Light DOM token-by-token text reveal with caret.
  * Respects `prefers-reduced-motion: reduce` by rendering the full string immediately.
  */
-export class ScStreamingTextElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScStreamingTextElement extends BaseHTMLElement {
   private rafId: number | null = null;
   private caretEl: HTMLSpanElement | null = null;
   private textNode: Text | null = null;

@@ -4,7 +4,8 @@
  * commits on Enter or `[data-inline-save]`, reverts on Escape or `[data-inline-cancel]`,
  * and dispatches `inlinechange`.
  */
-export class ScInlineEditElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScInlineEditElement extends BaseHTMLElement {
   private originalValue = "";
 
   connectedCallback() {

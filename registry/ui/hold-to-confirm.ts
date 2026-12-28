@@ -3,7 +3,8 @@
  * Tracks pointer or keyboard (`Space`/`Enter`) hold for `duration` ms, updates
  * `--sc-hold-progress` (0..1), cancels safely on release/leave, and dispatches `holdconfirmed`.
  */
-export class ScHoldToConfirmElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScHoldToConfirmElement extends BaseHTMLElement {
   private rafId: number | null = null;
   private startTime = 0;
   private holding = false;

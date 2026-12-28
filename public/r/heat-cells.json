@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "heat-cells",
+  "type": "registry:ui",
+  "title": "Heat Cells",
+  "description": "`<sc-heat-cells>` — Zero-React Light DOM daily activity heatmap grid. Pass `values=\"0,2,5,1,...\"` (or call `setData([{label, count}])`).",
+  "files": [
+    {
+      "path": "registry/ui/heat-cells.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-heat-cells>` — Zero-React Light DOM daily activity heatmap grid.\n * Pass `values=\"0,2,5,1,...\"` (or call `setData([{label, count}])`).\n */\nimport { BaseHTMLElement } from \"../lib/element\";\nexport interface ScHeatCellItem {\n  label?: string;\n  count: number;\n}\n\nexport class ScHeatCellsElement extends BaseHTMLElement {\n  static get observedAttributes(): string[] {\n    return [\"values\"];\n  }\n\n  connectedCallback() {\n    this.setAttribute(\"role\", \"img\");\n    this.renderFromAttr();\n  }\n\n  attributeChangedCallback() {\n    if (this.isConnected) this.renderFromAttr();\n  }\n\n  private renderFromAttr(): void {\n    const raw = this.getAttribute(\"values\");\n    if (!raw) return;\n    const items: ScHeatCellItem[] = raw\n      .split(\",\")\n      .map((s, i) => ({ label: `Day ${i + 1}`, count: Math.max(0, Number(s.trim()) || 0) }));\n    this.setData(items);\n  }\n\n  public setData(items: ScHeatCellItem[]): void {\n    const max = Math.max(1, ...items.map((x) => x.count));\n    this.style.display = \"grid\";\n    this.style.gridTemplateColumns = `repeat(${Math.min(items.length || 1, Number(this.getAttribute(\"cols\")) || 14)}, minmax(0, 1fr))`;\n    this.style.gap = \"3px\";\n\n    const frag = document.createDocumentFragment();\n    for (const item of items) {\n      const level = item.count <= 0 ? 0 : Math.min(4, Math.ceil((item.count / max) * 4));\n      const cell = document.createElement(\"span\");\n      cell.className = \"sc-heat-cell\";\n      cell.dataset.level = String(level);\n      cell.title = `${item.label ?? \"\"}: ${item.count}`;\n      const alpha = [0.08, 0.25, 0.48, 0.72, 1][level];\n      cell.style.cssText = `display:block;aspect-ratio:1/1;border-radius:3px;background:color-mix(in oklab, var(--primary, #2d59c3) ${Math.round(alpha * 100)}%, transparent);`;\n      frag.appendChild(cell);\n    }\n    this.replaceChildren(frag);\n  }\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-heat-cells\")\n) {\n  customElements.define(\"sc-heat-cells\", ScHeatCellsElement);\n}\n\nexport const heatCellsClasses = {\n  root: \"grid gap-1\",\n} as const;\n"
+    }
+  ]
+}

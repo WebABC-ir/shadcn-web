@@ -4,9 +4,10 @@
  * syncs `<meta data-shadcn-theme-color data-light="..." data-dark="...">`, updates
  * `[data-theme-icon="sun|moon"]`, and synchronizes multiple toggles on the page.
  */
+import { BaseHTMLElement } from "../lib/element";
 const SYNC_EVENT = "shadcn:theme-sync";
 
-export class ScThemeToggleElement extends HTMLElement {
+export class ScThemeToggleElement extends BaseHTMLElement {
   connectedCallback() {
     this.sync();
     this.addEventListener("click", this.handleClick);

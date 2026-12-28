@@ -3,7 +3,8 @@
  * Reveals when `window.scrollY >= threshold` (default 300) and scrolls to top on click
  * (respecting `prefers-reduced-motion`).
  */
-export class ScBackToTopElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScBackToTopElement extends BaseHTMLElement {
   connectedCallback() {
     this.sync();
     window.addEventListener("scroll", this.handleScroll, { passive: true });

@@ -2,7 +2,8 @@
  * `<sc-before-after>` — Zero-React, RTL-aware Light DOM comparison slider.
  * Controls `--sc-position` (0..100%) via pointer drag or keyboard arrows on `[data-handle]`.
  */
-export class ScBeforeAfterElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScBeforeAfterElement extends BaseHTMLElement {
   private position = 50;
   private dragging = false;
 

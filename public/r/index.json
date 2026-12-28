@@ -784,6 +784,102 @@
       "type": "registry:ui",
       "title": "Mega Menu",
       "files": ["registry/ui/mega-menu.ts"]
+    },
+    {
+      "name": "collapsible-banner",
+      "type": "registry:ui",
+      "title": "Collapsible Banner",
+      "files": ["registry/ui/collapsible-banner.ts"]
+    },
+    {
+      "name": "filter-grid",
+      "type": "registry:ui",
+      "title": "Filter Grid",
+      "files": ["registry/ui/filter-grid.ts"]
+    },
+    {
+      "name": "heat-cells",
+      "type": "registry:ui",
+      "title": "Heat Cells",
+      "files": ["registry/ui/heat-cells.ts"]
+    },
+    {
+      "name": "inline-validation",
+      "type": "registry:ui",
+      "title": "Inline Validation",
+      "files": ["registry/ui/inline-validation.ts"]
+    },
+    {
+      "name": "number-stepper",
+      "type": "registry:ui",
+      "title": "Number Stepper",
+      "files": ["registry/ui/number-stepper.ts"]
+    },
+    {
+      "name": "quota-ring",
+      "type": "registry:ui",
+      "title": "Quota Ring",
+      "files": ["registry/ui/quota-ring.ts"]
+    },
+    {
+      "name": "reaction-bar",
+      "type": "registry:ui",
+      "title": "Reaction Bar",
+      "files": ["registry/ui/reaction-bar.ts"]
+    },
+    {
+      "name": "skeleton-swap",
+      "type": "registry:ui",
+      "title": "Skeleton Swap",
+      "files": ["registry/ui/skeleton-swap.ts"]
+    },
+    {
+      "name": "sortable-table",
+      "type": "registry:ui",
+      "title": "Sortable Table",
+      "files": ["registry/ui/sortable-table.ts"]
+    },
+    {
+      "name": "spring-switch",
+      "type": "registry:ui",
+      "title": "Spring Switch",
+      "files": ["registry/ui/spring-switch.ts"]
+    },
+    {
+      "name": "status-tag",
+      "type": "registry:ui",
+      "title": "Status Tag",
+      "files": ["registry/ui/status-tag.ts"]
+    },
+    {
+      "name": "streaming-text",
+      "type": "registry:ui",
+      "title": "Streaming Text",
+      "files": ["registry/ui/streaming-text.ts"]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag Input",
+      "files": ["registry/ui/tag-input.ts"]
+    },
+    {
+      "name": "task-steps",
+      "type": "registry:ui",
+      "title": "Task Steps",
+      "files": ["registry/ui/task-steps.ts"]
+    },
+    {
+      "name": "tooltip-group",
+      "type": "registry:ui",
+      "title": "Tooltip Group",
+      "files": ["registry/ui/tooltip-group.ts"]
+    },
+    {
+      "name": "wizard-steps",
+      "type": "registry:ui",
+      "title": "Wizard Steps",
+      "files": ["registry/ui/wizard-steps.ts"]
     }
   ]
 }

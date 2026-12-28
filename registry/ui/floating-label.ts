@@ -3,7 +3,8 @@
  * Tracks `data-filled` and `data-focused` on its native Light DOM `<input>`, `<textarea>`,
  * or `<select>` while preserving native `<label for>` accessibility.
  */
-export class ScFloatingLabelElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScFloatingLabelElement extends BaseHTMLElement {
   connectedCallback() {
     this.sync();
     this.addEventListener("input", this.sync);

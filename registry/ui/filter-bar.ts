@@ -3,7 +3,8 @@
  * Toggles `[data-filter-chip]` buttons (`aria-pressed`), filters `[data-filter-item]`
  * nodes by `data-tags`, updates `[data-filter-count]`, and dispatches `filterchange`.
  */
-export class ScFilterBarElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScFilterBarElement extends BaseHTMLElement {
   private activeTags = new Set<string>();
 
   connectedCallback() {

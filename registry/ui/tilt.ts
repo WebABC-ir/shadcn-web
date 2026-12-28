@@ -7,6 +7,7 @@
  * Also auto-enhances any element marked with `[data-sc-tilt]` so block/CMS
  * wrappers can attach tilt behavior without an extra wrapper tag.
  */
+import { BaseHTMLElement } from "../lib/element";
 function canAnimateTilt(): boolean {
   if (
     typeof window === "undefined" ||
@@ -93,7 +94,7 @@ export function bindTilt(
   return cleanup;
 }
 
-export class ScTiltElement extends HTMLElement {
+export class ScTiltElement extends BaseHTMLElement {
   private cleanup: (() => void) | null = null;
 
   connectedCallback() {

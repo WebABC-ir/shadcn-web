@@ -184,10 +184,27 @@ const NATIVE_SC_TAGS = [
   "sc-toast-trigger",
   "sc-toc",
   "sc-typed",
+  "sc-collapsible-banner",
+  "sc-filter-grid",
+  "sc-heat-cells",
+  "sc-inline-validation",
+  "sc-number-stepper",
+  "sc-quota-ring",
+  "sc-reaction-bar",
+  "sc-segmented-control",
+  "sc-skeleton-swap",
+  "sc-sortable-table",
+  "sc-spring-switch",
+  "sc-status-tag",
+  "sc-streaming-text",
+  "sc-tag-input",
+  "sc-task-steps",
+  "sc-tooltip-group",
+  "sc-wizard-steps",
 ];
 
 describe("IDE and Custom Elements metadata", () => {
-  test("custom-elements.json covers all 55 backing @ui-sdk/web modules and 56 native sc-* modules", () => {
+  test("custom-elements.json covers all 55 backing @ui-sdk/web modules and 78 native sc-* modules", () => {
     const cemPath = path.join(root, "custom-elements.json");
     expect(fs.existsSync(cemPath)).toBe(true);
 

@@ -3,7 +3,8 @@
  * Manages `[data-split-primary]`, `[data-split-toggle]` (`aria-expanded`), `[data-split-menu]`,
  * `[data-split-item]`, Escape/outside-click dismissal, and dispatches `splitaction`.
  */
-export class ScSplitButtonElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScSplitButtonElement extends BaseHTMLElement {
   private open = false;
 
   connectedCallback() {

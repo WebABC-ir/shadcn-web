@@ -3,7 +3,8 @@
  * Sets `data-hidden` when scrolling down past `threshold` px (unless focus is inside),
  * and reveals immediately on scroll up. Supports an optional `target` scroll container selector.
  */
-export class ScHideOnScrollElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScHideOnScrollElement extends BaseHTMLElement {
   private lastScrollTop = 0;
   private scrollTarget: Window | HTMLElement | null = null;
 

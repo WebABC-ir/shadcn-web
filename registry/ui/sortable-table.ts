@@ -2,7 +2,8 @@
  * `<sc-sortable-table>` — Zero-React Light DOM FLIP-animated sortable table wrapper.
  * Add `data-sort-key` on `<th>` headers and optional `data-sort-value` on `<td>` cells.
  */
-export class ScSortableTableElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScSortableTableElement extends BaseHTMLElement {
   private sortCol = -1;
   private sortAsc = true;
 

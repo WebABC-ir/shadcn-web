@@ -3,7 +3,8 @@
  * First click arms `data-confirming` with `confirm-label` (auto-resets after `timeout` ms);
  * second click dispatches `confirmed` and resets.
  */
-export class ScConfirmButtonElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScConfirmButtonElement extends BaseHTMLElement {
   private armed = false;
   private defaultLabel = "";
   private timer: ReturnType<typeof setTimeout> | null = null;

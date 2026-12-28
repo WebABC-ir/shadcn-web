@@ -4,6 +4,7 @@
  * `role="meter"` (`aria-valuenow` 0..4), `[data-strength-label]`, `data-level`,
  * and dispatches `strengthchange`.
  */
+import { BaseHTMLElement } from "../lib/element";
 const LABELS = ["Empty", "Weak", "Fair", "Good", "Strong"] as const;
 
 export function scorePassword(value: string): number {
@@ -16,7 +17,7 @@ export function scorePassword(value: string): number {
   return Math.max(1, Math.min(4, score));
 }
 
-export class ScPasswordStrengthElement extends HTMLElement {
+export class ScPasswordStrengthElement extends BaseHTMLElement {
   private inputEl: HTMLInputElement | null = null;
 
   connectedCallback() {

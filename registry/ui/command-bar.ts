@@ -3,7 +3,8 @@
  * Opens automatically when `count > 0`, displays selected count, dispatches `commandaction`,
  * and clears selection on `[data-command-clear]` or Escape.
  */
-export class ScCommandBarElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScCommandBarElement extends BaseHTMLElement {
   static observedAttributes = ["count", "always-visible"];
 
   connectedCallback() {

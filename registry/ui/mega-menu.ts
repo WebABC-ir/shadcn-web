@@ -6,6 +6,7 @@
  * dismissal, RTL-aware ArrowLeft/ArrowRight top-bar nav, ArrowDown/Up panel focus,
  * Escape close with focus restoration, and focusout auto-close.
  */
+import { BaseHTMLElement } from "../lib/element";
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -251,7 +252,7 @@ function bindMegaMenuDelegation() {
   });
 }
 
-export class ScMegaMenuElement extends HTMLElement {
+export class ScMegaMenuElement extends BaseHTMLElement {
   connectedCallback() {
     bindMegaMenuDelegation();
   }

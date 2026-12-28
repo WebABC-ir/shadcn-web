@@ -2,7 +2,8 @@
  * `<sc-filter-grid>` — Zero-React Light DOM FLIP-animated filterable grid.
  * Rearranges matching `[data-tags]` items smoothly without layout blink.
  */
-export class ScFilterGridElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScFilterGridElement extends BaseHTMLElement {
   private activeFilter = "all";
 
   connectedCallback() {

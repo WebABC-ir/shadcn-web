@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-tag",
+  "type": "registry:ui",
+  "title": "Status Tag",
+  "description": "`<sc-status-tag>` — Zero-React Light DOM width-locked in-place status morph pill. Updates `state` (`idle|running|done|error`) and `label` without layout shift.",
+  "files": [
+    {
+      "path": "registry/ui/status-tag.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-status-tag>` — Zero-React Light DOM width-locked in-place status morph pill.\n * Updates `state` (`idle|running|done|error`) and `label` without layout shift.\n */\nimport { BaseHTMLElement } from \"../lib/element\";\nexport class ScStatusTagElement extends BaseHTMLElement {\n  static get observedAttributes(): string[] {\n    return [\"state\", \"label\"];\n  }\n\n  connectedCallback() {\n    if (!this.hasAttribute(\"role\")) this.setAttribute(\"role\", \"status\");\n    if (!this.hasAttribute(\"aria-live\")) this.setAttribute(\"aria-live\", \"polite\");\n    this.classList.add(\"ui-status-tag\");\n    this.sync();\n  }\n\n  attributeChangedCallback() {\n    this.sync();\n  }\n\n  public setStatus(state: \"idle\" | \"running\" | \"done\" | \"error\", label: string): void {\n    const rect = this.getBoundingClientRect();\n    if (rect.width > 0) {\n      this.style.minInlineSize = `${Math.ceil(rect.width)}px`;\n    }\n    this.setAttribute(\"state\", state);\n    this.setAttribute(\"label\", label);\n  }\n\n  private sync(): void {\n    const state = this.getAttribute(\"state\") ?? \"idle\";\n    const label = this.getAttribute(\"label\") ?? this.textContent?.trim() ?? \"\";\n    this.setAttribute(\"data-state\", state);\n    if (label) {\n      this.textContent = label;\n    }\n  }\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-status-tag\")\n) {\n  customElements.define(\"sc-status-tag\", ScStatusTagElement);\n}\n\nexport const statusTagClasses = {\n  root: \"ui-status-tag inline-flex items-center justify-center gap-1.5 rounded-full border border-border px-2.5 py-0.5 text-xs font-medium\",\n} as const;\n"
+    }
+  ]
+}

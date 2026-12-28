@@ -5,6 +5,7 @@
  * `max`, `week-start`, `placeholder`, `locale`, Today/Clear actions, Escape/outside-click
  * close with focus restoration, and `datechange` + `shadcn:date-change` events.
  */
+import { BaseHTMLElement } from "../lib/element";
 function toIso(year: number, monthIndex: number, day: number): string {
   return `${year}-${String(monthIndex + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
@@ -15,7 +16,7 @@ function parseIso(str: string): Date | null {
   return new Date(parts[0], parts[1] - 1, parts[2]);
 }
 
-export class ScDatePopoverElement extends HTMLElement {
+export class ScDatePopoverElement extends BaseHTMLElement {
   private mode: "single" | "range" = "single";
   private minIso = "";
   private maxIso = "";

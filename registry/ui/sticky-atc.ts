@@ -6,7 +6,8 @@
  * When `[data-atc-action]` is clicked, dispatches `addtocart` and—if `auto-submit`
  * is set—clicks the target form's submit button or scrolls to it for variation selection.
  */
-export class ScStickyAtcElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScStickyAtcElement extends BaseHTMLElement {
   private observer: IntersectionObserver | null = null;
   private scrollTicking = false;
   private boundScroll = false;

@@ -3,7 +3,8 @@
  * Accepts `target` (ISO timestamp) or `seconds` (relative duration) and updates
  * `[data-days]`, `[data-hours]`, `[data-minutes]`, and `[data-seconds]` slots.
  */
-export class ScCountdownElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScCountdownElement extends BaseHTMLElement {
   private timer: ReturnType<typeof setInterval> | null = null;
   private endTime = 0;
 

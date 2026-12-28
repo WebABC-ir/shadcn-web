@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible-banner",
+  "type": "registry:ui",
+  "title": "Collapsible Banner",
+  "description": "`<sc-collapsible-banner>` — Zero-React Light DOM banner that folds to its title or dismisses cleanly, with optional `storage-key` persistence.",
+  "files": [
+    {
+      "path": "registry/ui/collapsible-banner.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-collapsible-banner>` — Zero-React Light DOM banner that folds to its title\n * or dismisses cleanly, with optional `storage-key` persistence.\n */\nimport { BaseHTMLElement } from \"../lib/element\";\nexport class ScCollapsibleBannerElement extends BaseHTMLElement {\n  connectedCallback() {\n    const key = this.getAttribute(\"storage-key\");\n    if (key) {\n      try {\n        const saved = localStorage.getItem(key);\n        if (saved === \"dismissed\") {\n          this.hidden = true;\n          return;\n        }\n        if (saved === \"collapsed\") {\n          this.setAttribute(\"collapsed\", \"\");\n        }\n      } catch {\n        // Storage unavailable.\n      }\n    }\n    this.addEventListener(\"click\", this.onClick);\n    this.sync();\n  }\n\n  disconnectedCallback() {\n    this.removeEventListener(\"click\", this.onClick);\n  }\n\n  private onClick = (event: Event) => {\n    const el = event.target as Element | null;\n    if (el?.closest(\"[data-banner-dismiss]\")) {\n      this.hidden = true;\n      this.persist(\"dismissed\");\n      this.dispatchEvent(new CustomEvent(\"bannerdismiss\", { bubbles: true }));\n      return;\n    }\n    if (el?.closest(\"[data-banner-toggle]\")) {\n      const next = !this.hasAttribute(\"collapsed\");\n      this.toggleAttribute(\"collapsed\", next);\n      this.persist(next ? \"collapsed\" : \"open\");\n      this.sync();\n    }\n  };\n\n  private persist(state: string): void {\n    const key = this.getAttribute(\"storage-key\");\n    if (!key) return;\n    try {\n      localStorage.setItem(key, state);\n    } catch {\n      // Storage unavailable.\n    }\n  }\n\n  private sync(): void {\n    const collapsed = this.hasAttribute(\"collapsed\");\n    const body = this.querySelector<HTMLElement>(\"[data-banner-body]\");\n    if (body) body.hidden = collapsed;\n    const btn = this.querySelector<HTMLElement>(\"[data-banner-toggle]\");\n    if (btn) btn.setAttribute(\"aria-expanded\", collapsed ? \"false\" : \"true\");\n  }\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-collapsible-banner\")\n) {\n  customElements.define(\"sc-collapsible-banner\", ScCollapsibleBannerElement);\n}\n\nexport const collapsibleBannerClasses = {\n  root: \"block rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm\",\n} as const;\n"
+    }
+  ]
+}

@@ -12,6 +12,7 @@
  * - attachSlidingTabs(tabList) — Shared FLIP active indicator (LTR & RTL safe)
  * - flashValue(el)             — Re-triggerable highlight flash on value change
  */
+import { BaseHTMLElement } from "../lib/element";
 
 import { ScTaskStepsElement, type ScTaskStepItem } from '../ui/task-steps';
 
@@ -96,7 +97,7 @@ export function attachSlidingTabs(tabList: HTMLElement): () => void {
 	};
 }
 
-class UiCopyButton extends HTMLElement {
+class UiCopyButton extends BaseHTMLElement {
 	private revertTimer: number | undefined;
 	private idleLabel = '';
 	public getCopyText?: () => string;
@@ -147,7 +148,7 @@ class UiCopyButton extends HTMLElement {
 	};
 }
 
-class UiLoadingButton extends HTMLElement {
+class UiLoadingButton extends BaseHTMLElement {
 	private idleText = '';
 	private revertTimer: number | undefined;
 
@@ -211,7 +212,7 @@ class UiLoadingButton extends HTMLElement {
 	}
 }
 
-class UiHoldConfirm extends HTMLElement {
+class UiHoldConfirm extends BaseHTMLElement {
 	private rafId = 0;
 	private startTime = 0;
 	private holding = false;
@@ -274,7 +275,7 @@ class UiHoldConfirm extends HTMLElement {
 	};
 }
 
-class UiProgressBar extends HTMLElement {
+class UiProgressBar extends BaseHTMLElement {
 	private fill: HTMLSpanElement | null = null;
 
 	static get observedAttributes(): string[] {

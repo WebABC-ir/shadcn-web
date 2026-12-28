@@ -3,7 +3,8 @@
  * Supports client-side sorting on `th[data-sort]` (`aria-sort`) and instant row
  * filtering via `input[data-filter]`.
  */
-export class ScDataTableElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScDataTableElement extends BaseHTMLElement {
   private sortColumn = -1;
   private sortDirection: "ascending" | "descending" = "ascending";
 

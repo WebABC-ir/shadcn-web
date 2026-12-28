@@ -2,7 +2,8 @@
  * `<sc-spark-bars>` — Zero-React Light DOM inline spark bar chart
  * whose hover/focus readout updates live without layout shift.
  */
-export class ScSparkBarsElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScSparkBarsElement extends BaseHTMLElement {
   private readoutEl: HTMLSpanElement | null = null;
   private barsEl: HTMLDivElement | null = null;
 

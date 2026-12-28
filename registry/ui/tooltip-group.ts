@@ -3,7 +3,8 @@
  * Delays the first tooltip open (`delay` ms, default 320), then opens sibling triggers
  * instantly within `skip-delay` ms (default 400).
  */
-export class ScTooltipGroupElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScTooltipGroupElement extends BaseHTMLElement {
   private openTimer: ReturnType<typeof setTimeout> | null = null;
   private warmTimer: ReturnType<typeof setTimeout> | null = null;
   private warm = false;

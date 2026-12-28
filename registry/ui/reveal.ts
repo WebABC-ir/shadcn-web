@@ -8,6 +8,7 @@
  * Also auto-enhances any element marked with `[data-sc-reveal]`, and exports
  * zero-JS CSS utility presets (`nativeRevealClasses`, `nativeSmoothScrollClasses`).
  */
+import { BaseHTMLElement } from "../lib/element";
 function prefersReducedMotion(): boolean {
   return (
     typeof window !== "undefined" &&
@@ -55,7 +56,7 @@ export function observeReveal(el: HTMLElement) {
   obs.observe(el);
 }
 
-export class ScRevealElement extends HTMLElement {
+export class ScRevealElement extends BaseHTMLElement {
   connectedCallback() {
     observeReveal(this);
   }

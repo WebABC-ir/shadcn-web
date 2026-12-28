@@ -3,7 +3,8 @@
  * Toggles `[data-toggle-switch]` (`aria-checked`), updates `data-state="a|b"`,
  * shows/hides `[data-toggle-pane="a|b"]`, and dispatches `togglechange`.
  */
-export class ScContentToggleElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScContentToggleElement extends BaseHTMLElement {
   connectedCallback() {
     this.sync(this.getAttribute("data-state") === "b", false);
     this.addEventListener("click", this.handleClick);

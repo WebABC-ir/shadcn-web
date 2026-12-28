@@ -3,7 +3,8 @@
  * Tracks `count` attribute/property, hides when count is 0, updates `[data-pill-label]`,
  * and dispatches `revealitems` (resetting count to 0) when activated.
  */
-export class ScNewItemsPillElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScNewItemsPillElement extends BaseHTMLElement {
   static observedAttributes = ["count"];
 
   get count(): number {

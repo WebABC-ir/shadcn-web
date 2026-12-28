@@ -3,7 +3,8 @@
  * Manages `[data-cart-item]` rows (`data-price`, `data-qty`), increment/decrement/remove
  * buttons, live `[data-cart-count]` & `[data-cart-subtotal]`, and dispatches `cartchange`.
  */
-export class ScMiniCartElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScMiniCartElement extends BaseHTMLElement {
   connectedCallback() {
     this.sync(false);
     this.addEventListener("click", this.handleClick);

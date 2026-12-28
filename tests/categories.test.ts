@@ -77,4 +77,19 @@ describe("domain category modularity", () => {
       "media",
     ]);
   });
+  test("all 8 category barrels are SSR-safe in non-DOM runtimes", async () => {
+    for (const cat of [
+      "core",
+      "forms",
+      "ecommerce",
+      "interactive",
+      "navigation",
+      "data",
+      "media",
+      "motion",
+    ]) {
+      const mod = await import(path.join(ROOT, "registry/categories", `${cat}.ts`));
+      expect(Object.keys(mod).length).toBeGreaterThan(0);
+    }
+  });
 });

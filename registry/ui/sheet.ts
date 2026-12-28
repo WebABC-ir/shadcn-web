@@ -5,6 +5,7 @@
  * close buttons (`[data-sheet-close]`, `[data-bc-sheet-close]`), backdrop click,
  * Tab focus trapping, Escape dismissal, scroll lock, and trigger focus restoration.
  */
+import { BaseHTMLElement } from "../lib/element";
 const FOCUSABLE_SELECTOR =
   'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
@@ -94,7 +95,7 @@ function bindGlobalSheetDelegation() {
   });
 }
 
-export class ScSheetElement extends HTMLElement {
+export class ScSheetElement extends BaseHTMLElement {
   private lastTrigger: HTMLElement | null = null;
 
   connectedCallback() {

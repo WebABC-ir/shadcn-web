@@ -3,7 +3,8 @@
  * Enter or comma adds a tag; Backspace highlights then removes the last tag.
  * Syncs comma-separated values to an internal hidden `<input>` when `name` is set.
  */
-export class ScTagInputElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScTagInputElement extends BaseHTMLElement {
   private tags: string[] = [];
   private armedRemove = false;
   private chipsEl: HTMLDivElement | null = null;

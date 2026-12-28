@@ -4,7 +4,8 @@
  * `cap-hours` (localStorage frequency cap), `[data-popup-open]`,
  * `[data-popup-close]`, backdrop click dismissal, and focus restoration.
  */
-export class ScPopupElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScPopupElement extends BaseHTMLElement {
   private lastTrigger: HTMLElement | null = null;
   private timer: ReturnType<typeof setTimeout> | null = null;
   private scrollTicking = false;

@@ -8,6 +8,7 @@
  * clicking `[data-embed-play]` opens the native `<dialog>` modal, mounts the media
  * inside `[data-embed-slot]`, and unmounts it + restores focus on close.
  */
+import { BaseHTMLElement } from "../lib/element";
 const warmedOrigins = new Set<string>();
 const VIDEO_EXT_RE = /\.(mp4|webm|ogg)(\?|$)/i;
 
@@ -83,7 +84,7 @@ function createMediaElement(src: string, title: string, inline: boolean) {
   return iframe;
 }
 
-export class ScEmbedLiteElement extends HTMLElement {
+export class ScEmbedLiteElement extends BaseHTMLElement {
   private loaded = false;
   private lastTrigger: HTMLElement | null = null;
   private boundDialog: HTMLDialogElement | null = null;

@@ -2,12 +2,13 @@
  * `<sc-heat-cells>` — Zero-React Light DOM daily activity heatmap grid.
  * Pass `values="0,2,5,1,..."` (or call `setData([{label, count}])`).
  */
+import { BaseHTMLElement } from "../lib/element";
 export interface ScHeatCellItem {
   label?: string;
   count: number;
 }
 
-export class ScHeatCellsElement extends HTMLElement {
+export class ScHeatCellsElement extends BaseHTMLElement {
   static get observedAttributes(): string[] {
     return ["values"];
   }

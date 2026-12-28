@@ -4,6 +4,7 @@
  * `[data-cal-next]`), day selection with `aria-pressed`, event markers & list display
  * (`[data-cal-events]`), and `dateselect` CustomEvent.
  */
+import { BaseHTMLElement } from "../lib/element";
 interface CalendarEventItem {
   title?: string;
   url?: string;
@@ -24,7 +25,7 @@ const DEFAULT_MONTHS = [
   "December",
 ];
 
-export class ScEventCalendarElement extends HTMLElement {
+export class ScEventCalendarElement extends BaseHTMLElement {
   connectedCallback() {
     this.addEventListener("click", this.handleClick);
   }

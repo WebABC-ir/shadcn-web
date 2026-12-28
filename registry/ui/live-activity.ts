@@ -2,7 +2,8 @@
  * `<sc-live-activity>` — Zero-React Light DOM compact floating activity pill
  * for ongoing background jobs (batches, indexing, DB optimization).
  */
-export class ScLiveActivityElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScLiveActivityElement extends BaseHTMLElement {
   private labelEl: HTMLSpanElement | null = null;
   private metaEl: HTMLSpanElement | null = null;
   private fillEl: HTMLSpanElement | null = null;

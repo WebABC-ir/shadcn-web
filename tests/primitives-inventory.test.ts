@@ -150,8 +150,8 @@ const ALL_COMPONENTS = [
   ...LAYOUT_SURFACES_KIT,
 ] as const;
 
-describe("126-component registry inventory (53 @ui-sdk/web + 12 foundations + 14 native widgets + 6 commerce kit + 6 workflow/form UX + 6 micro-UI + 8 motion/feedback + 6 layout/surfaces + 15 standalone primitives)", () => {
-  test("registry.json declares all 126 ui components without duplicates", () => {
+describe("142-component registry inventory (53 @ui-sdk/web + 12 foundations + 14 native widgets + 6 commerce kit + 6 workflow/form UX + 6 micro-UI + 8 motion/feedback + 6 layout/surfaces + 15 standalone primitives)", () => {
+  test("registry.json declares all 142 ui components without duplicates", () => {
     const manifest = JSON.parse(
       fs.readFileSync(path.join(ROOT, "registry.json"), "utf8"),
     ) as { items: Array<{ name: string; type: string }> };
@@ -161,7 +161,7 @@ describe("126-component registry inventory (53 @ui-sdk/web + 12 foundations + 14
       .map((item) => item.name);
 
     expect(new Set(uiItems).size).toBe(uiItems.length);
-    expect(uiItems.length).toBe(126);
+    expect(uiItems.length).toBe(142);
 
     for (const name of ALL_COMPONENTS) {
       expect(uiItems).toContain(name);

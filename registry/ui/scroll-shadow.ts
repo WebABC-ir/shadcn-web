@@ -3,7 +3,8 @@
  * Automatically toggles `data-shadow-start` and `data-shadow-end` on scroll
  * for both horizontal (LTR & RTL) and vertical containers.
  */
-export class ScScrollShadowElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScScrollShadowElement extends BaseHTMLElement {
   private resizeObserver: ResizeObserver | null = null;
 
   get orientation(): "horizontal" | "vertical" {

@@ -4,7 +4,8 @@
  * on `[data-toast-trigger]` click (or immediately when `auto` is present),
  * auto-dismissing after `duration` ms or on `[data-toast-close]` click.
  */
-export class ScToastTriggerElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScToastTriggerElement extends BaseHTMLElement {
   connectedCallback() {
     this.addEventListener("click", this.handleClick);
     if (this.hasAttribute("auto")) {

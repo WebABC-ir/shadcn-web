@@ -3,7 +3,8 @@
  * Uses `step` attribute (0-indexed) and animates `[data-wizard-step]` panels forward/backward
  * (RTL-aware, respects `prefers-reduced-motion`).
  */
-export class ScWizardStepsElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScWizardStepsElement extends BaseHTMLElement {
   private current = 0;
 
   static get observedAttributes(): string[] {

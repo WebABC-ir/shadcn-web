@@ -3,7 +3,8 @@
  * Populates dialog slots from `[data-quick-view-trigger]` attributes (`data-title`,
  * `data-price`, `data-description`, `data-image`) and dispatches `quickviewopen`.
  */
-export class ScQuickViewElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScQuickViewElement extends BaseHTMLElement {
   connectedCallback() {
     this.addEventListener("click", this.handleClick);
   }

@@ -3,13 +3,14 @@
  * Supports declarative `<li data-status="pending|active|done|error">` children or
  * imperative `setSteps([...])` updates.
  */
+import { BaseHTMLElement } from "../lib/element";
 export interface ScTaskStepItem {
   id: string;
   label: string;
   status: "pending" | "active" | "done" | "error";
 }
 
-export class ScTaskStepsElement extends HTMLElement {
+export class ScTaskStepsElement extends BaseHTMLElement {
   connectedCallback() {
     if (!this.hasAttribute("role")) this.setAttribute("role", "status");
     if (!this.hasAttribute("aria-live")) this.setAttribute("aria-live", "polite");

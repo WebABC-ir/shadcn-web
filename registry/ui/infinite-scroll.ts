@@ -3,7 +3,8 @@
  * Dispatches `loadmore` when `[data-sentinel]` intersects (unless `manual` is set)
  * or when `[data-load-more]` is clicked, honoring `loading` and `done` attributes.
  */
-export class ScInfiniteScrollElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScInfiniteScrollElement extends BaseHTMLElement {
   private observer: IntersectionObserver | null = null;
 
   connectedCallback() {

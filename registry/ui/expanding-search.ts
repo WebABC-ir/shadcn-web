@@ -4,7 +4,8 @@
  * `[data-search-input]`, collapses on Escape, clears via `[data-search-clear]`,
  * and dispatches `searchchange` and `searchsubmit`.
  */
-export class ScExpandingSearchElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScExpandingSearchElement extends BaseHTMLElement {
   static observedAttributes = ["open"];
 
   get open(): boolean {

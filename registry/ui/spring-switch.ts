@@ -2,7 +2,8 @@
  * `<sc-spring-switch>` — Zero-React Light DOM drag/flick & click accessible switch.
  * Supports pointer flick (RTL-aware), click, and Space/Enter keys, syncing an optional hidden `<input>`.
  */
-export class ScSpringSwitchElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScSpringSwitchElement extends BaseHTMLElement {
   private startX = 0;
   private dragging = false;
 

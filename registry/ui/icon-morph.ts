@@ -3,7 +3,8 @@
  * Toggles `pressed` attribute and `aria-pressed` on the inner `<button>`, crossfading
  * `[data-icon-off]` and `[data-icon-on]` with reduced-motion support, and dispatches `morphchange`.
  */
-export class ScIconMorphElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScIconMorphElement extends BaseHTMLElement {
   static observedAttributes = ["pressed"];
 
   get pressed(): boolean {

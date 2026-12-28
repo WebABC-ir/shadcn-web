@@ -5,7 +5,8 @@
  * `[data-sidebar-mobile-open]` / `[data-sidebar-mobile-close]` (`data-mobile-open`
  * + Escape close), and dispatches `collapsechange` / `mobileopenchange`.
  */
-export class ScSidebarElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScSidebarElement extends BaseHTMLElement {
   connectedCallback() {
     const key = this.getAttribute("storage-key");
     if (key) {

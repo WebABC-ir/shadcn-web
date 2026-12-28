@@ -3,7 +3,8 @@
  * Supports pause-on-hover/focus, explicit `[data-marquee-toggle]` button
  * (`aria-pressed`), `prefers-reduced-motion`, and dispatches `marqueetoggle`.
  */
-export class ScMarqueeElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScMarqueeElement extends BaseHTMLElement {
   private paused = false;
 
   connectedCallback() {

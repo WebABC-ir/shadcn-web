@@ -3,7 +3,8 @@
  * Manages `role="tablist"` / `role="tab"` / `role="tabpanel"`, RTL-aware arrow keys,
  * cross-instance `sync-key` synchronization, and dispatches `codetabchange`.
  */
-export class ScCodeTabsElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScCodeTabsElement extends BaseHTMLElement {
   private static syncEventName = "sc-code-tabs-sync";
 
   connectedCallback() {

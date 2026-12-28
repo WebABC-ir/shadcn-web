@@ -3,7 +3,8 @@
  * Toggle `loaded` attribute (or call `setLoaded(true)`) to swap `[slot="skeleton"]`
  * with `[slot="content"]` using View Transitions or a reduced-motion-safe crossfade.
  */
-export class ScSkeletonSwapElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScSkeletonSwapElement extends BaseHTMLElement {
   static get observedAttributes(): string[] {
     return ["loaded"];
   }

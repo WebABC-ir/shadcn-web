@@ -2,7 +2,8 @@
  * `<sc-inline-validation>` — Zero-React Light DOM zero-CLS field validation disclosure.
  * Animates open/closed using CSS grid-template-rows without shoving form controls.
  */
-export class ScInlineValidationElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScInlineValidationElement extends BaseHTMLElement {
   private inner: HTMLDivElement | null = null;
 
   static get observedAttributes(): string[] {

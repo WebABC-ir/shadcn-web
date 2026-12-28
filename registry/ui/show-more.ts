@@ -2,7 +2,8 @@
  * `<sc-show-more>` — Zero-React Light DOM expandable clamp container.
  * Toggles `data-expanded` when `[data-toggle]` is clicked and syncs `aria-expanded`.
  */
-export class ScShowMoreElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScShowMoreElement extends BaseHTMLElement {
   connectedCallback() {
     this.sync();
     this.addEventListener("click", this.handleClick);

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton-swap",
+  "type": "registry:ui",
+  "title": "Skeleton Swap",
+  "description": "`<sc-skeleton-swap>` — Zero-React Light DOM zero-CLS skeleton-to-content handover. Toggle `loaded` attribute (or call `setLoaded(true)`) to swap `[slot=\"skeleton\"]` with `[slot=\"content\"]` using View Transitions or a reduced-motion-safe crossfade.",
+  "files": [
+    {
+      "path": "registry/ui/skeleton-swap.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-skeleton-swap>` — Zero-React Light DOM zero-CLS skeleton-to-content handover.\n * Toggle `loaded` attribute (or call `setLoaded(true)`) to swap `[slot=\"skeleton\"]`\n * with `[slot=\"content\"]` using View Transitions or a reduced-motion-safe crossfade.\n */\nimport { BaseHTMLElement } from \"../lib/element\";\nexport class ScSkeletonSwapElement extends BaseHTMLElement {\n  static get observedAttributes(): string[] {\n    return [\"loaded\"];\n  }\n\n  connectedCallback() {\n    this.style.display = \"block\";\n    this.sync(false);\n  }\n\n  attributeChangedCallback() {\n    if (this.isConnected) this.sync(true);\n  }\n\n  public setLoaded(loaded: boolean): void {\n    this.toggleAttribute(\"loaded\", loaded);\n  }\n\n  private sync(animate: boolean): void {\n    const isLoaded = this.hasAttribute(\"loaded\");\n    const skel = this.querySelector<HTMLElement>('[data-slot=\"skeleton\"], [slot=\"skeleton\"]');\n    const content = this.querySelector<HTMLElement>('[data-slot=\"content\"], [slot=\"content\"]');\n\n    const apply = () => {\n      if (skel) skel.hidden = isLoaded;\n      if (content) {\n        content.hidden = !isLoaded;\n        if (isLoaded) content.classList.add(\"ui-skeleton-swap\");\n      }\n      this.setAttribute(\"aria-busy\", isLoaded ? \"false\" : \"true\");\n    };\n\n    const reduced =\n      typeof window !== \"undefined\" &&\n      !!window.matchMedia?.(\"(prefers-reduced-motion: reduce)\")?.matches;\n    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };\n\n    if (animate && !reduced && typeof doc.startViewTransition === \"function\") {\n      doc.startViewTransition(apply);\n    } else {\n      apply();\n    }\n  }\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-skeleton-swap\")\n) {\n  customElements.define(\"sc-skeleton-swap\", ScSkeletonSwapElement);\n}\n\nexport const skeletonSwapClasses = {\n  root: \"block w-full\",\n} as const;\n"
+    }
+  ]
+}

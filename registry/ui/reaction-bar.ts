@@ -2,7 +2,8 @@
  * `<sc-reaction-bar>` — Zero-React Light DOM optimistic reaction bar with micro-burst.
  * Place `<button data-reaction="like" data-count="12">👍 <span data-count-el>12</span></button>` children inside.
  */
-export class ScReactionBarElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScReactionBarElement extends BaseHTMLElement {
   connectedCallback() {
     this.addEventListener("click", this.onClick);
   }

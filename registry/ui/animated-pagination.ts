@@ -2,7 +2,8 @@
  * `<sc-animated-pagination>` — Zero-React Light DOM numbered pagination with a sliding active pill.
  * Uses pure logical inline-start coordinates so the pill slides cleanly in both LTR and RTL.
  */
-export class ScAnimatedPaginationElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScAnimatedPaginationElement extends BaseHTMLElement {
   static observedAttributes = ["page"];
 
   connectedCallback() {

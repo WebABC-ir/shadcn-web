@@ -2,7 +2,8 @@
  * `<sc-reading-progress>` — Zero-React Light DOM scroll progress indicator.
  * Updates `--sc-progress` (0%..100%) and `aria-valuenow` as the page scrolls.
  */
-export class ScReadingProgressElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScReadingProgressElement extends BaseHTMLElement {
   connectedCallback() {
     if (!this.hasAttribute("role")) {
       this.setAttribute("role", "progressbar");

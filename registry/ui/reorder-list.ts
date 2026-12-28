@@ -4,7 +4,8 @@
  * `Alt+ArrowUp` / `Alt+ArrowDown`, announces changes in `[data-reorder-status]`,
  * and dispatches `reorder`.
  */
-export class ScReorderListElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScReorderListElement extends BaseHTMLElement {
   connectedCallback() {
     this.syncButtons();
     this.addEventListener("click", this.handleClick);

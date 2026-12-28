@@ -2,7 +2,8 @@
  * `<sc-collapsible-banner>` — Zero-React Light DOM banner that folds to its title
  * or dismisses cleanly, with optional `storage-key` persistence.
  */
-export class ScCollapsibleBannerElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScCollapsibleBannerElement extends BaseHTMLElement {
   connectedCallback() {
     const key = this.getAttribute("storage-key");
     if (key) {

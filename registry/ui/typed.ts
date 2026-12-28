@@ -4,7 +4,8 @@
  * offscreen (`IntersectionObserver`), on hidden tabs (`visibilitychange`), and
  * disabling motion under `prefers-reduced-motion: reduce`.
  */
-export class ScTypedElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScTypedElement extends BaseHTMLElement {
   private words: string[] = [];
   private wordIdx = 0;
   private charIdx = 0;

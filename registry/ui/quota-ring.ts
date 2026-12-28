@@ -2,7 +2,8 @@
  * `<sc-quota-ring>` — Zero-React Light DOM radial SVG dial with smooth settle & readout.
  * Attributes: `value` (number), `max` (default 100), `size` (default 56), `stroke` (default 5), `label`.
  */
-export class ScQuotaRingElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScQuotaRingElement extends BaseHTMLElement {
   static get observedAttributes(): string[] {
     return ["value", "max", "size", "stroke", "label"];
   }

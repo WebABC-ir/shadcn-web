@@ -1,12 +1,8 @@
+import { BaseHTMLElement } from "../lib/element";
 /**
  * `<sc-segmented-control>` — Zero-React Light DOM segmented control with
  * FLIP sliding thumb (RTL-safe) and keyboard arrow navigation.
  */
-const BaseHTMLElement: typeof HTMLElement =
-  typeof HTMLElement !== "undefined"
-    ? HTMLElement
-    : (class {} as unknown as typeof HTMLElement);
-
 export class ScSegmentedControlElement extends BaseHTMLElement {
   private indicator: HTMLSpanElement | null = null;
   private ro: ResizeObserver | null = null;

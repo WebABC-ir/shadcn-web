@@ -4,7 +4,8 @@
  * click-outside dismissal (`[data-hotspot-popover]`), Escape key closing, and
  * `hotspotchange` events.
  */
-export class ScHotspotElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScHotspotElement extends BaseHTMLElement {
   connectedCallback() {
     document.addEventListener("click", this.handleDocumentClick);
     document.addEventListener("keydown", this.handleKeydown);

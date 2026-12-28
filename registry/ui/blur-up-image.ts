@@ -3,7 +3,8 @@
  * Adds `data-loaded` once the inner `<img>` finishes decoding (or immediately if
  * already cached) and dispatches `imageloaded`.
  */
-export class ScBlurUpImageElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScBlurUpImageElement extends BaseHTMLElement {
   private img: HTMLImageElement | null = null;
 
   connectedCallback() {

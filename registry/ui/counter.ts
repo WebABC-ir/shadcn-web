@@ -3,7 +3,8 @@
  * Counts from `from` (default 0) to `to` over `duration` ms once visible,
  * respecting `prefers-reduced-motion`.
  */
-export class ScCounterElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScCounterElement extends BaseHTMLElement {
   private observer: IntersectionObserver | null = null;
   private rafId: number | null = null;
   private started = false;

@@ -2,7 +2,8 @@
  * `<sc-status-tag>` — Zero-React Light DOM width-locked in-place status morph pill.
  * Updates `state` (`idle|running|done|error`) and `label` without layout shift.
  */
-export class ScStatusTagElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScStatusTagElement extends BaseHTMLElement {
   static get observedAttributes(): string[] {
     return ["state", "label"];
   }

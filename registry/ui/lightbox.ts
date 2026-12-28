@@ -3,7 +3,8 @@
  * Triggers on `[data-lightbox-src]` buttons, supports RTL-aware ArrowLeft/ArrowRight
  * navigation, Escape close, and dispatches `indexchange`.
  */
-export class ScLightboxElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScLightboxElement extends BaseHTMLElement {
   private currentIndex = 0;
 
   connectedCallback() {

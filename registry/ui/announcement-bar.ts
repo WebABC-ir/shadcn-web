@@ -2,7 +2,8 @@
  * `<sc-announcement-bar>` — Zero-React, dismissible Light DOM announcement banner
  * with optional `storage-key` persistence.
  */
-export class ScAnnouncementBarElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScAnnouncementBarElement extends BaseHTMLElement {
   connectedCallback() {
     const key = this.getAttribute("storage-key");
     if (key) {

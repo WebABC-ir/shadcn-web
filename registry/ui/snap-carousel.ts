@@ -3,7 +3,8 @@
  * Supports logical inline scroll-snap (LTR & RTL), `[data-snap-prev]` / `[data-snap-next]` buttons,
  * `[data-snap-dot]` indicators, and `slidechange` events.
  */
-export class ScSnapCarouselElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScSnapCarouselElement extends BaseHTMLElement {
   private activeIndex = 0;
 
   connectedCallback() {

@@ -3,7 +3,8 @@
  * Copies `value` attribute or text from a `target` CSS selector, sets `data-copied`,
  * and dispatches a `copy` CustomEvent.
  */
-export class ScCopyButtonElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScCopyButtonElement extends BaseHTMLElement {
   private timer: ReturnType<typeof setTimeout> | null = null;
   private defaultLabel: string | null = null;
 

@@ -2,7 +2,8 @@
  * `<sc-number-stepper>` — Zero-React Light DOM numeric stepper with
  * pointer-hold acceleration and tactile min/max wall feedback.
  */
-export class ScNumberStepperElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScNumberStepperElement extends BaseHTMLElement {
   private holdTimer = 0;
   private repeatTimer = 0;
   private inputEl: HTMLInputElement | null = null;

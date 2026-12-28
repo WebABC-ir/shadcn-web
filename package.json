@@ -72,5 +72,18 @@
     "@types/bun": "1.5.0",
     "tailwindcss": "^4.3.5",
     "vite": "~8.4.6"
-  }
+  },
+  "sideEffects": [
+    "**/*.css",
+    "./registry/ui/*.ts",
+    "./registry/motion/*.ts"
+  ],
+  "files": [
+    "registry",
+    "public/r",
+    "custom-elements.json",
+    "html-custom-data.json",
+    "README.md",
+    "LICENSE"
+  ]
 }

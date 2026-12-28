@@ -5,7 +5,8 @@
  * toggles `data-hidden` + `is-hidden` when scrolling down past `hide-threshold` px,
  * and emits `stuckchange`.
  */
-export class ScStickyHeaderElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScStickyHeaderElement extends BaseHTMLElement {
   private scrollTarget: Window | HTMLElement | null = null;
   private lastY = 0;
   private ticking = false;

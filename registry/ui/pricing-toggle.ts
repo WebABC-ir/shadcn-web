@@ -3,7 +3,8 @@
  * Switches `[data-period-trigger="<key>"]` buttons and updates `[data-price-<key>]`
  * text nodes (or `[data-period-panel="<key>"]` visibility).
  */
-export class ScPricingToggleElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScPricingToggleElement extends BaseHTMLElement {
   connectedCallback() {
     if (!this.getAttribute("period")) {
       this.setAttribute("period", "monthly");

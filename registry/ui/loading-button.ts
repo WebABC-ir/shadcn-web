@@ -3,7 +3,8 @@
  * Manages `loading` attribute/property, `aria-busy`, disables the inner button while
  * active to prevent duplicate submits, and optionally auto-resets via `auto-reset` ms.
  */
-export class ScLoadingButtonElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScLoadingButtonElement extends BaseHTMLElement {
   static observedAttributes = ["loading"];
 
   private idleLabel = "";

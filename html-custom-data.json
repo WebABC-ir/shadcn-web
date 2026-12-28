@@ -15173,6 +15173,13 @@
       }
     },
     {
+      "name": "sc-collapsible-banner",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-collapsible-banner>` — Zero-React Light DOM banner that folds to its title or dismisses cleanly, with optional `storage-key` persistence.\n\n`import \"registry/ui/collapsible-banner.ts\";`"
+      }
+    },
+    {
       "name": "sc-command-bar",
       "description": {
         "kind": "markdown",
@@ -15264,10 +15271,24 @@
       }
     },
     {
+      "name": "sc-filter-grid",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-filter-grid>` — Zero-React Light DOM FLIP-animated filterable grid. Rearranges matching `[data-tags]` items smoothly without layout blink.\n\n`import \"registry/ui/filter-grid.ts\";`"
+      }
+    },
+    {
       "name": "sc-floating-label",
       "description": {
         "kind": "markdown",
         "value": "`<sc-floating-label>` — Zero-React Light DOM progressive-enhancement floating label field. Tracks `data-filled` and `data-focused` on its native Light DOM `<input>`, `<textarea>`, or `<select>` while preserving native `<label for>` accessibility.\n\n`import \"registry/ui/floating-label.ts\";`"
+      }
+    },
+    {
+      "name": "sc-heat-cells",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-heat-cells>` — Zero-React Light DOM daily activity heatmap grid. Pass `values=\"0,2,5,1,...\"` (or call `setData([{label, count}])`).\n\n`import \"registry/ui/heat-cells.ts\";`"
       }
     },
     {
@@ -15313,6 +15334,13 @@
       }
     },
     {
+      "name": "sc-inline-validation",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-inline-validation>` — Zero-React Light DOM zero-CLS field validation disclosure. Animates open/closed using CSS grid-template-rows without shoving form controls.\n\n`import \"registry/ui/inline-validation.ts\";`"
+      }
+    },
+    {
       "name": "sc-lightbox",
       "description": {
         "kind": "markdown",
@@ -15323,7 +15351,7 @@
       "name": "sc-live-activity",
       "description": {
         "kind": "markdown",
-        "value": "`<sc-live-activity>` — Zero-React Light DOM compact live status / background job pill. Toggles `[data-activity-panel]` via `[data-activity-toggle]`, exposes `aria-expanded`, preserves `aria-live=\"polite\"` on `[data-activity-status]`, and dispatches `activitytoggle`.\n\n`import \"registry/ui/live-activity.ts\";`"
+        "value": "`<sc-live-activity>` — Zero-React Light DOM compact floating activity pill for ongoing background jobs (batches, indexing, DB optimization).\n\n`import \"registry/ui/live-activity.ts\";`"
       }
     },
     {
@@ -15362,6 +15390,13 @@
       }
     },
     {
+      "name": "sc-number-stepper",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-number-stepper>` — Zero-React Light DOM numeric stepper with pointer-hold acceleration and tactile min/max wall feedback.\n\n`import \"registry/ui/number-stepper.ts\";`"
+      }
+    },
+    {
       "name": "sc-password-strength",
       "description": {
         "kind": "markdown",
@@ -15397,10 +15432,24 @@
       }
     },
     {
+      "name": "sc-quota-ring",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-quota-ring>` — Zero-React Light DOM radial SVG dial with smooth settle & readout. Attributes: `value` (number), `max` (default 100), `size` (default 56), `stroke` (default 5), `label`.\n\n`import \"registry/ui/quota-ring.ts\";`"
+      }
+    },
+    {
       "name": "sc-range-slider",
       "description": {
         "kind": "markdown",
         "value": "`<sc-range-slider>` — Zero-React, zero-Lit native `<input type=\"range\">` single or dual-thumb range slider with formatted `<output>`, CSS progress variables (`--sc-rs-start`/`--sc-rs-end` + `--bcx-rs-start`/`--bcx-rs-end`), `rangechange` events, and optional URL query-param filter application.\n\n`import \"registry/ui/range-slider.ts\";`"
+      }
+    },
+    {
+      "name": "sc-reaction-bar",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-reaction-bar>` — Zero-React Light DOM optimistic reaction bar with micro-burst. Place `<button data-reaction=\"like\" data-count=\"12\">👍 <span data-count-el>12</span></button>` children inside.\n\n`import \"registry/ui/reaction-bar.ts\";`"
       }
     },
     {
@@ -15446,6 +15495,13 @@
       }
     },
     {
+      "name": "sc-segmented-control",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-segmented-control>` — Zero-React Light DOM segmented control with FLIP sliding thumb (RTL-safe) and keyboard arrow navigation.\n\n`import \"registry/ui/segmented-control.ts\";`"
+      }
+    },
+    {
       "name": "sc-sheet",
       "description": {
         "kind": "markdown",
@@ -15467,6 +15523,13 @@
       }
     },
     {
+      "name": "sc-skeleton-swap",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-skeleton-swap>` — Zero-React Light DOM zero-CLS skeleton-to-content handover. Toggle `loaded` attribute (or call `setLoaded(true)`) to swap `[slot=\"skeleton\"]` with `[slot=\"content\"]` using View Transitions or a reduced-motion-safe crossfade.\n\n`import \"registry/ui/skeleton-swap.ts\";`"
+      }
+    },
+    {
       "name": "sc-slider-detents",
       "description": {
         "kind": "markdown",
@@ -15481,10 +15544,17 @@
       }
     },
     {
+      "name": "sc-sortable-table",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-sortable-table>` — Zero-React Light DOM FLIP-animated sortable table wrapper. Add `data-sort-key` on `<th>` headers and optional `data-sort-value` on `<td>` cells.\n\n`import \"registry/ui/sortable-table.ts\";`"
+      }
+    },
+    {
       "name": "sc-spark-bars",
       "description": {
         "kind": "markdown",
-        "value": "`<sc-spark-bars>` — Zero-React Light DOM CSS micro bar-chart for KPI cards. Parses comma-separated numbers from `values`, renders normalized bars using `--sc-bar-height`, and maintains an accessible `role=\"img\"` summary.\n\n`import \"registry/ui/spark-bars.ts\";`"
+        "value": "`<sc-spark-bars>` — Zero-React Light DOM inline spark bar chart whose hover/focus readout updates live without layout shift.\n\n`import \"registry/ui/spark-bars.ts\";`"
       }
     },
     {
@@ -15492,6 +15562,20 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-split-button>` — Zero-React Light DOM primary action + dropdown menu split button. Manages `[data-split-primary]`, `[data-split-toggle]` (`aria-expanded`), `[data-split-menu]`, `[data-split-item]`, Escape/outside-click dismissal, and dispatches `splitaction`.\n\n`import \"registry/ui/split-button.ts\";`"
+      }
+    },
+    {
+      "name": "sc-spring-switch",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-spring-switch>` — Zero-React Light DOM drag/flick & click accessible switch. Supports pointer flick (RTL-aware), click, and Space/Enter keys, syncing an optional hidden `<input>`.\n\n`import \"registry/ui/spring-switch.ts\";`"
+      }
+    },
+    {
+      "name": "sc-status-tag",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-status-tag>` — Zero-React Light DOM width-locked in-place status morph pill. Updates `state` (`idle|running|done|error`) and `label` without layout shift.\n\n`import \"registry/ui/status-tag.ts\";`"
       }
     },
     {
@@ -15516,10 +15600,31 @@
       }
     },
     {
+      "name": "sc-streaming-text",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-streaming-text>` — Zero-React Light DOM token-by-token text reveal with caret. Respects `prefers-reduced-motion: reduce` by rendering the full string immediately.\n\n`import \"registry/ui/streaming-text.ts\";`"
+      }
+    },
+    {
       "name": "sc-swatches",
       "description": {
         "kind": "markdown",
         "value": "`<sc-swatches>` — Zero-React Light DOM product variant selector (color, size, material). Manages `role=\"radiogroup\"` / `role=\"radio\"`, `aria-checked`, RTL-aware arrow keys, optional `<input>` sync, and dispatches `swatchchange`.\n\n`import \"registry/ui/swatches.ts\";`"
+      }
+    },
+    {
+      "name": "sc-tag-input",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-tag-input>` — Zero-React Light DOM chip/tag input. Enter or comma adds a tag; Backspace highlights then removes the last tag. Syncs comma-separated values to an internal hidden `<input>` when `name` is set.\n\n`import \"registry/ui/tag-input.ts\";`"
+      }
+    },
+    {
+      "name": "sc-task-steps",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-task-steps>` — Zero-React Light DOM live step narration for async operations. Supports declarative `<li data-status=\"pending|active|done|error\">` children or imperative `setSteps([...])` updates.\n\n`import \"registry/ui/task-steps.ts\";`"
       }
     },
     {
@@ -15551,10 +15656,24 @@
       }
     },
     {
+      "name": "sc-tooltip-group",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-tooltip-group>` — Zero-React Light DOM shared hover-intent delay coordinator. Delays the first tooltip open (`delay` ms, default 320), then opens sibling triggers instantly within `skip-delay` ms (default 400).\n\n`import \"registry/ui/tooltip-group.ts\";`"
+      }
+    },
+    {
       "name": "sc-typed",
       "description": {
         "kind": "markdown",
         "value": "`<sc-typed>` — Zero-React, zero-Lit Light DOM rotating/typing text element. Cycles through JSON-encoded `words` attribute while automatically pausing offscreen (`IntersectionObserver`), on hidden tabs (`visibilitychange`), and disabling motion under `prefers-reduced-motion: reduce`.\n\n`import \"registry/ui/typed.ts\";`"
+      }
+    },
+    {
+      "name": "sc-wizard-steps",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-wizard-steps>` — Zero-React Light DOM direction-aware multi-step container. Uses `step` attribute (0-indexed) and animates `[data-wizard-step]` panels forward/backward (RTL-aware, respects `prefers-reduced-motion`).\n\n`import \"registry/ui/wizard-steps.ts\";`"
       }
     }
   ]

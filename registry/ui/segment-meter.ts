@@ -3,7 +3,8 @@
  * Exposes `role="meter"` with ARIA value attributes, renders `segments` discrete
  * cells, and sets `data-tone="default" | "warning" | "danger"` by threshold.
  */
-export class ScSegmentMeterElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScSegmentMeterElement extends BaseHTMLElement {
   static observedAttributes = [
     "value",
     "max",

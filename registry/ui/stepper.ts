@@ -4,7 +4,8 @@
  * `[data-step-panel]` visibility, `[data-step-prev]`/`[data-step-next]` navigation,
  * and dispatches `stepchange`.
  */
-export class ScStepperElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScStepperElement extends BaseHTMLElement {
   private currentIndex = 0;
 
   connectedCallback() {

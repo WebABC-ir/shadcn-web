@@ -26,7 +26,9 @@
       "name": "cn",
       "type": "registry:lib",
       "title": "cn Utility",
-      "dependencies": ["cn"],
+      "dependencies": [
+        "cn"
+      ],
       "files": [
         {
           "path": "registry/lib/cn.ts",
@@ -38,7 +40,9 @@
       "name": "variants",
       "type": "registry:lib",
       "title": "Pure Variant Builder (CVA Replacement)",
-      "dependencies": ["cn"],
+      "dependencies": [
+        "cn"
+      ],
       "files": [
         {
           "path": "registry/lib/variants.ts",
@@ -51,7 +55,10 @@
       "type": "registry:lib",
       "title": "WebMCP Agent Bridge",
       "description": "Exposes snapshot, query, and act tools from @ui-sdk/web/agent.",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/lib/agent.ts",
@@ -63,8 +70,14 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core", "cn"],
-      "registryDependencies": ["variants"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core",
+        "cn"
+      ],
+      "registryDependencies": [
+        "variants"
+      ],
       "files": [
         {
           "path": "registry/ui/button.ts",
@@ -76,7 +89,10 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/dialog.ts",
@@ -88,7 +104,10 @@
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/combobox.ts",
@@ -100,7 +119,10 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/tabs.ts",
@@ -112,7 +134,10 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/popover.ts",
@@ -124,7 +149,10 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/alert-dialog.ts",
@@ -136,8 +164,14 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core", "cn"],
-      "registryDependencies": ["variants"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core",
+        "cn"
+      ],
+      "registryDependencies": [
+        "variants"
+      ],
       "files": [
         {
           "path": "registry/ui/drawer.ts",
@@ -149,7 +183,10 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/select.ts",
@@ -161,7 +198,10 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/accordion.ts",
@@ -173,8 +213,14 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core", "cn"],
-      "registryDependencies": ["variants"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core",
+        "cn"
+      ],
+      "registryDependencies": [
+        "variants"
+      ],
       "files": [
         {
           "path": "registry/ui/toast.ts",
@@ -186,8 +232,14 @@
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "Toggle & Toggle Group",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core", "cn"],
-      "registryDependencies": ["variants"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core",
+        "cn"
+      ],
+      "registryDependencies": [
+        "variants"
+      ],
       "files": [
         {
           "path": "registry/ui/toggle-group.ts",
@@ -199,7 +251,10 @@
       "name": "navigation-menu",
       "type": "registry:ui",
       "title": "Navigation Menu",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/navigation-menu.ts",
@@ -211,7 +266,10 @@
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date Picker & Calendar",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/date-picker.ts",
@@ -223,7 +281,10 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/slider.ts",
@@ -235,7 +296,10 @@
       "name": "command",
       "type": "registry:ui",
       "title": "Command",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/command.ts",
@@ -247,7 +311,10 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/tooltip.ts",
@@ -259,7 +326,10 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/checkbox.ts",
@@ -271,7 +341,10 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/switch.ts",
@@ -283,7 +356,10 @@
       "name": "radio",
       "type": "registry:ui",
       "title": "Radio Group",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/radio.ts",
@@ -295,7 +371,10 @@
       "name": "menu",
       "type": "registry:ui",
       "title": "Dropdown & Context Menu",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/menu.ts",
@@ -307,7 +386,10 @@
       "name": "carousel",
       "type": "registry:ui",
       "title": "Carousel",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/carousel.ts",
@@ -319,7 +401,10 @@
       "name": "field",
       "type": "registry:ui",
       "title": "Field & Field Set",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/field.ts",
@@ -331,7 +416,10 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input & Input Group",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/input.ts",
@@ -343,7 +431,10 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/textarea.ts",
@@ -355,7 +446,10 @@
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/collapsible.ts",
@@ -367,7 +461,10 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/progress.ts",
@@ -379,7 +476,10 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/separator.ts",
@@ -391,7 +491,10 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/avatar.ts",
@@ -403,7 +506,10 @@
       "name": "hover-card",
       "type": "registry:ui",
       "title": "Hover Card",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/hover-card.ts",
@@ -415,7 +521,10 @@
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/pagination.ts",
@@ -427,7 +536,10 @@
       "name": "meter",
       "type": "registry:ui",
       "title": "Meter",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/meter.ts",
@@ -439,7 +551,10 @@
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll Area",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/scroll-area.ts",
@@ -451,7 +566,10 @@
       "name": "toolbar",
       "type": "registry:ui",
       "title": "Toolbar",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/toolbar.ts",
@@ -463,7 +581,10 @@
       "name": "number-input",
       "type": "registry:ui",
       "title": "Number Input",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/number-input.ts",
@@ -475,7 +596,10 @@
       "name": "otp-input",
       "type": "registry:ui",
       "title": "OTP Input",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/otp-input.ts",
@@ -487,7 +611,10 @@
       "name": "password-input",
       "type": "registry:ui",
       "title": "Password Input",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/password-input.ts",
@@ -499,7 +626,10 @@
       "name": "rating",
       "type": "registry:ui",
       "title": "Rating",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/rating.ts",
@@ -511,7 +641,10 @@
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "Segmented Control",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/segmented-control.ts",
@@ -523,7 +656,10 @@
       "name": "menubar",
       "type": "registry:ui",
       "title": "Menubar",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/menubar.ts",
@@ -535,7 +671,10 @@
       "name": "autocomplete",
       "type": "registry:ui",
       "title": "Autocomplete",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/autocomplete.ts",
@@ -547,7 +686,10 @@
       "name": "date-input",
       "type": "registry:ui",
       "title": "Date Input",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/date-input.ts",
@@ -559,7 +701,10 @@
       "name": "time-input",
       "type": "registry:ui",
       "title": "Time Input",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/time-input.ts",
@@ -571,7 +716,10 @@
       "name": "file-input",
       "type": "registry:ui",
       "title": "File Input",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/file-input.ts",
@@ -583,7 +731,10 @@
       "name": "listbox",
       "type": "registry:ui",
       "title": "Listbox",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/listbox.ts",
@@ -595,7 +746,10 @@
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/resizable.ts",
@@ -607,7 +761,10 @@
       "name": "color-picker",
       "type": "registry:ui",
       "title": "Color Picker",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/color-picker.ts",
@@ -619,7 +776,10 @@
       "name": "image-cropper",
       "type": "registry:ui",
       "title": "Image Cropper",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/image-cropper.ts",
@@ -631,7 +791,10 @@
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/label.ts",
@@ -643,7 +806,10 @@
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/timeline.ts",
@@ -655,7 +821,10 @@
       "name": "token-input",
       "type": "registry:ui",
       "title": "Token Input",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/token-input.ts",
@@ -667,7 +836,10 @@
       "name": "tree",
       "type": "registry:ui",
       "title": "Tree",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/tree.ts",
@@ -679,7 +851,10 @@
       "name": "trigger-menu",
       "type": "registry:ui",
       "title": "Trigger Menu",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/trigger-menu.ts",
@@ -691,7 +866,10 @@
       "name": "waterfall",
       "type": "registry:ui",
       "title": "Waterfall",
-      "dependencies": ["@ui-sdk/web", "@ui-sdk/core"],
+      "dependencies": [
+        "@ui-sdk/web",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/ui/waterfall.ts",
@@ -703,8 +881,12 @@
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert & Callout",
-      "dependencies": ["cn"],
-      "registryDependencies": ["variants"],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "variants"
+      ],
       "files": [
         {
           "path": "registry/ui/alert.ts",
@@ -716,8 +898,12 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "dependencies": ["cn"],
-      "registryDependencies": ["variants"],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "variants"
+      ],
       "files": [
         {
           "path": "registry/ui/badge.ts",
@@ -740,8 +926,12 @@
       "name": "button-group",
       "type": "registry:ui",
       "title": "Button Group",
-      "dependencies": ["cn"],
-      "registryDependencies": ["variants"],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "variants"
+      ],
       "files": [
         {
           "path": "registry/ui/button-group.ts",
@@ -753,8 +943,12 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "dependencies": ["cn"],
-      "registryDependencies": ["variants"],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "variants"
+      ],
       "files": [
         {
           "path": "registry/ui/card.ts",
@@ -777,8 +971,12 @@
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
-      "dependencies": ["cn"],
-      "registryDependencies": ["variants"],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "variants"
+      ],
       "files": [
         {
           "path": "registry/ui/kbd.ts",
@@ -790,8 +988,12 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "dependencies": ["cn"],
-      "registryDependencies": ["variants"],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "variants"
+      ],
       "files": [
         {
           "path": "registry/ui/skeleton.ts",
@@ -803,8 +1005,12 @@
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
-      "dependencies": ["cn"],
-      "registryDependencies": ["variants"],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "variants"
+      ],
       "files": [
         {
           "path": "registry/ui/spinner.ts",
@@ -816,8 +1022,12 @@
       "name": "steps",
       "type": "registry:ui",
       "title": "Steps",
-      "dependencies": ["cn"],
-      "registryDependencies": ["variants"],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "variants"
+      ],
       "files": [
         {
           "path": "registry/ui/steps.ts",
@@ -1514,6 +1724,198 @@
       "files": [
         {
           "path": "registry/ui/mega-menu.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible-banner",
+      "type": "registry:ui",
+      "title": "Collapsible Banner",
+      "description": "`<sc-collapsible-banner>` — Zero-React Light DOM banner that folds to its title or dismisses cleanly, with optional `storage-key` persistence.",
+      "files": [
+        {
+          "path": "registry/ui/collapsible-banner.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "filter-grid",
+      "type": "registry:ui",
+      "title": "Filter Grid",
+      "description": "`<sc-filter-grid>` — Zero-React Light DOM FLIP-animated filterable grid. Rearranges matching `[data-tags]` items smoothly without layout blink.",
+      "files": [
+        {
+          "path": "registry/ui/filter-grid.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heat-cells",
+      "type": "registry:ui",
+      "title": "Heat Cells",
+      "description": "`<sc-heat-cells>` — Zero-React Light DOM daily activity heatmap grid. Pass `values=\"0,2,5,1,...\"` (or call `setData([{label, count}])`).",
+      "files": [
+        {
+          "path": "registry/ui/heat-cells.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "inline-validation",
+      "type": "registry:ui",
+      "title": "Inline Validation",
+      "description": "`<sc-inline-validation>` — Zero-React Light DOM zero-CLS field validation disclosure. Animates open/closed using CSS grid-template-rows without shoving form controls.",
+      "files": [
+        {
+          "path": "registry/ui/inline-validation.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-stepper",
+      "type": "registry:ui",
+      "title": "Number Stepper",
+      "description": "`<sc-number-stepper>` — Zero-React Light DOM numeric stepper with pointer-hold acceleration and tactile min/max wall feedback.",
+      "files": [
+        {
+          "path": "registry/ui/number-stepper.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "quota-ring",
+      "type": "registry:ui",
+      "title": "Quota Ring",
+      "description": "`<sc-quota-ring>` — Zero-React Light DOM radial SVG dial with smooth settle & readout. Attributes: `value` (number), `max` (default 100), `size` (default 56), `stroke` (default 5), `label`.",
+      "files": [
+        {
+          "path": "registry/ui/quota-ring.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "reaction-bar",
+      "type": "registry:ui",
+      "title": "Reaction Bar",
+      "description": "`<sc-reaction-bar>` — Zero-React Light DOM optimistic reaction bar with micro-burst. Place `<button data-reaction=\"like\" data-count=\"12\">👍 <span data-count-el>12</span></button>` children inside.",
+      "files": [
+        {
+          "path": "registry/ui/reaction-bar.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-swap",
+      "type": "registry:ui",
+      "title": "Skeleton Swap",
+      "description": "`<sc-skeleton-swap>` — Zero-React Light DOM zero-CLS skeleton-to-content handover. Toggle `loaded` attribute (or call `setLoaded(true)`) to swap `[slot=\"skeleton\"]` with `[slot=\"content\"]` using View Transitions or a reduced-motion-safe crossfade.",
+      "files": [
+        {
+          "path": "registry/ui/skeleton-swap.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sortable-table",
+      "type": "registry:ui",
+      "title": "Sortable Table",
+      "description": "`<sc-sortable-table>` — Zero-React Light DOM FLIP-animated sortable table wrapper. Add `data-sort-key` on `<th>` headers and optional `data-sort-value` on `<td>` cells.",
+      "files": [
+        {
+          "path": "registry/ui/sortable-table.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spring-switch",
+      "type": "registry:ui",
+      "title": "Spring Switch",
+      "description": "`<sc-spring-switch>` — Zero-React Light DOM drag/flick & click accessible switch. Supports pointer flick (RTL-aware), click, and Space/Enter keys, syncing an optional hidden `<input>`.",
+      "files": [
+        {
+          "path": "registry/ui/spring-switch.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-tag",
+      "type": "registry:ui",
+      "title": "Status Tag",
+      "description": "`<sc-status-tag>` — Zero-React Light DOM width-locked in-place status morph pill. Updates `state` (`idle|running|done|error`) and `label` without layout shift.",
+      "files": [
+        {
+          "path": "registry/ui/status-tag.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "streaming-text",
+      "type": "registry:ui",
+      "title": "Streaming Text",
+      "description": "`<sc-streaming-text>` — Zero-React Light DOM token-by-token text reveal with caret. Respects `prefers-reduced-motion: reduce` by rendering the full string immediately.",
+      "files": [
+        {
+          "path": "registry/ui/streaming-text.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag Input",
+      "description": "`<sc-tag-input>` — Zero-React Light DOM chip/tag input. Enter or comma adds a tag; Backspace highlights then removes the last tag. Syncs comma-separated values to an internal hidden `<input>` when `name` is set.",
+      "files": [
+        {
+          "path": "registry/ui/tag-input.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "task-steps",
+      "type": "registry:ui",
+      "title": "Task Steps",
+      "description": "`<sc-task-steps>` — Zero-React Light DOM live step narration for async operations. Supports declarative `<li data-status=\"pending|active|done|error\">` children or imperative `setSteps([...])` updates.",
+      "files": [
+        {
+          "path": "registry/ui/task-steps.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip-group",
+      "type": "registry:ui",
+      "title": "Tooltip Group",
+      "description": "`<sc-tooltip-group>` — Zero-React Light DOM shared hover-intent delay coordinator. Delays the first tooltip open (`delay` ms, default 320), then opens sibling triggers instantly within `skip-delay` ms (default 400).",
+      "files": [
+        {
+          "path": "registry/ui/tooltip-group.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wizard-steps",
+      "type": "registry:ui",
+      "title": "Wizard Steps",
+      "description": "`<sc-wizard-steps>` — Zero-React Light DOM direction-aware multi-step container. Uses `step` attribute (0-indexed) and animates `[data-wizard-step]` panels forward/backward (RTL-aware, respects `prefers-reduced-motion`).",
+      "files": [
+        {
+          "path": "registry/ui/wizard-steps.ts",
           "type": "registry:ui"
         }
       ]

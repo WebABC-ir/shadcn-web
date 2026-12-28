@@ -3,7 +3,8 @@
  * Tracks headings linked by `a[href^="#"]` via IntersectionObserver and marks
  * the active link with `aria-current="location"` and `data-active`.
  */
-export class ScTocElement extends HTMLElement {
+import { BaseHTMLElement } from "../lib/element";
+export class ScTocElement extends BaseHTMLElement {
   private observer: IntersectionObserver | null = null;
   private links = new Map<string, HTMLAnchorElement>();
 

@@ -32972,6 +32972,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/collapsible-banner.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScCollapsibleBannerElement",
+          "description": "`<sc-collapsible-banner>` — Zero-React Light DOM banner that folds to its title or dismisses cleanly, with optional `storage-key` persistence.",
+          "tagName": "sc-collapsible-banner",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-collapsible-banner",
+          "declaration": {
+            "name": "ScCollapsibleBannerElement",
+            "module": "registry/ui/collapsible-banner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/command-bar.ts",
       "declarations": [
         {
@@ -33310,6 +33336,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/filter-grid.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScFilterGridElement",
+          "description": "`<sc-filter-grid>` — Zero-React Light DOM FLIP-animated filterable grid. Rearranges matching `[data-tags]` items smoothly without layout blink.",
+          "tagName": "sc-filter-grid",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-filter-grid",
+          "declaration": {
+            "name": "ScFilterGridElement",
+            "module": "registry/ui/filter-grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/floating-label.ts",
       "declarations": [
         {
@@ -33330,6 +33382,32 @@
           "declaration": {
             "name": "ScFloatingLabelElement",
             "module": "registry/ui/floating-label.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/heat-cells.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScHeatCellsElement",
+          "description": "`<sc-heat-cells>` — Zero-React Light DOM daily activity heatmap grid. Pass `values=\"0,2,5,1,...\"` (or call `setData([{label, count}])`).",
+          "tagName": "sc-heat-cells",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-heat-cells",
+          "declaration": {
+            "name": "ScHeatCellsElement",
+            "module": "registry/ui/heat-cells.ts"
           }
         }
       ]
@@ -33492,6 +33570,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/inline-validation.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScInlineValidationElement",
+          "description": "`<sc-inline-validation>` — Zero-React Light DOM zero-CLS field validation disclosure. Animates open/closed using CSS grid-template-rows without shoving form controls.",
+          "tagName": "sc-inline-validation",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-inline-validation",
+          "declaration": {
+            "name": "ScInlineValidationElement",
+            "module": "registry/ui/inline-validation.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/lightbox.ts",
       "declarations": [
         {
@@ -33523,7 +33627,7 @@
         {
           "kind": "class",
           "name": "ScLiveActivityElement",
-          "description": "`<sc-live-activity>` — Zero-React Light DOM compact live status / background job pill. Toggles `[data-activity-panel]` via `[data-activity-toggle]`, exposes `aria-expanded`, preserves `aria-live=\"polite\"` on `[data-activity-status]`, and dispatches `activitytoggle`.",
+          "description": "`<sc-live-activity>` — Zero-React Light DOM compact floating activity pill for ongoing background jobs (batches, indexing, DB optimization).",
           "tagName": "sc-live-activity",
           "customElement": true,
           "superclass": {
@@ -33674,6 +33778,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/number-stepper.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScNumberStepperElement",
+          "description": "`<sc-number-stepper>` — Zero-React Light DOM numeric stepper with pointer-hold acceleration and tactile min/max wall feedback.",
+          "tagName": "sc-number-stepper",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-number-stepper",
+          "declaration": {
+            "name": "ScNumberStepperElement",
+            "module": "registry/ui/number-stepper.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/password-strength.ts",
       "declarations": [
         {
@@ -33804,6 +33934,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/quota-ring.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScQuotaRingElement",
+          "description": "`<sc-quota-ring>` — Zero-React Light DOM radial SVG dial with smooth settle & readout. Attributes: `value` (number), `max` (default 100), `size` (default 56), `stroke` (default 5), `label`.",
+          "tagName": "sc-quota-ring",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-quota-ring",
+          "declaration": {
+            "name": "ScQuotaRingElement",
+            "module": "registry/ui/quota-ring.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/range-slider.ts",
       "declarations": [
         {
@@ -33824,6 +33980,32 @@
           "declaration": {
             "name": "ScRangeSliderElement",
             "module": "registry/ui/range-slider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/reaction-bar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScReactionBarElement",
+          "description": "`<sc-reaction-bar>` — Zero-React Light DOM optimistic reaction bar with micro-burst. Place `<button data-reaction=\"like\" data-count=\"12\">👍 <span data-count-el>12</span></button>` children inside.",
+          "tagName": "sc-reaction-bar",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-reaction-bar",
+          "declaration": {
+            "name": "ScReactionBarElement",
+            "module": "registry/ui/reaction-bar.ts"
           }
         }
       ]
@@ -33986,6 +34168,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/segmented-control.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScSegmentedControlElement",
+          "description": "`<sc-segmented-control>` — Zero-React Light DOM segmented control with FLIP sliding thumb (RTL-safe) and keyboard arrow navigation.",
+          "tagName": "sc-segmented-control",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-segmented-control",
+          "declaration": {
+            "name": "ScSegmentedControlElement",
+            "module": "registry/ui/segmented-control.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/sheet.ts",
       "declarations": [
         {
@@ -34064,6 +34272,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/skeleton-swap.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScSkeletonSwapElement",
+          "description": "`<sc-skeleton-swap>` — Zero-React Light DOM zero-CLS skeleton-to-content handover. Toggle `loaded` attribute (or call `setLoaded(true)`) to swap `[slot=\"skeleton\"]` with `[slot=\"content\"]` using View Transitions or a reduced-motion-safe crossfade.",
+          "tagName": "sc-skeleton-swap",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-skeleton-swap",
+          "declaration": {
+            "name": "ScSkeletonSwapElement",
+            "module": "registry/ui/skeleton-swap.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/slider-detents.ts",
       "declarations": [
         {
@@ -34116,12 +34350,38 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/sortable-table.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScSortableTableElement",
+          "description": "`<sc-sortable-table>` — Zero-React Light DOM FLIP-animated sortable table wrapper. Add `data-sort-key` on `<th>` headers and optional `data-sort-value` on `<td>` cells.",
+          "tagName": "sc-sortable-table",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-sortable-table",
+          "declaration": {
+            "name": "ScSortableTableElement",
+            "module": "registry/ui/sortable-table.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/spark-bars.ts",
       "declarations": [
         {
           "kind": "class",
           "name": "ScSparkBarsElement",
-          "description": "`<sc-spark-bars>` — Zero-React Light DOM CSS micro bar-chart for KPI cards. Parses comma-separated numbers from `values`, renders normalized bars using `--sc-bar-height`, and maintains an accessible `role=\"img\"` summary.",
+          "description": "`<sc-spark-bars>` — Zero-React Light DOM inline spark bar chart whose hover/focus readout updates live without layout shift.",
           "tagName": "sc-spark-bars",
           "customElement": true,
           "superclass": {
@@ -34162,6 +34422,58 @@
           "declaration": {
             "name": "ScSplitButtonElement",
             "module": "registry/ui/split-button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/spring-switch.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScSpringSwitchElement",
+          "description": "`<sc-spring-switch>` — Zero-React Light DOM drag/flick & click accessible switch. Supports pointer flick (RTL-aware), click, and Space/Enter keys, syncing an optional hidden `<input>`.",
+          "tagName": "sc-spring-switch",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-spring-switch",
+          "declaration": {
+            "name": "ScSpringSwitchElement",
+            "module": "registry/ui/spring-switch.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/status-tag.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScStatusTagElement",
+          "description": "`<sc-status-tag>` — Zero-React Light DOM width-locked in-place status morph pill. Updates `state` (`idle|running|done|error`) and `label` without layout shift.",
+          "tagName": "sc-status-tag",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-status-tag",
+          "declaration": {
+            "name": "ScStatusTagElement",
+            "module": "registry/ui/status-tag.ts"
           }
         }
       ]
@@ -34246,6 +34558,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/streaming-text.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScStreamingTextElement",
+          "description": "`<sc-streaming-text>` — Zero-React Light DOM token-by-token text reveal with caret. Respects `prefers-reduced-motion: reduce` by rendering the full string immediately.",
+          "tagName": "sc-streaming-text",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-streaming-text",
+          "declaration": {
+            "name": "ScStreamingTextElement",
+            "module": "registry/ui/streaming-text.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/swatches.ts",
       "declarations": [
         {
@@ -34266,6 +34604,58 @@
           "declaration": {
             "name": "ScSwatchesElement",
             "module": "registry/ui/swatches.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/tag-input.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScTagInputElement",
+          "description": "`<sc-tag-input>` — Zero-React Light DOM chip/tag input. Enter or comma adds a tag; Backspace highlights then removes the last tag. Syncs comma-separated values to an internal hidden `<input>` when `name` is set.",
+          "tagName": "sc-tag-input",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-tag-input",
+          "declaration": {
+            "name": "ScTagInputElement",
+            "module": "registry/ui/tag-input.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/task-steps.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScTaskStepsElement",
+          "description": "`<sc-task-steps>` — Zero-React Light DOM live step narration for async operations. Supports declarative `<li data-status=\"pending|active|done|error\">` children or imperative `setSteps([...])` updates.",
+          "tagName": "sc-task-steps",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-task-steps",
+          "declaration": {
+            "name": "ScTaskStepsElement",
+            "module": "registry/ui/task-steps.ts"
           }
         }
       ]
@@ -34376,6 +34766,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/tooltip-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScTooltipGroupElement",
+          "description": "`<sc-tooltip-group>` — Zero-React Light DOM shared hover-intent delay coordinator. Delays the first tooltip open (`delay` ms, default 320), then opens sibling triggers instantly within `skip-delay` ms (default 400).",
+          "tagName": "sc-tooltip-group",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-tooltip-group",
+          "declaration": {
+            "name": "ScTooltipGroupElement",
+            "module": "registry/ui/tooltip-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/typed.ts",
       "declarations": [
         {
@@ -34396,6 +34812,32 @@
           "declaration": {
             "name": "ScTypedElement",
             "module": "registry/ui/typed.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/wizard-steps.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScWizardStepsElement",
+          "description": "`<sc-wizard-steps>` — Zero-React Light DOM direction-aware multi-step container. Uses `step` attribute (0-indexed) and animates `[data-wizard-step]` panels forward/backward (RTL-aware, respects `prefers-reduced-motion`).",
+          "tagName": "sc-wizard-steps",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-wizard-steps",
+          "declaration": {
+            "name": "ScWizardStepsElement",
+            "module": "registry/ui/wizard-steps.ts"
           }
         }
       ]
