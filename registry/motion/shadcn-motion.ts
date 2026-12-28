@@ -48,6 +48,7 @@ export function flashValue(el: HTMLElement | null): void {
 
 export function attachSlidingTabs(tabList: HTMLElement): () => void {
 	tabList.setAttribute('data-motion-tabs', '');
+	tabList.dataset.motionTabsBound = '1';
 	let indicator = tabList.querySelector<HTMLElement>(':scope > .ui-tab-indicator');
 	if (!indicator) {
 		indicator = document.createElement('span');
@@ -92,6 +93,7 @@ export function attachSlidingTabs(tabList: HTMLElement): () => void {
 		mo.disconnect();
 		ro?.disconnect();
 		tabList.removeEventListener('click', rafUpdate);
+		delete tabList.dataset.motionTabsBound;
 		indicator?.remove();
 	};
 }
@@ -338,6 +340,13 @@ class UiTaskSteps extends HTMLElement {
 	}
 }
 
+export function initDeclarativeMotion(root: ParentNode = document): void {
+	if (typeof document === 'undefined') return;
+	root.querySelectorAll<HTMLElement>('[data-motion-tabs]:not([data-motion-tabs-bound])').forEach((el) => {
+		attachSlidingTabs(el);
+	});
+}
+
 export function registerShadcnMotion(): void {
 	if (typeof customElements === 'undefined') return;
 	if (!customElements.get('ui-copy-button')) customElements.define('ui-copy-button', UiCopyButton);
@@ -345,6 +354,14 @@ export function registerShadcnMotion(): void {
 	if (!customElements.get('ui-hold-confirm')) customElements.define('ui-hold-confirm', UiHoldConfirm);
 	if (!customElements.get('ui-progress-bar')) customElements.define('ui-progress-bar', UiProgressBar);
 	if (!customElements.get('ui-task-steps')) customElements.define('ui-task-steps', UiTaskSteps);
+
+	if (typeof document !== 'undefined') {
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', () => initDeclarativeMotion(), { once: true });
+		} else {
+			initDeclarativeMotion();
+		}
+	}
 }
 
 registerShadcnMotion();
