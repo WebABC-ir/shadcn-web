@@ -3546,4 +3546,435 @@
   .sc-command-bar[hidden] {
     display: none;
   }
+
+  /* Aspect Ratio (Core) */
+  .sc-aspect-ratio {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--sc-aspect-ratio, 16 / 9);
+    overflow: hidden;
+    border-radius: var(--radius-md);
+  }
+  .sc-aspect-ratio > :where(img, video, iframe, picture) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Direction Scope (Core) */
+  sc-direction,
+  .sc-direction {
+    display: contents;
+  }
+
+  /* Item Row (Core) */
+  .sc-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+    padding-inline: 0.875rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    text-align: start;
+  }
+  .sc-item-media {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+  }
+  .sc-item-content {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+  .sc-item-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .sc-item-description {
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+  }
+  .sc-item-actions {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* Fieldset (Forms) */
+  .sc-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+    text-align: start;
+  }
+  .sc-fieldset-legend {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--foreground);
+    margin-block-end: 0.25rem;
+  }
+  .sc-fieldset-description {
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+  }
+
+  /* Form (Forms) */
+  sc-form,
+  .sc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: start;
+  }
+  sc-form [data-invalid],
+  .sc-form [data-invalid] {
+    border-color: var(--destructive);
+  }
+  sc-form [data-field-error],
+  .sc-form [data-field-error] {
+    font-size: 0.8125rem;
+    color: var(--destructive);
+  }
+
+  /* Native Select (Forms) */
+  .sc-native-select {
+    display: inline-flex;
+    width: 100%;
+    height: 2.25rem;
+    padding-block: 0.375rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--input);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+  .sc-native-select:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .sc-native-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Context Menu (Interactive) */
+  sc-context-menu,
+  .sc-context-menu {
+    position: relative;
+    display: block;
+  }
+  sc-context-menu [data-context-menu-content],
+  .sc-context-menu [data-context-menu-content] {
+    position: fixed;
+    z-index: 50;
+    min-width: 11rem;
+    padding: 0.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: var(--popover-shadow);
+    text-align: start;
+  }
+  sc-context-menu [data-context-menu-content]:not([data-open]),
+  .sc-context-menu [data-context-menu-content]:not([data-open]) {
+    display: none;
+  }
+
+  /* Table (Data) */
+  .sc-table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+  }
+  .sc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    text-align: start;
+  }
+  .sc-table caption {
+    caption-side: bottom;
+    padding-block: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+  }
+  .sc-table th {
+    padding-block: 0.625rem;
+    padding-inline: 0.75rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    border-block-end: 1px solid var(--border);
+    text-align: start;
+  }
+  .sc-table td {
+    padding-block: 0.625rem;
+    padding-inline: 0.75rem;
+    border-block-end: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .sc-table tbody tr:last-child td {
+    border-block-end: 0;
+  }
+  .sc-table tbody tr:hover {
+    background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+  }
+
+  /* Chart (Data) */
+  sc-chart,
+  .sc-chart {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--card-foreground);
+  }
+  sc-chart [data-chart-tooltip],
+  .sc-chart [data-chart-tooltip] {
+    position: absolute;
+    z-index: 20;
+    pointer-events: none;
+    padding-block: 0.375rem;
+    padding-inline: 0.625rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    font-size: 0.75rem;
+    box-shadow: var(--popover-shadow);
+  }
+
+  /* Attachment (AI Elements) */
+  .sc-attachment {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    padding-block: 0.375rem;
+    padding-inline: 0.625rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--muted);
+    color: var(--foreground);
+    font-size: 0.8125rem;
+    text-align: start;
+  }
+
+  /* Bubble (AI Elements) */
+  .sc-bubble {
+    display: inline-block;
+    max-width: min(42rem, 85%);
+    padding-block: 0.625rem;
+    padding-inline: 0.875rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    text-align: start;
+  }
+  .sc-bubble-user {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-color: transparent;
+  }
+
+  /* Marker (AI Elements) */
+  .sc-marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding-inline: 0.3125rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background-color: var(--secondary);
+    color: var(--secondary-foreground);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    vertical-align: super;
+  }
+
+  /* Message (AI Elements) */
+  .sc-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+    text-align: start;
+  }
+  .sc-message-body {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  /* Message Scroller (AI Elements) */
+  sc-message-scroller,
+  .sc-message-scroller {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  sc-message-scroller [data-scroller-viewport],
+  .sc-message-scroller [data-scroller-viewport] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+  }
+  sc-message-scroller [data-scroll-bottom],
+  .sc-message-scroller [data-scroll-bottom] {
+    position: absolute;
+    inset-block-end: 0.75rem;
+    inset-inline-end: 0.75rem;
+    z-index: 10;
+  }
+  sc-message-scroller[data-pinned] [data-scroll-bottom],
+  .sc-message-scroller[data-pinned] [data-scroll-bottom] {
+    display: none;
+  }
+
+  /* Questionnaire (AI Elements) */
+  sc-questionnaire,
+  .sc-questionnaire {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    text-align: start;
+  }
+  sc-questionnaire [data-option],
+  .sc-questionnaire [data-option] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    padding-block: 0.5rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  sc-questionnaire [data-option][data-selected],
+  .sc-questionnaire [data-option][data-selected] {
+    border-color: var(--primary);
+    background-color: color-mix(
+      in oklab,
+      var(--primary) 10%,
+      var(--background)
+    );
+  }
+  sc-questionnaire [data-option]:focus-visible,
+  .sc-questionnaire [data-option]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Trace (AI Elements) */
+  sc-trace,
+  .sc-trace {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    padding: 0.75rem;
+    text-align: start;
+  }
+  sc-trace [data-trace-trigger],
+  .sc-trace [data-trace-trigger] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    padding-block: 0.375rem;
+    padding-inline: 0.5rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--foreground);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-align: start;
+    cursor: pointer;
+  }
+  sc-trace [data-trace-trigger]:focus-visible,
+  .sc-trace [data-trace-trigger]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  sc-trace [data-trace-panel][hidden],
+  .sc-trace [data-trace-panel][hidden] {
+    display: none;
+  }
+  sc-trace [data-trace-panel],
+  .sc-trace [data-trace-panel] {
+    padding-block: 0.375rem;
+    padding-inline-start: 0.75rem;
+    border-inline-start: 2px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sc-native-select,
+    sc-questionnaire [data-option],
+    .sc-questionnaire [data-option] {
+      transition: none;
+    }
+    sc-message-scroller [data-scroller-viewport],
+    .sc-message-scroller [data-scroller-viewport] {
+      scroll-behavior: auto;
+    }
+  }
 }

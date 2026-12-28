@@ -1,6 +1,6 @@
 # shadcn-web
 
-**Zero-React, zero-Lit `shadcn/ui` Web Components registry.** 111 accessible Light DOM components built on **Vercel UI SDK (`@ui-sdk/web` + `@ui-sdk/core`)**, **Tailwind CSS v4**, and all **8 official shadcn structural styles** (`Vega`, `Nova`, `Maia`, `Lyra`, `Mira`, `Luma`, `Sera`, `Rhea`).
+**Zero-React, zero-Lit `shadcn/ui` & Base UI Web Components registry.** 161 accessible Light DOM components built on **Vercel UI SDK (`@ui-sdk/web` + `@ui-sdk/core`)**, **Tailwind CSS v4**, and all **8 official shadcn structural styles** (`Vega`, `Nova`, `Maia`, `Lyra`, `Mira`, `Luma`, `Sera`, `Rhea`).
 
 **[GitHub Repository](https://github.com/WebABC-ir/shadcn-web)** · **[Architecture (`STACK.md`)](./STACK.md)** · **[Product Scope (`PRD.md`)](./PRD.md)** · **[MIT License](./LICENSE)**
 
@@ -16,22 +16,22 @@ Drop straight into **plain HTML, WordPress, HTMX, Laravel, Rails, Django, FastAP
 | **Official shadcn styles**                 | All 8 (`Vega` – `Rhea`) via `[data-shadcn-style]` | Manual init              | Custom tokens                              |
 | **RTL support**                            | Pure CSS logical properties (zero `rtl.css`)      | Manual / partial         | Varies                                     |
 | **AI agent control (WebMCP)**              | Built-in (`snapshot`, `query`, `act`)             | None                     | None                                       |
-| **Registry install**                       | `npx shadcn@latest add` (`115` manifests)         | `npx shadcn@latest add`  | npm package only                           |
+| **Registry install**                       | `npx shadcn@latest add` (`166` manifests)         | `npx shadcn@latest add`  | npm package only                           |
 
 ## Key Features
 
-- **111 UI components (`115` registry manifests)**: 100% of `@ui-sdk/web` primitives (`53`) plus `58` zero-JS foundations, interactive Light DOM widgets, Commerce Kit, workflow/forms UX, action controls, motion micro-primitives, and layout surfaces.
-- **Dual CSS modes**: Use Tailwind CSS v4 (`@layer ui-sdk; @import "tailwindcss"; @import "@ui-sdk/core/web.css";`) or drop in the zero-dependency standalone stylesheet (`dist/css/shadcn-web.min.css`, ~69 kB minified).
+- **161 UI components (`166` registry manifests)**: 100% of `@ui-sdk/web` primitives (`53`) plus `108` zero-JS foundations, interactive Light DOM widgets, Commerce Kit, workflow/forms UX, action controls, motion micro-primitives, layout surfaces, Base UI forms, and 2026 AI Elements.
+- **Dual CSS modes**: Use Tailwind CSS v4 (`@layer ui-sdk; @import "tailwindcss"; @import "@ui-sdk/core/web.css";`) or drop in the zero-dependency standalone stylesheet (`dist/css/shadcn-web.min.css`).
 - **8 official `[data-shadcn-style]` themes**: Switch between `vega`, `nova`, `maia`, `lyra`, `mira`, `luma`, `sera`, and `rhea` at runtime via a single HTML attribute.
 - **RTL-first & WCAG 2.0/2.1 AA**: Built exclusively with CSS logical properties (no physical `left`/`right` overrides) and verified across **35 Playwright + `axe-core` E2E tests** in LTR, RTL, Light, and Dark modes.
 - **Agent-operable (WebMCP)**: Exposes `@ui-sdk/web/agent` (`snapshot`, `query`, `act`) so browser AI agents can inspect and drive every interactive primitive deterministically.
-- **First-class IDE IntelliSense**: Ships auto-generated `custom-elements.json` (`101` modules) and VS Code `html-custom-data.json` (`406` custom element tags).
+- **First-class IDE IntelliSense**: Ships auto-generated `custom-elements.json` (`141` modules) and VS Code `html-custom-data.json` (`451` custom element tags).
 
 ## Quick Start
 
 ### 1. Install via `shadcn` CLI
 
-Every item in `registry.json` compiles to a standard `shadcn` registry manifest under `public/r/<name>.json` (`115` total: `111` UI components + `tokens`, `cn`, `variants`, `agent`):
+Every item in `registry.json` compiles to a standard `shadcn` registry manifest under `public/r/<name>.json` (`166` total: `161` UI components + `tokens`, `cn`, `variants`, `element`, `agent`):
 
 ```bash
 npx shadcn@latest add https://webabc-ir.github.io/shadcn-web/r/tokens.json
@@ -60,10 +60,10 @@ npx shadcn@latest add https://webabc-ir.github.io/shadcn-web/r/dialog.json
 ```bash
 bun install
 bun run build          # Builds public/r/*.json, custom-elements.json, html-custom-data.json, and dist/css/
-bun run dev            # Interactive Vite 8 playground (111 components, 8 styles, LTR/RTL, Dark mode, WebMCP)
+bun run dev            # Interactive Vite 8 playground (161 components, 8 styles, LTR/RTL, Dark mode, WebMCP)
 ```
 
-## Component Catalog (111 UI Components)
+## Component Catalog (161 UI Components)
 
 <details open>
 <summary><strong>53 <code>@ui-sdk/web</code> Primitives</strong> (100% coverage)</summary>
@@ -121,6 +121,13 @@ bun run dev            # Interactive Vite 8 playground (111 components, 8 styles
 
 </details>
 
+<details>
+<summary><strong>50 Extended, Base UI Parity &amp; 2026 AI Elements Primitives</strong></summary>
+
+Core & Layout: `aspect-ratio`, `direction`, `item` · Base UI Forms: `checkbox-group`, `fieldset`, `form`, `input-group`, `native-select` · Interactive: `context-menu`, `toggle` · Data & 2026 AI Elements: `attachment`, `bubble`, `chart`, `marker`, `message`, `message-scroller`, `questionnaire`, `table`, `trace` · Plus 31 extended admin, editorial, and commerce primitives (`registry/categories/catalog.json`).
+
+</details>
+
 ## Framework Examples
 
 - [`examples/html-cdn/`](./examples/html-cdn/) — Zero-build standalone HTML + `dist/css/shadcn-web.min.css`
@@ -135,8 +142,8 @@ bun run dev            # Interactive Vite 8 playground (111 components, 8 styles
 | `bun run build`            | Build `public/r/*.json`, `custom-elements.json`, `html-custom-data.json`, and `dist/css/shadcn-web.min.css` |
 | `bun run build:playground` | Production Vite build of the playground                                                                     |
 | `bun run quality`          | Run format check, lint, typecheck, and unit tests                                                           |
-| `bun test`                 | Run Bun unit tests (`23` tests, `1,364` assertions)                                                         |
-| `bun run test:smoke`       | Clean-room zero-React Web Components build smoke test across all `115` manifests                            |
+| `bun test`                 | Run Bun unit tests (`27` tests, `2,017`+ assertions)                                                        |
+| `bun run test:smoke`       | Clean-room zero-React Web Components build smoke test across all `166` manifests                            |
 | `bun run test:e2e`         | Run Playwright + `@axe-core/playwright` E2E & WCAG AA suite (`35` tests across LTR, RTL, Light & Dark)      |
 
 ## Documentation & License
@@ -147,7 +154,7 @@ bun run dev            # Interactive Vite 8 playground (111 components, 8 styles
 
 Released under the [MIT License](./LICENSE).
 
-## Domain Categories, shadcn/ui + Base UI Parity & Consumer Sync (v0.9.0)
+## Domain Categories, shadcn/ui + Base UI Parity & Consumer Sync (v0.9.1)
 
 - **161 UI components (`166` registry items):** Full parity with **shadcn/ui** (including 2026 AI Elements: `attachment`, `bubble`, `marker`, `message`, `message-scroller`, `questionnaire`, `trace`, plus `aspect-ratio`, `chart`, `context-menu`, `direction`, `input-group`, `item`, `native-select`, `table`, `toggle`) and **Base UI** (`checkbox-group`, `fieldset`, `form`).
 - **Flat CLI source + 7 domain barrels:** All 161 `registry/ui/<slug>.ts` modules remain flat for `shadcn` CLI compatibility, while `registry/categories/catalog.json` partitions them into 7 disjoint domains (`core`, `forms`, `ecommerce`, `interactive`, `navigation`, `data`, `media`) exposed via clean `package.json` subpath `exports` (`./core`, `./forms`, `./ecommerce`, `./interactive`, `./navigation`, `./data`, `./media`, `./motion`, `./categories`, `./ui/*`).

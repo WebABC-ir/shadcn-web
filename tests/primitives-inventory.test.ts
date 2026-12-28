@@ -139,6 +139,28 @@ const LAYOUT_SURFACES_KIT = [
   "command-bar",
 ] as const;
 
+const STANDALONE_AND_PARITY_KIT = [
+  "aspect-ratio",
+  "attachment",
+  "bubble",
+  "chart",
+  "checkbox-group",
+  "context-menu",
+  "direction",
+  "fieldset",
+  "form",
+  "input-group",
+  "item",
+  "marker",
+  "message",
+  "message-scroller",
+  "native-select",
+  "questionnaire",
+  "table",
+  "toggle",
+  "trace",
+] as const;
+
 const ALL_COMPONENTS = [
   ...UI_SDK_PRIMITIVES,
   ...ZERO_JS_FOUNDATIONS,
@@ -148,10 +170,11 @@ const ALL_COMPONENTS = [
   ...MICRO_UI_KIT,
   ...MOTION_FEEDBACK_KIT,
   ...LAYOUT_SURFACES_KIT,
+  ...STANDALONE_AND_PARITY_KIT,
 ] as const;
 
-describe("142-component registry inventory (53 @ui-sdk/web + 12 foundations + 14 native widgets + 6 commerce kit + 6 workflow/form UX + 6 micro-UI + 8 motion/feedback + 6 layout/surfaces + 15 standalone primitives)", () => {
-  test("registry.json declares all 142 ui components without duplicates", () => {
+describe("161-component registry inventory (53 @ui-sdk/web + 12 foundations + 14 native widgets + 6 commerce kit + 6 workflow/form UX + 6 micro-UI + 8 motion/feedback + 6 layout/surfaces + 31 extended/admin primitives + 19 shadcn/ui & Base UI parity)", () => {
+  test("registry.json declares all 161 ui components without duplicates", () => {
     const manifest = JSON.parse(
       fs.readFileSync(path.join(ROOT, "registry.json"), "utf8"),
     ) as { items: Array<{ name: string; type: string }> };
