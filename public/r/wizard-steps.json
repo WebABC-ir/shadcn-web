@@ -4,6 +4,7 @@
   "type": "registry:ui",
   "title": "Wizard Steps",
   "description": "`<sc-wizard-steps>` — Zero-React Light DOM direction-aware multi-step container. Uses `step` attribute (0-indexed) and animates `[data-wizard-step]` panels forward/backward (RTL-aware, respects `prefers-reduced-motion`).",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/wizard-steps.ts",

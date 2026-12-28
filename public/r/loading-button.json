@@ -3,6 +3,7 @@
   "name": "loading-button",
   "type": "registry:ui",
   "title": "Loading Button",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/loading-button.ts",

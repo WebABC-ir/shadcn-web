@@ -3,6 +3,7 @@
   "name": "inline-edit",
   "type": "registry:ui",
   "title": "Inline Edit",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/inline-edit.ts",

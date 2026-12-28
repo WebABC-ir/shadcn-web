@@ -3,6 +3,7 @@
   "name": "mini-cart",
   "type": "registry:ui",
   "title": "Mini Cart",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/mini-cart.ts",

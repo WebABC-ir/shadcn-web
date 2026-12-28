@@ -4,6 +4,7 @@
   "type": "registry:ui",
   "title": "Reaction Bar",
   "description": "`<sc-reaction-bar>` — Zero-React Light DOM optimistic reaction bar with micro-burst. Place `<button data-reaction=\"like\" data-count=\"12\">👍 <span data-count-el>12</span></button>` children inside.",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/reaction-bar.ts",

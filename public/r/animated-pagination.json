@@ -3,6 +3,7 @@
   "name": "animated-pagination",
   "type": "registry:ui",
   "title": "Animated Pagination",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/animated-pagination.ts",

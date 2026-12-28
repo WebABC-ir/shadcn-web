@@ -3,6 +3,7 @@
   "name": "back-to-top",
   "type": "registry:ui",
   "title": "Back to Top",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/back-to-top.ts",

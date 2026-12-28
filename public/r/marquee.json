@@ -3,6 +3,7 @@
   "name": "marquee",
   "type": "registry:ui",
   "title": "Marquee",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/marquee.ts",

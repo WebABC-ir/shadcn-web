@@ -3,6 +3,7 @@
   "name": "toc",
   "type": "registry:ui",
   "title": "Table of Contents",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/toc.ts",

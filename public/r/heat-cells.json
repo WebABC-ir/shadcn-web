@@ -4,6 +4,7 @@
   "type": "registry:ui",
   "title": "Heat Cells",
   "description": "`<sc-heat-cells>` — Zero-React Light DOM daily activity heatmap grid. Pass `values=\"0,2,5,1,...\"` (or call `setData([{label, count}])`).",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/heat-cells.ts",

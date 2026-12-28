@@ -3,6 +3,7 @@
   "name": "split-button",
   "type": "registry:ui",
   "title": "Split Button",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/split-button.ts",

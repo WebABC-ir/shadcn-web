@@ -4,6 +4,7 @@
   "type": "registry:ui",
   "title": "Filter Grid",
   "description": "`<sc-filter-grid>` — Zero-React Light DOM FLIP-animated filterable grid. Rearranges matching `[data-tags]` items smoothly without layout blink.",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/filter-grid.ts",

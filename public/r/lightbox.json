@@ -3,6 +3,7 @@
   "name": "lightbox",
   "type": "registry:ui",
   "title": "Lightbox",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/lightbox.ts",

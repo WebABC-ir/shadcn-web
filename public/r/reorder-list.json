@@ -3,6 +3,7 @@
   "name": "reorder-list",
   "type": "registry:ui",
   "title": "Reorder List",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/reorder-list.ts",

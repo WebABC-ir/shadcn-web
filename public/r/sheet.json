@@ -3,6 +3,7 @@
   "name": "sheet",
   "type": "registry:ui",
   "title": "Sheet",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/sheet.ts",

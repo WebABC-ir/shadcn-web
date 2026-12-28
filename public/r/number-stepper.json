@@ -4,6 +4,7 @@
   "type": "registry:ui",
   "title": "Number Stepper",
   "description": "`<sc-number-stepper>` — Zero-React Light DOM numeric stepper with pointer-hold acceleration and tactile min/max wall feedback.",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/number-stepper.ts",

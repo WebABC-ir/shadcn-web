@@ -3,6 +3,7 @@
   "name": "content-toggle",
   "type": "registry:ui",
   "title": "Content Toggle",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/content-toggle.ts",

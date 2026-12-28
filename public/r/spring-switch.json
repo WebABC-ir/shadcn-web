@@ -4,6 +4,7 @@
   "type": "registry:ui",
   "title": "Spring Switch",
   "description": "`<sc-spring-switch>` — Zero-React Light DOM drag/flick & click accessible switch. Supports pointer flick (RTL-aware), click, and Space/Enter keys, syncing an optional hidden `<input>`.",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/spring-switch.ts",

@@ -4,6 +4,7 @@
   "type": "registry:ui",
   "title": "Sortable Table",
   "description": "`<sc-sortable-table>` — Zero-React Light DOM FLIP-animated sortable table wrapper. Add `data-sort-key` on `<th>` headers and optional `data-sort-value` on `<td>` cells.",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/sortable-table.ts",

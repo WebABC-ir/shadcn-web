@@ -3,6 +3,7 @@
   "name": "hold-to-confirm",
   "type": "registry:ui",
   "title": "Hold to Confirm",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/hold-to-confirm.ts",

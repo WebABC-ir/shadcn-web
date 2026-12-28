@@ -3,6 +3,7 @@
   "name": "reading-progress",
   "type": "registry:ui",
   "title": "Reading Progress",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/reading-progress.ts",

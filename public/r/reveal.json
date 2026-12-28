@@ -3,6 +3,7 @@
   "name": "reveal",
   "type": "registry:ui",
   "title": "Scroll Reveal",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/reveal.ts",

@@ -3,6 +3,7 @@
   "name": "hide-on-scroll",
   "type": "registry:ui",
   "title": "Hide on Scroll",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/hide-on-scroll.ts",

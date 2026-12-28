@@ -3,6 +3,7 @@
   "name": "confirm-button",
   "type": "registry:ui",
   "title": "Confirm Button",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/confirm-button.ts",

@@ -3,6 +3,7 @@
   "name": "blur-up-image",
   "type": "registry:ui",
   "title": "Blur-Up Image",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/blur-up-image.ts",

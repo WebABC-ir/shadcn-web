@@ -3,6 +3,7 @@
   "name": "embed-lite",
   "type": "registry:ui",
   "title": "Embed Lite",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/embed-lite.ts",

@@ -3,6 +3,7 @@
   "name": "expanding-search",
   "type": "registry:ui",
   "title": "Expanding Search",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/expanding-search.ts",

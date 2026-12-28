@@ -3,6 +3,7 @@
   "name": "floating-label",
   "type": "registry:ui",
   "title": "Floating Label",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/floating-label.ts",

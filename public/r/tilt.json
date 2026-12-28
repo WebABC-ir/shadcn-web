@@ -3,6 +3,7 @@
   "name": "tilt",
   "type": "registry:ui",
   "title": "3D Tilt Surface",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/tilt.ts",

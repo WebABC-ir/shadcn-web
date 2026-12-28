@@ -3,6 +3,7 @@
   "name": "date-popover",
   "type": "registry:ui",
   "title": "Date Popover",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/date-popover.ts",

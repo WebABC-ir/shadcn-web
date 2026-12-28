@@ -3,6 +3,7 @@
   "name": "content-slider",
   "type": "registry:ui",
   "title": "Content Slider",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/content-slider.ts",

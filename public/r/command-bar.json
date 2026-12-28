@@ -3,6 +3,7 @@
   "name": "command-bar",
   "type": "registry:ui",
   "title": "Command Bar",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/command-bar.ts",

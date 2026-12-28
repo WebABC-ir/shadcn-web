@@ -4,6 +4,7 @@
   "type": "registry:ui",
   "title": "Skeleton Swap",
   "description": "`<sc-skeleton-swap>` — Zero-React Light DOM zero-CLS skeleton-to-content handover. Toggle `loaded` attribute (or call `setLoaded(true)`) to swap `[slot=\"skeleton\"]` with `[slot=\"content\"]` using View Transitions or a reduced-motion-safe crossfade.",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/skeleton-swap.ts",

@@ -3,6 +3,7 @@
   "name": "sticky-header",
   "type": "registry:ui",
   "title": "Sticky Header",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/sticky-header.ts",

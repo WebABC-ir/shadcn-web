@@ -3,6 +3,7 @@
   "name": "show-more",
   "type": "registry:ui",
   "title": "Show More",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/show-more.ts",

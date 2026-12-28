@@ -3,6 +3,7 @@
   "name": "stepper",
   "type": "registry:ui",
   "title": "Stepper",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/stepper.ts",

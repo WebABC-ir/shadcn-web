@@ -4,6 +4,7 @@
   "type": "registry:ui",
   "title": "Task Steps",
   "description": "`<sc-task-steps>` — Zero-React Light DOM live step narration for async operations. Supports declarative `<li data-status=\"pending|active|done|error\">` children or imperative `setSteps([...])` updates.",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/task-steps.ts",

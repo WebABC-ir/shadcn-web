@@ -3,6 +3,7 @@
   "name": "quick-view",
   "type": "registry:ui",
   "title": "Quick View",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/quick-view.ts",

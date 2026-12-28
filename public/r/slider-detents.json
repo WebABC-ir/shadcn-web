@@ -3,6 +3,7 @@
   "name": "slider-detents",
   "type": "registry:ui",
   "title": "Slider Detents",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/slider-detents.ts",

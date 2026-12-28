@@ -3,6 +3,7 @@
   "name": "toast-trigger",
   "type": "registry:ui",
   "title": "Toast Trigger",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/toast-trigger.ts",

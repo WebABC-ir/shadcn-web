@@ -3,6 +3,7 @@
   "name": "hotspot",
   "type": "registry:ui",
   "title": "Image Hotspot",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/hotspot.ts",

@@ -3,6 +3,7 @@
   "name": "data-table",
   "type": "registry:ui",
   "title": "Data Table",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/data-table.ts",

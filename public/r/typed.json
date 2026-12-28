@@ -3,6 +3,7 @@
   "name": "typed",
   "type": "registry:ui",
   "title": "Typed Text",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/typed.ts",

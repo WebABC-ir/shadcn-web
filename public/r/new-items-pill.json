@@ -3,6 +3,7 @@
   "name": "new-items-pill",
   "type": "registry:ui",
   "title": "New Items Pill",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/new-items-pill.ts",

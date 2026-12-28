@@ -3,6 +3,7 @@
   "name": "pricing-toggle",
   "type": "registry:ui",
   "title": "Pricing Toggle",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/pricing-toggle.ts",

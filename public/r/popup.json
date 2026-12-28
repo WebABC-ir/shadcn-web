@@ -3,6 +3,7 @@
   "name": "popup",
   "type": "registry:ui",
   "title": "Engagement Popup",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/popup.ts",

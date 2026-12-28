@@ -4,6 +4,7 @@
   "type": "registry:ui",
   "title": "Status Tag",
   "description": "`<sc-status-tag>` — Zero-React Light DOM width-locked in-place status morph pill. Updates `state` (`idle|running|done|error`) and `label` without layout shift.",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/status-tag.ts",

@@ -40,8 +40,8 @@ export class ScQuotaRingElement extends BaseHTMLElement {
 
     const ns = "http://www.w3.org/2000/svg";
     let svg = this.querySelector<SVGSVGElement>(":scope > svg");
-    let fg: SVGCircleElement | null = null;
-    let txt: HTMLSpanElement | null = null;
+    let fg: SVGCircleElement | null;
+    let txt: HTMLSpanElement | null;
 
     if (!svg) {
       svg = document.createElementNS(ns, "svg");

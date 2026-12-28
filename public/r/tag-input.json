@@ -4,6 +4,7 @@
   "type": "registry:ui",
   "title": "Tag Input",
   "description": "`<sc-tag-input>` — Zero-React Light DOM chip/tag input. Enter or comma adds a tag; Backspace highlights then removes the last tag. Syncs comma-separated values to an internal hidden `<input>` when `name` is set.",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/tag-input.ts",

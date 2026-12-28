@@ -3,6 +3,7 @@
   "name": "segment-meter",
   "type": "registry:ui",
   "title": "Segment Meter",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/segment-meter.ts",

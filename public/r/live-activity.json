@@ -3,6 +3,7 @@
   "name": "live-activity",
   "type": "registry:ui",
   "title": "Live Activity",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/live-activity.ts",

@@ -3,6 +3,7 @@
   "name": "event-calendar",
   "type": "registry:ui",
   "title": "Event Calendar",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/event-calendar.ts",

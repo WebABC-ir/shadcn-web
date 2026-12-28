@@ -3,6 +3,7 @@
   "name": "snap-carousel",
   "type": "registry:ui",
   "title": "Snap Carousel",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/snap-carousel.ts",

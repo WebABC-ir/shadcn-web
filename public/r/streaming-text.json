@@ -4,6 +4,7 @@
   "type": "registry:ui",
   "title": "Streaming Text",
   "description": "`<sc-streaming-text>` — Zero-React Light DOM token-by-token text reveal with caret. Respects `prefers-reduced-motion: reduce` by rendering the full string immediately.",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/streaming-text.ts",

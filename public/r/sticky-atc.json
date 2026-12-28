@@ -3,6 +3,7 @@
   "name": "sticky-atc",
   "type": "registry:ui",
   "title": "Sticky Add to Cart",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/sticky-atc.ts",

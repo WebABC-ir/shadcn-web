@@ -3,6 +3,7 @@
   "name": "product-gallery",
   "type": "registry:ui",
   "title": "Product Gallery",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/product-gallery.ts",

@@ -3,6 +3,7 @@
   "name": "counter",
   "type": "registry:ui",
   "title": "Counter",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/counter.ts",

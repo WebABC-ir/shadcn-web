@@ -3,6 +3,7 @@
   "name": "spark-bars",
   "type": "registry:ui",
   "title": "Spark Bars",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/spark-bars.ts",

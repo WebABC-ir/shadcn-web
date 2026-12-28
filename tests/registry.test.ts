@@ -18,7 +18,7 @@ describe("registry manifest and built index", () => {
     }
   });
 
-  test("public/r/index.json contains all 146 items and 142 UI components", () => {
+  test("public/r/index.json contains all 147 items and 142 UI components", () => {
     const indexPath = path.join(root, "public", "r", "index.json");
     expect(fs.existsSync(indexPath)).toBe(true);
 
@@ -28,7 +28,7 @@ describe("registry manifest and built index", () => {
     };
 
     expect(index.name).toBe("shadcn-web");
-    expect(index.items.length).toBe(146);
+    expect(index.items.length).toBe(147);
 
     const uiNames = index.items
       .filter((item) => item.type === "registry:ui")
@@ -37,5 +37,20 @@ describe("registry manifest and built index", () => {
     const diskUi = fs.readdirSync(path.join(root, "registry", "ui")).filter((f) => f.endsWith(".ts")).map((f) => f.replace(/\.ts$/, "")).sort();
     expect(uiNames.length).toBe(142);
     expect([...uiNames].sort()).toEqual(diskUi);
+  });
+  test("every relative ../lib/* import in registry/ui/*.ts has a matching registryDependencies entry", () => {
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(root, "registry.json"), "utf8"),
+    ) as { items: Array<{ name: string; type: string; files: Array<{ path: string }>; registryDependencies?: string[] }> };
+    const itemNames = new Set(manifest.items.map((i) => i.name));
+    for (const item of manifest.items) {
+      if (item.type !== "registry:ui") continue;
+      const src = fs.readFileSync(path.join(root, item.files[0].path), "utf8");
+      for (const m of src.matchAll(/from\s+["']\.\.\/lib\/([a-z0-9-]+)["']/g)) {
+        const dep = m[1];
+        expect(itemNames.has(dep)).toBe(true);
+        expect(item.registryDependencies ?? []).toContain(dep);
+      }
+    }
   });
 });

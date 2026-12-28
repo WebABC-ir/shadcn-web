@@ -30,6 +30,12 @@
       "files": ["registry/lib/agent.ts"]
     },
     {
+      "name": "element",
+      "type": "registry:lib",
+      "title": "SSR-safe BaseHTMLElement",
+      "files": ["registry/lib/element.ts"]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",

@@ -3,6 +3,7 @@
   "name": "code-tabs",
   "type": "registry:ui",
   "title": "Code Tabs",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/code-tabs.ts",

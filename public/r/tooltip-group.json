@@ -4,6 +4,7 @@
   "type": "registry:ui",
   "title": "Tooltip Group",
   "description": "`<sc-tooltip-group>` — Zero-React Light DOM shared hover-intent delay coordinator. Delays the first tooltip open (`delay` ms, default 320), then opens sibling triggers instantly within `skip-delay` ms (default 400).",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/tooltip-group.ts",

@@ -3,6 +3,7 @@
   "name": "icon-morph",
   "type": "registry:ui",
   "title": "Icon Morph",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/icon-morph.ts",

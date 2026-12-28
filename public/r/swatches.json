@@ -3,6 +3,7 @@
   "name": "swatches",
   "type": "registry:ui",
   "title": "Swatches",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/swatches.ts",

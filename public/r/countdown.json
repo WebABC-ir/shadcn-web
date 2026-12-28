@@ -3,6 +3,7 @@
   "name": "countdown",
   "type": "registry:ui",
   "title": "Countdown",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/countdown.ts",

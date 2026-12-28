@@ -3,6 +3,7 @@
   "name": "announcement-bar",
   "type": "registry:ui",
   "title": "Announcement Bar",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/announcement-bar.ts",

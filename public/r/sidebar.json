@@ -3,6 +3,7 @@
   "name": "sidebar",
   "type": "registry:ui",
   "title": "Sidebar",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/sidebar.ts",

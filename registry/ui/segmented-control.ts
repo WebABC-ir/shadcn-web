@@ -103,7 +103,7 @@ export class ScSegmentedControlElement extends BaseHTMLElement {
     const idx = list.indexOf(document.activeElement as HTMLElement);
     if (idx < 0) return;
     const isRtl = getComputedStyle(this).direction === "rtl";
-    let nextIdx = idx;
+    let nextIdx: number;
     if (e.key === "ArrowRight") nextIdx = (idx + (isRtl ? -1 : 1) + list.length) % list.length;
     else if (e.key === "ArrowLeft") nextIdx = (idx + (isRtl ? 1 : -1) + list.length) % list.length;
     else if (e.key === "Home") nextIdx = 0;

@@ -3,6 +3,7 @@
   "name": "filter-bar",
   "type": "registry:ui",
   "title": "Filter Bar",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/filter-bar.ts",

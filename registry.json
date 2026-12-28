@@ -67,6 +67,18 @@
       ]
     },
     {
+      "name": "element",
+      "type": "registry:lib",
+      "title": "SSR-safe BaseHTMLElement",
+      "description": "SSR-safe HTMLElement base class for zero-React Light DOM Web Components.",
+      "files": [
+        {
+          "path": "registry/lib/element.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -650,6 +662,9 @@
           "path": "registry/ui/segmented-control.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1066,6 +1081,9 @@
           "path": "registry/ui/copy-button.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1077,6 +1095,9 @@
           "path": "registry/ui/before-after.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1088,6 +1109,9 @@
           "path": "registry/ui/announcement-bar.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1099,6 +1123,9 @@
           "path": "registry/ui/show-more.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1110,6 +1137,9 @@
           "path": "registry/ui/pricing-toggle.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1121,6 +1151,9 @@
           "path": "registry/ui/data-table.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1132,6 +1165,9 @@
           "path": "registry/ui/lightbox.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1143,6 +1179,9 @@
           "path": "registry/ui/toc.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1154,6 +1193,9 @@
           "path": "registry/ui/countdown.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1165,6 +1207,9 @@
           "path": "registry/ui/counter.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1176,6 +1221,9 @@
           "path": "registry/ui/back-to-top.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1187,6 +1235,9 @@
           "path": "registry/ui/reading-progress.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1198,6 +1249,9 @@
           "path": "registry/ui/sidebar.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1209,6 +1263,9 @@
           "path": "registry/ui/infinite-scroll.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1220,6 +1277,9 @@
           "path": "registry/ui/swatches.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1231,6 +1291,9 @@
           "path": "registry/ui/mini-cart.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1242,6 +1305,9 @@
           "path": "registry/ui/quick-view.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1253,6 +1319,9 @@
           "path": "registry/ui/product-gallery.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1264,6 +1333,9 @@
           "path": "registry/ui/sticky-atc.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1275,6 +1347,9 @@
           "path": "registry/ui/filter-bar.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1286,6 +1361,9 @@
           "path": "registry/ui/stepper.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1297,6 +1375,9 @@
           "path": "registry/ui/marquee.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1308,6 +1389,9 @@
           "path": "registry/ui/code-tabs.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1319,6 +1403,9 @@
           "path": "registry/ui/floating-label.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1330,6 +1417,9 @@
           "path": "registry/ui/password-strength.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1341,6 +1431,9 @@
           "path": "registry/ui/scroll-spy.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1352,6 +1445,9 @@
           "path": "registry/ui/inline-edit.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1363,6 +1459,9 @@
           "path": "registry/ui/confirm-button.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1374,6 +1473,9 @@
           "path": "registry/ui/split-button.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1385,6 +1487,9 @@
           "path": "registry/ui/loading-button.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1396,6 +1501,9 @@
           "path": "registry/ui/new-items-pill.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1407,6 +1515,9 @@
           "path": "registry/ui/reorder-list.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1418,6 +1529,9 @@
           "path": "registry/ui/blur-up-image.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1429,6 +1543,9 @@
           "path": "registry/ui/hold-to-confirm.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1440,6 +1557,9 @@
           "path": "registry/ui/expanding-search.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1451,6 +1571,9 @@
           "path": "registry/ui/hide-on-scroll.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1462,6 +1585,9 @@
           "path": "registry/ui/spark-bars.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1473,6 +1599,9 @@
           "path": "registry/ui/segment-meter.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1484,6 +1613,9 @@
           "path": "registry/ui/live-activity.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1495,6 +1627,9 @@
           "path": "registry/ui/icon-morph.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1506,6 +1641,9 @@
           "path": "registry/ui/snap-carousel.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1517,6 +1655,9 @@
           "path": "registry/ui/slider-detents.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1528,6 +1669,9 @@
           "path": "registry/ui/sticky-header.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1539,6 +1683,9 @@
           "path": "registry/ui/animated-pagination.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1550,6 +1697,9 @@
           "path": "registry/ui/scroll-shadow.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1561,6 +1711,9 @@
           "path": "registry/ui/command-bar.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1572,6 +1725,9 @@
           "path": "registry/ui/theme-toggle.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1583,6 +1739,9 @@
           "path": "registry/ui/embed-lite.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1594,6 +1753,9 @@
           "path": "registry/ui/content-toggle.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1605,6 +1767,9 @@
           "path": "registry/ui/hotspot.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1616,6 +1781,9 @@
           "path": "registry/ui/typed.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1627,6 +1795,9 @@
           "path": "registry/ui/tilt.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1638,6 +1809,9 @@
           "path": "registry/ui/reveal.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1649,6 +1823,9 @@
           "path": "registry/ui/popup.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1660,6 +1837,9 @@
           "path": "registry/ui/range-slider.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1671,6 +1851,9 @@
           "path": "registry/ui/toast-trigger.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1682,6 +1865,9 @@
           "path": "registry/ui/content-slider.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1693,6 +1879,9 @@
           "path": "registry/ui/event-calendar.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1704,6 +1893,9 @@
           "path": "registry/ui/date-popover.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1715,6 +1907,9 @@
           "path": "registry/ui/sheet.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1726,6 +1921,9 @@
           "path": "registry/ui/mega-menu.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1738,6 +1936,9 @@
           "path": "registry/ui/collapsible-banner.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1750,6 +1951,9 @@
           "path": "registry/ui/filter-grid.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1762,6 +1966,9 @@
           "path": "registry/ui/heat-cells.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1774,6 +1981,9 @@
           "path": "registry/ui/inline-validation.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1786,6 +1996,9 @@
           "path": "registry/ui/number-stepper.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1798,6 +2011,9 @@
           "path": "registry/ui/quota-ring.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1810,6 +2026,9 @@
           "path": "registry/ui/reaction-bar.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1822,6 +2041,9 @@
           "path": "registry/ui/skeleton-swap.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1834,6 +2056,9 @@
           "path": "registry/ui/sortable-table.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1846,6 +2071,9 @@
           "path": "registry/ui/spring-switch.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1858,6 +2086,9 @@
           "path": "registry/ui/status-tag.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1870,6 +2101,9 @@
           "path": "registry/ui/streaming-text.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1882,6 +2116,9 @@
           "path": "registry/ui/tag-input.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1894,6 +2131,9 @@
           "path": "registry/ui/task-steps.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1906,6 +2146,9 @@
           "path": "registry/ui/tooltip-group.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     },
     {
@@ -1918,6 +2161,9 @@
           "path": "registry/ui/wizard-steps.ts",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "element"
       ]
     }
   ]

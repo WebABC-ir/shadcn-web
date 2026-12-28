@@ -3,6 +3,7 @@
   "name": "infinite-scroll",
   "type": "registry:ui",
   "title": "Infinite Scroll",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/infinite-scroll.ts",

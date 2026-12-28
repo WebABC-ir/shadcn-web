@@ -3,6 +3,7 @@
   "name": "scroll-spy",
   "type": "registry:ui",
   "title": "Scroll Spy",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/scroll-spy.ts",

@@ -3,6 +3,7 @@
   "name": "range-slider",
   "type": "registry:ui",
   "title": "Range Slider",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/range-slider.ts",

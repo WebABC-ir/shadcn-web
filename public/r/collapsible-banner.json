@@ -4,6 +4,7 @@
   "type": "registry:ui",
   "title": "Collapsible Banner",
   "description": "`<sc-collapsible-banner>` — Zero-React Light DOM banner that folds to its title or dismisses cleanly, with optional `storage-key` persistence.",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/collapsible-banner.ts",

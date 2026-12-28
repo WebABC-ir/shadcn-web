@@ -3,6 +3,7 @@
   "name": "scroll-shadow",
   "type": "registry:ui",
   "title": "Scroll Shadow",
+  "registryDependencies": ["element"],
   "files": [
     {
       "path": "registry/ui/scroll-shadow.ts",
