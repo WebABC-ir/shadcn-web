@@ -58,7 +58,8 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "check": "bun check --no-script",
-    "quality": "bun fmt --no-script --check && bun lint --no-script && bun run check && bun run test"
+    "quality": "bun fmt --no-script --check && bun lint --no-script && bun run check && bun run test",
+    "sync:consumers": "bun scripts/sync-consumers.mjs"
   },
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.26",
