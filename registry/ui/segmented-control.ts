@@ -2,7 +2,12 @@
  * `<sc-segmented-control>` — Zero-React Light DOM segmented control with
  * FLIP sliding thumb (RTL-safe) and keyboard arrow navigation.
  */
-export class ScSegmentedControlElement extends HTMLElement {
+const BaseHTMLElement: typeof HTMLElement =
+  typeof HTMLElement !== "undefined"
+    ? HTMLElement
+    : (class {} as unknown as typeof HTMLElement);
+
+export class ScSegmentedControlElement extends BaseHTMLElement {
   private indicator: HTMLSpanElement | null = null;
   private ro: ResizeObserver | null = null;
 
@@ -121,5 +126,6 @@ if (typeof customElements !== "undefined" && !customElements.get("sc-segmented-c
 export const segmentedControlClasses = {
   root: "relative inline-flex items-center rounded-lg bg-muted p-1 text-muted-foreground",
   thumb: "sc-segmented-thumb pointer-events-none absolute inset-y-1 start-0 rounded-md bg-background shadow-xs transition-[transform,inline-size] duration-200 ease-out motion-reduce:transition-none",
+  indicator: "sc-segmented-thumb pointer-events-none absolute inset-y-1 start-0 w-[var(--segmented-control-indicator-width,var(--sc-seg-w))] rounded-md bg-background shadow-xs transition-[transform,inline-size] duration-200 ease-out motion-reduce:transition-none",
   item: "relative z-10 inline-flex items-center justify-center rounded-md px-3 py-1.5 text-sm font-medium transition-colors data-[selected]:text-foreground",
 } as const;

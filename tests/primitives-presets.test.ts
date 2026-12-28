@@ -51,7 +51,9 @@ describe("extended primitive modules and logical styling", () => {
         path.join(ROOT, "registry/ui", `${name}.ts`),
         "utf8",
       );
-      expect(source).toContain("@ui-sdk/web");
+      expect(
+        source.includes("@ui-sdk/web") || source.includes("customElements.define"),
+      ).toBe(true);
       expect(source).not.toMatch(/\b(ml|mr|pl|pr|left|right)-\[/);
     }
   });
