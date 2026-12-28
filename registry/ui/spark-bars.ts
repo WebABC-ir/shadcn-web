@@ -1,86 +1,70 @@
 /**
- * `<sc-spark-bars>` — Zero-React Light DOM CSS micro bar-chart for KPI cards.
- * Parses comma-separated numbers from `values`, renders normalized bars using
- * `--sc-bar-height`, and maintains an accessible `role="img"` summary.
+ * `<sc-spark-bars>` — Zero-React Light DOM inline spark bar chart
+ * whose hover/focus readout updates live without layout shift.
  */
 export class ScSparkBarsElement extends HTMLElement {
-  static observedAttributes = ["values", "max"];
+  private readoutEl: HTMLSpanElement | null = null;
+  private barsEl: HTMLDivElement | null = null;
+
+  static get observedAttributes(): string[] {
+    return ["values", "labels", "unit"];
+  }
 
   connectedCallback() {
-    if (!this.hasAttribute("role")) {
-      this.setAttribute("role", "img");
+    if (!this.hasAttribute("role")) this.setAttribute("role", "group");
+    if (!this.barsEl) {
+      this.barsEl = document.createElement("div");
+      this.barsEl.className = "sc-spark-bars-track";
+      this.readoutEl = document.createElement("span");
+      this.readoutEl.className = "sc-spark-bars-readout";
+      this.replaceChildren(this.barsEl, this.readoutEl);
     }
-    this.renderBars();
+    this.render();
   }
 
   attributeChangedCallback() {
-    this.renderBars();
+    this.render();
   }
 
-  private parseValues(): number[] {
-    const raw = this.getAttribute("values") ?? "";
-    return raw
+  private render() {
+    if (!this.barsEl || !this.readoutEl) return;
+    const values = (this.getAttribute("values") || "")
       .split(",")
-      .map((part) => Number(part.trim()))
-      .filter((num) => Number.isFinite(num) && num >= 0);
-  }
+      .map((v) => Number(v.trim()))
+      .filter((v) => Number.isFinite(v));
+    if (!values.length) return;
+    const labels = (this.getAttribute("labels") || "").split(",").map((s) => s.trim());
+    const unit = this.getAttribute("unit") || "";
+    const max = Math.max(...values, 1);
 
-  private renderBars() {
-    const values = this.parseValues();
-    if (values.length === 0) return;
-
-    const maxAttr = Number(this.getAttribute("max"));
-    const maxVal =
-      Number.isFinite(maxAttr) && maxAttr > 0
-        ? maxAttr
-        : Math.max(...values, 1);
-
-    if (!this.hasAttribute("aria-label")) {
-      const latest = values[values.length - 1];
-      this.setAttribute(
-        "aria-label",
-        `Trend across ${values.length} points, latest ${latest}`,
-      );
-    }
-
-    const existing = Array.from(
-      this.querySelectorAll<HTMLElement>("[data-spark-bar]"),
-    );
-
-    if (existing.length !== values.length) {
-      this.textContent = "";
-      for (const val of values) {
-        const bar = document.createElement("span");
-        bar.setAttribute("data-spark-bar", "");
-        bar.className = "sc-spark-bar";
-        bar.setAttribute("aria-hidden", "true");
-        bar.style.setProperty(
-          "--sc-bar-height",
-          `${Math.max(8, Math.round((val / maxVal) * 100))}%`,
-        );
-        this.appendChild(bar);
-      }
-      return;
-    }
-
-    existing.forEach((bar, index) => {
-      const val = values[index] ?? 0;
-      bar.style.setProperty(
-        "--sc-bar-height",
-        `${Math.max(8, Math.round((val / maxVal) * 100))}%`,
-      );
+    const frag = document.createDocumentFragment();
+    values.forEach((val, idx) => {
+      const bar = document.createElement("button");
+      bar.type = "button";
+      bar.className = "sc-spark-bar";
+      const pct = Math.max(8, Math.round((val / max) * 100));
+      bar.style.blockSize = `${pct}%`;
+      const lbl = labels[idx] ? `${labels[idx]}: ${val}${unit}` : `${val}${unit}`;
+      bar.setAttribute("aria-label", lbl);
+      const show = () => {
+        if (this.readoutEl) this.readoutEl.textContent = lbl;
+      };
+      bar.addEventListener("pointerenter", show);
+      bar.addEventListener("focus", show);
+      frag.appendChild(bar);
     });
+    this.barsEl.replaceChildren(frag);
+    const last = values[values.length - 1];
+    this.readoutEl.textContent = labels[values.length - 1]
+      ? `${labels[values.length - 1]}: ${last}${unit}`
+      : `${last}${unit}`;
   }
 }
 
-if (
-  typeof customElements !== "undefined" &&
-  !customElements.get("sc-spark-bars")
-) {
+if (typeof customElements !== "undefined" && !customElements.get("sc-spark-bars")) {
   customElements.define("sc-spark-bars", ScSparkBarsElement);
 }
 
 export const sparkBarsClasses = {
-  root: "inline-flex h-10 items-end gap-1",
-  bar: "w-2 rounded-xs bg-primary/80 transition-[height] duration-200",
+  root: "inline-flex items-end gap-2",
 } as const;
