@@ -13,11 +13,9 @@
  * - flashValue(el)             — Re-triggerable highlight flash on value change
  */
 
-export interface TaskStepItem {
-	id: string;
-	label: string;
-	status: 'pending' | 'active' | 'done' | 'error';
-}
+import { ScTaskStepsElement, type ScTaskStepItem } from '../ui/task-steps';
+
+export type TaskStepItem = ScTaskStepItem;
 
 function prefersReducedMotion(): boolean {
 	return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
@@ -310,35 +308,7 @@ class UiProgressBar extends HTMLElement {
 	}
 }
 
-class UiTaskSteps extends HTMLElement {
-	public setSteps(steps: TaskStepItem[]): void {
-		const frag = document.createDocumentFragment();
-		for (const step of steps) {
-			const row = document.createElement('div');
-			row.className = 'ui-task-step';
-			row.dataset.stepId = step.id;
-			row.dataset.status = step.status;
-
-			const icon = document.createElement('span');
-			icon.setAttribute('aria-hidden', 'true');
-			if (step.status === 'active') {
-				icon.className = 'ui-motion-spinner';
-			} else if (step.status === 'done') {
-				icon.textContent = '✓';
-			} else if (step.status === 'error') {
-				icon.textContent = '✕';
-			} else {
-				icon.textContent = '○';
-			}
-
-			const text = document.createElement('span');
-			text.textContent = step.label;
-			row.append(icon, text);
-			frag.appendChild(row);
-		}
-		this.replaceChildren(frag);
-	}
-}
+class UiTaskSteps extends ScTaskStepsElement {}
 
 export function initDeclarativeMotion(root: ParentNode = document): void {
 	if (typeof document === 'undefined') return;
