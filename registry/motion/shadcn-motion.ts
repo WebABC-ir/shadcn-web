@@ -347,6 +347,56 @@ export function initDeclarativeMotion(root: ParentNode = document): void {
 	});
 }
 
+
+let confirmDelegationBound = false;
+
+/**
+ * Progressive non-blocking 2-step confirm guard for destructive buttons/links
+ * marked with `data-hold-confirm` (replaces blocking `window.confirm()`).
+ */
+export function initConfirmDelegation(): void {
+	if (typeof document === "undefined" || confirmDelegationBound) return;
+	confirmDelegationBound = true;
+
+	const timers = new WeakMap<HTMLElement, number>();
+	const labels = new WeakMap<HTMLElement, string>();
+
+	const disarm = (el: HTMLElement) => {
+		const t = timers.get(el);
+		if (t) window.clearTimeout(t);
+		timers.delete(el);
+		el.removeAttribute("data-confirm-armed");
+		const orig = labels.get(el);
+		if (orig !== undefined) {
+			el.textContent = orig;
+			labels.delete(el);
+		}
+		el.style.minInlineSize = "";
+	};
+
+	document.addEventListener(
+		"click",
+		(e: MouseEvent) => {
+			const target = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-hold-confirm]");
+			if (!target) return;
+			if (target.hasAttribute("data-confirm-armed")) {
+				disarm(target);
+				return;
+			}
+			e.preventDefault();
+			e.stopImmediatePropagation();
+			const rect = target.getBoundingClientRect();
+			if (rect.width > 0) target.style.minInlineSize = `${Math.ceil(rect.width)}px`;
+			labels.set(target, target.textContent || "");
+			target.setAttribute("data-confirm-armed", "1");
+			target.textContent = target.getAttribute("data-hold-confirm-label") || "Click again to confirm";
+			const timer = window.setTimeout(() => disarm(target), 3500);
+			timers.set(target, timer);
+		},
+		true
+	);
+}
+
 export function registerShadcnMotion(): void {
 	if (typeof customElements === 'undefined') return;
 	if (!customElements.get('ui-copy-button')) customElements.define('ui-copy-button', UiCopyButton);
@@ -356,6 +406,7 @@ export function registerShadcnMotion(): void {
 	if (!customElements.get('ui-task-steps')) customElements.define('ui-task-steps', UiTaskSteps);
 
 	if (typeof document !== 'undefined') {
+		initConfirmDelegation();
 		if (document.readyState === 'loading') {
 			document.addEventListener('DOMContentLoaded', () => initDeclarativeMotion(), { once: true });
 		} else {

@@ -189,6 +189,14 @@ ui-hold-confirm > * {
 	z-index: 1;
 }
 
+/* 7b. Progressive non-blocking 2-step confirm arm state */
+[data-confirm-armed="1"] {
+	border-color: var(--destructive, #dc2626) !important;
+	color: var(--destructive, #dc2626) !important;
+	background-color: color-mix(in oklab, var(--destructive, #dc2626) 12%, transparent) !important;
+	box-shadow: 0 0 0 2px color-mix(in oklab, var(--destructive, #dc2626) 24%, transparent);
+}
+
 /* 8. Progress Bar — indeterminate handover to determinate */
 ui-progress-bar {
 	display: block;
