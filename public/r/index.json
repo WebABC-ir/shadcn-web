@@ -1000,6 +1000,42 @@
       "type": "registry:ui",
       "title": "Trace",
       "files": ["registry/ui/trace.ts"]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt Input",
+      "files": ["registry/ui/prompt-input.ts"]
+    },
+    {
+      "name": "code-diff",
+      "type": "registry:ui",
+      "title": "Code Diff",
+      "files": ["registry/ui/code-diff.ts"]
+    },
+    {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone Input",
+      "files": ["registry/ui/phone-input.ts"]
+    },
+    {
+      "name": "json-viewer",
+      "type": "registry:ui",
+      "title": "JSON Viewer",
+      "files": ["registry/ui/json-viewer.ts"]
+    },
+    {
+      "name": "bottom-nav",
+      "type": "registry:ui",
+      "title": "Bottom Nav",
+      "files": ["registry/ui/bottom-nav.ts"]
+    },
+    {
+      "name": "cookie-consent",
+      "type": "registry:ui",
+      "title": "Cookie Consent",
+      "files": ["registry/ui/cookie-consent.ts"]
     }
   ]
 }

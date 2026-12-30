@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bottom-nav",
+  "type": "registry:ui",
+  "title": "Bottom Nav",
+  "description": "`<sc-bottom-nav>` — Safe-area-aware mobile bottom navigation dock with active state syncing and badge slots.",
+  "registryDependencies": ["element"],
+  "files": [
+    {
+      "path": "registry/ui/bottom-nav.ts",
+      "type": "registry:ui",
+      "content": "/**\n * `<sc-bottom-nav>` — Zero-React Light DOM mobile bottom navigation dock.\n * Provides safe-area-inset bottom spacing, logical alignment, badge counters,\n * and automatic `aria-current=\"page\"` syncing when clicking tab items.\n */\nimport { BaseHTMLElement } from \"../lib/element\";\n\nexport class ScBottomNavElement extends BaseHTMLElement {\n  connectedCallback() {\n    this.classList.add(\"sc-bottom-nav\");\n    if (!this.hasAttribute(\"role\")) this.setAttribute(\"role\", \"navigation\");\n    if (!this.hasAttribute(\"aria-label\")) {\n      this.setAttribute(\"aria-label\", \"Bottom navigation\");\n    }\n    this.addEventListener(\"click\", this.onClick);\n  }\n\n  disconnectedCallback() {\n    this.removeEventListener(\"click\", this.onClick);\n  }\n\n  public setActive(key: string): void {\n    this.querySelectorAll<HTMLElement>(\"[data-nav-key]\").forEach((el) => {\n      const match = el.getAttribute(\"data-nav-key\") === key;\n      if (match) {\n        el.setAttribute(\"aria-current\", \"page\");\n        el.setAttribute(\"data-active\", \"true\");\n      } else {\n        el.removeAttribute(\"aria-current\");\n        el.removeAttribute(\"data-active\");\n      }\n    });\n  }\n\n  private onClick = (event: MouseEvent) => {\n    const item = (event.target as HTMLElement | null)?.closest<HTMLElement>(\n      \"[data-nav-key]\",\n    );\n    if (!item || !this.contains(item)) return;\n    const key = item.getAttribute(\"data-nav-key\");\n    if (!key) return;\n    this.setActive(key);\n    this.dispatchEvent(\n      new CustomEvent(\"sc-bottom-nav-select\", {\n        bubbles: true,\n        detail: { key },\n      }),\n    );\n  };\n}\n\nif (\n  typeof customElements !== \"undefined\" &&\n  !customElements.get(\"sc-bottom-nav\")\n) {\n  customElements.define(\"sc-bottom-nav\", ScBottomNavElement);\n}\n\nexport const bottomNavPresets = {\n  root: \"fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-border bg-background/95 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur\",\n  item: \"relative flex min-w-14 flex-col items-center justify-center gap-0.5 rounded-[var(--radius-md)] px-2 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground data-[active=true]:text-foreground\",\n  badge:\n    \"absolute top-0.5 end-1.5 inline-flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground\",\n} as const;\n"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # shadcn-web
 
-**Zero-React, zero-Lit `shadcn/ui` & Base UI Web Components registry.** 161 accessible Light DOM components built on **Vercel UI SDK (`@ui-sdk/web` + `@ui-sdk/core`)**, **Tailwind CSS v4**, and all **8 official shadcn structural styles** (`Vega`, `Nova`, `Maia`, `Lyra`, `Mira`, `Luma`, `Sera`, `Rhea`).
+**Zero-React, zero-Lit `shadcn/ui` & Base UI Web Components registry.** 167 accessible Light DOM components built on **Vercel UI SDK (`@ui-sdk/web` + `@ui-sdk/core`)**, **Tailwind CSS v4**, and all **8 official shadcn structural styles** (`Vega`, `Nova`, `Maia`, `Lyra`, `Mira`, `Luma`, `Sera`, `Rhea`).
 
 **[GitHub Repository](https://github.com/WebABC-ir/shadcn-web)** · **[Architecture (`STACK.md`)](./STACK.md)** · **[Product Scope (`PRD.md`)](./PRD.md)** · **[MIT License](./LICENSE)**
 
@@ -20,7 +20,7 @@ Drop straight into **plain HTML, WordPress, HTMX, Laravel, Rails, Django, FastAP
 
 ## Key Features
 
-- **161 UI components (`166` registry manifests)**: 100% of `@ui-sdk/web` primitives (`53`) plus `108` zero-JS foundations, interactive Light DOM widgets, Commerce Kit, workflow/forms UX, action controls, motion micro-primitives, layout surfaces, Base UI forms, and 2026 AI Elements.
+- **167 UI components (`166` registry manifests)**: 100% of `@ui-sdk/web` primitives (`53`) plus `108` zero-JS foundations, interactive Light DOM widgets, Commerce Kit, workflow/forms UX, action controls, motion micro-primitives, layout surfaces, Base UI forms, and 2026 AI Elements.
 - **Dual CSS modes**: Use Tailwind CSS v4 (`@layer ui-sdk; @import "tailwindcss"; @import "@ui-sdk/core/web.css";`) or drop in the zero-dependency standalone stylesheet (`dist/css/shadcn-web.min.css`).
 - **8 official `[data-shadcn-style]` themes**: Switch between `vega`, `nova`, `maia`, `lyra`, `mira`, `luma`, `sera`, and `rhea` at runtime via a single HTML attribute.
 - **RTL-first & WCAG 2.0/2.1 AA**: Built exclusively with CSS logical properties (no physical `left`/`right` overrides) and verified across **35 Playwright + `axe-core` E2E tests** in LTR, RTL, Light, and Dark modes.
@@ -31,7 +31,7 @@ Drop straight into **plain HTML, WordPress, HTMX, Laravel, Rails, Django, FastAP
 
 ### 1. Install via `shadcn` CLI
 
-Every item in `registry.json` compiles to a standard `shadcn` registry manifest under `public/r/<name>.json` (`166` total: `161` UI components + `tokens`, `cn`, `variants`, `element`, `agent`):
+Every item in `registry.json` compiles to a standard `shadcn` registry manifest under `public/r/<name>.json` (`166` total: `167` UI components + `tokens`, `cn`, `variants`, `element`, `agent`):
 
 ```bash
 npx shadcn@latest add https://webabc-ir.github.io/shadcn-web/r/tokens.json
@@ -60,10 +60,10 @@ npx shadcn@latest add https://webabc-ir.github.io/shadcn-web/r/dialog.json
 ```bash
 bun install
 bun run build          # Builds public/r/*.json, custom-elements.json, html-custom-data.json, and dist/css/
-bun run dev            # Interactive Vite 8 playground (161 components, 8 styles, LTR/RTL, Dark mode, WebMCP)
+bun run dev            # Interactive Vite 8 playground (167 components, 8 styles, LTR/RTL, Dark mode, WebMCP)
 ```
 
-## Component Catalog (161 UI Components)
+## Component Catalog (167 UI Components)
 
 <details open>
 <summary><strong>53 <code>@ui-sdk/web</code> Primitives</strong> (100% coverage)</summary>
@@ -154,9 +154,9 @@ Core & Layout: `aspect-ratio`, `direction`, `item` · Base UI Forms: `checkbox-g
 
 Released under the [MIT License](./LICENSE).
 
-## Domain Categories, shadcn/ui + Base UI Parity & Consumer Sync (v0.9.1)
+## Domain Categories, shadcn/ui + Base UI Parity & Consumer Sync (v0.10.0)
 
-- **161 UI components (`166` registry items):** Full parity with **shadcn/ui** (including 2026 AI Elements: `attachment`, `bubble`, `marker`, `message`, `message-scroller`, `questionnaire`, `trace`, plus `aspect-ratio`, `chart`, `context-menu`, `direction`, `input-group`, `item`, `native-select`, `table`, `toggle`) and **Base UI** (`checkbox-group`, `fieldset`, `form`).
-- **Flat CLI source + 7 domain barrels:** All 161 `registry/ui/<slug>.ts` modules remain flat for `shadcn` CLI compatibility, while `registry/categories/catalog.json` partitions them into 7 disjoint domains (`core`, `forms`, `ecommerce`, `interactive`, `navigation`, `data`, `media`) exposed via clean `package.json` subpath `exports` (`./core`, `./forms`, `./ecommerce`, `./interactive`, `./navigation`, `./data`, `./media`, `./motion`, `./categories`, `./ui/*`).
+- **167 UI components (`166` registry items):** Full parity with **shadcn/ui** (including 2026 AI Elements: `attachment`, `bubble`, `marker`, `message`, `message-scroller`, `questionnaire`, `trace`, plus `aspect-ratio`, `chart`, `context-menu`, `direction`, `input-group`, `item`, `native-select`, `table`, `toggle`) and **Base UI** (`checkbox-group`, `fieldset`, `form`).
+- **Flat CLI source + 7 domain barrels:** All 167 `registry/ui/<slug>.ts` modules remain flat for `shadcn` CLI compatibility, while `registry/categories/catalog.json` partitions them into 7 disjoint domains (`core`, `forms`, `ecommerce`, `interactive`, `navigation`, `data`, `media`) exposed via clean `package.json` subpath `exports` (`./core`, `./forms`, `./ecommerce`, `./interactive`, `./navigation`, `./data`, `./media`, `./motion`, `./categories`, `./ui/*`).
 - **SSR-safe custom elements:** All 86 native `sc-*` modules and `shadcn-motion.ts` extend `BaseHTMLElement` from `registry/lib/element.ts` (registered as `element` in `registryDependencies`), so every category barrel imports cleanly in Node, Bun, Astro, and Workers (`141` custom-elements modules, `451` HTML tags).
 - **Multi-repo WordPress sync:** Run `bun run build:registry && bun run sync:consumers` to rebuild `public/r/*.json` (`166` items) and sync ESM bundles, motion assets, CSS, and canonical category manifests into all 6 sibling WordPress repos.

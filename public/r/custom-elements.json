@@ -32946,6 +32946,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/bottom-nav.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScBottomNavElement",
+          "description": "`<sc-bottom-nav>` — Zero-React Light DOM mobile bottom navigation dock. Provides safe-area-inset bottom spacing, logical alignment, badge counters, and automatic `aria-current=\"page\"` syncing when clicking tab items.",
+          "tagName": "sc-bottom-nav",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-bottom-nav",
+          "declaration": {
+            "name": "ScBottomNavElement",
+            "module": "registry/ui/bottom-nav.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/chart.ts",
       "declarations": [
         {
@@ -32992,6 +33018,32 @@
           "declaration": {
             "name": "ScCheckboxGroupElement",
             "module": "registry/ui/checkbox-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/code-diff.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScCodeDiffElement",
+          "description": "`<sc-code-diff>` — Zero-React Light DOM unified code & text diff viewer. Computes line-level LCS diffs between `before` and `after` strings via `setDiff()` with RTL-safe logical inline borders and accessible `+`/`-`/` ` markers.",
+          "tagName": "sc-code-diff",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-code-diff",
+          "declaration": {
+            "name": "ScCodeDiffElement",
+            "module": "registry/ui/code-diff.ts"
           }
         }
       ]
@@ -33174,6 +33226,32 @@
           "declaration": {
             "name": "ScContextMenuElement",
             "module": "registry/ui/context-menu.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/cookie-consent.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScCookieConsentElement",
+          "description": "`<sc-cookie-consent>` — Zero-React Light DOM privacy & cookie consent banner. Persists granular consent categories (`necessary`, `analytics`, `marketing`) in `localStorage` under `storage-key` (default `sc_cookie_consent`) and dispatches `sc-consent-save` with the saved preference map.",
+          "tagName": "sc-cookie-consent",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-cookie-consent",
+          "declaration": {
+            "name": "ScCookieConsentElement",
+            "module": "registry/ui/cookie-consent.ts"
           }
         }
       ]
@@ -33726,6 +33804,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/json-viewer.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScJsonViewerElement",
+          "description": "`<sc-json-viewer>` — Zero-React Light DOM collapsible JSON tree inspector. Renders arbitrary JSON via `setData(value)` using native `<details>` nodes with type-coded badges and one-click copy-value buttons (ideal for Schema `@graph`, MCP tool payloads, and database diagnostics).",
+          "tagName": "sc-json-viewer",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-json-viewer",
+          "declaration": {
+            "name": "ScJsonViewerElement",
+            "module": "registry/ui/json-viewer.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/lightbox.ts",
       "declarations": [
         {
@@ -33986,6 +34090,32 @@
     },
     {
       "kind": "javascript-module",
+      "path": "registry/ui/phone-input.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScPhoneInputElement",
+          "description": "`<sc-phone-input>` — Zero-React Light DOM international & Persian-aware phone input. Pairs a country dial-code `<select>` with an LTR-enforced `<input type=\"tel\">` inside RTL or LTR layouts, normalizes Persian/Arabic-Indic numerals to ASCII digits, and dispatches `sc-phone-change` with `{ dialCode, national, e164 }`.",
+          "tagName": "sc-phone-input",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-phone-input",
+          "declaration": {
+            "name": "ScPhoneInputElement",
+            "module": "registry/ui/phone-input.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "registry/ui/popup.ts",
       "declarations": [
         {
@@ -34058,6 +34188,32 @@
           "declaration": {
             "name": "ScProductGalleryElement",
             "module": "registry/ui/product-gallery.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "registry/ui/prompt-input.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ScPromptInputElement",
+          "description": "`<sc-prompt-input>` — Zero-React Light DOM composable AI prompt bar. Auto-grows its `<textarea>`, supports Enter-to-submit (Shift+Enter for newline), live character/token estimate counter, busy/stop state, and emits `sc-prompt-submit` (`{ value }`) and `sc-prompt-stop`.",
+          "tagName": "sc-prompt-input",
+          "customElement": true,
+          "superclass": {
+            "name": "HTMLElement"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "sc-prompt-input",
+          "declaration": {
+            "name": "ScPromptInputElement",
+            "module": "registry/ui/prompt-input.ts"
           }
         }
       ]

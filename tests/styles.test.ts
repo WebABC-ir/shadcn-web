@@ -112,6 +112,12 @@ const NON_UI_SDK_MODULES = new Set([
   "native-select.ts",
   "questionnaire.ts",
   "table.ts",
+  "bottom-nav.ts",
+  "code-diff.ts",
+  "cookie-consent.ts",
+  "json-viewer.ts",
+  "phone-input.ts",
+  "prompt-input.ts",
   "trace.ts",
 ]);
 
@@ -195,7 +201,7 @@ describe("RTL logical styles and standalone CSS", () => {
       .filter((name) => name.endsWith(".ts"))
       .sort();
 
-    expect(files.length).toBe(161);
+    expect(files.length).toBe(167);
 
     for (const file of files) {
       const source = fs.readFileSync(path.join(uiDir, file), "utf8");

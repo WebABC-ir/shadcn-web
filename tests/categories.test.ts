@@ -66,7 +66,7 @@ describe("domain category modularity", () => {
     const total = Object.values(
       built.categories as Record<string, { components: string[] }>,
     ).reduce((sum, meta) => sum + meta.components.length, 0);
-    expect(total).toBe(161);
+    expect(total).toBe(167);
     expect(Object.keys(built.categories)).toEqual([
       "core",
       "forms",

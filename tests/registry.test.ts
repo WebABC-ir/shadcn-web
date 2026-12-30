@@ -18,7 +18,7 @@ describe("registry manifest and built index", () => {
     }
   });
 
-  test("public/r/index.json contains all 166 items and 161 UI components", () => {
+  test("public/r/index.json contains all 172 items and 167 UI components", () => {
     const indexPath = path.join(root, "public", "r", "index.json");
     expect(fs.existsSync(indexPath)).toBe(true);
 
@@ -28,7 +28,7 @@ describe("registry manifest and built index", () => {
     };
 
     expect(index.name).toBe("shadcn-web");
-    expect(index.items.length).toBe(166);
+    expect(index.items.length).toBe(172);
 
     const uiNames = index.items
       .filter((item) => item.type === "registry:ui")
@@ -39,7 +39,7 @@ describe("registry manifest and built index", () => {
       .filter((f) => f.endsWith(".ts"))
       .map((f) => f.replace(/\.ts$/, ""))
       .sort();
-    expect(uiNames.length).toBe(161);
+    expect(uiNames.length).toBe(167);
     expect([...uiNames].sort()).toEqual(diskUi);
   });
   test("every relative ../lib/* import in registry/ui/*.ts has a matching registryDependencies entry", () => {

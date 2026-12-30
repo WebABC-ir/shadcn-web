@@ -1596,7 +1596,7 @@
       "name": "collapsible-banner",
       "type": "registry:ui",
       "title": "Collapsible Banner",
-      "description": "`<sc-collapsible-banner>` \u2014 Zero-React Light DOM banner that folds to its title or dismisses cleanly, with optional `storage-key` persistence.",
+      "description": "`<sc-collapsible-banner>` — Zero-React Light DOM banner that folds to its title or dismisses cleanly, with optional `storage-key` persistence.",
       "files": [
         {
           "path": "registry/ui/collapsible-banner.ts",
@@ -1609,7 +1609,7 @@
       "name": "filter-grid",
       "type": "registry:ui",
       "title": "Filter Grid",
-      "description": "`<sc-filter-grid>` \u2014 Zero-React Light DOM FLIP-animated filterable grid. Rearranges matching `[data-tags]` items smoothly without layout blink.",
+      "description": "`<sc-filter-grid>` — Zero-React Light DOM FLIP-animated filterable grid. Rearranges matching `[data-tags]` items smoothly without layout blink.",
       "files": [
         {
           "path": "registry/ui/filter-grid.ts",
@@ -1622,7 +1622,7 @@
       "name": "heat-cells",
       "type": "registry:ui",
       "title": "Heat Cells",
-      "description": "`<sc-heat-cells>` \u2014 Zero-React Light DOM daily activity heatmap grid. Pass `values=\"0,2,5,1,...\"` (or call `setData([{label, count}])`).",
+      "description": "`<sc-heat-cells>` — Zero-React Light DOM daily activity heatmap grid. Pass `values=\"0,2,5,1,...\"` (or call `setData([{label, count}])`).",
       "files": [
         {
           "path": "registry/ui/heat-cells.ts",
@@ -1635,7 +1635,7 @@
       "name": "inline-validation",
       "type": "registry:ui",
       "title": "Inline Validation",
-      "description": "`<sc-inline-validation>` \u2014 Zero-React Light DOM zero-CLS field validation disclosure. Animates open/closed using CSS grid-template-rows without shoving form controls.",
+      "description": "`<sc-inline-validation>` — Zero-React Light DOM zero-CLS field validation disclosure. Animates open/closed using CSS grid-template-rows without shoving form controls.",
       "files": [
         {
           "path": "registry/ui/inline-validation.ts",
@@ -1648,7 +1648,7 @@
       "name": "number-stepper",
       "type": "registry:ui",
       "title": "Number Stepper",
-      "description": "`<sc-number-stepper>` \u2014 Zero-React Light DOM numeric stepper with pointer-hold acceleration and tactile min/max wall feedback.",
+      "description": "`<sc-number-stepper>` — Zero-React Light DOM numeric stepper with pointer-hold acceleration and tactile min/max wall feedback.",
       "files": [
         {
           "path": "registry/ui/number-stepper.ts",
@@ -1661,7 +1661,7 @@
       "name": "quota-ring",
       "type": "registry:ui",
       "title": "Quota Ring",
-      "description": "`<sc-quota-ring>` \u2014 Zero-React Light DOM radial SVG dial with smooth settle & readout. Attributes: `value` (number), `max` (default 100), `size` (default 56), `stroke` (default 5), `label`.",
+      "description": "`<sc-quota-ring>` — Zero-React Light DOM radial SVG dial with smooth settle & readout. Attributes: `value` (number), `max` (default 100), `size` (default 56), `stroke` (default 5), `label`.",
       "files": [
         {
           "path": "registry/ui/quota-ring.ts",
@@ -1674,7 +1674,7 @@
       "name": "reaction-bar",
       "type": "registry:ui",
       "title": "Reaction Bar",
-      "description": "`<sc-reaction-bar>` \u2014 Zero-React Light DOM optimistic reaction bar with micro-burst. Place `<button data-reaction=\"like\" data-count=\"12\">\ud83d\udc4d <span data-count-el>12</span></button>` children inside.",
+      "description": "`<sc-reaction-bar>` — Zero-React Light DOM optimistic reaction bar with micro-burst. Place `<button data-reaction=\"like\" data-count=\"12\">👍 <span data-count-el>12</span></button>` children inside.",
       "files": [
         {
           "path": "registry/ui/reaction-bar.ts",
@@ -1687,7 +1687,7 @@
       "name": "skeleton-swap",
       "type": "registry:ui",
       "title": "Skeleton Swap",
-      "description": "`<sc-skeleton-swap>` \u2014 Zero-React Light DOM zero-CLS skeleton-to-content handover. Toggle `loaded` attribute (or call `setLoaded(true)`) to swap `[slot=\"skeleton\"]` with `[slot=\"content\"]` using View Transitions or a reduced-motion-safe crossfade.",
+      "description": "`<sc-skeleton-swap>` — Zero-React Light DOM zero-CLS skeleton-to-content handover. Toggle `loaded` attribute (or call `setLoaded(true)`) to swap `[slot=\"skeleton\"]` with `[slot=\"content\"]` using View Transitions or a reduced-motion-safe crossfade.",
       "files": [
         {
           "path": "registry/ui/skeleton-swap.ts",
@@ -1700,7 +1700,7 @@
       "name": "sortable-table",
       "type": "registry:ui",
       "title": "Sortable Table",
-      "description": "`<sc-sortable-table>` \u2014 Zero-React Light DOM FLIP-animated sortable table wrapper. Add `data-sort-key` on `<th>` headers and optional `data-sort-value` on `<td>` cells.",
+      "description": "`<sc-sortable-table>` — Zero-React Light DOM FLIP-animated sortable table wrapper. Add `data-sort-key` on `<th>` headers and optional `data-sort-value` on `<td>` cells.",
       "files": [
         {
           "path": "registry/ui/sortable-table.ts",
@@ -1713,7 +1713,7 @@
       "name": "spring-switch",
       "type": "registry:ui",
       "title": "Spring Switch",
-      "description": "`<sc-spring-switch>` \u2014 Zero-React Light DOM drag/flick & click accessible switch. Supports pointer flick (RTL-aware), click, and Space/Enter keys, syncing an optional hidden `<input>`.",
+      "description": "`<sc-spring-switch>` — Zero-React Light DOM drag/flick & click accessible switch. Supports pointer flick (RTL-aware), click, and Space/Enter keys, syncing an optional hidden `<input>`.",
       "files": [
         {
           "path": "registry/ui/spring-switch.ts",
@@ -1726,7 +1726,7 @@
       "name": "status-tag",
       "type": "registry:ui",
       "title": "Status Tag",
-      "description": "`<sc-status-tag>` \u2014 Zero-React Light DOM width-locked in-place status morph pill. Updates `state` (`idle|running|done|error`) and `label` without layout shift.",
+      "description": "`<sc-status-tag>` — Zero-React Light DOM width-locked in-place status morph pill. Updates `state` (`idle|running|done|error`) and `label` without layout shift.",
       "files": [
         {
           "path": "registry/ui/status-tag.ts",
@@ -1739,7 +1739,7 @@
       "name": "streaming-text",
       "type": "registry:ui",
       "title": "Streaming Text",
-      "description": "`<sc-streaming-text>` \u2014 Zero-React Light DOM token-by-token text reveal with caret. Respects `prefers-reduced-motion: reduce` by rendering the full string immediately.",
+      "description": "`<sc-streaming-text>` — Zero-React Light DOM token-by-token text reveal with caret. Respects `prefers-reduced-motion: reduce` by rendering the full string immediately.",
       "files": [
         {
           "path": "registry/ui/streaming-text.ts",
@@ -1752,7 +1752,7 @@
       "name": "tag-input",
       "type": "registry:ui",
       "title": "Tag Input",
-      "description": "`<sc-tag-input>` \u2014 Zero-React Light DOM chip/tag input. Enter or comma adds a tag; Backspace highlights then removes the last tag. Syncs comma-separated values to an internal hidden `<input>` when `name` is set.",
+      "description": "`<sc-tag-input>` — Zero-React Light DOM chip/tag input. Enter or comma adds a tag; Backspace highlights then removes the last tag. Syncs comma-separated values to an internal hidden `<input>` when `name` is set.",
       "files": [
         {
           "path": "registry/ui/tag-input.ts",
@@ -1765,7 +1765,7 @@
       "name": "task-steps",
       "type": "registry:ui",
       "title": "Task Steps",
-      "description": "`<sc-task-steps>` \u2014 Zero-React Light DOM live step narration for async operations. Supports declarative `<li data-status=\"pending|active|done|error\">` children or imperative `setSteps([...])` updates.",
+      "description": "`<sc-task-steps>` — Zero-React Light DOM live step narration for async operations. Supports declarative `<li data-status=\"pending|active|done|error\">` children or imperative `setSteps([...])` updates.",
       "files": [
         {
           "path": "registry/ui/task-steps.ts",
@@ -1778,7 +1778,7 @@
       "name": "tooltip-group",
       "type": "registry:ui",
       "title": "Tooltip Group",
-      "description": "`<sc-tooltip-group>` \u2014 Zero-React Light DOM shared hover-intent delay coordinator. Delays the first tooltip open (`delay` ms, default 320), then opens sibling triggers instantly within `skip-delay` ms (default 400).",
+      "description": "`<sc-tooltip-group>` — Zero-React Light DOM shared hover-intent delay coordinator. Delays the first tooltip open (`delay` ms, default 320), then opens sibling triggers instantly within `skip-delay` ms (default 400).",
       "files": [
         {
           "path": "registry/ui/tooltip-group.ts",
@@ -1791,7 +1791,7 @@
       "name": "wizard-steps",
       "type": "registry:ui",
       "title": "Wizard Steps",
-      "description": "`<sc-wizard-steps>` \u2014 Zero-React Light DOM direction-aware multi-step container. Uses `step` attribute (0-indexed) and animates `[data-wizard-step]` panels forward/backward (RTL-aware, respects `prefers-reduced-motion`).",
+      "description": "`<sc-wizard-steps>` — Zero-React Light DOM direction-aware multi-step container. Uses `step` attribute (0-indexed) and animates `[data-wizard-step]` panels forward/backward (RTL-aware, respects `prefers-reduced-motion`).",
       "files": [
         {
           "path": "registry/ui/wizard-steps.ts",
@@ -1818,7 +1818,7 @@
       "name": "direction",
       "type": "registry:ui",
       "title": "Direction",
-      "description": "`<sc-direction>` \u2014 Zero-React Light DOM scoped LTR/RTL direction wrapper with optional localStorage persistence.",
+      "description": "`<sc-direction>` — Zero-React Light DOM scoped LTR/RTL direction wrapper with optional localStorage persistence.",
       "registryDependencies": ["element"],
       "files": [
         {
@@ -1845,7 +1845,7 @@
       "name": "checkbox-group",
       "type": "registry:ui",
       "title": "Checkbox Group",
-      "description": "`<sc-checkbox-group>` \u2014 Base UI-parity multi-checkbox coordinator with parent select-all indeterminate sync.",
+      "description": "`<sc-checkbox-group>` — Base UI-parity multi-checkbox coordinator with parent select-all indeterminate sync.",
       "registryDependencies": ["element"],
       "files": [
         {
@@ -1872,7 +1872,7 @@
       "name": "form",
       "type": "registry:ui",
       "title": "Form",
-      "description": "`<sc-form>` \u2014 Base UI-parity native constraint-validation orchestrator with structured field error mapping.",
+      "description": "`<sc-form>` — Base UI-parity native constraint-validation orchestrator with structured field error mapping.",
       "registryDependencies": ["element"],
       "files": [
         {
@@ -1913,7 +1913,7 @@
       "name": "context-menu",
       "type": "registry:ui",
       "title": "Context Menu",
-      "description": "`<sc-context-menu>` \u2014 Zero-React Light DOM right-click and Shift+F10 anchored context menu with roving keyboard navigation.",
+      "description": "`<sc-context-menu>` — Zero-React Light DOM right-click and Shift+F10 anchored context menu with roving keyboard navigation.",
       "registryDependencies": ["element"],
       "files": [
         {
@@ -1954,7 +1954,7 @@
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
-      "description": "`<sc-chart>` \u2014 Zero-React Light DOM chart container, legend, and accessible hover/focus tooltip wired to `--chart-*` tokens.",
+      "description": "`<sc-chart>` — Zero-React Light DOM chart container, legend, and accessible hover/focus tooltip wired to `--chart-*` tokens.",
       "registryDependencies": ["element"],
       "files": [
         {
@@ -2023,7 +2023,7 @@
       "name": "message-scroller",
       "type": "registry:ui",
       "title": "Message Scroller",
-      "description": "`<sc-message-scroller>` \u2014 Streaming-safe thread scroller with sticky bottom follow, jump button, and history prepend scroll preservation.",
+      "description": "`<sc-message-scroller>` — Streaming-safe thread scroller with sticky bottom follow, jump button, and history prepend scroll preservation.",
       "registryDependencies": ["element"],
       "files": [
         {
@@ -2036,7 +2036,7 @@
       "name": "questionnaire",
       "type": "registry:ui",
       "title": "Questionnaire",
-      "description": "`<sc-questionnaire>` \u2014 Interactive single/multi-select clarifying Q&A card for agentic workflows.",
+      "description": "`<sc-questionnaire>` — Interactive single/multi-select clarifying Q&A card for agentic workflows.",
       "registryDependencies": ["element"],
       "files": [
         {
@@ -2049,11 +2049,89 @@
       "name": "trace",
       "type": "registry:ui",
       "title": "Trace",
-      "description": "`<sc-trace>` \u2014 Collapsible agent reasoning and tool-execution trace lines with expandable detail panels.",
+      "description": "`<sc-trace>` — Collapsible agent reasoning and tool-execution trace lines with expandable detail panels.",
       "registryDependencies": ["element"],
       "files": [
         {
           "path": "registry/ui/trace.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt Input",
+      "description": "`<sc-prompt-input>` — Composable auto-growing AI prompt bar with Enter-to-submit, live token counter, and busy/stop state.",
+      "registryDependencies": ["element"],
+      "files": [
+        {
+          "path": "registry/ui/prompt-input.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-diff",
+      "type": "registry:ui",
+      "title": "Code Diff",
+      "description": "`<sc-code-diff>` — Unified line-level code and content diff viewer with RTL-safe logical inline borders.",
+      "registryDependencies": ["element"],
+      "files": [
+        {
+          "path": "registry/ui/code-diff.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone Input",
+      "description": "`<sc-phone-input>` — International and Persian-aware phone input with dial-code selector, LTR tel field, and digit normalization.",
+      "registryDependencies": ["element"],
+      "files": [
+        {
+          "path": "registry/ui/phone-input.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "json-viewer",
+      "type": "registry:ui",
+      "title": "JSON Viewer",
+      "description": "`<sc-json-viewer>` — Collapsible Light DOM JSON tree inspector with one-click copy actions.",
+      "registryDependencies": ["element"],
+      "files": [
+        {
+          "path": "registry/ui/json-viewer.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bottom-nav",
+      "type": "registry:ui",
+      "title": "Bottom Nav",
+      "description": "`<sc-bottom-nav>` — Safe-area-aware mobile bottom navigation dock with active state syncing and badge slots.",
+      "registryDependencies": ["element"],
+      "files": [
+        {
+          "path": "registry/ui/bottom-nav.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cookie-consent",
+      "type": "registry:ui",
+      "title": "Cookie Consent",
+      "description": "`<sc-cookie-consent>` — Non-blocking privacy and cookie preference banner with localStorage persistence.",
+      "registryDependencies": ["element"],
+      "files": [
+        {
+          "path": "registry/ui/cookie-consent.ts",
           "type": "registry:ui"
         }
       ]

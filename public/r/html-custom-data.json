@@ -15166,6 +15166,13 @@
       }
     },
     {
+      "name": "sc-bottom-nav",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-bottom-nav>` — Zero-React Light DOM mobile bottom navigation dock. Provides safe-area-inset bottom spacing, logical alignment, badge counters, and automatic `aria-current=\"page\"` syncing when clicking tab items.\n\n`import \"registry/ui/bottom-nav.ts\";`"
+      }
+    },
+    {
       "name": "sc-chart",
       "description": {
         "kind": "markdown",
@@ -15177,6 +15184,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-checkbox-group>` — Zero-React Light DOM multi-checkbox group with Base UI-parity parent \"select all\" indeterminate sync and value management. Mark the optional master checkbox with `data-select-all`.\n\n`import \"registry/ui/checkbox-group.ts\";`"
+      }
+    },
+    {
+      "name": "sc-code-diff",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-code-diff>` — Zero-React Light DOM unified code & text diff viewer. Computes line-level LCS diffs between `before` and `after` strings via `setDiff()` with RTL-safe logical inline borders and accessible `+`/`-`/` ` markers.\n\n`import \"registry/ui/code-diff.ts\";`"
       }
     },
     {
@@ -15226,6 +15240,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-context-menu>` — Zero-React Light DOM right-click & keyboard context menu. Wrap a trigger surface (`[data-context-menu-trigger]`) and menu popup (`[data-context-menu-content]` with `hidden` to prevent FOUC). Supports right-click, `Shift+F10` / `ContextMenu` key, roving Arrow keys, viewport clamping, and Escape / outside-click dismissal.\n\n`import \"registry/ui/context-menu.ts\";`"
+      }
+    },
+    {
+      "name": "sc-cookie-consent",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-cookie-consent>` — Zero-React Light DOM privacy & cookie consent banner. Persists granular consent categories (`necessary`, `analytics`, `marketing`) in `localStorage` under `storage-key` (default `sc_cookie_consent`) and dispatches `sc-consent-save` with the saved preference map.\n\n`import \"registry/ui/cookie-consent.ts\";`"
       }
     },
     {
@@ -15376,6 +15397,13 @@
       }
     },
     {
+      "name": "sc-json-viewer",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-json-viewer>` — Zero-React Light DOM collapsible JSON tree inspector. Renders arbitrary JSON via `setData(value)` using native `<details>` nodes with type-coded badges and one-click copy-value buttons (ideal for Schema `@graph`, MCP tool payloads, and database diagnostics).\n\n`import \"registry/ui/json-viewer.ts\";`"
+      }
+    },
+    {
       "name": "sc-lightbox",
       "description": {
         "kind": "markdown",
@@ -15446,6 +15474,13 @@
       }
     },
     {
+      "name": "sc-phone-input",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-phone-input>` — Zero-React Light DOM international & Persian-aware phone input. Pairs a country dial-code `<select>` with an LTR-enforced `<input type=\"tel\">` inside RTL or LTR layouts, normalizes Persian/Arabic-Indic numerals to ASCII digits, and dispatches `sc-phone-change` with `{ dialCode, national, e164 }`.\n\n`import \"registry/ui/phone-input.ts\";`"
+      }
+    },
+    {
       "name": "sc-popup",
       "description": {
         "kind": "markdown",
@@ -15464,6 +15499,13 @@
       "description": {
         "kind": "markdown",
         "value": "`<sc-product-gallery>` — Zero-React Light DOM product image gallery. Switches `[data-gallery-stage]` image (src, srcset, alt) from `[data-gallery-thumb]` buttons with `aria-pressed`, `aria-current`, `data-active`, `is-active`, optional hover zoom (`[data-gallery-zoom-toggle]` + `[data-gallery-stage-wrap]`), optional native `<dialog data-gallery-lightbox>` with prev/next/counter/close, RTL-aware arrow keys, and `slidechange` event.\n\n`import \"registry/ui/product-gallery.ts\";`"
+      }
+    },
+    {
+      "name": "sc-prompt-input",
+      "description": {
+        "kind": "markdown",
+        "value": "`<sc-prompt-input>` — Zero-React Light DOM composable AI prompt bar. Auto-grows its `<textarea>`, supports Enter-to-submit (Shift+Enter for newline), live character/token estimate counter, busy/stop state, and emits `sc-prompt-submit` (`{ value }`) and `sc-prompt-stop`.\n\n`import \"registry/ui/prompt-input.ts\";`"
       }
     },
     {

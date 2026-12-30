@@ -208,11 +208,17 @@ const NATIVE_SC_TAGS = [
   "sc-form",
   "sc-message-scroller",
   "sc-questionnaire",
+  "sc-bottom-nav",
+  "sc-code-diff",
+  "sc-cookie-consent",
+  "sc-json-viewer",
+  "sc-phone-input",
+  "sc-prompt-input",
   "sc-trace",
 ];
 
 describe("IDE and Custom Elements metadata", () => {
-  test("custom-elements.json covers all 55 backing @ui-sdk/web modules and 86 native sc-* modules", () => {
+  test("custom-elements.json covers all 55 backing @ui-sdk/web modules and 92 native sc-* modules", () => {
     const cemPath = path.join(root, "custom-elements.json");
     expect(fs.existsSync(cemPath)).toBe(true);
 

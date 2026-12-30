@@ -159,6 +159,12 @@ const STANDALONE_AND_PARITY_KIT = [
   "table",
   "toggle",
   "trace",
+  "bottom-nav",
+  "code-diff",
+  "cookie-consent",
+  "json-viewer",
+  "phone-input",
+  "prompt-input",
 ] as const;
 
 const ALL_COMPONENTS = [
@@ -173,8 +179,8 @@ const ALL_COMPONENTS = [
   ...STANDALONE_AND_PARITY_KIT,
 ] as const;
 
-describe("161-component registry inventory (53 @ui-sdk/web + 12 foundations + 14 native widgets + 6 commerce kit + 6 workflow/form UX + 6 micro-UI + 8 motion/feedback + 6 layout/surfaces + 31 extended/admin primitives + 19 shadcn/ui & Base UI parity)", () => {
-  test("registry.json declares all 161 ui components without duplicates", () => {
+describe("167-component registry inventory (53 @ui-sdk/web + 12 foundations + 14 native widgets + 6 commerce kit + 6 workflow/form UX + 6 micro-UI + 8 motion/feedback + 6 layout/surfaces + 31 extended/admin primitives + 19 shadcn/ui & Base UI parity)", () => {
+  test("registry.json declares all 167 ui components without duplicates", () => {
     const manifest = JSON.parse(
       fs.readFileSync(path.join(ROOT, "registry.json"), "utf8"),
     ) as { items: Array<{ name: string; type: string }> };
@@ -184,7 +190,7 @@ describe("161-component registry inventory (53 @ui-sdk/web + 12 foundations + 14
       .map((item) => item.name);
 
     expect(new Set(uiItems).size).toBe(uiItems.length);
-    expect(uiItems.length).toBe(161);
+    expect(uiItems.length).toBe(167);
 
     for (const name of ALL_COMPONENTS) {
       expect(uiItems).toContain(name);
