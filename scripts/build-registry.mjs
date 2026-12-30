@@ -5,8 +5,8 @@
  * 1. Reads registry.json and emits public/r/<name>.json + public/r/index.json
  *    with embedded file contents compatible with `npx shadcn@latest add`.
  * 2. Filters @ui-sdk/web's custom-elements.json and html-custom-data.json to
- *    the exact primitives shipped by shadcn-web, writing them to both the repo
- *    root (for VS Code / IDE tooling) and public/r/ (for hosted consumers).
+ *    the exact primitives shipped by shadcn-web, writing canonical copies to
+ *    the repo root (used by VS Code, npm `customElements`, and Pages deploy).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -194,7 +194,6 @@ if (fs.existsSync(sourceCemPath)) {
 
   const cemJson = JSON.stringify(filteredCem, null, 2) + "\n";
   fs.writeFileSync(path.join(root, "custom-elements.json"), cemJson, "utf8");
-  fs.writeFileSync(path.join(outDir, "custom-elements.json"), cemJson, "utf8");
   console.log(
     `Built custom-elements.json (${filteredCem.modules.length} modules: ${filteredModules.length} @ui-sdk/web + ${nativeModules.length} native)`,
   );
@@ -232,7 +231,6 @@ if (fs.existsSync(sourceHcdPath)) {
 
   const hcdJson = JSON.stringify(filteredHcd, null, 2) + "\n";
   fs.writeFileSync(path.join(root, "html-custom-data.json"), hcdJson, "utf8");
-  fs.writeFileSync(path.join(outDir, "html-custom-data.json"), hcdJson, "utf8");
   console.log(
     `Built html-custom-data.json (${filteredHcd.tags.length} tags: ${filteredTags.length} @ui-sdk/web + ${nativeTags.length} native)`,
   );
