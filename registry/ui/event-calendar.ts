@@ -205,12 +205,23 @@ export class ScEventCalendarElement extends BaseHTMLElement {
         evBox.replaceChildren();
       } else {
         const nodes = list.map((ev) => {
-          const el = ev.url
+          let safeHref = "";
+          if (ev.url) {
+            try {
+              const parsed = new URL(ev.url, window.location.origin);
+              if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+                safeHref = parsed.href;
+              }
+            } catch {
+              // Ignore malformed or disallowed URLs.
+            }
+          }
+          const el = safeHref
             ? document.createElement("a")
             : document.createElement("span");
           el.className = "sc-event-calendar-link bcx-cal__event-link";
-          if (ev.url && el instanceof HTMLAnchorElement) {
-            el.href = ev.url;
+          if (safeHref && el instanceof HTMLAnchorElement) {
+            el.href = safeHref;
           }
           el.textContent = `${iso} — ${ev.title ?? ""}`;
           return el;
