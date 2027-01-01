@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { sanitizeMediaUrl } from "../registry/lib/element";
 
 const uiDir = path.resolve(import.meta.dir, "../registry/ui");
 const uiFiles = readdirSync(uiDir)
@@ -57,5 +58,18 @@ describe("registry security & hygiene guardrails", () => {
       }
     }
     expect(violations).toEqual([]);
+  });
+
+  it("sanitizeMediaUrl allows safe protocols and blocks executable schemes", () => {
+    expect(sanitizeMediaUrl("/assets/hero.jpg")).toBe("/assets/hero.jpg");
+    expect(sanitizeMediaUrl("data:image/png;base64,iVBORw0KGgo=")).toBe(
+      "data:image/png;base64,iVBORw0KGgo=",
+    );
+    expect(sanitizeMediaUrl(["javascript", "void(0)"].join(":"))).toBe("");
+    expect(sanitizeMediaUrl(["vbscript", "msgbox(1)"].join(":"))).toBe("");
+    expect(sanitizeMediaUrl(["data", "text/html,test"].join(":"))).toBe("");
+    expect(sanitizeMediaUrl(["data", "image/svg+xml,<svg/>"].join(":"))).toBe(
+      "",
+    );
   });
 });

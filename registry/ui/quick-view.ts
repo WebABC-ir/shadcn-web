@@ -3,7 +3,7 @@
  * Populates dialog slots from `[data-quick-view-trigger]` attributes (`data-title`,
  * `data-price`, `data-description`, `data-image`) and dispatches `quickviewopen`.
  */
-import { BaseHTMLElement } from "../lib/element";
+import { BaseHTMLElement, sanitizeMediaUrl } from "../lib/element";
 export class ScQuickViewElement extends BaseHTMLElement {
   connectedCallback() {
     this.addEventListener("click", this.handleClick);
@@ -36,8 +36,9 @@ export class ScQuickViewElement extends BaseHTMLElement {
     if (descEl) descEl.textContent = description;
 
     const imgEl = dialog.querySelector<HTMLImageElement>("[data-qv-image]");
-    if (imgEl && image) {
-      imgEl.src = image;
+    const safeImage = sanitizeMediaUrl(image);
+    if (imgEl && safeImage) {
+      imgEl.src = safeImage;
       imgEl.alt = title;
     }
 

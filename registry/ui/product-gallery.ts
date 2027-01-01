@@ -6,7 +6,7 @@
  * native `<dialog data-gallery-lightbox>` with prev/next/counter/close, RTL-aware
  * arrow keys, and `slidechange` event.
  */
-import { BaseHTMLElement } from "../lib/element";
+import { BaseHTMLElement, sanitizeMediaUrl } from "../lib/element";
 export class ScProductGalleryElement extends BaseHTMLElement {
   private index = 0;
   private zoomEnabled = false;
@@ -84,7 +84,8 @@ export class ScProductGalleryElement extends BaseHTMLElement {
 
     const stage = this.getStageImage();
     if (stage) {
-      if (src) stage.src = src;
+      const safeSrc = sanitizeMediaUrl(src);
+      if (safeSrc) stage.src = safeSrc;
       if (srcset) {
         stage.srcset = srcset;
       } else if (activeThumb?.hasAttribute("data-srcset")) {
@@ -150,11 +151,12 @@ export class ScProductGalleryElement extends BaseHTMLElement {
       "[data-gallery-lightbox-counter]",
     );
     if (lbImg) {
-      const nextSrc =
+      const nextSrc = sanitizeMediaUrl(
         current?.getAttribute("data-src") ??
-        current?.getAttribute("data-full-src") ??
-        stage?.src ??
-        "";
+          current?.getAttribute("data-full-src") ??
+          stage?.src ??
+          "",
+      );
       if (nextSrc) lbImg.src = nextSrc;
       lbImg.alt = current?.getAttribute("data-alt") ?? stage?.alt ?? "";
     }

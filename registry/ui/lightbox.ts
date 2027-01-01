@@ -3,7 +3,7 @@
  * Triggers on `[data-lightbox-src]` buttons, supports RTL-aware ArrowLeft/ArrowRight
  * navigation, Escape close, and dispatches `indexchange`.
  */
-import { BaseHTMLElement } from "../lib/element";
+import { BaseHTMLElement, sanitizeMediaUrl } from "../lib/element";
 export class ScLightboxElement extends BaseHTMLElement {
   private currentIndex = 0;
 
@@ -69,7 +69,8 @@ export class ScLightboxElement extends BaseHTMLElement {
 
     const img = this.querySelector<HTMLImageElement>("[data-lightbox-image]");
     if (img) {
-      img.src = src;
+      const safeSrc = sanitizeMediaUrl(src);
+      if (safeSrc) img.src = safeSrc;
       img.alt = alt;
     }
     const captionEl = this.querySelector<HTMLElement>(
