@@ -3183,15 +3183,31 @@
     display: inline-flex;
     height: 2.5rem;
     align-items: flex-end;
+    gap: 0.5rem;
+  }
+  .sc-spark-bars-track {
+    display: inline-flex;
+    height: 100%;
+    align-items: flex-end;
     gap: 0.25rem;
+  }
+  .sc-spark-bars-readout {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-foreground);
   }
   .sc-spark-bar {
     display: block;
     width: 0.5rem;
     height: var(--sc-bar-height, 20%);
+    padding: 0;
+    border: 0;
     border-radius: 0.125rem;
     background-color: var(--primary);
     opacity: 0.85;
+    cursor: pointer;
     transition: height 200ms ease-out;
   }
 

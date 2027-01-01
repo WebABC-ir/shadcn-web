@@ -33861,7 +33861,7 @@
         {
           "kind": "class",
           "name": "ScLiveActivityElement",
-          "description": "`<sc-live-activity>` — Zero-React Light DOM compact floating activity pill for ongoing background jobs (batches, indexing, DB optimization).",
+          "description": "`<sc-live-activity>` — Zero-React Light DOM compact floating activity pill for ongoing background jobs (batches, indexing, DB optimization). Supports two Light DOM modes: 1. Slotted disclosure mode: author `[data-activity-toggle]` and `[data-activity-panel]` (plus optional `[data-activity-status]`) to toggle `open`, `aria-expanded`, and dispatch `activitytoggle`. 2. Compact progress pill mode: set `label`, `meta`, `progress`, and `state` attributes (or call `.update(...)`) without slotted toggle/panel children.",
           "tagName": "sc-live-activity",
           "customElement": true,
           "superclass": {
@@ -34511,7 +34511,7 @@
         {
           "kind": "class",
           "name": "ScSegmentedControlElement",
-          "description": "`<sc-segmented-control>` — Zero-React Light DOM segmented control with FLIP sliding thumb (RTL-safe) and keyboard arrow navigation.",
+          "description": "`<sc-segmented-control>` — Zero-React Light DOM segmented control with FLIP sliding thumb (RTL-safe) and keyboard arrow navigation. Also registers `@ui-sdk/web/segmented-control` (`<ui-segmented-control>`).",
           "tagName": "sc-segmented-control",
           "customElement": true,
           "superclass": {

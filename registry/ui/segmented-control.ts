@@ -1,7 +1,12 @@
+import "@ui-sdk/web/segmented-control";
 import { BaseHTMLElement } from "../lib/element";
+
+export { createSegmentedControlController } from "@ui-sdk/web/segmented-control";
+
 /**
  * `<sc-segmented-control>` — Zero-React Light DOM segmented control with
  * FLIP sliding thumb (RTL-safe) and keyboard arrow navigation.
+ * Also registers `@ui-sdk/web/segmented-control` (`<ui-segmented-control>`).
  */
 export class ScSegmentedControlElement extends BaseHTMLElement {
   private indicator: HTMLSpanElement | null = null;

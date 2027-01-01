@@ -85,7 +85,6 @@ const NON_UI_SDK_MODULES = new Set([
   "number-stepper.ts",
   "quota-ring.ts",
   "reaction-bar.ts",
-  "segmented-control.ts",
   "skeleton-swap.ts",
   "sortable-table.ts",
   "spring-switch.ts",

@@ -45,7 +45,9 @@ export class ScSparkBarsElement extends BaseHTMLElement {
       const bar = document.createElement("button");
       bar.type = "button";
       bar.className = "sc-spark-bar";
+      bar.setAttribute("data-spark-bar", "");
       const pct = Math.max(8, Math.round((val / max) * 100));
+      bar.style.setProperty("--sc-bar-height", `${pct}%`);
       bar.style.blockSize = `${pct}%`;
       const lbl = labels[idx]
         ? `${labels[idx]}: ${val}${unit}`
