@@ -24,4 +24,38 @@ describe("registry security & hygiene guardrails", () => {
     expect(src).toContain('parsed.protocol === "https:"');
     expect(src).toContain('parsed.protocol === "http:"');
   });
+
+  it("validates URL protocol in embed-lite before creating iframes or preconnects", () => {
+    const src = readFileSync(path.join(uiDir, "embed-lite.ts"), "utf8");
+    expect(src).toContain('parsed.protocol !== "https:"');
+    expect(src).toContain('parsed.protocol !== "http:"');
+  });
+
+  it("contains zero unsafe window.open or arbitrary location redirect sinks", () => {
+    const violations: string[] = [];
+    for (const file of uiFiles) {
+      const src = readFileSync(path.join(uiDir, file), "utf8");
+      if (/\bwindow\.open\s*\(/.test(src) && !src.includes("noopener")) {
+        violations.push(`${file}:window.open`);
+      }
+      if (
+        /\blocation\.(href\s*=|assign\s*\(|replace\s*\()/.test(src) &&
+        !src.includes("new URL(window.location.href)")
+      ) {
+        violations.push(`${file}:location-redirect`);
+      }
+    }
+    expect(violations).toEqual([]);
+  });
+
+  it("pairs every setInterval call with clearInterval cleanup", () => {
+    const violations: string[] = [];
+    for (const file of uiFiles) {
+      const src = readFileSync(path.join(uiDir, file), "utf8");
+      if (/\bsetInterval\s*\(/.test(src) && !/\bclearInterval\s*\(/.test(src)) {
+        violations.push(file);
+      }
+    }
+    expect(violations).toEqual([]);
+  });
 });
